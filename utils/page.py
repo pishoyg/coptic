@@ -59,6 +59,9 @@ NBSP: str = "&nbsp;"
 # its `<head>`, and its entry point picks what goes in them.
 HEADER: str = "<header></header>"
 FOOTER: str = "<footer></footer>"
+# _ITEMPROP_KEY is the `itemprop` of the `<meta>` that holds a note's key. It
+# must match `ITEMPROP_KEY` in `docs/browser.ts`.
+_ITEMPROP_KEY: str = "key"
 
 assert TAG_RE.fullmatch(LINE_BREAK)
 assert TAG_RE.fullmatch(HORIZONTAL_RULE)
@@ -92,6 +95,22 @@ def closing(tag: str, strict: bool = True) -> bool:
     if strict:
         assert match, tag
     return bool(match) and tag[1] == "/"
+
+
+def key_meta(key: str) -> str:
+    """Construct the `<meta>` that holds a note's key.
+
+    The key is about the note, not the header, so the `<meta>` belongs in the
+    note's content rather than its `<head>`. This way, it also reaches Anki,
+    whose cards have no `<head>`.
+
+    Args:
+        key: The key of the note.
+
+    Returns:
+        The HTML of the `<meta>`.
+    """
+    return f'<meta itemprop="{_ITEMPROP_KEY}" content="{key}">'
 
 
 def no_line_breaks(htm: str) -> str:

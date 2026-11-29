@@ -96,6 +96,26 @@ export function getLinkHref(rel: 'next' | 'prev' | 'search'): string | null {
 }
 
 /**
+ * ITEMPROP_KEY is the `itemprop` of the `<meta>` that holds a note's key. It
+ * must match `_ITEMPROP_KEY` in `utils/page.py`.
+ *
+ * TODO: (#0) Move `itemprop` and `data-*` attribute names to their own
+ * modules, the way IDs and classes live in `id.ts` and `cls.ts` (and `ids.py`
+ * and `cls.py`).
+ */
+const ITEMPROP_KEY = 'key';
+
+/**
+ * @returns The key of the current note, read from its key `<meta>`, or
+ * undefined on a non-note page.
+ */
+export function noteKey(): string | undefined {
+  return document.querySelector<HTMLMetaElement>(
+    `meta[itemprop="${ITEMPROP_KEY}"]`
+  )?.content;
+}
+
+/**
  *
  * @param rel - The name of the link (such as `next`, `prev`, or `search`).
  * @param target - The value of the `target` parameter to pass to `window.open`.

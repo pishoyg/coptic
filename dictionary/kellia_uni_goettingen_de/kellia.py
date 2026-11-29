@@ -716,9 +716,6 @@ class Word:
                 )
         return f'<div class="{cls.SUPER_ENTRY}">{"".join(lines)}</div>'
 
-    def cdo(self) -> str:
-        return paths.coptic_dictionary_online(self.entry_xml_id)
-
     def has_dialect(self, geo: str) -> bool:
         return self.orthstring.has_dialect(geo)
 
@@ -974,20 +971,25 @@ def notes_aux(
     if words is None:
         words = comprehensive()
     for key, word in words.items():
-        front: str = word.orthstring.table()
+        # The frontend fills the header, and labels it with the key (see
+        # `docs/crum/kellia_main.ts`).
+        # Each section of the card goes in a box of its own (see
+        # `docs/crum/crum.css`). The forms and the senses get wrappers, because
+        # Crum embeds them in its pages too, where they mustn't be boxed.
+        front: str = _join(
+            page.HEADER,
+            page.key_meta(word.entry_xml_id),
+            f'<div class="{cls.FORMS}">',
+            word.orthstring.table(),
+            "</div>",
+        )
+        etym: str = word.etym_string.amir
         back: str = _join(
+            f'<div class="{cls.MEANING}">',
             word.senses_html(),
-            word.etym_string.amir,
+            "</div>",
+            f'<div class="{cls.ETYM}">{etym}</div>' if etym else "",
             word.super_entry_html(),
-            page.HORIZONTAL_RULE,
-            "<footer>",
-            "Coptic Dictionary Online: ",
-            '<a href="',
-            word.cdo(),
-            '">',
-            word.entry_xml_id,
-            "</a>",
-            "</footer>",
         )
         yield deck.Note(
             key=str(key),
@@ -996,7 +998,11 @@ def notes_aux(
             back=back,
             js_start=javascript.dialects_js(dialects or set()),
             js_path=relpath(paths.KELLIA_JS),
-            css=[relpath(paths.CRUM_CSS), relpath(paths.TOOLTIP_CSS)],
+            css=[
+                relpath(paths.CRUM_CSS),
+                relpath(paths.TOOLTIP_CSS),
+                relpath(paths.HEADER_CSS),
+            ],
         )
 
 
@@ -1024,7 +1030,6 @@ XOOXLE: xooxle.Xooxle = xooxle.Xooxle(
     source=((note.key, note.html) for note in notes_aux()),
     extract=[
         xooxle.Selector({"name": "title"}),
-        xooxle.Selector({"name": "footer"}, force=False),
         # A super entry lists the lemmas of the sisters of a word. Searching
         # them would match every sister of a word that a query finds, so we
         # keep them out of the index, and only show them in the notes.

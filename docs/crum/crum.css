@@ -535,9 +535,12 @@ body:not(.lexicon) :is(.complements, .morphologiques) p {
   line-height: 0;
 }
 
-.pretty {
-  font-size: 1.2rem;
-  line-height: 1.8;
+/* The boxes below are shared by Crum and KELLIA cards: the word (Crum) or its
+ * forms (KELLIA) sit in a sunken box, the meaning in a raised one with an
+ * accent bar, and the supplementary sections (sisters, etymology, super entry)
+ * in plain raised ones. */
+.pretty,
+.kellia-forms {
   margin: 20px 0;
   text-align: center;
   background-color: var(--surface-subtle);
@@ -547,7 +550,13 @@ body:not(.lexicon) :is(.complements, .morphologiques) p {
   border: 1px solid var(--border);
 }
 
-.root-type-meaning {
+.pretty {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+.root-type-meaning,
+.kellia-meaning {
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
@@ -696,15 +705,26 @@ body.dev {
   width: 60%;
 }
 
-.sisters-table {
-  margin-left: 20px;
+.sisters-table,
+.etym,
+.super-entry {
   background: var(--surface-raised);
   border-radius: 8px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+  border: 1px solid var(--border);
+}
+
+.sisters-table {
+  margin-left: 20px;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--border);
   margin-top: 10px;
+}
+
+.etym,
+.super-entry {
+  padding: 10px 16px;
+  margin-bottom: 20px;
 }
 
 @media (width <= 500px) {
@@ -748,6 +768,12 @@ body.dev {
  * this rule. */
 .kellia-senses .meaning {
   width: 70%;
+}
+
+/* The cells align to the top, so a meaning lines up with the first citation
+ * of its bibliography, however many citations follow. */
+.kellia-senses td {
+  vertical-align: top;
 }
 
 /* Greek senses in KELLIA's cards are rendered as a tree of nested lists. */

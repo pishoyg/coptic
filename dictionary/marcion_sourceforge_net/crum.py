@@ -59,10 +59,6 @@ _FROM_MARCION: set[str] = {"3381", "3382", "3385"}
 # TODO: (#399) Crum HTML logic should be deduplicated. The duplication causes
 # such issues as #398.
 
-# ITEMPROP_KEY is the `itemprop` of the `<meta>` that holds a note's Marcion
-# key. It must match the equivalent TypeScript constant.
-ITEMPROP_KEY: str = "key"
-
 INDEX_CLASS = "index"
 INDEX_INDEX_CLASS = "index_index"
 
@@ -740,9 +736,7 @@ class Root(Row):
 
     def _front_aux(self) -> abc.Generator[str]:
         yield page.HEADER
-        # The key is about the note, not the header. It lives in the front
-        # field, so it also reaches Anki.
-        yield f'<meta itemprop="{ITEMPROP_KEY}" content="{self.key}">'
+        yield page.key_meta(self.key)
 
         # The word.
         yield f'<div id="{ids.PRETTY}" class="{cls.PRETTY}">'
