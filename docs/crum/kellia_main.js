@@ -1,2 +1,2 @@
-"use strict";import*as i from"./kellia.js";import*as o from"./highlight.js";import*as a from"./dialect.js";function m(){i.handle(document.body,new o.Highlighter(new a.Manager,[]))}m();
+"use strict";import*as i from"./kellia.js";import*as n from"./highlight.js";import*as t from"./dialect.js";import*as a from"../browser.js";import*as o from"../header.js";import*as r from"../paths.js";import*as m from"../logger.js";function s(){const e=a.noteKey();m.ensure(e,"KELLIA note has no key!"),o.mount("header",o.home(),o.reports(),o.label(e,r.copticDictionaryOnline(e)),o.reset(),o.search(r.LEXICON))}function h(){s(),i.handle(document.body,new n.Highlighter(new t.Manager,[]))}h();
 //# sourceMappingURL=kellia_main.js.map
