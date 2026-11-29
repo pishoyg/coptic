@@ -62,9 +62,6 @@
     "claude-code-setup@claude-plugins-official": true,
     "commit-commands@claude-plugins-official": true
   },
-  "permissions": {
-    "defaultMode": "auto"
-  },
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"

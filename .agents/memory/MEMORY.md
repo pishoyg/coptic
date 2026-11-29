@@ -1,6 +1,4 @@
-- [Screenshots go in /tmp/](screenshots-go-in-tmp.md) — store screenshots under `/tmp/`, never in the repo
 - [Empty-source tooltips are suppressed on purpose](references-empty-source-tooltip.md) — the `!this.source` guard in references.ts is policy, not a bug
-- [Auto mode lives in user settings only](auto-mode-user-settings-only.md) — repo keeps inert duplicates on purpose; harmless since v2.1.283
 - [Crum's ϫⲟⲉⲓⲥ abbreviation sorts](crum-joeis-abbreviation-sorts.md) — ⳪ vs ⲟ︤ⲥ︥ vs ϭ︤ⲥ︥: one ink blob or two
 - [Crum scan page offset](crum-scan-page-offset.md) — wiki.tsv cites the headword's printed page; entries run onto later scans
 - [Transpile before running](transpile-before-running.md) — pipelines, Playwright, and the site run transpiled `docs/` JS; stale or `undefined` otherwise
@@ -13,6 +11,5 @@
 - [Anki document outlives the card](anki-document-outlives-card.md) — card script re-runs per side; `document` listeners and `body` appends pile up
 - [Anki Desktop is Chrome 140](anki-desktop-tooltip-stretch.md) — tooltips once opened at height 0 there; test tooltip CSS in Anki, not just Playwright
 - [Anki Desktop remote debugging](anki-desktop-remote-debugging.md) — `QTWEBENGINE_REMOTE_DEBUGGING=9222` + CDP; render a card via `_showQuestion`
-- [Separate data, code, and output commits](separate-data-code-output-commits.md) — input-data fixes, code, and generated output never share a commit
 - [KELLIA entry-type conventions](kellia-entry-type-conventions.md) — collocations share their base's type (checkable); `hom` and verb+adverb typing aren't
 - [AnkiDroid reloads the page per side](ankidroid-reloads-page-per-side.md) — legacy reviewer rebuilds the document on Show answer; card script blocks first paint → blank flash

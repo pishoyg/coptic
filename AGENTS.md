@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI agents when working with code in this repository.
 
 ## Project
 
@@ -162,6 +162,22 @@ All file paths are centralized:
 ```
 
 Use `fix #ISSUE` to auto-close an issue. Drop the `[#ISSUE]` prefix when the change isn't worth a ticket (`[COMPONENT] DESCRIPTION`); `#0` is for TODOs only. Components: `Crum`, `KELLIA`, `Andreas`, `Bible`, `Lexicon`, `Flashcards`, `Site`, `Morphology`, `Xooxle`, `platform`, `AI`, `Community`, `App`, `Keyboard`.
+
+### Separate Commits
+
+Code, source data, and generated output each go in their own commits:
+
+- **Code** — pipeline, site, and test changes.
+- **Input data** — changes to source data, such as typo fixes in a
+  pipeline's `data/input/`.
+- **Output data** — regenerated artifacts (`docs/`, `data/output/`, the
+  `make <pipeline>` and `make javascript` commits).
+
+Never mix code and data in one commit, and never mix input and output data.
+When a code change surfaces a data error, or depends on a data fix (e.g. one
+a new validation would reject), commit the data fix first
+(`[#N][COMPONENT] Fix …`), then the code, then the regenerated output. This
+applies to fixups too: don't fold a data fix into a code commit's fixup.
 
 ### Pre-commit Hooks
 
