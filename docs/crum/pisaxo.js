@@ -2246,7 +2246,8 @@ export const DATA = [
       "Tur ostr"
     ],
     "postfixes": {
-      "St Symeon": null
+      "St Symeon": null,
+      "(Farina 651)": null
     }
   },
   {
@@ -3348,13 +3349,6 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Farina"
-    ]
-  },
-  {
-    "title": null,
-    "description": null,
-    "variants": [
       "Fay Towns"
     ]
   },
@@ -3807,7 +3801,8 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "J G Wilkinson"
+      "J G Wilkinson",
+      "Wilkins"
     ],
     "postfixes": {
       "Bodl": REFERENCE
@@ -4985,11 +4980,8 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Spiegelberg"
-    ],
-    "postfixes": {
-      "Orakelglossar": null
-    }
+      "Spiegelberg Orakelglossar"
+    ]
   },
   {
     "title": "Socrates Spiro, <span class=\"title\">An Arabic-English vocabulary of the colloquial Arabic of Egypt</span>",
@@ -5237,7 +5229,7 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "medical MS penes W. Erichsen"
+      "W. Erichsen"
     ]
   },
   {
@@ -5251,22 +5243,14 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Pap olim penes Wessely"
+      "Wessely"
     ]
   },
   {
     "title": null,
     "description": null,
     "variants": [
-      "Wilcken Ostr",
-      "Wilcken"
-    ]
-  },
-  {
-    "title": null,
-    "description": null,
-    "variants": [
-      "Wilkins"
+      "Wilcken Ostr"
     ]
   },
   {
@@ -5319,7 +5303,7 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Zahn"
+      "Gk Zahn"
     ]
   },
   {
