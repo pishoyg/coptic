@@ -4190,7 +4190,12 @@
 - title:
   description:
   variants:
-    - "P Frankfurt"
+    - "PFrankfurt 43"
+    - "PFrankfurt"
+  postfixes:
+    (Spg):
+    (Spg's copy):
+    (copy Spg):
 
 - title:
   description:
@@ -4583,13 +4588,15 @@
   variants:
     - "Spg & Preisigke Inschr... Gebel Silsile"
 
-- title: "*Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen
-    Kaiserzeit*, auf Grund von grossenteils unveröffentlichtem Material, gesammelt
-    und erläutert von Wilhelm Spiegelberg"
+- title:
   description:
+    - "Spiegelberg, W. (1901). *[Aegyptische und griechische Eigennamen aus Mumienetiketten
+      der römischen Kaiserzeit](https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up)*,
+      auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert
+      von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung."
   variants:
     - "Spg Aeg u Gr Eigennamen"
-    - "Spg Eigenn."
+    - "Spg Eigenn"
 
 - title:
   description:
@@ -4622,6 +4629,7 @@
   variants:
     - "Spg Etym"
     - "Spg Kopt Etym"
+    - "Kopt Etym"
 
 - title:
   description:
