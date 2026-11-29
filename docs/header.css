@@ -50,10 +50,15 @@ header {
     border: none;
     border-radius: 6px;
     background: none;
+
+    /* Anki styles every button, so a button unit must undo what sets it apart
+     * from a link: a heavier font, and an inset shadow while pressed. */
+    box-shadow: none;
     padding: var(--unit-padding-block) var(--unit-padding-inline);
     margin: 0;
     white-space: nowrap;
     font-family: inherit;
+    font-weight: inherit;
     font-size: var(--unit-font-size);
     line-height: var(--unit-line-height);
     color: var(--text-strong);
