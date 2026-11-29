@@ -15,3 +15,4 @@
 - [Anki Desktop remote debugging](anki-desktop-remote-debugging.md) — `QTWEBENGINE_REMOTE_DEBUGGING=9222` + CDP; render a card via `_showQuestion`
 - [Separate data, code, and output commits](separate-data-code-output-commits.md) — input-data fixes, code, and generated output never share a commit
 - [KELLIA entry-type conventions](kellia-entry-type-conventions.md) — collocations share their base's type (checkable); `hom` and verb+adverb typing aren't
+- [AnkiDroid reloads the page per side](ankidroid-reloads-page-per-side.md) — legacy reviewer rebuilds the document on Show answer; card script blocks first paint → blank flash
