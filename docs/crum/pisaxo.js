@@ -4394,8 +4394,14 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "P Frankfurt"
-    ]
+      "PFrankfurt 43",
+      "PFrankfurt"
+    ],
+    "postfixes": {
+      "(Spg)": null,
+      "(Spg's copy)": null,
+      "(copy Spg)": null
+    }
   },
   {
     "title": null,
@@ -4910,11 +4916,13 @@ export const DATA = [
     ]
   },
   {
-    "title": "<span class=\"title\">Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen Kaiserzeit</span>, auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert von Wilhelm Spiegelberg",
-    "description": null,
+    "title": null,
+    "description": [
+      "Spiegelberg, W. (1901). <span class=\"title\"><a href=\"https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up\">Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen Kaiserzeit</a></span>, auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung."
+    ],
     "variants": [
       "Spg Aeg u Gr Eigennamen",
-      "Spg Eigenn."
+      "Spg Eigenn"
     ]
   },
   {
@@ -4958,7 +4966,8 @@ export const DATA = [
     "description": null,
     "variants": [
       "Spg Etym",
-      "Spg Kopt Etym"
+      "Spg Kopt Etym",
+      "Kopt Etym"
     ]
   },
   {
