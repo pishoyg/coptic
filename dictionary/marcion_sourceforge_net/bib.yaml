@@ -2556,6 +2556,7 @@
     - "Tur ostr"
   postfixes:
     St Symeon:
+    (Farina 651):
 
 - title: "*Atti della Reale Accademia delle Scienze di Torino*"
   description:
@@ -3396,11 +3397,6 @@
 - title:
   description:
   variants:
-    - "Farina"
-
-- title:
-  description:
-  variants:
     # TODO: (#522) Same as `P Fay`?
     - "Fay Towns"
 
@@ -3743,6 +3739,7 @@
   description:
   variants:
     - "J G Wilkinson"
+    - "Wilkins"
   postfixes:
     # NOTE: Only in manual labels (#668).
     Bodl: !reference
@@ -4640,9 +4637,7 @@
 - title:
   description:
   variants:
-    - "Spiegelberg"
-  postfixes:
-    Orakelglossar:
+    - "Spiegelberg Orakelglossar"
 
 - title: "Socrates Spiro, *An Arabic-English vocabulary of the colloquial Arabic of
     Egypt*"
@@ -4785,11 +4780,15 @@
 - title:
   description:
   variants:
+    # NOTE: Only after `BM`, but hard to treat as a postfix due to intervening
+    # dialects!
     - "Vita Anton"
 
 - title:
   description:
   variants:
+    # NOTE: Only after `Bor` or `Va`, but hard to treat as a postfix due to
+    # intervening dialects!
     - "Vita Sinuth"
     - "Vita Sin"
 
@@ -4829,7 +4828,7 @@
 - title:
   description:
   variants:
-    - "medical MS penes W. Erichsen"
+    - "W. Erichsen"
 
 - title:
   description:
@@ -4839,22 +4838,17 @@
 - title:
   description:
   variants:
-    - "Pap olim penes Wessely"
+    - "Wessely"
 
 - title:
   description:
   variants:
     - "Wilcken Ostr"
-    - "Wilcken"
 
 - title:
   description:
   variants:
-    - "Wilkins"
-
-- title:
-  description:
-  variants:
+    # TODO: (#522) Same as `Cl Pr`?
     - "Woide"
 
 - title:
@@ -4889,7 +4883,7 @@
 - title:
   description:
   variants:
-    - "Zahn"
+    - "Gk Zahn"
 
 - title:
   description:
