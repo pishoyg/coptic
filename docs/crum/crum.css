@@ -548,10 +548,12 @@ body:not(.lexicon) :is(.complements, .morphologiques) p {
 }
 
 .root-type-meaning {
-  background-color: var(--accent-tint);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
   padding: 12px 16px;
-  border-radius: 4px;
+  border-radius: 8px;
   margin-bottom: 20px;
 }
 
