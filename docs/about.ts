@@ -1,19 +1,21 @@
 /**
  * Package about defines the Credits, Contact, Donate, and Code panels, each
  * toggled by its button in the page footer. The Credits panel also carries
- * the cited works, the image credits, and the licenses.
+ * the cited works, the bibliography, the image credits, and the licenses.
  *
- * TODO: (#0) The anchors in `CREDITS` and `WORKS` open in a new tab without
- * carrying `rel="noopener noreferrer"`, unlike the anchors built by
- * `html.anchor`. Add the attribute.
+ * TODO: (#0) The anchors in `CREDITS`, `WORKS`, and `BIBLIOGRAPHY` open in a
+ * new tab without carrying `rel="noopener noreferrer"`, unlike the anchors
+ * built by `html.anchor`. Add the attribute.
  */
 
 import * as html from './html.js';
 import * as help from './help.js';
+import * as paths from './paths.js';
 
 enum TITLE {
   CREDITS = 'Credits',
   WORKS = 'Cited Works',
+  BIBLIOGRAPHY = 'Bibliography',
   IMAGES = 'Image Credits',
   LICENSE = 'License',
   CONTACT = 'Contact',
@@ -47,7 +49,7 @@ const CREDITS = `
 `;
 
 /**
- * WORKS is the list of works that our data is derived from.
+ * WORKS is the list of digital works that our data is derived from.
  *
  * TODO: (#305) Link the new version of the Comprehensive Coptic Lexicon, once
  * available.
@@ -68,6 +70,31 @@ const WORKS = `
     <em><a href="https://coptic-dictionary.org/" target="_blank">Coptic Dictionary Online</a></em>, ed. by the <a href="https://kellia.uni-goettingen.de/" target="_blank">Koptische/Coptic Electronic Language and Literature International Alliance (KELLIA)</a>.
   </li>
 
+  <li><em><a href="http://www.stshenouda.org/coptic-Bible-app" target="_blank">Coptic Bible App</a></em>, by <a href="http://stshenouda.org" target="_blank">St. Shenouda the Archimandrite Coptic Society</a>.</li>
+
+  <li><em><a href="https://copticscriptorium.org/" target="_blank">Coptic Scriptorium</a></em>, by Caroline T. Schroeder, Amir Zeldes, et al.</li>
+
+  <li><em><a href="https://coptot.manuscriptroom.com/" target="_blank">Digital Edition of the Coptic Old Testament</a></em>, by the Göttingen Academy of Sciences and Humanities in Lower Saxony.</li>
+</ul>
+`;
+
+/**
+ * BIBLIOGRAPHY is the list of printed works that our data is derived from.
+ */
+const BIBLIOGRAPHY = `
+<ul>
+  <li>
+    <em><a href="${paths.lexicon(undefined, paths.BOOK)}" target="_blank" rel="noopener noreferrer">A Coptic Dictionary</a></em>, by Walter Ewing Crum, Oxford: Clarendon Press, 1939.
+  </li>
+
+  <li>
+    <em><a href="https://www.ifao.egnet.net/publications/catalogue/3260050221016" target="_blank" rel="noopener noreferrer">Compléments au dictionnaire copte de Crum</a></em>, by Rodolphe Kasser, <a href="https://www.ifao.egnet.net/" target="_blank" rel="noopener noreferrer">Institut français d'archéologie orientale (IFAO)</a>, 1964. Reproduced here by kind permission of the IFAO.
+  </li>
+
+  <li>
+    <em><a href="https://www.ifao.egnet.net/bifao/64/3/" target="_blank" rel="noopener noreferrer">Compléments morphologiques au dictionnaire de Crum</a></em>, by Rodolphe Kasser, <em>Bulletin de l'Institut français d'archéologie orientale</em> 64 (1966), pp. 19–66.
+  </li>
+
   <li>
     <em>ⲡⲓⲁⲛⲥⲁϫⲓ ⲛ̀ϯⲁⲥⲡⲓ ⲛ̀ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ | <span dir="rtl">قاموس اللغة القبطية</span></em>, <span dir="rtl">معوض داود عبدالنور</span>, <a href="https://copticocc.org/" target="_blank">The Coptic Orthodox Cultural Center</a>.
   </li>
@@ -75,12 +102,6 @@ const WORKS = `
   <li>
     <em><span dir="rtl">قاموس قبطي عربي لكلمات اللهجة البحيرية</span></em>, <span dir="rtl">دير القديس أنبا مقار ببرية شيهيت</span> (<a href="https://stmacariusmonastery.org/?lang=en" target="_blank">Monastery of Saint Macarius the Great</a>).
   </li>
-
-  <li><em><a href="http://www.stshenouda.org/coptic-Bible-app" target="_blank">Coptic Bible App</a></em>, by St. Shenouda the Archimandrite Coptic Society.</li>
-
-  <li><em><a href="https://copticscriptorium.org/" target="_blank">Coptic Scriptorium</a></em>, by Caroline T. Schroeder, Amir Zeldes, et al.</li>
-
-  <li><em><a href="https://coptot.manuscriptroom.com/" target="_blank">Digital Edition of the Coptic Old Testament</a></em>, by the Göttingen Academy of Sciences and Humanities in Lower Saxony.</li>
 </ul>
 `;
 
@@ -173,6 +194,9 @@ const PANELS: Record<ID, () => (Node | string)[]> = {
     document.createElement('hr'),
     help.heading(TITLE.WORKS),
     ...html.parse(WORKS),
+    document.createElement('hr'),
+    help.heading(TITLE.BIBLIOGRAPHY),
+    ...html.parse(BIBLIOGRAPHY),
     document.createElement('hr'),
     help.heading(TITLE.IMAGES),
     ...html.parse(IMAGES),
