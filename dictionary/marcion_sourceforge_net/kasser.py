@@ -550,20 +550,21 @@ class Entry(randy.Entry[randy.Column]):
 def entries(book: Book) -> list[Entry]:
     """Read the entries of a book's sheet snapshot.
 
-    Every row is validated, but only those with an entry are returned. A row
-    with no entry is not yet transcribed, and has nothing to render.
+    Only rows with both an entry and a Kasser page are read. A row that lacks
+    either is not yet transcribed, and has nothing to render.
 
     Args:
         book: The book whose snapshot to read.
 
     Returns:
-        The entries that have text.
+        The entries that have text and a page.
     """
     records: list[dict[typing.Hashable, typing.Any]] = file.read_tsv(
         TSV[book],
     ).to_dict(orient="records")
-    es: list[Entry] = [Entry(r, book) for r in records]
-    return [e for e in es if e.entry]
+    # TODO: (#808) Remove this filter once all the data is populated.
+    records = [r for r in records if r[Col.ENTRY] and r[Col.KASSER]]
+    return [Entry(r, book) for r in records]
 
 
 @functools.cache
