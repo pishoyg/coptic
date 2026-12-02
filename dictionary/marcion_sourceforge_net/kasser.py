@@ -215,6 +215,7 @@ _SUPERSCRIPTS: list[str] = [
     "p",
     "s",
     "x",
+    "xf",
     "sx",
     "sf",
     "fh",
