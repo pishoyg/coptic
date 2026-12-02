@@ -13,4 +13,5 @@
 - [Anki Desktop remote debugging](anki-desktop-remote-debugging.md) — `QTWEBENGINE_REMOTE_DEBUGGING=9222` + CDP; render a card via `_showQuestion`
 - [KELLIA entry-type conventions](kellia-entry-type-conventions.md) — collocations share their base's type (checkable); `hom` and verb+adverb typing aren't
 - [AnkiDroid reloads the page per side](ankidroid-reloads-page-per-side.md) — legacy reviewer rebuilds the document on Show answer; card script blocks first paint → blank flash
+- [Kasser's implicit merges](kasser-implicit-merges.md) — meaning resolutions and prose ("souhaitable de grouper") request merges; grepping merge verbs misses them
 - [Crum headword count vs his 3,308](crum-headword-count.md) — Marcion follows Crum's headwords 1:1; the excess over 3,308 is in Crum himself
