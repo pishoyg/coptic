@@ -185,7 +185,6 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "\ufe24",  # The stroke over a nomen sacrum, which Crum writes
         "\ufe26",  # in his Greek as well as in his Coptic: θ︤ν︥, π︤ν︦α︥.
         "\ufe25",
-        "⸝",  # Right low paraphrase bracket.
         "—",  # Em dash. Coptic uses the two-em dash instead.
         "·",
         "'",
@@ -194,6 +193,7 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         ",",
         ".",
         "?",
+        # TODO: (#761) Reconsider the use of the Solidus.
         "/",
         "(",
         ")",
