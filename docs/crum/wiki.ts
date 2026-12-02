@@ -1280,7 +1280,8 @@ function replaceUnnumberedBibleBook(context: html.Context): void {
  * and the two numbers — sitting inside the wrapper — are invisible to this
  * function, which would otherwise have made them chapter and verse.
  *
- * @param antecedent
+ * @param antecedent - The citation that the first followup refers back to.
+ * Each later followup refers back to the one before it.
  * @param cit - The antecedent citation, which will get mutated to reflect each
  * followup.
  * @param context
@@ -1328,6 +1329,8 @@ function parseBibleFollowups(
     const suffix: Node[] = context.munch(match[0].length - end);
     context.insert([...prefix, anaphor, ...suffix]);
     link(anaphor, antecedent);
+    // Each followup is the antecedent of the next.
+    antecedent = anaphor;
   }
 }
 
