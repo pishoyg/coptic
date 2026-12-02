@@ -387,6 +387,7 @@ export const DATA: Abbreviation[] = [
     suffix: true,
   },
   { fullForm: 'metaphor', variants: ['metaph'] },
+  { fullForm: 'mistranslation', variants: ['mistransl'] },
   { fullForm: 'misunderstood', variants: ['misunderst'] },
   { fullForm: 'monastery', variants: ['monast'] },
   { fullForm: 'New Testament', variants: ['NTest'], noCaseVariant: true },
