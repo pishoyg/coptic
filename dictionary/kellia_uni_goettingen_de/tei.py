@@ -85,6 +85,8 @@ Dialect = typing.Literal[
     "V",  # South Fayyumic Greek
     "W",  # Crypto-Mesokemic Greek
 ]
+# _USAGE_UNCLEAR marks a Greek form of unclear usage (see `Form.dialect`).
+_USAGE_UNCLEAR: Dialect = "?"
 PartOfSpeech = typing.Literal[
     "?",
     "Adj.",
@@ -924,6 +926,20 @@ class Form(Element[Orth | Usg | GramGrp | Note | ORef]):
         return self.change == _DEPRECATED
 
     @property
+    def dialect(self) -> Dialect | None:
+        """Return the dialect of the form, or None if its usage is unclear.
+
+        The XML marks a Greek form of unclear usage as `?`, or leaves its
+        usage out. Only DDGLC forms may be one (see `Entry`).
+
+        Returns:
+            The dialect, or None if the form is Greek of unclear usage.
+        """
+        if self.usg is None or self.usg.text == _USAGE_UNCLEAR:
+            return None
+        return self.usg.text
+
+    @property
     def correspondents(self) -> list[str]:
         return re.findall(_FORM_ID, self.corresp or "")
 
@@ -1466,6 +1482,15 @@ class Entry(Element[Form | GramGrp | Etym | Xr | Sense | Note]):
             == (self.etym is not None and self.etym.greek_lemma is not None),
             "must have a Greek lemma if, and only if, it's a DDGLC entry",
         )
+        # Only DDGLC forms may be Greek of unclear usage. Elsewhere, a missing
+        # usage would be an omission.
+        for form in self.forms:
+            self._ensure(
+                self.ddglc or form.dialect is not None,
+                "has form",
+                form.xml_id,
+                "of unclear usage, but isn't a DDGLC entry",
+            )
         # The notes of DDGLC senses only explain why their entries are
         # deprecated (such as `Sole sense of the entry is based on
         # reconstructed or uncertain attestations`).

@@ -106,13 +106,12 @@ _SUPPLEMENTAL_FORM_RE: re.Pattern[str] = re.compile(
     r"-?[Ⲁ-ⲱϢ-ϯⳈⳉ]+[†⸗\-]?",
 )
 
-_GEO_MAPPING: dict[str, str] = {
-    "?": "U",
-    "Ak": "O",
-}
-DEFAULT_GEO = "S"
+# _USAGE_UNCLEAR_GEO is the siglum of a Greek form of unclear usage, which
+# only DDGLC forms may be (see `tei.Entry`).
+_USAGE_UNCLEAR_GEO: str = "U"
 
-GEOS: list[str] = ["S", "A", "L", "B", "F", "M", "O", "P", "V", "W", "U"]
+_CLEAR_GEOS: list[str] = ["S", "A", "L", "B", "F", "M", "O", "P", "V", "W"]
+GEOS: list[str] = _CLEAR_GEOS + [_USAGE_UNCLEAR_GEO]
 
 
 def relpath(dst: str | pathlib.Path) -> str:
@@ -724,9 +723,14 @@ class Word:
 
 
 def _geo(form: tei.Form) -> str:
-    geo: str = form.usg.text if form.usg is not None else DEFAULT_GEO
-    geo = _GEO_MAPPING.get(geo, geo)
-    assert geo in GEOS, geo
+    geo: str | None = form.dialect
+    if geo is None:
+        return _USAGE_UNCLEAR_GEO
+    # We use `O` for Old Coptic (Altkoptisch) for consistency with Crum. Old
+    # Coptic is not a dialect, so it has no standard siglum anyway.
+    if geo == "Ak":
+        geo = "O"
+    assert geo in _CLEAR_GEOS, geo
     return geo
 
 
