@@ -140,8 +140,20 @@ body:not(:has(#morphologiques-checkbox:checked)) #morphologiques {
   display: none;
 }
 
+/* The header's background is opaque, since a zoomed or scrolled scan passes
+ * under it, and its print would otherwise show through and clash with the
+ * units. */
 header {
-  background-color: var(--surface-translucent);
+  background-color: var(--surface);
+}
+
+/* Over a scan, the header sticks to the top of the viewport, so `prev` and
+ * `next` stay in reach as you scroll down a page. `header.css` already makes it
+ * positioned, with a `z-index` above the scan frame's, so the scan scrolls (and
+ * zooms) under it. */
+body:is(.book, .ifao, .dawoud) header {
+  position: sticky;
+  top: 0;
 }
 
 #mode-switcher {
