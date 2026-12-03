@@ -498,9 +498,9 @@ export async function init(): Promise<void> {
       image,
       offset: OFFSET,
       directory: DATA_DIR,
-      isActive,
     }),
     document.getElementById(id.SEARCH_BOX) as HTMLInputElement,
-    LANDING
+    LANDING,
+    isActive
   );
 }

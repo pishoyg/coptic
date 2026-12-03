@@ -146,11 +146,11 @@ async function initBook(b: Book, isActive: scan.IsActive): Promise<void> {
       image,
       offset: b.offset,
       directory: str.joinPaths(DATA_DIR, b.name),
-      isActive,
     }),
     document.getElementById(id.SEARCH_BOX) as HTMLInputElement,
     // By default, land on the first page in the scan.
-    START - b.offset
+    START - b.offset,
+    isActive
   );
 }
 

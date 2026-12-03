@@ -115,8 +115,8 @@ function bounded(scale: number): number {
  * host page. It is supplied by callers so that this package does not need
  * to know about its host's mode-switching mechanism.
  *
- * Used by both `Scroller` (for `head.EVENT.PREV` / `NEXT` and N / P keydown)
- * and `ZoomerDragger` (for `head.EVENT.RESET`), so each handler can
+ * Used by both `Dictionary` (for `head.EVENT.PREV` / `NEXT` and N / P
+ * keydown) and `ZoomerDragger` (for `head.EVENT.RESET`), so each handler can
  * early-return when its scan is not the active view.
  *
  * Omit on pages that host a single scan: an absent predicate is treated
@@ -554,6 +554,30 @@ export class Lookup {
   }
 
   /**
+   * @param query - A raw search query.
+   * @returns The query as overrides and page numbers see it: lowercased,
+   * without spaces or diacritics.
+   */
+  private static clean(query: string): string {
+    return orth.cleanDiacritics(query.toLowerCase().replaceAll(/\s/g, ''));
+  }
+
+  /**
+   * NOTE: This is deliberately stricter than `getPage`, which reads a page
+   * number out of any query that contains one (e.g. `p18`). A caller that
+   * rewrites page-number queries can only rewrite one that is nothing but a
+   * page number, since it wouldn't know how to update the rest of it.
+   *
+   * @param query - A raw search query.
+   * @returns Whether the query is nothing but a page number, optionally
+   * followed by a column.
+   */
+  public static isPageNumber(query: string): boolean {
+    const [base]: [string, Column] = chopColumn(Lookup.clean(query));
+    return /^-?\d+$/.test(base);
+  }
+
+  /**
    * Resolve a search query to a `Target` (page number + optional
    * column).
    *
@@ -585,12 +609,11 @@ export class Lookup {
    * @returns The resolved `Target`, or `undefined` when no rule fires.
    */
   public getPage(query: string): Target | undefined {
-    // For all our use cases, neither case nor the kind of space makes any
-    // difference.
+    const clean: string = Lookup.clean(query);
+    // Words, unlike overrides and page numbers, keep their spaces and
+    // diacritics for their language to normalize. Neither case nor the kind of
+    // space makes any difference to them, though.
     query = query.toLowerCase().replaceAll(/\s/g, ' ');
-    // Neither spaces nor diacritics make a difference in overrides and page
-    // numbers. Words, however, are left for their language to normalize.
-    const clean: string = orth.cleanDiacritics(query.replaceAll(' ', ''));
 
     if (!clean) {
       return undefined;
@@ -683,16 +706,6 @@ export interface ScrollerOptions {
    * resolves filenames relative to the current document.
    */
   directory?: string;
-  /**
-   * Predicate that answers whether this scroller is currently the active
-   * scan on the host page. When the host serves multiple scans behind a
-   * mode switcher, multiple scrollers may share the same `#prev` / `#next`
-   * buttons and the document keyboard listeners — only the active scroller
-   * should respond. Omit when the scroller is the only scan on its page.
-   *
-   * See `IsActive` for the rationale.
-   */
-  isActive?: IsActive;
 }
 
 enum CLS {
@@ -712,11 +725,10 @@ export class Scroller {
   private readonly ext: string;
   private readonly image: HTMLImageElement;
   private readonly directory: string;
-  private readonly isActive: IsActive | undefined;
   private readonly highlight: HTMLDivElement;
   // The page on screen, or `undefined` until the owner opens one via
-  // `update`. Until then the host page's placeholder is displayed and
-  // N / P navigation has no page to step from.
+  // `update`. Until then the host page's placeholder is displayed, and
+  // there are no neighbors to step to.
   private currentPage: number | undefined = undefined;
   // Latest `src` assigned to the image. We compare against this to
   // detect re-navigation to the same page (where `img.src = sameValue`
@@ -737,7 +749,6 @@ export class Scroller {
     this.ext = opts.ext;
     this.image = opts.image;
     this.directory = opts.directory ?? '';
-    this.isActive = opts.isActive;
 
     this.start = opts.start - this.offset;
     this.end = opts.end - this.offset;
@@ -749,8 +760,6 @@ export class Scroller {
     this.highlight = document.createElement('div');
     this.highlight.classList.add(CLS.COLUMN_HIGHLIGHT);
     this.image.insertAdjacentElement('afterend', this.highlight);
-
-    this.addEventListeners();
   }
 
   /**
@@ -770,13 +779,7 @@ export class Scroller {
     if (!target) {
       return;
     }
-    let { page } = target;
-    if (page < this.start) {
-      page = this.start;
-    }
-    if (page > this.end) {
-      page = this.end;
-    }
+    const page: number = this.clamp(target.page);
     this.currentPage = page;
     // Defer the highlight to the new image's `load` event so the
     // rectangle appears alongside the new scan rather than flashing
@@ -784,6 +787,28 @@ export class Scroller {
     // visible on the previous image, which is the visually consistent
     // state.
     this.updateDisplay(page, this.updateHighlight.bind(this, target.column));
+  }
+
+  /**
+   * @param delta - Number of pages to step by (negative to step back).
+   * @returns The page `delta` pages away from the one on screen, capped to
+   * our page range, or `undefined` if there is none to step to: no page is
+   * open yet, or the step would leave the book.
+   */
+  public neighbor(delta: number): number | undefined {
+    if (this.currentPage === undefined) {
+      return undefined;
+    }
+    const page: number = this.clamp(this.currentPage + delta);
+    return page === this.currentPage ? undefined : page;
+  }
+
+  /**
+   * @param page - Page number.
+   * @returns The page number, capped to our page range.
+   */
+  private clamp(page: number): number {
+    return Math.min(Math.max(page, this.start), this.end);
   }
 
   /**
@@ -836,95 +861,6 @@ export class Scroller {
       signal: this.pendingLoad.signal,
     });
     this.image.src = newSrc;
-  }
-
-  /**
-   * Navigate to the next page.
-   *
-   * NOTE: The next and prev buttons operate purely on in-memory state
-   * (`currentPage`) and do not update any URL parameter. As a result, the
-   * current page is not reflected in the URL, cannot be deep-linked, and is
-   * lost on reload — reloading will restore only the memorized query (if any)
-   * and jump back to the page that query resolves to.
-   * TODO: (#0) Figure out a way to store the page state in the URL. Restore the
-   * `page` parameter?
-   *
-   * Does nothing until a page is open, since there is none to step from.
-   */
-  private incrementPage(): void {
-    if (this.currentPage === undefined) {
-      return;
-    }
-    this.update({ page: this.currentPage + 1 });
-  }
-
-  /**
-   * Navigate to the previous page.
-   *
-   * NOTE: See `incrementPage` for the URL-state limitation that also applies
-   * here.
-   *
-   * Does nothing until a page is open, since there is none to step from.
-   */
-  private decrementPage(): void {
-    if (this.currentPage === undefined) {
-      return;
-    }
-    this.update({ page: this.currentPage - 1 });
-  }
-
-  /**
-   * Handle 'keydown' event, if they're deemed relevant to the scroller.
-   *
-   * @param event - Keyboard event.
-   */
-  private handleKeyDown(event: KeyboardEvent): void {
-    // TODO: (#203) N and P should be Help-panel shortcuts that dispatch
-    // `head.EVENT.NEXT` and `head.EVENT.PREV`, like `r`, `d`, and `?`, so the
-    // scroller would only hear the events (see `addEventListeners`).
-    if (!this.active()) {
-      return;
-    }
-    if (event.code === 'KeyN') {
-      this.incrementPage();
-    } else if (event.code === 'KeyP') {
-      this.decrementPage();
-    }
-  }
-
-  /**
-   * @returns Whether this scroller is currently the active scan on the host
-   * page. A scroller with no `isActive` predicate is always active.
-   */
-  private active(): boolean {
-    return this.isActive?.() ?? true;
-  }
-
-  /**
-   * Register the scroller's event listeners.
-   *
-   * NOTE: When the host page mounts multiple scrollers (e.g. the combined
-   * Crum + Dawoud lexicon), every scroller hears every `head.EVENT.PREV` /
-   * `NEXT` on `document`, and registers its own document-level `keydown`
-   * listener. Every handler below therefore must early-return when
-   * `!this.active()`, otherwise one click or keystroke would turn every
-   * scan. See the TODO on `head.EVENT`.
-   */
-  private addEventListeners(): void {
-    document.addEventListener(head.EVENT.NEXT, (): void => {
-      if (this.active()) {
-        this.incrementPage();
-      }
-    });
-
-    document.addEventListener(head.EVENT.PREV, (): void => {
-      if (this.active()) {
-        this.decrementPage();
-      }
-    });
-
-    // Respond to some keyboard shortcuts.
-    document.addEventListener('keydown', this.handleKeyDown.bind(this));
   }
 }
 
@@ -1129,7 +1065,8 @@ export class ZoomerDragger {
  * Dictionary represents a searchable dictionary scan.
  *
  * The Dictionary listens to the shared search box's `input` event and
- * navigates to the matching page on each keystroke. Ownership of the
+ * navigates to the matching page on each keystroke. It also turns the pages
+ * on `head.EVENT.PREV` / `NEXT` and the N / P keys. Ownership of the
  * `?query=` URL param and the box's key handling lives in
  * `docs/crum/mode.ts`.
  */
@@ -1145,12 +1082,18 @@ export class Dictionary {
    * its `input` event and searches on every keystroke.
    * @param landingPage - Page to open when the query is empty, or when the
    * initial query resolves nowhere. Defaults to 1.
+   * @param isActive - Predicate that answers whether this scan is the active
+   * one on the host page. When the host serves multiple scans behind a mode
+   * switcher, their dictionaries share the same `#prev` / `#next` buttons
+   * and the document keyboard listeners, so only the active one should turn
+   * its pages. Omit on single-scan pages. See `IsActive` for the rationale.
    */
   public constructor(
     private readonly lookup: Lookup,
     private readonly scroller: Scroller,
     private readonly searchBox: HTMLInputElement,
-    private readonly landingPage = 1
+    private readonly landingPage = 1,
+    private readonly isActive: IsActive = (): boolean => true
   ) {
     this.searchBox.addEventListener('input', (): void => {
       // Clearing the box returns to the landing page. A nonempty query that
@@ -1160,6 +1103,7 @@ export class Dictionary {
         this.searchBox.value.trim() ? this.search() : { page: this.landingPage }
       );
     });
+    this.addStepListeners();
     // Open the first scan: the initial query's page when it resolves, the
     // landing page otherwise. The `Scroller` opens nothing until told to,
     // so exactly one scan is ever fetched.
@@ -1185,6 +1129,82 @@ export class Dictionary {
     if (after?.page !== before?.page || after?.column !== before?.column) {
       this.scroller.update(after);
     }
+  }
+
+  /**
+   * Register the listeners that turn the pages.
+   *
+   * NOTE: When the host page mounts multiple dictionaries (e.g. the combined
+   * Crum + Dawoud lexicon), every dictionary hears every `head.EVENT.PREV` /
+   * `NEXT` on `document`, and registers its own document-level `keydown`
+   * listener. Every handler below therefore must early-return when
+   * `!this.isActive()`, otherwise one click or keystroke would turn every
+   * scan. See the TODO on `head.EVENT`.
+   */
+  private addStepListeners(): void {
+    document.addEventListener(head.EVENT.NEXT, (): void => {
+      if (this.isActive()) {
+        this.step(1);
+      }
+    });
+
+    document.addEventListener(head.EVENT.PREV, (): void => {
+      if (this.isActive()) {
+        this.step(-1);
+      }
+    });
+
+    document.addEventListener('keydown', (event: KeyboardEvent): void => {
+      // TODO: (#203) N and P should be Help-panel shortcuts that dispatch
+      // `head.EVENT.NEXT` and `head.EVENT.PREV`, like `r`, `d`, and `?`, so
+      // the dictionary would only hear the events.
+      // Leave the browser's shortcuts (e.g. Ctrl+P / ⌘P, which print) alone.
+      if (!this.isActive() || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      if (event.code === 'KeyN') {
+        this.step(1);
+      } else if (event.code === 'KeyP') {
+        this.step(-1);
+      }
+    });
+  }
+
+  /**
+   * Step by the given number of pages from the one on screen.
+   *
+   * If the search box holds a page number (optionally followed by a column),
+   * the box follows the step, so the query keeps pointing at the page on
+   * screen. The column is dropped, since the step lands on no particular
+   * column. The new number goes through an `input` event, just like a typed
+   * one, so the URL and the other scans on the host page follow along. Any
+   * other query (e.g. a word) is left alone, since no query of that kind
+   * points at the new page (see `Lookup.isPageNumber`).
+   *
+   * NOTE: The box follows our logical page numbering, which runs past page 1
+   * into zero and the negatives (e.g. stepping back from Crum's page 1 writes
+   * `0`, for his page xxiv), rather than switching to the book's own numbering
+   * of its front matter. Like a word, a Roman numeral in the box is left
+   * alone.
+   *
+   * TODO: (#0) Figure out a way to store the page state in the URL when the
+   * box holds no page number. Restore the `page` parameter?
+   *
+   * Does nothing if there is no page to step to (see `Scroller.neighbor`).
+   *
+   * @param delta - Number of pages to step by (negative to step back).
+   */
+  private step(delta: number): void {
+    const page: number | undefined = this.scroller.neighbor(delta);
+    if (page === undefined) {
+      return;
+    }
+    if (!Lookup.isPageNumber(this.searchBox.value)) {
+      this.scroller.update({ page });
+      return;
+    }
+    this.searchBox.value = page.toString();
+    this.searchBox.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   /**
