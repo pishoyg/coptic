@@ -296,9 +296,17 @@ body:not(.lexicon) :is(.complements, .morphologiques) p {
 .coptic {
   font-weight: bold;
 
-  &:hover {
+  &:hover,
+  &.antecedent {
     background-color: var(--surface-hover);
   }
+}
+
+/* A form superscript lights up along with its Coptic form when a later
+ * occurrence of the same superscript is hovered. */
+sup.antecedent {
+  background-color: var(--surface-hover);
+  border-radius: 2px;
 }
 
 /* Stacked letters: pieces written on top of one another (e.g. a vertical

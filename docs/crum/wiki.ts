@@ -2709,9 +2709,29 @@ function collectFormSuperscripts(root: HTMLElement): Map<string, string> {
  * reference suffix during enrichment. Uses the form-superscript map built by
  * `collectFormSuperscripts`.
  *
+ * Each such superscript is also linked to the one that defines its form, so
+ * hovering it highlights the defining form and its superscript, the way
+ * hovering an anaphor highlights its antecedent. Unlike anaphors, form
+ * superscripts don't chain: every occurrence refers straight back to the
+ * definition.
+ *
  * @param root
  */
 function handleFormSuperscripts(root: HTMLElement): void {
+  // Map the text content of a superscript to the elements that define its
+  // form: the Coptic form, and the superscript that follows it.
+  const definitions: Map<string, HTMLElement[]> = new Map<
+    string,
+    HTMLElement[]
+  >();
+  const define = (sup: HTMLElement): void => {
+    const prev: ChildNode | null = sup.previousSibling;
+    definitions.set(
+      sup.textContent,
+      prev instanceof HTMLElement ? [prev, sup] : [sup]
+    );
+  };
+
   root.querySelectorAll('sup').forEach((sup: HTMLElement): void => {
     if (sup.parentElement?.matches(EXCLUDE)) {
       // This superscript doesn't require annotation. It may be inside a
@@ -2727,6 +2747,7 @@ function handleFormSuperscripts(root: HTMLElement): void {
     }
     if (sup.previousSibling?.textContent === form) {
       // This is the element that defines the form.
+      define(sup);
       return;
     }
 
@@ -2740,10 +2761,14 @@ function handleFormSuperscripts(root: HTMLElement): void {
     const prev: string | null | undefined = sup.previousSibling?.textContent;
     if (prev && /^\p{Script=Coptic}*$/u.test(prev)) {
       ambient.formSuperscripts.set(sup.textContent, prev);
+      define(sup);
       return;
     }
 
     tool.addTooltip(sup, [form]);
+    definitions.get(sup.textContent)?.forEach((definition: HTMLElement) => {
+      link(sup, definition);
+    });
   });
 }
 /* eslint-enable max-lines */
