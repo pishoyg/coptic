@@ -54,6 +54,10 @@ const PIXELS_PER_LINE = 33;
 const MIN_SCALE = 0.2;
 const MAX_SCALE = 10;
 
+// RESET_DURATION_MS is how long a reset takes to ease the zoom / pan back,
+// before the page scrolls back to the top.
+const RESET_DURATION_MS = 300;
+
 /**
  * Normalize a wheel delta to pixels.
  *
@@ -877,6 +881,8 @@ export class ZoomerDragger {
   private originX = 0;
   private originY = 0;
   private isDragging = false;
+  /** The animation easing the image back to its place after a reset. */
+  private resetAnimation: Animation | null = null;
   private readonly isActive: IsActive;
   /**
    * The element that receives the zoom / pan CSS transform. We transform
@@ -1039,19 +1045,56 @@ export class ZoomerDragger {
   }
 
   /**
-   * Reset the image position.
+   * Reset the image position, then scroll back to the top of the page, where
+   * the search box is.
+   *
+   * The two steps run one after the other: the zoom / pan eases back while the
+   * scan is still where the user is looking, and only then does the page
+   * scroll. If the user prefers reduced motion, both jump instead.
    */
   private reset(): void {
+    const from: string = this.transformTarget.style.transform;
     this.scale = 1;
     this.originX = 0;
     this.originY = 0;
     this.updateTransform();
+    const to: string = this.transformTarget.style.transform;
+
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches;
+    const scroll = (): void => {
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' });
+    };
+    if (!smooth || !from || from === to) {
+      // Nothing to ease back (or no easing wanted), so scroll right away.
+      scroll();
+      return;
+    }
+    // The animation doesn't fill, so the inline transform that
+    // `updateTransform` just set holds once it ends.
+    this.resetAnimation = this.transformTarget.animate(
+      [{ transform: from }, { transform: to }],
+      { duration: RESET_DURATION_MS, easing: 'ease-in-out' }
+    );
+    // A zoom or a drag that cancels the animation (see `updateTransform`)
+    // takes over, so the page then stays where it is.
+    this.resetAnimation.finished.then(
+      (): void => {
+        this.resetAnimation = null;
+        scroll();
+      },
+      (): void => undefined
+    );
   }
 
   /**
    * Update the style transform value.
    */
   private updateTransform(): void {
+    // A zoom or a drag takes over from an ongoing reset, which would otherwise
+    // keep overriding the transform until it ends.
+    this.resetAnimation?.cancel();
+    this.resetAnimation = null;
     // Translate must come before scale: CSS applies transforms
     // right-to-left, so the scale runs first in the element's local space
     // and the translate then moves the already-scaled image by raw screen

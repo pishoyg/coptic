@@ -97,6 +97,36 @@ play.test(
   }
 );
 
+// ZOOM_IN_DELTA is a wheel delta over a scan, which zooms in when negative.
+const ZOOM_IN_DELTA = -300;
+
+play.test(
+  'reset restores the zoom and scrolls back to the top',
+  async ({ page }: { page: play.Page }): Promise<void> => {
+    await page.goto(paths.lexicon('100', paths.BOOK));
+    const image: play.Locator = page.locator(`#${id.CRUM_SCAN}`);
+    await play.expect(image).toHaveAttribute('alt', '100');
+    const figure: play.Locator = image.locator('..');
+
+    // Zoom in over the scan, then scroll down the page.
+    await image.hover();
+    await page.mouse.wheel(0, ZOOM_IN_DELTA);
+    await play.expect(figure).not.toHaveCSS('transform', 'none');
+    await page.evaluate((): void => {
+      window.scrollTo({ top: 500, behavior: 'instant' });
+    });
+    play.expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await page.locator('#reset').click();
+    await play
+      .expect(figure)
+      .toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+    await play.expect
+      .poll(async (): Promise<number> => page.evaluate(() => window.scrollY))
+      .toBe(0);
+  }
+);
+
 play.test(
   'N / P ignore the browser shortcuts',
   async ({ page }: { page: play.Page }): Promise<void> => {
