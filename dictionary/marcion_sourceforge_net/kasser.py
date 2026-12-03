@@ -209,6 +209,8 @@ _SUPERSCRIPTS: list[str] = [
     "f",
     "g",
     "h",
+    "hg",
+    "hm",
     "hf",
     "m",
     "o",
