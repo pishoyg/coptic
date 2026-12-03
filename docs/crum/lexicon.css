@@ -14,10 +14,6 @@
   color: var(--text-muted);
 }
 
-#kellia-header {
-  table-layout: fixed;
-}
-
 /* In KELLIA's search results, a sense ends with its bibliography, followed by
  * its references and cross-references. They are secondary to the glosses, so
  * they are set smaller, which also makes the senses easier to tell apart. */
@@ -42,13 +38,6 @@
 #kellia ul {
   margin: 0;
   padding-left: 1em;
-}
-
-#cdo-td,
-#dioskoros-td {
-  color: var(--text-muted);
-  text-align: center;
-  font-size: 1.1rem;
 }
 
 /* Narrow screen rules: */
