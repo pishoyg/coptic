@@ -6,6 +6,7 @@
 - [Crum numbers Dan 3 by Swete's Theodotion](crum-daniel-3-swete-numbering.md) — Vaticanus order (54 depths; 71,72,69,70); check Swete before blaming Crum
 - [Kasser line numbers are old-style figures](kasser-oldstyle-line-numbers.md) — `49,11` is not `49,₁₁`; real subscripts only in sigla and `M₈`
 - [Kasser Compléments scan offset](kasser-complements-scan-offset.md) — `complements/N.png` is page N − 17; OCR with tesseract to locate entries
+- [Kasser Morphologiques scan offset](kasser-morphologiques-scan-offset.md) — `morphologiques/N.png` is page N + 19; margins give Crum pages
 - [Kasser's unbalanced lacuna brackets](kasser-unbalanced-lacuna-brackets.md) — `ⲧⲧⲓ]ⲙⲏ`, `ⲕⲟⲗⲗⲁⲑⲟ[ⲛ` are in the print; check the scan first
 - [Kasser margins give Crum pages](kasser-margin-crum-pages.md) — margin and running head cite Crum page/column; use them to audit Marcion IDs
 - [Anki document outlives the card](anki-document-outlives-card.md) — card script re-runs per side; `document` listeners and `body` appends pile up
