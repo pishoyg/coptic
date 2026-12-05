@@ -242,7 +242,6 @@ _SUBSCRIPTS: list[str] = [
     "vl",
     # "vg" occurs once, as a typo for "vl" (vulgaire).
     "vg",
-    "vl?",
     "(?)vl",
     "o·vl",
     "(h)",
@@ -257,12 +256,33 @@ _SUBSCRIPTS: list[str] = [
     "(vl)",
     "vl·o",
 ]
+
+# Kasser also prints a subscript without a siglum, after a form or a
+# reference, to qualify it: [[ⲁⲁ]][[~(h)]], (ManiP[[~(qq)]]), (C 206,46
+# [[~vl?]]). We treat it as a siglum of its own, made of nothing but the
+# subscript. It takes no asterisk or superscript, and it draws from a narrower
+# inventory than the subscripts of a full siglum.
+_ORPHAN_SUBSCRIPTS: list[str] = [
+    "(h)",
+    "(qq)",
+    "(vl ?)",
+    "vl?",
+]
 _CANONICAL: dict[str, str] = {"A^2": "L"}
 
 
 def replace_siglum(match: regex.Match[str]) -> str:
     text: str = match.group(1)
     del match
+    if text.startswith("~"):
+        # This is an orphaned subscript.
+        mark: str = text.removeprefix("~")
+        ensure.ensure(
+            mark in _ORPHAN_SUBSCRIPTS,
+            "unknown orphan subscript:",
+            repr(text),
+        )
+        return f'<span class="{dict_cls.DIALECT}"><sub>{mark}</sub></span>'
     siglum: regex.Match[str] | None = _SIGLUM_RE.fullmatch(text)
     ensure.ensure(siglum, "invalid siglum:", repr(text))
     assert siglum
@@ -292,12 +312,6 @@ def replace_siglum(match: regex.Match[str]) -> str:
         html.append(f"<sub>{mark}</sub>")
     klass: str = _CANONICAL.get(base, base)
     return f'<span class="{dict_cls.DIALECT} {klass}">{"".join(html)}</span>'
-
-
-def replace_subscript(match: regex.Match[str]) -> str:
-    mark: str = match.group(1)
-    ensure.ensure(mark in _SUBSCRIPTS, "unknown subscript:", repr(mark))
-    return f"<sub>{mark}</sub>"
 
 
 _ITALIC_RE: regex.Pattern[str] = regex.compile(r"[\p{Latin} .',?]+")
@@ -394,10 +408,11 @@ _SUBSTITUTIONS: list[randy.Substitution] = [
     # Whatever the distinction it intends, we render both alike.
     randy.Substitution(r"(__?)(.+?)\1", replace_italic, ban=["_"]),
     # A double-bracketed text that starts with a Latin letter (optionally
-    # preceded by an asterisk) is a siglum. The siglum substitution must
+    # preceded by an asterisk) is a siglum, and so is one that starts with a
+    # tilde, which is an orphan subscript. The siglum substitution must
     # precede the language one.
     randy.Substitution(
-        randy.bracketed(r"(\*?\p{Latin}[^\[\]]*)"),
+        randy.bracketed(r"(\*?\p{Latin}[^\[\]]*|~[^\[\]]*)"),
         replace_siglum,
         ban=["^"],
     ),
@@ -411,27 +426,26 @@ _SUBSTITUTIONS: list[randy.Substitution] = [
     # NOTE: The asterisk substitution must follow the siglum and language ones,
     # which expect to find the asterisk inside the brackets.
     randy.Substitution(r"\*", page.ASTERISK, ban=["*"]),
-    # Outside sigla, a subscript occurs in the manuscript numbers M₁ to M₁₀ and
-    # G₂ to G₄ (see Kasser's Sigles et Abréviations), and in a qualifier that
-    # follows a form or a reference, which is usually parenthesized:
-    # [[ⲁⲁ]]~(h), (ManiP~(qq)), (C 206,46 ~vl?).
+    # Outside double brackets, a subscript only occurs in the manuscript
+    # numbers M₁ to M₁₀ and G₂ to G₄ (see Kasser's Sigles et Abréviations).
+    # Kasser may subscript several G manuscripts at once: G₂.₃,₄.
     # NOTE: The subscript substitutions must follow the siglum one.
-    # TODO: (#0) Simplify subscript substitutions. A single substitution should
-    # suffice, even if it's more permissive than three narrow ones.
     randy.Substitution(r"M~([1-9]|10)(?!\d)", r"M<sub>\1</sub>", ban=["~"]),
-    randy.Substitution(r"G~([2-4])(?!\d)", r"G<sub>\1</sub>", ban=["~"]),
-    # TODO: (#786) Where the subscript represents a dialect subscript that
-    # simply happens to lack the siglum (e.g. `~(h)` instead of `S~h`), it may
-    # be appropriate to still give it the same treatment as a dialect siglum.
-    # This would also help us avoid hardcoding `vl?` below, since all orphan
-    # subscripts will be treated uniformly.
-    randy.Substitution(r"~(\([^()]+\)|vl\?)", replace_subscript, ban=["~"]),
+    randy.Substitution(
+        r"G~([2-4](?:[.,][2-4])*)(?![.,]?\d)",
+        r"G<sub>\1</sub>",
+        ban=["~"],
+    ),
+    # Outside double brackets, a superscript only occurs in a French ordinal
+    # (1^er, 12^e mois), and in the shelfmark BN 129^1.
+    # NOTE: The superscript substitutions must follow the siglum one.
+    randy.Substitution(r"(?<=\d)\^(er|e)(?!\w)", r"<sup>\1</sup>", ban=["^"]),
+    randy.Substitution(r"(?<=BN 129)\^1(?!\d)", r"<sup>1</sup>", ban=["^"]),
     # A double `\\n` is an unindented line break. Only the first line of a
     # block can hang, so the break opens a paragraph, styled to hang without a
     # gap. It must precede `PARAGRAPH`, which would consume its trailing `\n`.
     randy.Substitution(r"\\\\n", f'</p><p class="{cls.HANGING}">'),
     randy.PARAGRAPH,
-    randy.SUPERSCRIPT,
 ]
 
 
