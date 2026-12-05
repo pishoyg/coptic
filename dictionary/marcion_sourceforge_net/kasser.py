@@ -201,33 +201,42 @@ _BASES: list[str] = [
     "G",  # Kasser's G, closest to Bohairic
     "O",  # Old Coptic
 ]
+
 # NOTE: Kasser's X only occurs as a superscript.
 _SUPERSCRIPTS: list[str] = [
     "a",
+    "·a",
     "a2",
+    "ap",
     "b",
+    "bh",
     "f",
+    ":f",
+    "fg",
+    "fh",
     "g",
+    "gh",
+    "gp",
     "h",
+    "hf",
+    "*hf",
     "hg",
     "hm",
-    "hf",
     "m",
     "o",
     "p",
+    "*p",
     "s",
+    ":s",
+    "sf",
+    "sx",
+    ":sx",
     "x",
     "xf",
-    "sx",
-    "sf",
-    "fh",
     "xm",
     "xs",
-    "·a",
-    ":f",
-    ":s",
-    ":sx",
 ]
+
 _SUBSCRIPTS: list[str] = [
     "o",
     "vl",
