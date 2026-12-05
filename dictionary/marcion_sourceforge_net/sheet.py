@@ -14,7 +14,7 @@ from collections import abc
 import gspread
 import pandas as pd
 
-from utils import ensure, file, gcp, paths
+from utils import concur, ensure, file, gcp, paths
 
 # TODO: (#0) Move to `utils/paths.py`.
 GSPREAD_URL: str = (
@@ -140,8 +140,16 @@ def snapshot() -> None:
     We keep the sheet's column order, as well as its empty rows, which count
     toward the row numbers.
     """
-    for worksheet, tsv in _TSV.items():
-        file.to_tsv(pd.DataFrame(_fetch(worksheet)), tsv)
+    # Open the spreadsheet before the threads fork. `functools.cache` doesn't
+    # lock, so the threads would otherwise race to fill the cache, each
+    # authorizing and opening the spreadsheet anew.
+    _ = _sheet()
+    with concur.thread_pool_executor() as executor:
+        _ = list(executor.map(_snapshot, _TSV.keys(), _TSV.values()))
+
+
+def _snapshot(worksheet: _Worksheet, tsv: pathlib.Path) -> None:
+    file.to_tsv(pd.DataFrame(_fetch(worksheet)), tsv)
 
 
 def _records(worksheet: _Worksheet, live: bool) -> list[gcp.Record]:

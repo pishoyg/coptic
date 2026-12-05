@@ -2,7 +2,9 @@
 """Generate Crum artifacts, and run helpers."""
 
 import argparse
+import functools
 import itertools
+import operator
 import pathlib
 from collections import abc
 
@@ -105,17 +107,35 @@ def _snapshot_wiki() -> None:
     file.to_tsv(df[[col.value for col in wiki.Col]], paths.WIKI_TSV)
 
 
-def _snapshot_kasser() -> None:
-    """Refresh the local snapshots of the Kasser sheets, dropping the noise.
+def _snapshot_kasser(book: kasser.Book) -> None:
+    """Refresh the local snapshot of a Kasser sheet, dropping the noise.
 
     Like the Wiki snapshot, we only save the columns listed in the `kasser.Col`
     enum.
+
+    Args:
+        book: The book whose tab to snapshot.
     """
-    for book, gid in _KASSER_SHEET_GIDS.items():
-        df: pd.DataFrame = gcp.tsv_spreadsheet(
-            f"{_KASSER_SHEET_TSV_URL}&gid={gid}",
-        )
-        file.to_tsv(df[[col.value for col in kasser.Col]], kasser.TSV[book])
+    df: pd.DataFrame = gcp.tsv_spreadsheet(
+        f"{_KASSER_SHEET_TSV_URL}&gid={_KASSER_SHEET_GIDS[book]}",
+    )
+    file.to_tsv(df[[col.value for col in kasser.Col]], kasser.TSV[book])
+
+
+def _snapshot() -> None:
+    """Refresh all the snapshots, concurrently.
+
+    Each snapshot is a separate download to a separate file, so they don't
+    depend on one another, and the run is bound by network latency.
+    """
+    tasks: list[abc.Callable[[], None]] = [
+        sheet.snapshot,
+        _snapshot_wiki,
+        *(functools.partial(_snapshot_kasser, book) for book in kasser.Book),
+    ]
+    with concur.thread_pool_executor() as executor:
+        # Consume the results, so that a task's exception propagates.
+        _ = list(executor.map(operator.call, tasks))
 
 
 def _print_next_key(keys: abc.Container[str]) -> None:
@@ -247,9 +267,7 @@ def main():
         # Refresh the snapshots before anything can read them. `Crum.roots` and
         # `wiki.entries()` cache the parsed records on their first call, so a
         # stale read can not be corrected later in the run.
-        sheet.snapshot()
-        _snapshot_wiki()
-        _snapshot_kasser()
+        _snapshot()
 
     if args.tsv:
         return
