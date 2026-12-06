@@ -555,9 +555,8 @@ class Serializer {
    */
   private tag(el: HTMLElement, kids: () => string): string {
     switch (el.nodeName) {
-      // Italics, on which the `italic`, `roman`, and `romanFullForm` fields of
-      // an annotation turn. `/…/` would be ambiguous: `/` occurs thousands of
-      // times in Crum's own text.
+      // Italics, on which a `Styled` annotation interpretation turns. `/…/`
+      // would be ambiguous: `/` occurs thousands of times in Crum's own text.
       case 'I':
         return `‹${kids()}›`;
       // A trailing one is a suffix or a Coptic form superscript; see

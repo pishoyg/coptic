@@ -1,4 +1,5 @@
 import * as str from '../str.js';
+import * as dev from '../dev.js';
 import * as log from '../logger.js';
 import * as cls from './cls.js';
 
@@ -27,10 +28,23 @@ export function ibidem(classify = false): HTMLElement {
   return i;
 }
 
+/**
+ * Styled gives an annotation's meaning in running text, per type. Crum
+ * italicizes his Latin abbreviations, but not his English ones, so the same
+ * letters can stand for a Latin word in italics, and an English one in roman
+ * type.
+ * A missing type means that, set in that type, the abbreviation is NOT this
+ * annotation. We use this to eliminate some false positives.
+ * At least one type must be given.
+ */
+type Styled =
+  { italic: string; roman?: string } | { italic?: string; roman: string };
+
 export interface Abbreviation {
-  // fullForm defines the full-form of the abbreviation, which is to be
-  // presented to the user.
-  fullForm: string;
+  // interpretation is the meaning of the abbreviation in running text, which
+  // is to be presented to the user. A string applies whatever the type; a
+  // Styled object gives a meaning per type.
+  interpretation: string | Styled;
   variants: string[];
   // noCaseVariant indicates that the first letter of this annotation retains
   // the case given below (either lower or upper), and never changes case.
@@ -58,37 +72,94 @@ export interface Abbreviation {
   // #528 and #522 should therefore recover the precision loss resulting from
   // case flexibility.
   noCaseVariant?: boolean;
-  // italic is used to eliminate some false positives. An annotation
-  // marked with this field must be set in italics (an <i> element).
-  // NOTE: This is only honoured where annotations are matched in running
-  // text. It is intentionally ignored on the suffix path.
-  italic?: boolean;
-  // roman is used to eliminate some false positives. An annotation
-  // marked with this field can't be set in italics.
-  // NOTE: Like italic, this is only honoured where annotations are matched in
-  // running text.
-  roman?: boolean;
-  // romanFullForm is the full form of this abbreviation where it is NOT set in
-  // italics. Crum italicizes his Latin abbreviations, but not his
-  // English ones, so the same letters can stand for a Latin word in italics,
-  // and an English one in roman type.
-  // NOTE: Like italic, this is only honoured where annotations are matched in
-  // running text.
-  romanFullForm?: string;
   // suffix indicates whether this annotation can occur as a Reference suffix.
+  // It doesn't govern prefixes and postfixes: `bib.yaml` can use any
+  // annotation as one.
   suffix?: boolean;
-  // fixFullForm is the full form of this abbreviation when it occurs on a
-  // suffix, postfix, or prefix.
-  fixFullForm?: string;
+  // fixInterpretation is the meaning of this abbreviation where it is attached
+  // to a reference: as a suffix, prefix, or postfix. The type isn't checked
+  // there. It defaults to the interpretation; for a Styled one, to the italic
+  // meaning, else the roman.
+  // We prefer the italic meaning because it is the Latin one (see `Styled`),
+  // and what gets attached to a reference is mostly Latin: 'inf' after a
+  // reference is 'infra', never 'infinitive' ("BMis 264 inf"). Set this field
+  // where that default is wrong: the roman meaning is the right one, or the
+  // abbreviation means something else beside a reference ('l' is 'line', not
+  // 'legendum'; 'pl' is 'plate', not 'plural').
+  fixInterpretation?: string;
 }
 
-export interface Annotation {
-  fullForm: string;
-  fixFullForm: string | undefined;
-  italic: boolean | undefined;
-  roman: boolean | undefined;
-  romanFullForm: string | undefined;
-  suffix: boolean | undefined;
+/**
+ * Annotation interprets an Abbreviation.
+ */
+export class Annotation {
+  /**
+   * @param abb
+   */
+  public constructor(private readonly abb: Abbreviation) {}
+
+  /**
+   * Check that no annotation spells out what it would get anyway: a Styled
+   * interpretation that is the same in both types, or a fix interpretation
+   * that equals its default.
+   *
+   * @param annotations
+   */
+  public static validate(annotations: Annotation[]): void {
+    const styled: string[] = annotations
+      .filter(({ abb }: Annotation): boolean => {
+        const interpretation: string | Styled = abb.interpretation;
+        return (
+          typeof interpretation !== 'string' &&
+          interpretation.italic === interpretation.roman
+        );
+      })
+      .flatMap(({ abb }: Annotation): string[] => abb.variants);
+    log.ensure(!styled.length, 'redundant styled interpretations:', styled);
+
+    const fix: string[] = annotations
+      .filter(
+        (annot: Annotation): boolean =>
+          annot.abb.fixInterpretation === annot.defaultFixInterpretation()
+      )
+      .flatMap(({ abb }: Annotation): string[] => abb.variants);
+    log.ensure(!fix.length, 'redundant fix interpretations:', fix);
+  }
+
+  /**
+   * @param italic - Whether the abbreviation is set in italics.
+   * @returns The meaning in running text, or undefined if the abbreviation,
+   * set in this type, is not this annotation.
+   */
+  public interpretation(italic: boolean): string | undefined {
+    const interpretation: string | Styled = this.abb.interpretation;
+    if (typeof interpretation === 'string') {
+      return interpretation;
+    }
+    return italic ? interpretation.italic : interpretation.roman;
+  }
+
+  /**
+   * @returns The meaning where the abbreviation is attached to a reference.
+   */
+  public get fixInterpretation(): string {
+    return this.abb.fixInterpretation ?? this.defaultFixInterpretation();
+  }
+
+  /**
+   * @returns The fix interpretation, in the absence of an explicit one. See
+   * `Abbreviation.fixInterpretation` for why italic wins.
+   */
+  private defaultFixInterpretation(): string {
+    return this.interpretation(true) ?? this.interpretation(false)!;
+  }
+
+  /**
+   * @returns Whether the annotation can occur as a Reference suffix.
+   */
+  public get suffix(): boolean {
+    return !!this.abb.suffix;
+  }
 }
 
 // NOTE: We choose to use English, rather than Latin, names of tenses (perfect,
@@ -114,86 +185,81 @@ export interface Annotation {
 // I am apprehensive about gradually building the list. I want to have an
 // all-or-none approach, where either all double annotations are supported or
 // none is.
-export const DATA: Abbreviation[] = [
+const DATA: Abbreviation[] = [
   // SECTION 1: ABBREVIATIONS LISTED IN CRUM'S LIST OF ABBREVIATIONS.
-  { fullForm: 'accusative', variants: ['acc', 'accus'] },
-  { fullForm: 'adjective', variants: ['adj'] },
-  { fullForm: 'Arabic', variants: ['ar', 'arab'], suffix: true },
+  { interpretation: 'accusative', variants: ['acc', 'accus'] },
+  { interpretation: 'adjective', variants: ['adj'] },
+  { interpretation: 'Arabic', variants: ['ar', 'arab'], suffix: true },
   // NOTE: 'art' is a common source of false positives, as it occasionally
   // refers to the copula (as in 'thou art' or 'art thou?').
-  { fullForm: 'article', variants: ['art'] },
+  { interpretation: 'article', variants: ['art'] },
   {
-    fullForm: 'constructed with (of verbs)',
+    interpretation: { roman: 'constructed with (of verbs)' },
     variants: ['c'],
     noCaseVariant: true,
-    roman: true,
   },
-  { fullForm: 'causative verb', variants: ['caus'] },
-  { fullForm: 'cited, quoted in following place', variants: ['cit'] },
-  { fullForm: 'delere', variants: ['dele'] },
-  { fullForm: 'demotic', variants: ['dem'] },
+  { interpretation: 'causative verb', variants: ['caus'] },
+  { interpretation: 'cited, quoted in following place', variants: ['cit'] },
+  { interpretation: 'delere', variants: ['dele'] },
+  { interpretation: 'demotic', variants: ['dem'] },
   {
     // NOTE: 'diff' is a source of rare false positives, as it sometimes simply
     // means 'different'.
-    fullForm: 'different reading, not useful for comparison',
+    interpretation: 'different reading, not useful for comparison',
     variants: ['diff'],
   },
   {
     // NOTE: 'do' is a source of (surprisingly rare) false positives, as it can
     // also represent the verb.
-    fullForm: 'ditto, same as last word cited in this dialect',
+    interpretation: 'ditto, same as last word cited in this dialect',
     variants: ['do'],
     noCaseVariant: true,
   },
-  { fullForm: 'especially', variants: ['esp'] },
+  { interpretation: 'especially', variants: ['esp'] },
   {
-    fullForm: 'feminine',
+    interpretation: { roman: 'feminine' },
     variants: ['f', 'Fem'],
     noCaseVariant: true,
-    roman: true,
   },
-  { fullForm: 'folio', variants: ['fol'], suffix: true },
+  { interpretation: 'folio', variants: ['fol'], suffix: true },
   // NOTE: 'Gen' with a capital G stands for 'Genesis'. It has never been
   // encountered as an abbreviation for 'Genitive'.
-  { fullForm: 'genitive', variants: ['gen'], noCaseVariant: true },
-  { fullForm: 'Greek', variants: ['Gk'], noCaseVariant: true },
-  { fullForm: 'geographical', variants: ['geogr'], noCaseVariant: true },
+  { interpretation: 'genitive', variants: ['gen'], noCaseVariant: true },
+  { interpretation: 'Greek', variants: ['Gk'], noCaseVariant: true },
+  { interpretation: 'geographical', variants: ['geogr'], noCaseVariant: true },
   // NOTE: In running text, an italic 'inf' is 'infra', and a roman one is
   // 'infinitive' ("dat & inf", 651a). On the suffix path, where styling isn't
   // checked, 'inf' is always 'infra' ("BMis 264 inf").
   // 'infra' spelled out is its own entry: unlike 'inf', it can't be
   // 'infinitive', whatever its type.
   {
-    fullForm: 'infra',
+    interpretation: { italic: 'infra', roman: 'infinitive' },
     variants: ['inf'],
     suffix: true,
-    romanFullForm: 'infinitive',
   },
   {
-    fullForm: 'infra',
+    interpretation: 'infra',
     variants: ['infra'],
     suffix: true,
   },
-  { fullForm: 'interjection', variants: ['interj'] },
-  { fullForm: 'interrogative', variants: ['interrog'] },
+  { interpretation: 'interjection', variants: ['interj'] },
+  { interpretation: 'interrogative', variants: ['interrog'] },
   {
-    fullForm:
+    interpretation:
       'intransitive (i.e. verb without immediate object, or one constructed with prep. ⲉ-)',
     variants: ['intr'],
   },
   {
-    fullForm: 'legendum',
+    interpretation: { italic: 'legendum' },
     variants: ['l'],
     suffix: true,
-    fixFullForm: 'line',
-    italic: true,
+    fixInterpretation: 'line',
   },
-  { fullForm: 'literally', variants: ['lit'] },
+  { interpretation: 'literally', variants: ['lit'] },
   {
-    fullForm: 'masculine',
+    interpretation: { roman: 'masculine' },
     variants: ['m'],
     noCaseVariant: true,
-    roman: true,
   },
   // NOTE: 'ⲛ̅ⲉ̅' doesn't work, for two reasons:
   // - The text doesn't use the same encoding for the horizontal bar as the one
@@ -201,229 +267,243 @@ export const DATA: Abbreviation[] = [
   // - This usually occurs in the middle of a word, while the annotation regex
   //   prevents mid-word matches.
   {
-    fullForm: 'ⲛⲟⲩⲧⲉ',
+    interpretation: 'ⲛⲟⲩⲧⲉ',
     variants: ['ⲛ̅ⲉ̅'],
     noCaseVariant: true,
   },
-  { fullForm: 'noun', variants: ['nn'], noCaseVariant: true },
-  { fullForm: 'object', variants: ['obj'] },
-  { fullForm: 'omits, omitted', variants: ['om'] },
-  { fullForm: 'as opposed to, contrasted with', variants: ['opp'] },
-  { fullForm: 'ostracon', variants: ['Ostr'], suffix: true },
-  { fullForm: 'parallel word or phrase', variants: ['paral'] },
+  { interpretation: 'noun', variants: ['nn'], noCaseVariant: true },
+  { interpretation: 'object', variants: ['obj'] },
+  { interpretation: 'omits, omitted', variants: ['om'] },
+  { interpretation: 'as opposed to, contrasted with', variants: ['opp'] },
+  { interpretation: 'ostracon', variants: ['Ostr'], suffix: true },
+  { interpretation: 'parallel word or phrase', variants: ['paral'] },
   // NOTE: In running text, only an italic 'pass' is 'passim'. A roman one is
   // the verb 'pass' ("may we pass night", 572b), or 'passive', which is
   // labeled by hand ("Lu 10 15 S pass", 78b). Crum does print a roman
   // 'passim' too, in "bible pass" (8b, 110a), also labeled by hand. On the
   // suffix path, where styling isn't checked, 'pass' is always 'passim' ("J
   // pass").
-  { fullForm: 'passim', variants: ['pass'], suffix: true, italic: true },
-  { fullForm: 'conjunctive participle', variants: ['p c'] },
+  { interpretation: { italic: 'passim' }, variants: ['pass'], suffix: true },
+  { interpretation: 'conjunctive participle', variants: ['p c'] },
   {
-    fullForm: 'plural',
+    interpretation: 'plural',
     variants: ['pl'],
     suffix: true,
-    fixFullForm: 'plate',
+    fixInterpretation: 'plate',
   },
   // 'pll' is definitely 'plates'.
-  { fullForm: 'plates', variants: ['pll'], suffix: true },
+  { interpretation: 'plates', variants: ['pll'], suffix: true },
   // Crum has "possessive pronoun" for "poss", but "possessive" is suitable. See
   // examples: https://remnqymi.com/crum/?query=poss&full=true&wiki=true.
-  { fullForm: 'possessive', variants: ['poss'] },
-  { fullForm: 'prefix', variants: ['pref'] },
-  { fullForm: 'preposition', variants: ['prep'] },
-  { fullForm: 'present tense, thus: 1 pres, 2 pres', variants: ['pres'] },
-  { fullForm: 'privative', variants: ['privat'] },
-  { fullForm: 'probably', variants: ['prob'] },
-  { fullForm: 'pronominal', variants: ['pronom'] },
-  { fullForm: 'pronoun', variants: ['pron'] },
-  { fullForm: 'qualitative of verb; also indicated by †', variants: ['qual'] },
-  { fullForm: 'reflexive use', variants: ['refl', 'reflex'] },
-  { fullForm: 'relative', variants: ['rel', 'relat'] },
-  { fullForm: 'sub fine', variants: ['s f'], suffix: true },
-  { fullForm: 'singular', variants: ['sg'] },
+  { interpretation: 'possessive', variants: ['poss'] },
+  { interpretation: 'prefix', variants: ['pref'] },
+  { interpretation: 'preposition', variants: ['prep'] },
+  { interpretation: 'present tense, thus: 1 pres, 2 pres', variants: ['pres'] },
+  { interpretation: 'privative', variants: ['privat'] },
+  { interpretation: 'probably', variants: ['prob'] },
+  { interpretation: 'pronominal', variants: ['pronom'] },
+  { interpretation: 'pronoun', variants: ['pron'] },
   {
-    fullForm: 'similar in use or in meaning to the last quoted instance',
+    interpretation: 'qualitative of verb; also indicated by †',
+    variants: ['qual'],
+  },
+  { interpretation: 'reflexive use', variants: ['refl', 'reflex'] },
+  { interpretation: 'relative', variants: ['rel', 'relat'] },
+  { interpretation: 'sub fine', variants: ['s f'], suffix: true },
+  { interpretation: 'singular', variants: ['sg'] },
+  {
+    interpretation: 'similar in use or in meaning to the last quoted instance',
     variants: ['sim'],
   },
-  { fullForm: 'suffix', variants: ['suff'] },
-  { fullForm: 'transitive', variants: ['tr'] },
-  { fullForm: 'vide', variants: ['v', 'vid'], italic: true },
-  { fullForm: 'variant, in same dialect', variants: ['var'] },
-  { fullForm: 'verb', variants: ['vb'] },
+  { interpretation: 'suffix', variants: ['suff'] },
+  { interpretation: 'transitive', variants: ['tr'] },
+  { interpretation: { italic: 'vide' }, variants: ['v', 'vid'] },
+  { interpretation: 'variant, in same dialect', variants: ['var'] },
+  { interpretation: 'verb', variants: ['vb'] },
   // NOTE: '†' is currently broken, for two reasons:
   // - It's usually part of <span class="coptic"> tags, which are excluded.
   // - This usually occurs right after a word, while the annotation regex uses a
   //   negative lookbehind to prevent such matches.
-  { fullForm: 'qualitative', variants: ['†'] },
+  { interpretation: 'qualitative', variants: ['†'] },
   // NOTE: The question mark is a very common annotation, but it also occurs as
   // a punctuation mark.
-  { fullForm: 'perhaps, possibly', variants: ['?', '??', '(?)'] },
+  { interpretation: 'perhaps, possibly', variants: ['?', '??', '(?)'] },
 
   // SECTION 2: ABBREVIATIONS WE CHOOSE TO INCLUDE TO AID INTELLIGIBILITY.
   // N.B. For a few Latin abbreviations (e.g. penes, contra, etc.) the full form
   // is always used, but we still add a tooltip for completion.
-  { fullForm: 'first', variants: ['1st'] },
-  { fullForm: 'second', variants: ['2d', '2nd'] },
-  { fullForm: 'third', variants: ['3d', '3rd'] },
+  { interpretation: 'first', variants: ['1st'] },
+  { interpretation: 'second', variants: ['2d', '2nd'] },
+  { interpretation: 'third', variants: ['3d', '3rd'] },
 
-  { fullForm: 'second person feminine', variants: ['2 f'] },
+  { interpretation: 'second person feminine', variants: ['2 f'] },
 
-  { fullForm: 'first person', variants: ['1st pers'] },
-  { fullForm: 'second person', variants: ['2d pers'] },
-  { fullForm: 'third person', variants: ['3d pers'] },
-  { fullForm: 'first person singular', variants: ['1 sg', '1st sg'] },
-  { fullForm: 'second person singular', variants: ['2 sg', '2d sg'] },
-  { fullForm: 'third person singular', variants: ['3 sg', '3d sg'] },
-  { fullForm: 'first person plural', variants: ['1 pl', '1st pl'] },
-  { fullForm: 'second person plural', variants: ['2 pl', '2d pl'] },
-  { fullForm: 'third person plural', variants: ['3 pl', '3d pl'] },
+  { interpretation: 'first person', variants: ['1st pers'] },
+  { interpretation: 'second person', variants: ['2d pers'] },
+  { interpretation: 'third person', variants: ['3d pers'] },
+  { interpretation: 'first person singular', variants: ['1 sg', '1st sg'] },
+  { interpretation: 'second person singular', variants: ['2 sg', '2d sg'] },
+  { interpretation: 'third person singular', variants: ['3 sg', '3d sg'] },
+  { interpretation: 'first person plural', variants: ['1 pl', '1st pl'] },
+  { interpretation: 'second person plural', variants: ['2 pl', '2d pl'] },
+  { interpretation: 'third person plural', variants: ['3 pl', '3d pl'] },
 
-  { fullForm: 'first perfect', variants: ['1 perf', '1st perf'] },
-  { fullForm: 'first present', variants: ['1 pres', '1st pres'] },
-  { fullForm: 'first future', variants: ['1 fut', '1st fut'] },
+  { interpretation: 'first perfect', variants: ['1 perf', '1st perf'] },
+  { interpretation: 'first present', variants: ['1 pres', '1st pres'] },
+  { interpretation: 'first future', variants: ['1 fut', '1st fut'] },
 
-  { fullForm: 'second perfect', variants: ['2 perf', '2d perf'] },
-  { fullForm: 'second present', variants: ['2 pres', '2d pres'] },
-  { fullForm: 'second future', variants: ['2 fut', '2d fut'] },
+  { interpretation: 'second perfect', variants: ['2 perf', '2d perf'] },
+  { interpretation: 'second present', variants: ['2 pres', '2d pres'] },
+  { interpretation: 'second future', variants: ['2 fut', '2d fut'] },
 
-  { fullForm: 'third future', variants: ['3 fut'] },
+  { interpretation: 'third future', variants: ['3 fut'] },
 
-  { fullForm: 'et cetera', variants: ['&c'] },
-  { fullForm: 'abbreviated', variants: ['abbrev'], noCaseVariant: true },
+  { interpretation: 'et cetera', variants: ['&c'] },
+  { interpretation: 'abbreviated', variants: ['abbrev'], noCaseVariant: true },
   {
-    fullForm: 'Addenda',
+    interpretation: 'Addenda',
     variants: ['Ad', 'Add'],
     noCaseVariant: true,
     suffix: true,
   },
-  { fullForm: 'ad locum', variants: ['ad loc'], suffix: true },
-  { fullForm: 'alchemical', variants: ['alchem'] },
-  { fullForm: 'Appendix', variants: ['App', 'Append'], suffix: true },
-  { fullForm: 'absolute', variants: ['absol'] },
-  { fullForm: 'according to', variants: ['acc to', 'acc. to'] },
-  { fullForm: 'Anno Domini', variants: ['AD'], noCaseVariant: true },
-  { fullForm: 'adverb, adverbial', variants: ['adv', 'advb'] },
-  { fullForm: 'aorist', variants: ['aor'] },
-  { fullForm: 'approximate', variants: ['approx', 'approxim'] },
-  { fullForm: 'arithmetic', variants: ['arithm'] },
-  { fullForm: 'astronomical', variants: ['astron'] },
-  { fullForm: 'auxiliary', variants: ['auxil'] },
-  { fullForm: 'biblical', variants: ['bibl'] },
-  { fullForm: 'bis', variants: ['bis'] },
-  { fullForm: 'catalogue', variants: ['catal'] },
-  { fullForm: 'century', variants: ['cent'] },
-  { fullForm: 'circa', variants: ['ca'] },
-  { fullForm: 'codex', variants: ['cod'], suffix: true },
-  { fullForm: 'column', variants: ['col'], suffix: true, noCaseVariant: true },
-  { fullForm: 'condition, conditional', variants: ['condit'] },
-  { fullForm: 'conjunctive', variants: ['conj', 'conjunct'] },
-  { fullForm: 'constructive', variants: ['constr', 'construct'] },
-  { fullForm: 'confer', variants: ['cf'] },
-  { fullForm: 'contra', variants: ['contra'] },
-  { fullForm: 'Coptic', variants: ['Copt'], noCaseVariant: true, suffix: true },
-  { fullForm: 'dative', variants: ['dat'] },
-  { fullForm: 'dativus commodi', variants: ['dat commodi'] },
-  { fullForm: 'definite', variants: ['def', 'defin'] },
-  { fullForm: 'demonstrative', variants: ['demonstr', 'demonst'] },
-  { fullForm: 'determination', variants: ['determ', 'determin'] },
-  { fullForm: 'diminutive', variants: ['dimin'] },
-  { fullForm: 'doxology', variants: ['doxol'] },
-  { fullForm: 'duplicate', variants: ['duplic', 'dupl'] },
+  { interpretation: 'ad locum', variants: ['ad loc'], suffix: true },
+  { interpretation: 'alchemical', variants: ['alchem'] },
+  { interpretation: 'Appendix', variants: ['App', 'Append'], suffix: true },
+  { interpretation: 'absolute', variants: ['absol'] },
+  { interpretation: 'according to', variants: ['acc to', 'acc. to'] },
+  { interpretation: 'Anno Domini', variants: ['AD'], noCaseVariant: true },
+  { interpretation: 'adverb, adverbial', variants: ['adv', 'advb'] },
+  { interpretation: 'aorist', variants: ['aor'] },
+  { interpretation: 'approximate', variants: ['approx', 'approxim'] },
+  { interpretation: 'arithmetic', variants: ['arithm'] },
+  { interpretation: 'astronomical', variants: ['astron'] },
+  { interpretation: 'auxiliary', variants: ['auxil'] },
+  { interpretation: 'biblical', variants: ['bibl'] },
+  { interpretation: 'bis', variants: ['bis'] },
+  { interpretation: 'catalogue', variants: ['catal'] },
+  { interpretation: 'century', variants: ['cent'] },
+  { interpretation: 'circa', variants: ['ca'] },
+  { interpretation: 'codex', variants: ['cod'], suffix: true },
+  {
+    interpretation: 'column',
+    variants: ['col'],
+    suffix: true,
+    noCaseVariant: true,
+  },
+  { interpretation: 'condition, conditional', variants: ['condit'] },
+  { interpretation: 'conjunctive', variants: ['conj', 'conjunct'] },
+  { interpretation: 'constructive', variants: ['constr', 'construct'] },
+  { interpretation: 'confer', variants: ['cf'] },
+  { interpretation: 'contra', variants: ['contra'] },
+  {
+    interpretation: 'Coptic',
+    variants: ['Copt'],
+    noCaseVariant: true,
+    suffix: true,
+  },
+  { interpretation: 'dative', variants: ['dat'] },
+  { interpretation: 'dativus commodi', variants: ['dat commodi'] },
+  { interpretation: 'definite', variants: ['def', 'defin'] },
+  { interpretation: 'demonstrative', variants: ['demonstr', 'demonst'] },
+  { interpretation: 'determination', variants: ['determ', 'determin'] },
+  { interpretation: 'diminutive', variants: ['dimin'] },
+  { interpretation: 'doxology', variants: ['doxol'] },
+  { interpretation: 'duplicate', variants: ['duplic', 'dupl'] },
   {
     // NOTE: This annotation is a source of false positives.
-    fullForm: 'East',
+    interpretation: { roman: 'East' },
     variants: ['E'],
     noCaseVariant: true,
-    roman: true,
   },
-  { fullForm: 'exempli gratia', variants: ['e g'] },
-  { fullForm: 'exemplorum gratia', variants: ['ee g', 'e gg'] },
-  { fullForm: 'edited / edition', variants: ['ed'], suffix: true },
-  { fullForm: 'ethical dative', variants: ['ethic dat', 'ethic dative'] },
-  { fullForm: 'Ethiopic', variants: ['Ethiop'] },
-  { fullForm: 'equivalent', variants: ['equiv'] },
-  { fullForm: 'etymology', variants: ['etymol'] },
-  { fullForm: 'excluding', variants: ['exc'] },
-  { fullForm: 'explanation', variants: ['expl'] },
-  { fullForm: 'figurative', variants: ['figur'] },
+  { interpretation: 'exempli gratia', variants: ['e g'] },
+  { interpretation: 'exemplorum gratia', variants: ['ee g', 'e gg'] },
+  { interpretation: 'edited / edition', variants: ['ed'], suffix: true },
+  { interpretation: 'ethical dative', variants: ['ethic dat', 'ethic dative'] },
+  { interpretation: 'Ethiopic', variants: ['Ethiop'] },
+  { interpretation: 'equivalent', variants: ['equiv'] },
+  { interpretation: 'etymology', variants: ['etymol'] },
+  { interpretation: 'excluding', variants: ['exc'] },
+  { interpretation: 'explanation', variants: ['expl'] },
+  { interpretation: 'figurative', variants: ['figur'] },
   {
-    fullForm: 'and the following (pages / verses)',
+    interpretation: 'and the following (pages / verses)',
     variants: ['ff'],
     noCaseVariant: true,
     suffix: true,
   },
   {
-    fullForm: 'fragment',
+    interpretation: 'fragment',
     variants: ['frag', 'fragm', 'fr', 'fragt'],
     suffix: true,
   },
-  { fullForm: 'future', variants: ['fut'] },
-  { fullForm: 'Hebrew', variants: ['Heb', 'Hebr'], noCaseVariant: true },
+  { interpretation: 'future', variants: ['fut'] },
+  { interpretation: 'Hebrew', variants: ['Heb', 'Hebr'], noCaseVariant: true },
   {
-    fullForm: 'Holy Ghost',
+    interpretation: 'Holy Ghost',
     variants: ['HGhost', 'H. Ghost'],
     noCaseVariant: true,
   },
   {
-    fullForm: 'Holy Spirit',
+    interpretation: 'Holy Spirit',
     variants: ['Holy Sp.'],
     noCaseVariant: true,
   },
-  { fullForm: 'hieroglyphic', variants: ['hierogl'] },
-  { fullForm: IBIDEM, variants: [IB] },
-  { fullForm: 'id est', variants: ['i e'] },
-  { fullForm: 'idem quod', variants: ['i q'] },
-  { fullForm: 'imperative', variants: ['imper', 'imperat'] },
-  { fullForm: 'impersonal', variants: ['impers'] },
-  { fullForm: 'imperfect', variants: ['impf', 'imperf'] },
-  { fullForm: 'improbable', variants: ['improb'] },
-  { fullForm: 'inscription', variants: ['inscr'], suffix: true },
-  { fullForm: 'instrumental', variants: ['instr'] },
-  { fullForm: 'interpretation', variants: ['interpr', 'interpret'] },
-  { fullForm: 'in loco', variants: ['in loc'], suffix: true },
-  { fullForm: 'indeclinable', variants: ['indecl'] },
-  { fullForm: 'indefinite', variants: ['indef'] },
-  { fullForm: 'infinitive', variants: ['infin'] },
+  { interpretation: 'hieroglyphic', variants: ['hierogl'] },
+  { interpretation: IBIDEM, variants: [IB] },
+  { interpretation: 'id est', variants: ['i e'] },
+  { interpretation: 'idem quod', variants: ['i q'] },
+  { interpretation: 'imperative', variants: ['imper', 'imperat'] },
+  { interpretation: 'impersonal', variants: ['impers'] },
+  { interpretation: 'imperfect', variants: ['impf', 'imperf'] },
+  { interpretation: 'improbable', variants: ['improb'] },
+  { interpretation: 'inscription', variants: ['inscr'], suffix: true },
+  { interpretation: 'instrumental', variants: ['instr'] },
+  { interpretation: 'interpretation', variants: ['interpr', 'interpret'] },
+  { interpretation: 'in loco', variants: ['in loc'], suffix: true },
+  { interpretation: 'indeclinable', variants: ['indecl'] },
+  { interpretation: 'indefinite', variants: ['indef'] },
+  { interpretation: 'infinitive', variants: ['infin'] },
   // NOTE: An italic 'init' is 'initio', and a roman one is 'initial' ("as
   // init", 90a).
-  { fullForm: 'initio', variants: ['init'], romanFullForm: 'initial' },
-  { fullForm: 'inventory', variants: ['inv', 'invent'], suffix: true },
-  { fullForm: 'loco citato', variants: ['l c'], suffix: true },
   {
-    fullForm: 'locis citatis',
+    interpretation: { italic: 'initio', roman: 'initial' },
+    variants: ['init'],
+  },
+  { interpretation: 'inventory', variants: ['inv', 'invent'], suffix: true },
+  { interpretation: 'loco citato', variants: ['l c'], suffix: true },
+  {
+    interpretation: 'locis citatis',
     variants: ['ll cc', 'll c', 'llc'],
     suffix: true,
   },
-  { fullForm: 'Lectionary', variants: ['Lect'], noCaseVariant: true },
-  { fullForm: 'loquitur', variants: ['loq'] },
-  { fullForm: 'liturgical', variants: ['liturg'] },
-  { fullForm: 'Septuagint', variants: ['LXX'], noCaseVariant: true },
-  { fullForm: 'Latin', variants: ['Lat'], noCaseVariant: true },
-  { fullForm: 'martyrdom', variants: ['Mart'], noCaseVariant: true },
+  { interpretation: 'Lectionary', variants: ['Lect'], noCaseVariant: true },
+  { interpretation: 'loquitur', variants: ['loq'] },
+  { interpretation: 'liturgical', variants: ['liturg'] },
+  { interpretation: 'Septuagint', variants: ['LXX'], noCaseVariant: true },
+  { interpretation: 'Latin', variants: ['Lat'], noCaseVariant: true },
+  { interpretation: 'martyrdom', variants: ['Mart'], noCaseVariant: true },
   {
-    fullForm: 'manuscript',
+    interpretation: 'manuscript',
     variants: ['MS'],
     noCaseVariant: true,
     suffix: true,
   },
   {
-    fullForm: 'manuscripts',
+    interpretation: 'manuscripts',
     variants: ['MSS'],
     noCaseVariant: true,
     suffix: true,
   },
-  { fullForm: 'metaphor', variants: ['metaph'] },
-  { fullForm: 'mistranslation', variants: ['mistransl'] },
-  { fullForm: 'misunderstood', variants: ['misunderst'] },
-  { fullForm: 'monastery', variants: ['monast'] },
-  { fullForm: 'New Testament', variants: ['NTest'], noCaseVariant: true },
+  { interpretation: 'metaphor', variants: ['metaph'] },
+  { interpretation: 'mistranslation', variants: ['mistransl'] },
+  { interpretation: 'misunderstood', variants: ['misunderst'] },
+  { interpretation: 'monastery', variants: ['monast'] },
+  { interpretation: 'New Testament', variants: ['NTest'], noCaseVariant: true },
   {
     // NOTE: This annotation is a source of false positives.
-    fullForm: 'North',
+    interpretation: { roman: 'North' },
     variants: ['N'],
     noCaseVariant: true,
-    roman: true,
   },
   {
     // NOTE: This annotation is most commonly used in suffixes. It generally
@@ -431,111 +511,137 @@ export const DATA: Abbreviation[] = [
     // But we haven't verified this assumption on every citation, so we omit it
     // from suffix annotations to avoid false positives. Users should be able to
     // figure it out.
-    fullForm: 'note',
+    interpretation: { roman: 'note' },
     variants: ['n'],
     noCaseVariant: true,
-    roman: true,
   },
-  { fullForm: 'negative', variants: ['neg'] },
-  { fullForm: 'neuter', variants: ['neut'] },
-  { fullForm: 'nominal', variants: ['nom'] },
-  { fullForm: 'nomen nescio', variants: ['NN'], noCaseVariant: true },
+  { interpretation: 'negative', variants: ['neg'] },
+  { interpretation: 'neuter', variants: ['neut'] },
+  { interpretation: 'nominal', variants: ['nom'] },
+  { interpretation: 'nomen nescio', variants: ['NN'], noCaseVariant: true },
   // NOTE: While we add an annotation for 'nos', we exclude 'no' because it
   // would introduce too many false positives!
-  { fullForm: 'numbers', variants: ['nos'], noCaseVariant: true, suffix: true },
-  { fullForm: 'Old Testament', variants: ['OTest'], noCaseVariant: true },
-  { fullForm: 'olim penes', variants: ['olim penes'] },
-  { fullForm: 'optative', variants: ['optat'] },
+  {
+    interpretation: 'numbers',
+    variants: ['nos'],
+    noCaseVariant: true,
+    suffix: true,
+  },
+  { interpretation: 'Old Testament', variants: ['OTest'], noCaseVariant: true },
+  { interpretation: 'olim penes', variants: ['olim penes'] },
+  { interpretation: 'optative', variants: ['optat'] },
   // NOTE: 'P' is also a reference variant.
-  { fullForm: 'Papyrus', variants: ['P'], noCaseVariant: true },
-  { fullForm: 'papyrus', variants: ['pap'], suffix: true },
-  { fullForm: 'page', variants: ['p'], noCaseVariant: true, suffix: true },
+  { interpretation: 'Papyrus', variants: ['P'], noCaseVariant: true },
+  { interpretation: 'papyrus', variants: ['pap'], suffix: true },
+  {
+    interpretation: 'page',
+    variants: ['p'],
+    noCaseVariant: true,
+    suffix: true,
+  },
   // NOTE: 'part' is occasionally used as a variant for participle, but it's
   // omitted as it would otherwise produce too many false positives.
-  { fullForm: 'participle', variants: ['particip', 'partic'] },
-  { fullForm: 'penultimate', variants: ['penult'], suffix: true },
-  { fullForm: 'penes', variants: ['penes'] },
-  { fullForm: 'perfect', variants: ['perf', 'pf'] },
+  { interpretation: 'participle', variants: ['particip', 'partic'] },
+  { interpretation: 'penultimate', variants: ['penult'], suffix: true },
+  { interpretation: 'penes', variants: ['penes'] },
+  { interpretation: 'perfect', variants: ['perf', 'pf'] },
   {
-    fullForm: 'personal pronoun',
+    interpretation: 'personal pronoun',
     variants: ['pers pron'],
     noCaseVariant: true,
   },
-  { fullForm: 'Persian', variants: ['Pers'], noCaseVariant: true },
-  { fullForm: 'photo', variants: ['phot'], noCaseVariant: true },
-  { fullForm: 'pluperfect', variants: ['pluperf', 'plupf'] },
-  { fullForm: 'postpositive', variants: ['post-posit'] }, // Encountered once (as of the time of writing).
-  { fullForm: 'possessive', variants: ['possess'] },
-  { fullForm: 'pages', variants: ['pp'], suffix: true },
-  { fullForm: 'predicate', variants: ['predic'] },
-  { fullForm: 'prepositions', variants: ['preps'] },
-  { fullForm: 'prepositional', variants: ['prepos', 'preposit'] }, // Encountered once (as of the time of writing).
-  { fullForm: 'preterite', variants: ['preter'] },
-  { fullForm: 'prologue', variants: ['prol'], suffix: true },
-  { fullForm: 'quid ?', variants: ['quid ?'] },
-  { fullForm: 'quod vide', variants: ['q v'] },
-  { fullForm: 'quae vide', variants: ['qq v'] },
-  { fullForm: 'radical', variants: ['rad'] }, // Encountered once (as of the time of writing).
+  { interpretation: 'Persian', variants: ['Pers'], noCaseVariant: true },
+  { interpretation: 'photo', variants: ['phot'], noCaseVariant: true },
+  { interpretation: 'pluperfect', variants: ['pluperf', 'plupf'] },
+  // Encountered once (as of the time of writing).
+  { interpretation: 'postpositive', variants: ['post-posit'] },
+  { interpretation: 'possessive', variants: ['possess'] },
+  { interpretation: 'pages', variants: ['pp'], suffix: true },
+  { interpretation: 'predicate', variants: ['predic'] },
+  { interpretation: 'prepositions', variants: ['preps'] },
+  // Encountered once (as of the time of writing).
+  { interpretation: 'prepositional', variants: ['prepos', 'preposit'] },
+  { interpretation: 'preterite', variants: ['preter'] },
+  { interpretation: 'prologue', variants: ['prol'], suffix: true },
+  { interpretation: 'quid ?', variants: ['quid ?'] },
+  { interpretation: 'quod vide', variants: ['q v'] },
+  { interpretation: 'quae vide', variants: ['qq v'] },
+  // Encountered once (as of the time of writing).
+  { interpretation: 'radical', variants: ['rad'] },
   {
-    fullForm: 'recto folio',
+    interpretation: 'recto folio',
     variants: ['ro'],
     noCaseVariant: true,
     suffix: true,
   },
-  { fullForm: 'reference', variants: ['ref'] },
-  { fullForm: 'references', variants: ['reff'] },
+  { interpretation: 'reference', variants: ['ref'] },
+  { interpretation: 'references', variants: ['reff'] },
   {
     // NOTE: This annotation is a source of false positives.
-    fullForm: 'South',
+    interpretation: { roman: 'South' },
     variants: ['S'],
     noCaseVariant: true,
-    roman: true,
   },
-  { fullForm: 'spiritus asper', variants: ['sp asp'] },
-  { fullForm: 'sub voce', variants: ['s v'], suffix: true },
-  { fullForm: 'subjunctive', variants: ['subjunct'] },
-  { fullForm: 'substantive', variants: ['substant'] },
-  { fullForm: 'sic erat scriptum', variants: ['sic'] },
-  { fullForm: 'sic scriptum in manuscripto', variants: ['sic MS'] },
-  { fullForm: 'sic scriptum in manuscriptis', variants: ['sic MSS'] },
-  { fullForm: 'sic lege', variants: ['sic l'] },
-  { fullForm: 'Sitzungsberichte', variants: ['Sitz'], noCaseVariant: true },
-  { fullForm: 'scilicet', variants: ['sc'] },
-  { fullForm: 'status constructus', variants: ['st const'] },
-  { fullForm: 'status pronominalis', variants: ['st pron'] },
-  { fullForm: 'Saint', variants: ['St'], noCaseVariant: true },
-  { fullForm: 'subject', variants: ['subj'] },
+  { interpretation: 'spiritus asper', variants: ['sp asp'] },
+  { interpretation: 'sub voce', variants: ['s v'], suffix: true },
+  { interpretation: 'subjunctive', variants: ['subjunct'] },
+  { interpretation: 'substantive', variants: ['substant'] },
+  { interpretation: 'sic erat scriptum', variants: ['sic'] },
+  { interpretation: 'sic scriptum in manuscripto', variants: ['sic MS'] },
+  { interpretation: 'sic scriptum in manuscriptis', variants: ['sic MSS'] },
+  { interpretation: 'sic lege', variants: ['sic l'] },
   {
-    fullForm: 'subscriptio',
+    interpretation: 'Sitzungsberichte',
+    variants: ['Sitz'],
+    noCaseVariant: true,
+  },
+  { interpretation: 'scilicet', variants: ['sc'] },
+  { interpretation: 'status constructus', variants: ['st const'] },
+  { interpretation: 'status pronominalis', variants: ['st pron'] },
+  { interpretation: 'Saint', variants: ['St'], noCaseVariant: true },
+  { interpretation: 'subject', variants: ['subj'] },
+  {
+    interpretation: 'subscriptio',
     variants: ['subscr'],
     noCaseVariant: true,
     suffix: true,
   },
-  { fullForm: 'subordinate', variants: ['subord'] }, // Encountered once (as of the time of writing).
-  { fullForm: 'superlative', variants: ['superlat'] },
-  { fullForm: 'supra', variants: ['sup', 'supra'], suffix: true },
-  { fullForm: 'Syriac', variants: ['syr'] }, // Encountered once (as of the time of writing).
-  { fullForm: 'tabula', variants: ['tab'], suffix: true },
+  // Encountered once (as of the time of writing).
+  { interpretation: 'subordinate', variants: ['subord'] },
+  { interpretation: 'superlative', variants: ['superlat'] },
+  { interpretation: 'supra', variants: ['sup', 'supra'], suffix: true },
+  // Encountered once (as of the time of writing).
+  { interpretation: 'Syriac', variants: ['syr'] },
+  { interpretation: 'tabula', variants: ['tab'], suffix: true },
   // "Tafel" is German for "Table". It's used as a suffix to German references.
-  { fullForm: 'Tafel', variants: ['Taf'], suffix: true, noCaseVariant: true },
-  { fullForm: 'ter', variants: ['ter'], noCaseVariant: true },
-  { fullForm: 'titulus', variants: ['tit'], noCaseVariant: true, suffix: true },
-  { fullForm: 'translation, translated', variants: ['transl'] },
-  { fullForm: 'variants', variants: ['varr', 'vars'] },
-  { fullForm: 'ultimo', variants: ['ult'], suffix: true },
-  { fullForm: 'uncatalogued', variants: ['uncatal'], suffix: true },
-  { fullForm: 'unpublished', variants: ['unpubl'], suffix: true },
-  { fullForm: 'ut supra', variants: ['ut sup'] },
-  { fullForm: 'verbal', variants: ['vbal'] },
-  { fullForm: 'verbs', variants: ['vbs'] },
-  { fullForm: 'videlicet', variants: ['viz'] },
-  { fullForm: 'verso folio', variants: ['vo'], suffix: true },
+  {
+    interpretation: 'Tafel',
+    variants: ['Taf'],
+    suffix: true,
+    noCaseVariant: true,
+  },
+  { interpretation: 'ter', variants: ['ter'], noCaseVariant: true },
+  {
+    interpretation: 'titulus',
+    variants: ['tit'],
+    noCaseVariant: true,
+    suffix: true,
+  },
+  { interpretation: 'translation, translated', variants: ['transl'] },
+  { interpretation: 'variants', variants: ['varr', 'vars'] },
+  { interpretation: 'ultimo', variants: ['ult'], suffix: true },
+  { interpretation: 'uncatalogued', variants: ['uncatal'], suffix: true },
+  { interpretation: 'unpublished', variants: ['unpubl'], suffix: true },
+  { interpretation: 'ut supra', variants: ['ut sup'] },
+  { interpretation: 'verbal', variants: ['vbal'] },
+  { interpretation: 'verbs', variants: ['vbs'] },
+  { interpretation: 'videlicet', variants: ['viz'] },
+  { interpretation: 'verso folio', variants: ['vo'], suffix: true },
   {
     // NOTE: This annotation is a source of false positives.
-    fullForm: 'West',
+    interpretation: { roman: 'West' },
     variants: ['W'],
     noCaseVariant: true,
-    roman: true,
   },
 ];
 
@@ -543,7 +649,7 @@ export const DATA: Abbreviation[] = [
  *
  * @param abb
  */
-export function* variants(abb: Abbreviation): Generator<string> {
+function* variants(abb: Abbreviation): Generator<string> {
   for (const key of abb.variants) {
     yield key;
     if (abb.noCaseVariant) {
@@ -560,14 +666,7 @@ export function* variants(abb: Abbreviation): Generator<string> {
 
 export const MAPPING: Record<string, Annotation> = {};
 DATA.forEach((abb: Abbreviation): void => {
-  const ann: Annotation = {
-    fullForm: abb.fullForm,
-    fixFullForm: abb.fixFullForm,
-    italic: abb.italic,
-    roman: abb.roman,
-    romanFullForm: abb.romanFullForm,
-    suffix: abb.suffix,
-  };
+  const ann: Annotation = new Annotation(abb);
   Array.from(variants(abb)).forEach((variant: string) => {
     log.ensure(
       !(variant in MAPPING),
@@ -576,4 +675,9 @@ DATA.forEach((abb: Abbreviation): void => {
     );
     MAPPING[variant] = ann;
   });
+});
+
+dev.play((): void => {
+  // MAPPING holds one entry per variant, so we deduplicate the annotations.
+  Annotation.validate([...new Set(Object.values(MAPPING))]);
 });

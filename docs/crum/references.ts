@@ -64,10 +64,10 @@ export class Source {
 
 const SUFFIX_ANNOTATIONS: Record<string, string> = Object.fromEntries([
   ...Object.entries(ann.MAPPING)
-    .filter(([_, annot]: [string, ann.Annotation]): boolean => !!annot.suffix)
+    .filter(([_, annot]: [string, ann.Annotation]): boolean => annot.suffix)
     .map(([key, annot]: [string, ann.Annotation]): [string, string] => [
       key,
-      annot.fixFullForm ?? annot.fullForm,
+      annot.fixInterpretation,
     ]),
   // 'no' is absent from the canonical list of annotations, because it would
   // yield too many false positives.
@@ -326,7 +326,7 @@ class Fix {
     }
     if (this.interpretation === sax.ANNOTATION) {
       const annot: ann.Annotation = ann.MAPPING[this.name]!;
-      return [tooltip(this.name, [annot.fixFullForm ?? annot.fullForm])];
+      return [tooltip(this.name, [annot.fixInterpretation])];
     }
     return [tooltip(this.name, html.parse(this.interpretation))];
   }

@@ -668,8 +668,7 @@ class Entry {
     }
     if (interpretation === sax.ANNOTATION) {
       const annotation: ann.Annotation = ann.MAPPING[name]!;
-      const full: string = annotation.fixFullForm ?? annotation.fullForm;
-      return `<span class="kind">annotation</span> ${escape(full)}`;
+      return `<span class="kind">annotation</span> ${escape(annotation.fixInterpretation)}`;
     }
     return interpretation ?? '<span class="missing">—</span>';
   }

@@ -226,8 +226,9 @@ const NUMBERS = [
   'plate',
   'line',
   ...DIRECTIONS,
-  ...ann.DATA.filter((abb: ann.Abbreviation) => abb.suffix)
-    .flatMap((abb: ann.Abbreviation): string[] => Array.from(ann.variants(abb)))
+  ...Object.entries(ann.MAPPING)
+    .filter(([_, annot]: [string, ann.Annotation]): boolean => annot.suffix)
+    .map(([variant]: [string, ann.Annotation]): string => variant)
     .sort((a: string, b: string): number => b.length - a.length)
     // A variant that ends in a single letter ('p', 'l c', 's f') may carry a
     // period, as the single letter below may: it abbreviates the letter. One
@@ -798,18 +799,15 @@ function replaceAnnotation(context: html.Context): void {
   // We consume the key-length nodes first so we can inspect them.
   const nodes: Node[] = context.munch(key.length);
 
-  const italic: boolean = nodes.some(
-    (node: Node): boolean => node.nodeName === 'I'
+  const interpretation: string | undefined = annot.interpretation(
+    nodes.some((node: Node): boolean => node.nodeName === 'I')
   );
-  if ((annot.roman && italic) || (annot.italic && !italic)) {
+  if (!interpretation) {
     // The annotation's type (italic or roman) doesn't match the text's.
     context.insert(nodes);
     return;
   }
-
-  const fullForm: string =
-    !italic && annot.romanFullForm ? annot.romanFullForm : annot.fullForm;
-  context.insert(annotation(fullForm, ...nodes));
+  context.insert(annotation(interpretation, ...nodes));
 }
 
 /**
@@ -1060,7 +1058,11 @@ export class Citation {
       // The numbers are all inherited, so we spell them out, parenthesized.
       const annot: ann.Annotation = ann.MAPPING[LOCO_CITATO]!;
       const numbers: string | undefined = this.numbers();
-      tooltip.push(this.book.name, ' ', html.maybeI(annot.fullForm, true));
+      tooltip.push(
+        this.book.name,
+        ' ',
+        html.maybeI(annot.fixInterpretation, true)
+      );
       if (numbers) {
         tooltip.push(` (${numbers})`);
       }
@@ -1139,7 +1141,7 @@ export class Citation {
     }
     const annot: ann.Annotation | undefined = ann.MAPPING[verse];
     if (annot) {
-      return `${chapter} ${annot.fullForm}`;
+      return `${chapter} ${annot.fixInterpretation}`;
     }
     return `${chapter}:${verse}`;
   }
