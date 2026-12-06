@@ -50,7 +50,8 @@ published. Keep these in the user's auto-memory instead:
 | `make test` | Run pre-commit hooks repeatedly (with `git add --all`) until they all pass |
 | `make transpile` | Transpile TypeScript → JavaScript (run after editing `.ts` files) |
 | `make server` | Start local dev server for the website |
-| `make crum` | Run the Crum dictionary pipeline |
+| `make crum` | Run the Crum dictionary pipeline: re-download the Sheet TSVs and regenerate the lexicon HTML. Not for testing site code |
+| `make wiki` | Dump the Crum Wiki enrichment (`docs/crum/wiki.ts` and the modules it imports, such as `annotations.ts` and `references.ts`) so its effect shows as a diff. After editing those, run `make transpile` then `make wiki` |
 | `make kellia` | Run the KELLIA dictionary pipeline |
 | `make andreas` | Run the Andreas dictionary pipeline |
 | `make anki` | Generate the Anki flashcard package |
