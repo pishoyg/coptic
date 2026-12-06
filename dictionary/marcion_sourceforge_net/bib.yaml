@@ -2925,6 +2925,9 @@
   variants:
     - "Berl Ak Abh"
     - "Berl Akad Abh"
+  postfixes:
+    # NOTE: Only in manual labels!
+    Erman: !reference
 
 - title:
   description:
