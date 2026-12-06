@@ -2858,6 +2858,7 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
+      "Brussels",
       "Brussels Mus Cinq",
       "Brussels Mus Cinquant",
       "Brussels Musée Cinqu"
@@ -2931,7 +2932,10 @@ export const DATA = [
       "Cambr Univ Libr Add",
       "Cambr Univ Add",
       "Cambridge Univ Libr"
-    ]
+    ],
+    "postfixes": {
+      "(Taylor-Schechter)": null
+    }
   },
   {
     "title": null,
@@ -5048,6 +5052,13 @@ export const DATA = [
     "description": null,
     "variants": [
       "Tatt Proph Maj"
+    ]
+  },
+  {
+    "title": null,
+    "description": null,
+    "variants": [
+      "Tatt Proph Min"
     ]
   },
   {
