@@ -175,6 +175,20 @@ const ENRICHMENT_RE = new RegExp(
   'u'
 );
 
+// DIRECTIONS are Crum's cross-reference adverbs, pointing at another place in
+// the dictionary: "J 76 above", "Tri below". A direction closes a suffix and
+// belongs to the citation, so it is a suffix token in NUMBERS, with one
+// restriction: it can't open a followup (see NOT_DIRECTION).
+//
+// As a token, a direction can also extend a run past a letter that SUFFIX_END
+// rejects ("… m above"), or sit in a parenthesis ("(cf below)"). Neither
+// occurs after a reference.
+//
+// These tokens are reference-only. A Crum page absorbs "above" through
+// `NUM_COL_LINE`'s own branch, and a Bible citation absorbs neither adverb.
+// See SUFFIX ABSORPTION.
+const DIRECTIONS: readonly string[] = ['above', 'below'];
+
 // Pay attention to the following:
 // - Diacritics:
 //     Some reference abbreviations have diacritics. In order for the logic to
@@ -211,6 +225,7 @@ const NUMBERS = [
   'stele',
   'plate',
   'line',
+  ...DIRECTIONS,
   ...ann.DATA.filter((abb: ann.Abbreviation) => abb.suffix)
     .flatMap((abb: ann.Abbreviation): string[] => Array.from(ann.variants(abb)))
     .sort((a: string, b: string): number => b.length - a.length)
@@ -368,24 +383,11 @@ const SUFFIX_END = '(?<!\\b(?:(?:p?l|V|m)\\.?|[IO](?= [a-z])))';
 // the two hardcoded in `Citation.anchor`: `ib` (*ibidem*), and a verse that is
 // itself an annotation (`tit` / `subscr`, the non-numeric branch of `NUMS`).
 
-// DIRECTION is Crum's cross-reference adverb, pointing at another place in the
-// dictionary: "J 76 above", "Tri below". It closes a suffix, and belongs to
-// the citation, but it is deliberately NOT a suffix token in NUMBERS:
-// - It sits after SUFFIX_END, so a trailing 'l' / 'pl' / 'm' is still read as
-//   an annotation. Were it a suffix token, a run such as "… 5 m above" would
-//   no longer end on the 'm', SUFFIX_END would never fire, and the gender
-//   would be swallowed into the reference. (The 'v' of "Mor 29 5 v above" is
-//   safe either way: it is never a suffix token; see NUMBERS.)
-// - It stays out of NUMBER_GROUP's parenthesized branch, so a parenthetical
-//   aside — "Va 57 165 (v below)" — is not absorbed whole.
-// A followup must still carry a number of its own, so DIRECTION alone can not
-// open one: the "above" in "BIF 20 223 & above ⲉⲓⲟⲩⲉ" is a fresh
-// cross-reference to another entry, not a continuation of the BIF citation.
-//
-// This token is reference-only. A Crum page absorbs "above" through
-// `NUM_COL_LINE`'s own branch, and a Bible citation absorbs neither adverb.
-// See SUFFIX ABSORPTION above.
-const DIRECTION = '(?: (?:above|below))';
+// NOT_DIRECTION keeps a direction from opening a followup. A followup must
+// carry a number of its own: the "above" in "BIF 20 223 & above ⲉⲓⲟⲩⲉ" (238)
+// is a fresh cross-reference to another entry, not a continuation of the BIF
+// citation.
+const NOT_DIRECTION = `(?! (?:${DIRECTIONS.join('|')})\\b)`;
 
 // SUFFIX_SEPARATOR splits a reference suffix into its components, capturing
 // the separators that precede the followups.
@@ -410,12 +412,12 @@ const SUFFIX_SEPARATOR = /(,| [=&+])/;
 // never follows a non-Bible reference within a single enrichment run. No
 // occurrence has been encountered, so we don't pay for a guard we don't need.
 //
-// NOTE: KNOWN UNHANDLED CASE: A suffix must open with a run of numbers, or with
-// a bare DIRECTION, so one that opens with a followup — the ", 83" of
-// "P 130³, 83" — can not match. Only a suffix interrupted by a `<sup>` takes
-// that shape. See `suffixFollowups`.
+// NOTE: KNOWN UNHANDLED CASE: A suffix must open with a run of suffix tokens,
+// so one that opens with a followup — the ", 83" of "P 130³, 83" — can not
+// match. Only a suffix interrupted by a `<sup>` takes that shape. See
+// `suffixFollowups`.
 const SUFFIX = new RegExp(
-  `^\\.?(?:${NUMBER_GROUP}+${SUFFIX_END}${DIRECTION}?|${DIRECTION})(?:${SUFFIX_SEPARATOR.source}${NOT_CONFUSABLE_REFERENCE}${NUMBER_GROUP}+${SUFFIX_END}${DIRECTION}?)*${str.ASSERT_NON_WORD.source}`,
+  `^\\.?${NUMBER_GROUP}+${SUFFIX_END}(?:${SUFFIX_SEPARATOR.source}${NOT_CONFUSABLE_REFERENCE}${NOT_DIRECTION}${NUMBER_GROUP}+${SUFFIX_END})*${str.ASSERT_NON_WORD.source}`,
   'u'
 );
 
