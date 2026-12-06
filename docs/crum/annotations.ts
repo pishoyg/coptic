@@ -58,14 +58,23 @@ export interface Abbreviation {
   // #528 and #522 should therefore recover the precision loss resulting from
   // case flexibility.
   noCaseVariant?: boolean;
-  // styledParent is used to eliminate some false positives. An annotation
-  // marked with this field must be the child of an <i> or <sup> tag.
+  // italic is used to eliminate some false positives. An annotation
+  // marked with this field must be set in italics (an <i> element).
   // NOTE: This is only honoured where annotations are matched in running
   // text. It is intentionally ignored on the suffix path.
-  styledParent?: boolean;
-  // noStyledParent is used to eliminate some false positives. An annotation
-  // marked with this field can't be the child of an <i> or <sup> tag.
-  noStyledParent?: boolean;
+  italic?: boolean;
+  // roman is used to eliminate some false positives. An annotation
+  // marked with this field can't be set in italics.
+  // NOTE: Like italic, this is only honoured where annotations are matched in
+  // running text.
+  roman?: boolean;
+  // romanFullForm is the full form of this abbreviation where it is NOT set in
+  // italics. Crum italicizes his Latin abbreviations, but not his
+  // English ones, so the same letters can stand for a Latin word in italics,
+  // and an English one in roman type.
+  // NOTE: Like italic, this is only honoured where annotations are matched in
+  // running text.
+  romanFullForm?: string;
   // suffix indicates whether this annotation can occur as a Reference suffix.
   suffix?: boolean;
   // fixFullForm is the full form of this abbreviation when it occurs on a
@@ -76,8 +85,9 @@ export interface Abbreviation {
 export interface Annotation {
   fullForm: string;
   fixFullForm: string | undefined;
-  styledParent: boolean | undefined;
-  noStyledParent: boolean | undefined;
+  italic: boolean | undefined;
+  roman: boolean | undefined;
+  romanFullForm: string | undefined;
   suffix: boolean | undefined;
 }
 
@@ -116,7 +126,7 @@ export const DATA: Abbreviation[] = [
     fullForm: 'constructed with (of verbs)',
     variants: ['c'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
   { fullForm: 'causative verb', variants: ['caus'] },
   { fullForm: 'cited, quoted in following place', variants: ['cit'] },
@@ -140,7 +150,7 @@ export const DATA: Abbreviation[] = [
     fullForm: 'feminine',
     variants: ['f', 'Fem'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
   { fullForm: 'folio', variants: ['fol'], suffix: true },
   // NOTE: 'Gen' with a capital G stands for 'Genesis'. It has never been
@@ -148,9 +158,22 @@ export const DATA: Abbreviation[] = [
   { fullForm: 'genitive', variants: ['gen'], noCaseVariant: true },
   { fullForm: 'Greek', variants: ['Gk'], noCaseVariant: true },
   { fullForm: 'geographical', variants: ['geogr'], noCaseVariant: true },
-  // NOTE: 'inf' is a source of false positives, as it sometimes means
-  // 'infinitive'.
-  { fullForm: 'infra', variants: ['inf', 'infra'], suffix: true },
+  // NOTE: In running text, an italic 'inf' is 'infra', and a roman one is
+  // 'infinitive' ("dat & inf", 651a). On the suffix path, where styling isn't
+  // checked, 'inf' is always 'infra' ("BMis 264 inf").
+  // 'infra' spelled out is its own entry: unlike 'inf', it can't be
+  // 'infinitive', whatever its type.
+  {
+    fullForm: 'infra',
+    variants: ['inf'],
+    suffix: true,
+    romanFullForm: 'infinitive',
+  },
+  {
+    fullForm: 'infra',
+    variants: ['infra'],
+    suffix: true,
+  },
   { fullForm: 'interjection', variants: ['interj'] },
   { fullForm: 'interrogative', variants: ['interrog'] },
   {
@@ -163,14 +186,14 @@ export const DATA: Abbreviation[] = [
     variants: ['l'],
     suffix: true,
     fixFullForm: 'line',
-    styledParent: true,
+    italic: true,
   },
   { fullForm: 'literally', variants: ['lit'] },
   {
     fullForm: 'masculine',
     variants: ['m'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
   // NOTE: 'ⲛ̅ⲉ̅' doesn't work, for two reasons:
   // - The text doesn't use the same encoding for the horizontal bar as the one
@@ -188,9 +211,13 @@ export const DATA: Abbreviation[] = [
   { fullForm: 'as opposed to, contrasted with', variants: ['opp'] },
   { fullForm: 'ostracon', variants: ['Ostr'], suffix: true },
   { fullForm: 'parallel word or phrase', variants: ['paral'] },
-  // NOTE: `pass` is a common source of false positives, as it often means
-  // 'passive', and is sometimes the verb 'pass'
-  { fullForm: 'passim', variants: ['pass'], suffix: true },
+  // NOTE: In running text, only an italic 'pass' is 'passim'. A roman one is
+  // the verb 'pass' ("may we pass night", 572b), or 'passive', which is
+  // labeled by hand ("Lu 10 15 S pass", 78b). Crum does print a roman
+  // 'passim' too, in "bible pass" (8b, 110a), also labeled by hand. On the
+  // suffix path, where styling isn't checked, 'pass' is always 'passim' ("J
+  // pass").
+  { fullForm: 'passim', variants: ['pass'], suffix: true, italic: true },
   { fullForm: 'conjunctive participle', variants: ['p c'] },
   {
     fullForm: 'plural',
@@ -221,7 +248,7 @@ export const DATA: Abbreviation[] = [
   },
   { fullForm: 'suffix', variants: ['suff'] },
   { fullForm: 'transitive', variants: ['tr'] },
-  { fullForm: 'vide', variants: ['v', 'vid'], styledParent: true },
+  { fullForm: 'vide', variants: ['v', 'vid'], italic: true },
   { fullForm: 'variant, in same dialect', variants: ['var'] },
   { fullForm: 'verb', variants: ['vb'] },
   // NOTE: '†' is currently broken, for two reasons:
@@ -308,7 +335,7 @@ export const DATA: Abbreviation[] = [
     fullForm: 'East',
     variants: ['E'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
   { fullForm: 'exempli gratia', variants: ['e g'] },
   { fullForm: 'exemplorum gratia', variants: ['ee g', 'e gg'] },
@@ -358,9 +385,9 @@ export const DATA: Abbreviation[] = [
   { fullForm: 'indeclinable', variants: ['indecl'] },
   { fullForm: 'indefinite', variants: ['indef'] },
   { fullForm: 'infinitive', variants: ['infin'] },
-  // NOTE: 'init' is a source of false positives. It occasionally means
-  // 'initial'.
-  { fullForm: 'initio', variants: ['init'] },
+  // NOTE: An italic 'init' is 'initio', and a roman one is 'initial' ("as
+  // init", 90a).
+  { fullForm: 'initio', variants: ['init'], romanFullForm: 'initial' },
   { fullForm: 'inventory', variants: ['inv', 'invent'], suffix: true },
   { fullForm: 'loco citato', variants: ['l c'], suffix: true },
   {
@@ -396,7 +423,7 @@ export const DATA: Abbreviation[] = [
     fullForm: 'North',
     variants: ['N'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
   { fullForm: 'negative', variants: ['neg'] },
   { fullForm: 'neuter', variants: ['neut'] },
@@ -451,7 +478,7 @@ export const DATA: Abbreviation[] = [
     fullForm: 'South',
     variants: ['S'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
   { fullForm: 'spiritus asper', variants: ['sp asp'] },
   { fullForm: 'sub voce', variants: ['s v'], suffix: true },
@@ -497,7 +524,7 @@ export const DATA: Abbreviation[] = [
     fullForm: 'West',
     variants: ['W'],
     noCaseVariant: true,
-    noStyledParent: true,
+    roman: true,
   },
 ];
 
@@ -525,8 +552,9 @@ DATA.forEach((abb: Abbreviation): void => {
   const ann: Annotation = {
     fullForm: abb.fullForm,
     fixFullForm: abb.fixFullForm,
-    styledParent: abb.styledParent,
-    noStyledParent: abb.noStyledParent,
+    italic: abb.italic,
+    roman: abb.roman,
+    romanFullForm: abb.romanFullForm,
     suffix: abb.suffix,
   };
   Array.from(variants(abb)).forEach((variant: string) => {

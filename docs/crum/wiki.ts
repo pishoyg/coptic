@@ -729,12 +729,6 @@ function annotation(
   return span;
 }
 
-// The styling that `styledParent` and `noStyledParent` are predicated on.
-// NOTE: This is matched against both the node and its parent, because `walk`
-// surfaces the two cases differently: an <i> is yielded as an atomic node of
-// the chain, whereas a <sup> is stepped over and only its text is yielded.
-const STYLED = 'i, sup';
-
 /**
  * @param key
  * @param context
@@ -799,31 +793,20 @@ function replaceAnnotation(context: html.Context): void {
     return;
   }
 
-  // Compute the full form before advancing the cursor while `context.left`
-  // still shows the text before the key.
-  const fullForm: string =
-    key === 'inf' &&
-    !context.left.trim() &&
-    context.previousSibling instanceof Element &&
-    context.previousSibling.classList.contains(cls.GREEK)
-      ? 'infinitive'
-      : annot.fullForm;
-
   // We consume the key-length nodes first so we can inspect them.
   const nodes: Node[] = context.munch(key.length);
 
-  const styled: boolean = nodes.some(
-    (node: Node): boolean =>
-      (node instanceof Element && node.matches(STYLED)) ||
-      !!node.parentElement?.matches(STYLED)
+  const italic: boolean = nodes.some(
+    (node: Node): boolean => node.nodeName === 'I'
   );
-  if ((annot.noStyledParent && styled) || (annot.styledParent && !styled)) {
-    // This annotation can't show in styled text, and this node is
-    // styled.
+  if ((annot.roman && italic) || (annot.italic && !italic)) {
+    // The annotation's type (italic or roman) doesn't match the text's.
     context.insert(nodes);
     return;
   }
 
+  const fullForm: string =
+    !italic && annot.romanFullForm ? annot.romanFullForm : annot.fullForm;
   context.insert(annotation(fullForm, ...nodes));
 }
 
@@ -1604,6 +1587,13 @@ function walk(root: Node): Node[] {
         return NodeFilter.FILTER_REJECT;
       }
 
+      if (parent?.nodeName === 'SUP') {
+        // Superscripts are handled separately, by `suffixFollowups` and
+        // `handleFormSuperscripts`. They would otherwise cause some false
+        // positives.
+        return NodeFilter.FILTER_REJECT;
+      }
+
       if (parent?.nodeName === 'I') {
         // We handle <i> elements as atomic nodes in the chain. Thus, we should
         // not visit their children.
@@ -1775,15 +1765,6 @@ function enrich(root: HTMLElement): void {
   const chains = function* (): Generator<Node[]> {
     let chain: Node[] = [];
     for (const node of walk(root)) {
-      if (node.nodeType === Node.TEXT_NODE && !node.nodeValue) {
-        // The walk above happened before any enrichment, and `suffixFollowups`
-        // empties the text nodes whose whole content it takes into a reference
-        // suffix. Such a node has nothing left to enrich, and `Chain` can't
-        // munch a node with no text, so it must not be seated in a chain.
-        // TODO: (#0) Ideally, you would remove such nodes from the tree.
-        continue;
-      }
-
       if (node instanceof Element && node.classList.contains(cls.MANUAL)) {
         if (chain.length > 0) {
           yield chain;
@@ -1811,7 +1792,24 @@ function enrich(root: HTMLElement): void {
   };
 
   for (const chain of chains()) {
-    new html.Context(new html.Chain(chain)).replaceNodes(
+    // The walk above happened before any enrichment, and `suffixFollowups`
+    // empties the text nodes whose whole content it takes into a reference
+    // suffix. Such a node has nothing left to enrich, and `Chain` can't munch
+    // a node with no text, so it must not be seated in a chain.
+    // NOTE: This must be checked here, not as `chains` collects the nodes.
+    // The generator is lazy, so the node may already have been collected when
+    // the previous chain, whose suffix empties it, gets enriched. In
+    // "P 131<sup>6</sup> 9<sup>1</sup>", the " 9" directly follows "P 131"
+    // in the walk, because a superscript's text is not walked.
+    // TODO: (#0) Ideally, you would remove such nodes from the tree.
+    const nodes: Node[] = chain.filter(
+      (node: Node): boolean =>
+        node.nodeType !== Node.TEXT_NODE || !!node.nodeValue
+    );
+    if (!nodes.length) {
+      continue;
+    }
+    new html.Context(new html.Chain(nodes)).replaceNodes(
       ENRICHMENT_RE,
       replaceMatch
     );

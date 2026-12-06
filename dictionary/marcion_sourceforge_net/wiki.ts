@@ -555,13 +555,13 @@ class Serializer {
    */
   private tag(el: HTMLElement, kids: () => string): string {
     switch (el.nodeName) {
-      // Half of `STYLED` in `wiki.ts`, on which `styledParent` and
-      // `noStyledParent` turn. `/…/` would be ambiguous: `/` occurs thousands
-      // of times in Crum's own text.
+      // Italics, on which the `italic`, `roman`, and `romanFullForm` fields of
+      // an annotation turn. `/…/` would be ambiguous: `/` occurs thousands of
+      // times in Crum's own text.
       case 'I':
         return `‹${kids()}›`;
-      // The other half. A trailing one is a suffix or a Coptic form
-      // superscript; see `suffixFollowups`.
+      // A trailing one is a suffix or a Coptic form superscript; see
+      // `suffixFollowups`.
       case 'SUP': {
         const tip: HTMLElement | undefined = this.tip(el);
         return `^(${kids()}${tip ? `=${this.gist(tip)}` : ''})`;

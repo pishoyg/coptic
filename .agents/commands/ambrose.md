@@ -65,7 +65,7 @@ Then read, in two tiers. The whole table is ~6,000 lines; the first tier is
 
 | Source | What to take from it |
 |---|---|
-| `docs/crum/annotations.ts` | The annotation roster. Its `NOTE`s name which abbreviations misfire and why, and which were deliberately *omitted* because they'd cost more than they earn. The `Abbreviation` flags (`noCaseVariant`, `styledParent`, `noStyledParent`, `suffix`) are the levers. |
+| `docs/crum/annotations.ts` | The annotation roster. Its `NOTE`s name which abbreviations misfire and why, and which were deliberately *omitted* because they'd cost more than they earn. The `Abbreviation` flags (`noCaseVariant`, `italic`, `roman`, `romanFullForm`, `suffix`) are the levers. |
 | `docs/crum/references.ts` | How variants, postfixes and prefixes become a lookup table — and what a tooltip is allowed to omit. Read the `NOTE` on `Fix.tooltip` before ever reporting a postfix as swallowed. |
 | `docs/crum/pisaxo.d.ts` | The shape of a source: the `variants` / `postfixes` / `prefixes` distinction, and why a postfix is not a suffix. |
 | `docs/crum/book.ts` | `OFFSET`, for finding a printed page in the scans. |
@@ -138,7 +138,7 @@ key, and anything it does not cover must be read there.
 | `⟦;⟧` | A semicolon separating groups in meaning or usage. It carries no resolution because it always means the same thing. |
 | `⌈text«note»⌉` | Footnoted text, and the footnote — itself enriched. |
 | `--old--` `++new++` `«Addenda (xvii ‹b›)»` | An addendum: what Crum removed, what he added, and the Additions page it came from. |
-| `‹text›` `^(text)` | Italics and superscript — the `STYLED` pair, on which `styledParent` and `noStyledParent` turn. A superscript carrying a tooltip prints it as `^(text=gist)`. |
+| `‹text›` `^(text)` | Italics and superscript. Italics are what `italic`, `roman` and `romanFullForm` turn on; a superscript's text is never enriched in running text. A superscript carrying a tooltip prints it as `^(text=gist)`. |
 | `⟨text⟩` `⟨gloss: …⟩` `⟨bullet: …⟩` | An excluded span: a foreign script, unlabelled, or one of the labelled Latin ones. |
 | `⟪B⟫` | A dialect code. Also excluded. |
 | `NO-LINK` | A failure marker, inside a `{bible: …}`. A citation that resolved, but to a chapter our Bible index does not have. Always worth a look. |
