@@ -491,6 +491,9 @@
 
 - title: "MSS. in the Staats(_olim_ Kgl.)bibliothek, Berlin (Crum’s copies)"
   description:
+  # NOTE: Beside a 'Cl' citation, a bare 'Berl' is the Berlin manuscript of
+  # Clement ('Cl Berl'), e.g. under ϩⲛ- (683a). Label such citations by hand:
+  # `{Berl}{Cl Berl}`.
   variants:
     - "Berl"
     - "Berl Or"
@@ -632,7 +635,7 @@
   variants:
     - "Bor"
   postfixes:
-    # NOTE: Only in manual labels (#668).
+    # NOTE: Only in manual labels.
     Vita Sin: !reference
 
 - title: "Papyri & ostraca in Staatsmuseum, Berlin"
@@ -1096,6 +1099,8 @@
       - [Volume V](https://archive.org/details/copticversionofn05unse/page/n3/mode/2up): The Epistles of S. Paul (continued), register of fragments, etc.
       - [Volume VI](https://archive.org/details/copticversionofn06hornuoft/page/n3/mode/2up): The Acts of the Apostles
       - [Volume VII](https://archive.org/details/copticversionofn07hornuoft/page/n5/mode/2up): The Catholic Epistles and the Apocalypse
+  # NOTE: In a Manichaean entry, a bare 'H' is the Manichaean Homilies
+  # ('Mani H'). Label such citations by hand: `{H 29}{Mani H}`.
   variants:
     - "H"
   postfixes:
@@ -1307,6 +1312,8 @@
 
       - [Volume I: Introduction, Text, Translation, and Notes](https://drive.google.com/file/d/1T3Nmg6asUsj7C156txX4jm2iLHZlKHyx/view).
       - [Volume II: Apparatus of Variant Readings and Indexes](https://drive.google.com/file/d/1T8F7HFolW1FNyU6bqeza5qzyRrr9OAVr/view).
+  # NOTE: In a Manichaean entry, a bare 'K' is the Kephalaia ('Mani K'). Label
+  # such citations by hand: `{K 90}{Mani K}`.
   variants:
     - "K"
 
@@ -1581,6 +1588,9 @@
       **P**: A Manichaean Psalm-book, Pt. ii, ed. C. R. C. Allberry, 1938.
 
       - Allberry, C. R. C. (1938). *[A Manichean Psalm-Book, Part II](https://archive.org/details/manichaeanpsalmb0000allb/page/n5/mode/2up)*. (Manichean Manuscripts in the Chester Beatty Collection, Volume II). Stuttgart: W. Kohlhammer.
+  # NOTE: A bare 'Mani' is often the person, not these papyri: "Mani's
+  # death" (719b), "Mani's execution" (437b). Suppress such instances by
+  # hand: `{Mani}{}`.
   variants:
     - "Ma"
     - "Mani"
@@ -1716,6 +1726,9 @@
     - "Hebbelynck, A. (1901). [Les mystères des lettres grecques d’après un manuscrit
       copte-arabe de la bibliothèque Bodléienne d’Oxford (Fin.)](https://archive.org/details/lemuson20soci/page/n375/mode/2up).
       *Le Muséon, Nouvelle Série*, Vol. II, pp. 369-415 plus 3 plates."
+  # NOTE: 'My' is also the English word, at the head of a translated phrase:
+  # "My dear lord" (86b), "My son" (688a). Suppress such instances by hand:
+  # `{My}{}`.
   variants:
     - "My"
 
@@ -1804,6 +1817,8 @@
 
 - title: "MSS. in the Bibliothèque Nationale, Paris (Crum’s copies)"
   description:
+  # NOTE: In a Manichaean entry, a bare 'P' is the Manichaean Psalm-Book
+  # ('Mani P'). Label such citations by hand: `{P 42}{Mani P}`.
   variants:
     - "P"
   postfixes:
@@ -2194,6 +2209,8 @@
     - "Rösch, F. (1909). *[Vorbemerkungen zu einer Grammatik der achmimischen Mundart](https://catalog.hathitrust.org/Record/001854607)*.
       Inaugural-Dissertation. Strassburg: Schlesier & Schweikhardt. [Available on
       HathiTrust via US access.]"
+  # NOTE: Beside a 'Cl' citation, a bare 'Rösch' is his edition of Clement
+  # ('Cl Rösch'). Label such citations by hand: `{Rösch}{Cl Rösch}`.
   variants:
     - "Rösch"
 
@@ -2318,6 +2335,9 @@
   description:
     - "Spiegelberg, W. (1921). *[Koptisches Handwörterbuch](https://archive.org/details/koptischeshandworterbuch/page/n5/mode/2up)*.
       Heidelberg: Carl Winters Universitätsbuchhandlung."
+  # NOTE: In an etymology, a bare 'Spg' can be Spiegelberg's *Koptische
+  # Etymologien* ('Spg Kopt Etym'), e.g. under ⲡⲉ (259a). Label such citations
+  # by hand: `{Spg}{Spg Kopt Etym}`.
   variants:
     - "Spg"
 
@@ -2374,6 +2394,12 @@
       Monumentis, et ex Operibus La Crozii, Woidii, et aliorum Summo Studio Congestum
       cum Indice Vocum Latinarum](https://archive.org/details/lexicongyptiaco01tattgoog/page/n10/mode/2up)*.
       Oxonii: E Typographeo Academico."
+  # NOTE: Where Crum compares versions of a Major Prophet (Isaiah, Jeremiah,
+  # Ezekiel, Daniel, Lamentations), a bare 'Tatt' is Tattam's *Prophetae
+  # Majores* ('Tatt Proph Maj'), e.g. under ⲥⲉⲥⲃⲟϩ (358b). Beside a Minor
+  # Prophet, it is his *Duodecim Prophetarum Minorum* ('Tatt Proph Min'), e.g.
+  # under ⲙⲕⲁϩ (163a). Label such citations by hand: `{Tatt}{Tatt Proph Maj}`,
+  # `{Tatt}{Tatt Proph Min}`.
   variants:
     - "Tatt"
     - "Tattam"
@@ -3030,6 +3056,7 @@
 - title:
   description:
   variants:
+    - "Brussels"
     - "Brussels Mus Cinq"
     - "Brussels Mus Cinquant"
     - "Brussels Musée Cinqu"
@@ -3086,6 +3113,8 @@
     - "Cambr Univ Libr Add"
     - "Cambr Univ Add"
     - "Cambridge Univ Libr"
+  postfixes:
+    (Taylor-Schechter):
 
 - title:
   description:
@@ -3741,7 +3770,7 @@
     - "J G Wilkinson"
     - "Wilkins"
   postfixes:
-    # NOTE: Only in manual labels (#668).
+    # NOTE: Only in manual labels.
     Bodl: !reference
 
 - title:
@@ -4687,8 +4716,18 @@
 
 - title:
   description:
+  # TODO: (#522) Crum cites Tattam's editions of the Prophets ('Tatt Proph Maj'
+  # and 'Tatt Proph Min') almost always as a bare "Tatt", which resolves to his
+  # Lexicon ('Tatt'), so every such citation needs a manual label. Consider
+  # merging the three entries, so that a bare "Tatt" needs none.
   variants:
     - "Tatt Proph Maj"
+
+- title:
+  description:
+  variants:
+    # NOTE: Only in manual labels.
+    - "Tatt Proph Min"
 
 - title:
   description:

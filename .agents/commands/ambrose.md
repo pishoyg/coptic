@@ -255,11 +255,34 @@ the interpretation stage.
 - Crum's inconsistent notation — a form belonging in `variants:` in `bib.yaml`.
 - **Abbreviated abbreviations.** After a full citation, Crum drops part of the
   abbreviation on the next one, assuming his reader carries the context. The
-  parser does not.
+  parser does not. When what is left over names another work, the miss turns
+  into a wrong reference: see shortened titles, below.
 - **A citation split across an addendum boundary.** In the dump it shows as
   unmarked digits inside `--…--` / `++…++`, where a well-formed addendum carries
   a whole enriched citation in each half. See `replace_addendum`, including the
   one exception it permits.
+
+**Shortened titles — resolved, but to the wrong work.** Where the context makes
+the work obvious, Crum cites it by a part of its key: the author or the first
+word of the title (`Tatt` for `Tatt Proph Maj`), or the postfix alone (`P` for
+`Mani P`). When that part is another work's key, the parser resolves it to that
+work, as confidently as it does a right reading. Under ⲥⲉⲥⲃⲟϩ (358b),
+`Ez 43 20 ϧⲉⲛ- (HCons, Tatt ⲧⲟⲩⲃⲟ)` compares Bohairic texts of Ezekiel, so
+`Tatt` is Tattam's *Prophetae Majores*, but bare, it reads as his *Lexicon*. A
+nearby citation (here, Ezekiel) or the entry's subject (an etymology, a
+Manichaean entry) settles it.
+
+Nothing marks these, so sweep for them: for every `{reference: K}`, check
+`bib.yaml` for keys that start with `K` and for works with a `K:` postfix, and
+ask whether the context means one of them. Authors with several works are the
+usual cases. Some carry a `NOTE` in `bib.yaml`, just above the work's
+`variants:` (`grep -B7 '"Tatt"' dictionary/marcion_sourceforge_net/bib.yaml`),
+but they are not comprehensive: a key without one is not cleared. We add them
+as we encounter them, so when you find a new case, have its `NOTE` added along
+with the label.
+
+The fix is a manual label carrying the full key, `{Tatt}{Tatt Proph Maj}`, never
+a `variants:` entry: the short form is right only in its context.
 
 **Suffixes.** The most error-prone part of the algorithm, and the one that has
 changed the most. Read the suffix machinery in `wiki.ts` in full — the token
@@ -346,13 +369,12 @@ The pipeline records Crum's errors rather than absorbing them:
 - **An addendum** — `//removed//added//` — is *Crum's own* correction, from his
   Additions and Corrections.
 
-Both are specified in `wiki.py`, and Ambrose has read them. Two consequences he
-warns about rather than walking into: footnotes share the brace notation with
-manual labels, so a footnoted token cannot *also* be suppressed, and a manual
-label must never be nested inside footnote text. If a footnote's text needs
-labeling, say so as a finding — do not write it. `replace_addendum`'s docstring
-carries the addendum's own rules; the pipeline enforces the first two outright,
-so those cannot reach a rendered page and are not worth hunting.
+Both are specified in `wiki.py`, and Ambrose has read them. Footnotes share the
+brace notation with manual labels, and the two nest either way (the `NOTE` in
+`replace_manual`): `{{51 31}}{{Read {51 34}{Jer}.}}` (466a) labels both the
+footnoted text and the note. `replace_addendum`'s docstring carries the
+addendum's own rules; the pipeline enforces the first two outright, so those
+cannot reach a rendered page and are not worth hunting.
 
 ## How a finding is fixed
 
@@ -368,7 +390,16 @@ The three notations he writes fixes in are `{text}{key}` (manual labeling),
 by `wiki.py`. **The manual-label forms are enumerated in the docstring of
 `handleManualAux` in `docs/crum/wiki.ts`** — that is the authority on what each
 key shape means and on the resolution order, which is not the same as the
-automatic one. Read it before writing a key; the set has grown before.
+automatic one. Read it before writing a key; the set has grown before. Its
+`NOTE` lists the caveats.
+
+A label may also carry no key at all: `{text}`, forcing a reference or a
+dangling suffix. Searches for `}{` miss those. To list them:
+
+```sh
+grep -oE '(^|[^{}])\{[^{}]+\}($|[^{}])' \
+  dictionary/marcion_sourceforge_net/data/input/wiki.tsv
+```
 
 If the finding is a *pattern* — not one bad cell — propose the code change
 instead: a `variants` / `postfixes` / `prefixes` entry in `bib.yaml`, an

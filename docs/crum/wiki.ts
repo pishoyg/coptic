@@ -88,11 +88,10 @@ const EXCLUDE: string = css.disjunction(
 // - Citing 'Kg' under ⲙⲁϩ-[1].
 // - Citing 'Thes' under ⲛⲟⲩϯ[2].
 //
-// A third time ('Kg' under ⲑⲟⲩⲁⲓ[3]) is a typo.
-// As of the time of writing, due to similarity in the notations used for manual
-// labeling and footnotes, we can either footnote or manually label this typo.
-// Since it's footnoted, we cannot use a manual label to omit the erroneous
-// tooltip. Thus, this feature has a precision of 66%!
+// A third time ('Kg' under ⲑⲟⲩⲁⲓ[3]) is a typo, for 'K'. It still resolves to
+// the books of Kings, so this feature has a precision of 66%. We leave it so:
+// the typo is footnoted, and the footnote explains it. A manual label could
+// suppress it (see `replace_manual`), but not every error needs suppressing.
 //
 // [1] https://remnqymi.com/crum/1151.html#:~:text=Kg
 // [2] https://remnqymi.com/crum/31.html#:~:text=Thes
@@ -311,6 +310,14 @@ const NUMBER_GROUP = `(?: ${NUMBER}| ?\\(${NUMBER}(?: ${NUMBER})*\\))`;
 // keeps the Roman numerals matching: the final 'I' of 'II', 'III', or 'VI',
 // and the 'V' of 'IV', are all preceded by a word character, so no word
 // boundary precedes them, and the lookbehind doesn't fire.
+//
+// TODO: (#709) Generalize the 'I' rule to a lone 'a' or 'm', which close a
+// suffix far more often than they extend it. A roman 'a' followed by a
+// lowercase word is the English article ("PMich 593 a recipe", 566b), since
+// Crum sets his column letters in italics. A lone 'm' is the gender ("Cat 81
+// m", 819a), and 'f' probably is too. Then remove the manual labels that only
+// keep such letters out of a suffix, e.g. `{Ep 546} a bronze` (22a) and
+// `{K 171} f` (63a); see the `{text}` form in `handleManualAux`.
 const SUFFIX_END = '(?<!\\b(?:p?l|(?<!\\bs )v|V|I(?= [a-z])))';
 
 // SUFFIX ABSORPTION: how much of the trailing text each element type swallows.
@@ -1957,6 +1964,13 @@ function interpretKey(manual: HTMLElement, key: string): Iterable<Node> | Node {
     if (!RegExp(str.regex([key])).test(span.textContent)) {
       // If the reference key is absent from the text, this is likely an
       // anaphor, so we try to find an antecedent.
+      // NOTE: A shortened title is the exception (`{P 42}{Mani P}`; see
+      // the docstring of `handleManualAux`). It is a citation in its own
+      // right, but its text lacks the key too, so it gets linked to a
+      // citation of the same work that comes before it: `{P 91}{ManiP}`
+      // (310a) to `P 8`, `{K 176}{Mani K}` (740b) to `K 54`. The link does no
+      // harm, but the dump prints it as an `{antecedent: …}`.
+      // TODO: (#0) Omit antecedent links on shortened titles.
       linkMatching(manual, span, reference.isSiblingOf.bind(reference));
     }
     return span;
@@ -2019,7 +2033,12 @@ function interpretKey(manual: HTMLElement, key: string): Iterable<Node> | Node {
  * - `{text}{2}` forces the antecedent of a dangling suffix, by distance (as
  *   in the dump's `{antecedent: ⟦…⟧, distance: 2}`).
  * - `{text}`, with no key, infers: a reference if the text opens with one,
- *   otherwise a dangling suffix resolved against its antecedent.
+ *   otherwise a dangling suffix resolved against its antecedent. Its
+ *   commonest use is to END a citation early: the suffix token admits any
+ *   single letter (see the TODO on it in NUMBERS), so a citation swallows an
+ *   English article or a gender that follows it. `{Ep 546} a bronze` (22a)
+ *   keeps the article out, and `{K 171} f` (63a) the gender. For an anaphor,
+ *   the label holds the `ib` alone: `({_ib_} m)`.
  *
  * A `{text}{Abb}` label and a `variants:` entry in `bib.yaml` both teach us to
  * read an abbreviation Crum spelled his own way, and they are not
@@ -2034,6 +2053,26 @@ function interpretKey(manual: HTMLElement, key: string): Iterable<Node> | Node {
  * An explicit key is resolved reference-first — the reverse of the automatic
  * priority in `replaceMatch` — which is what makes the chapter in `{Am 4}`
  * load-bearing. See the collision note below.
+ *
+ * NOTE: Caveats for whoever writes or reviews a label:
+ * - A key that is neither a page, a distance, a reference nor a Bible book
+ *   is an annotation, and nothing checks it. A mistyped reference key raises
+ *   no error: it renders as a tooltip reading the key verbatim. A reference
+ *   label is right only if the dump reads `{reference: …}`.
+ * - The chapter and verse in a Bible key are in CRUM'S numbering, and pass
+ *   through `septuagint.remap` like any automatic citation. Write the
+ *   citation as Crum's usual convention would print it, never in SSACS's
+ *   numbering: `{Ps 114 3}{Ps 115 3}` (163a), where Crum used his minority
+ *   convention.
+ * - A distance counts the Bible and reference spans the walk steps over, so
+ *   it silently moves to another antecedent when an enrichment change
+ *   elsewhere adds or removes a span in between (a new `bib.yaml` variant, a
+ *   new label). In a diff, re-check the antecedent of every distance label
+ *   on a changed line.
+ * - Label the REMOVED half of an addendum with its literal reading, misprint
+ *   and all: `//{AM 8 14}{AM}//Am 8 14//` (529a), `//{PS 118 118}{PS}//Ps 118
+ *   118//` (258b). Unlabeled, those collisions go Bible-first, so the removed
+ *   half would resolve to the correction it is being replaced by.
  *
  * @param manual
  * @returns
@@ -2124,6 +2163,12 @@ function dangle(
  * 1. Consolidate the source in `bib.yaml`, so that the postfix stops being
  *    load-bearing. See the postfix NOTE there.
  * 2. Mark the few survivors by hand, as `{_ib_ Or 8775 113}{BMOr}`.
+ *
+ * The converse is the same mistake from the other side. An 'ib' inherits its
+ * antecedent's WHOLE key, postfix included, but Crum's 'ib' may mean the work
+ * without the postfix: 'COAd 16 …, ib 230' (601a) is CO 230, not CO Ad 230.
+ * Where the postfix names a distinct source, label the 'ib' with the shorter
+ * key: `{_ib_ 230}{CO}`.
  *
  * @param context
  * @returns
@@ -2485,7 +2530,9 @@ const MAX_CANDIDATES = 3;
  *
  * False negatives are possible, due to non-load-bearing postfixes (#671), and
  * perhaps due to the distance. They're largely benign.
- * False positives are rather unlikely, and they're also benign.
+ * False positives are benign. They are unlikely among true anaphors, but
+ * common for a shortened title (see the NOTE at the call in
+ * `interpretKey`).
  *
  * As of the time of writing, this is only used for manual labels with an
  * explicit key, which is a very small population in the first place, making the
