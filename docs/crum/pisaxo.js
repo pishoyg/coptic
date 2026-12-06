@@ -2679,7 +2679,10 @@ export const DATA = [
     "variants": [
       "Berl Ak Abh",
       "Berl Akad Abh"
-    ]
+    ],
+    "postfixes": {
+      "Erman": REFERENCE
+    }
   },
   {
     "title": null,
