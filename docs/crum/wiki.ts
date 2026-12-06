@@ -193,38 +193,48 @@ const ENRICHMENT_RE = new RegExp(
 //     uppercase Latin letter could be a reference abbreviation or a suffix. We
 //     assume that, if it occurs after a reference abbreviation, then it's
 //     likely a suffix.
+//
+// NOTE: The order matters. A token that can only open a longer one has to come
+// after it, or the alternation settles for the shorter match and never tries
+// the longer: the single letter would take the 's' of 's v' ('sub voce'), and
+// then stop. So the tokens run roughly from the longest to the shortest, and
+// the single letter comes last.
 const NUMBERS = [
-  '[٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹]+',
-  "['-]?[0-9]+[a-zA-Z]?\\*?(?:[–-]'?[0-9]+)*",
   'ed [A-Z]\\p{Letter}+',
   // 'no' means 'number'.
   // It's not part of our canonical list of suffix annotations because it would
   // produce too many false positives, so we have to add it here.
   // It must be followed by an integer, otherwise it's a false positive.
   'no [0-9]+',
-  '§\\d*',
-  'line',
   'scala',
   'Scala',
   'stele',
   'plate',
-  // TODO: (#709) Treating single letters as suffixes causes a lot of false
-  // positives.
-  // Elsewhere, our code uses heuristics to exclude common false positives.
-  // In most cases, we have to manually mark references to prevent inclusion of
-  // false positive suffixes.
-  // The following query may be a good start:
-  // https://remnqymi.com/crum/?query=%5Cb%5Cd%2B+%5Bacflmv%5D%5Cb&kellia=false&andreas=false&regex=true&wiki=true&case=true
-  '[a-zA-Z]\\.?',
+  'line',
+  ...ann.DATA.filter((abb: ann.Abbreviation) => abb.suffix)
+    .flatMap((abb: ann.Abbreviation): string[] => Array.from(ann.variants(abb)))
+    .sort((a: string, b: string): number => b.length - a.length)
+    // A variant that ends in a single letter ('p', 'l c', 's f') may carry a
+    // period, as the single letter below may: it abbreviates the letter. One
+    // that ends in a word ('ff', 'inf') may not, because there the period ends
+    // the sentence.
+    .map(
+      (variant: string): string =>
+        RegExp.escape(variant) + (/\b[a-zA-Z]$/.test(variant) ? '\\.?' : '')
+    ),
+  "['-]?[0-9]+[a-zA-Z]?\\*?(?:[–-]'?[0-9]+)*",
+  '[٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹]+',
+  '§\\d*',
   // Roman numerals (in the range 1–3999):
   // NOTE: The Roman numeral regexes must use lookbehind rather than lookahed to
   // force a non-empty match.
   'M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})(?<=[MDCLXVI])',
-  'm{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})(?<=[mdclxvi])',
-  ...ann.DATA.filter((abb: ann.Abbreviation) => abb.suffix).flatMap(
-    (abb: ann.Abbreviation): string[] =>
-      Array.from(ann.variants(abb)).map(RegExp.escape)
-  ),
+  '(?!v\\b)m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})(?<=[mdclxvi])',
+  // A lone 'v' is never a suffix token: it is 'vide', which opens a
+  // cross-reference rather than continuing the citation ("Ep 364 (v n)", 524a;
+  // "Mor 51 38 v p 381 b", 661a). The one exception, 's v', is a suffix
+  // annotation above.
+  '(?!v\\b)[a-zA-Z]\\.?',
 ];
 
 // LONE_LETTER_OPENING matches a reference abbreviation that opens with a letter
@@ -292,33 +302,37 @@ const NOT_CONFUSABLE_REFERENCE = `(?! (?:${Object.keys(ref.MAPPING)
 const NUMBER = `(?:${NUMBERS.join('|')})`;
 const NUMBER_GROUP = `(?: ${NUMBER}| ?\\(${NUMBER}(?: ${NUMBER})*\\))`;
 
-// Suffix do not usually end with 'v', 'V', 'l', or 'pl'.
-// Following a reference, these are annotations for 'vide' ('V' being the same
-// word opening a sentence), or for 'legendum' or 'plural', rather than part of
-// the suffix. 's v' stands for 'sub voce', and is a valid suffix, so we account
-// for that.
+// Suffixes do not usually end with 'V', 'l', 'pl', or 'm'.
+// Following a reference, these are annotations for 'vide' (opening a sentence),
+// or for 'legendum', 'plural', or 'masculine', rather than part of the suffix.
+// A lowercase 'v' needs no entry here, because it is never a suffix token in
+// the first place (see NUMBERS). Every 'm' that a suffix used to end in was
+// the gender ("Cat 81 m", 819a; "P 44 54 m", 47b). The feminine 'f' is not
+// excluded, because it also closes genuine suffixes ("PMich 4932 f", 278b;
+// "Bodl(P) a 1 f", 590b), so a feminine is labeled by hand: `{K 171} f` (63a).
+// Each of these may carry the period that the single-letter token admits
+// ("BM 1114 m.", 336b).
 //
 // A lone 'I' is the English pronoun whenever an English verb follows it, which
 // is how Crum introduces the sense of a citation ("BM 592 I wrote thee",
 // "J 70 6 I am about to"). It is a genuine Roman numeral otherwise, as in
 // "BerlSitz '33 I, Taf 1", so the lowercase lookahead is what separates the
-// two, and it must stay specific to 'I': the letters above close a suffix no
-// matter what follows them, and 'V' is in fact followed by a capitalized word
-// ("BM 528 n. V Crum AZ 65").
+// two. Likewise, a lone 'O' before an English word is the vocative ("BMis 417
+// O my lord", 313a; "LMär 40 O sea", 247a). The lookahead must stay specific
+// to these two: the letters above close a suffix no matter what follows them,
+// and 'V' is in fact followed by a capitalized word ("BM 528 n. V Crum AZ 65").
+//
+// NOTE: The English article 'a' is the same case as 'I', but this pattern
+// can't tell it apart: Crum sets his column letters in italics, and an italic
+// 'a' is as often followed by an English word ("PMich 594 _a_ anointed",
+// 661a). This pattern only sees text, so the article is labeled by hand:
+// `{Ep 546} a bronze` (22a).
 //
 // The '\b' confines all of this to a letter standing on its own, which is what
 // keeps the Roman numerals matching: the final 'I' of 'II', 'III', or 'VI',
 // and the 'V' of 'IV', are all preceded by a word character, so no word
 // boundary precedes them, and the lookbehind doesn't fire.
-//
-// TODO: (#709) Generalize the 'I' rule to a lone 'a' or 'm', which close a
-// suffix far more often than they extend it. A roman 'a' followed by a
-// lowercase word is the English article ("PMich 593 a recipe", 566b), since
-// Crum sets his column letters in italics. A lone 'm' is the gender ("Cat 81
-// m", 819a), and 'f' probably is too. Then remove the manual labels that only
-// keep such letters out of a suffix, e.g. `{Ep 546} a bronze` (22a) and
-// `{K 171} f` (63a); see the `{text}` form in `handleManualAux`.
-const SUFFIX_END = '(?<!\\b(?:p?l|(?<!\\bs )v|V|I(?= [a-z])))';
+const SUFFIX_END = '(?<!\\b(?:(?:p?l|V|m)\\.?|[IO](?= [a-z])))';
 
 // SUFFIX ABSORPTION: how much of the trailing text each element type swallows.
 //
@@ -357,10 +371,11 @@ const SUFFIX_END = '(?<!\\b(?:p?l|(?<!\\bs )v|V|I(?= [a-z])))';
 // DIRECTION is Crum's cross-reference adverb, pointing at another place in the
 // dictionary: "J 76 above", "Tri below". It closes a suffix, and belongs to
 // the citation, but it is deliberately NOT a suffix token in NUMBERS:
-// - It sits after SUFFIX_END, so a trailing 'v' / 'l' / 'pl' is still read as
-//   an annotation. Were it a suffix token, the run in "Mor 29 5 v above" would
-//   no longer end on the 'v', SUFFIX_END would never fire, and the 'vide'
-//   would be swallowed into the reference.
+// - It sits after SUFFIX_END, so a trailing 'l' / 'pl' / 'm' is still read as
+//   an annotation. Were it a suffix token, a run such as "… 5 m above" would
+//   no longer end on the 'm', SUFFIX_END would never fire, and the gender
+//   would be swallowed into the reference. (The 'v' of "Mor 29 5 v above" is
+//   safe either way: it is never a suffix token; see NUMBERS.)
 // - It stays out of NUMBER_GROUP's parenthesized branch, so a parenthetical
 //   aside — "Va 57 165 (v below)" — is not absorbed whole.
 // A followup must still carry a number of its own, so DIRECTION alone can not
@@ -2035,10 +2050,10 @@ function interpretKey(manual: HTMLElement, key: string): Iterable<Node> | Node {
  * - `{text}`, with no key, infers: a reference if the text opens with one,
  *   otherwise a dangling suffix resolved against its antecedent. Its
  *   commonest use is to END a citation early: the suffix token admits any
- *   single letter (see the TODO on it in NUMBERS), so a citation swallows an
- *   English article or a gender that follows it. `{Ep 546} a bronze` (22a)
- *   keeps the article out, and `{K 171} f` (63a) the gender. For an anaphor,
- *   the label holds the `ib` alone: `({_ib_} m)`.
+ *   single letter but 'v', so a citation swallows an English article or a
+ *   feminine that follows it. `{Ep 546} a bronze` (22a) keeps the article
+ *   out, and `{K 171} f` (63a) the feminine. `SUFFIX_END` already keeps out
+ *   the letters it can tell apart, such as a masculine.
  *
  * A `{text}{Abb}` label and a `variants:` entry in `bib.yaml` both teach us to
  * read an abbreviation Crum spelled his own way, and they are not
