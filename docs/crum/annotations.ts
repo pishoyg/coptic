@@ -425,6 +425,17 @@ export const DATA: Abbreviation[] = [
     noCaseVariant: true,
     roman: true,
   },
+  {
+    // NOTE: This annotation is most commonly used in suffixes. It generally
+    // refers to a foot(n)ote, and annotating it as 'note' is mostly correct.
+    // But we haven't verified this assumption on every citation, so we omit it
+    // from suffix annotations to avoid false positives. Users should be able to
+    // figure it out.
+    fullForm: 'note',
+    variants: ['n'],
+    noCaseVariant: true,
+    roman: true,
+  },
   { fullForm: 'negative', variants: ['neg'] },
   { fullForm: 'neuter', variants: ['neut'] },
   { fullForm: 'nominal', variants: ['nom'] },
