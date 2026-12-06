@@ -1,7 +1,7 @@
 /**
  * Exercise wiki handlers.
  */
-import * as play from '@playwright/test';
+import * as play from './base.js';
 import * as cls from '../docs/crum/cls.js';
 import * as paths from '../docs/paths.js';
 import * as css from '../docs/css.js';

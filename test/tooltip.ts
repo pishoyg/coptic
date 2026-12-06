@@ -11,7 +11,7 @@
  * zero far down the page). These tests guard the placement logic, but they
  * can't catch every engine-specific quirk.
  */
-import * as play from '@playwright/test';
+import * as play from './base.js';
 import * as cls from '../docs/crum/cls.js';
 import * as css from '../docs/css.js';
 import * as paths from '../docs/paths.js';

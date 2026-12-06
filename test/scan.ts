@@ -4,7 +4,7 @@
  * When the search box holds a page number, navigating must keep it (and the
  * URL) in step with the page on screen. Any other query must be left alone.
  */
-import * as play from '@playwright/test';
+import * as play from './base.js';
 import * as crum from '../docs/crum/params.js';
 import * as id from '../docs/crum/id.js';
 import * as params from '../docs/params.js';

@@ -1,7 +1,7 @@
 /**
  * Exercise the browser utilities in `docs/browser.ts`.
  */
-import * as play from '@playwright/test';
+import * as play from './base.js';
 import * as paths from '../docs/paths.js';
 
 // Reset (`r`) reloads the page without its text fragment, to clear the

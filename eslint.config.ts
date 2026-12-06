@@ -267,6 +267,21 @@ export default config.defineConfig(
     },
   },
   {
+    // Playwright tests import Playwright through `test/base.ts`, whose `test`
+    // keeps pages off the Internet.
+    files: ['test/**'],
+    ignores: ['test/base.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          name: '@playwright/test',
+          message: 'Import `./base.js` instead. See `test/base.ts`.',
+        },
+      ],
+    },
+  },
+  {
     // JavaScript files under `docs/` are minified and never linted.
     ignores: ['docs/**/*.js'],
   },

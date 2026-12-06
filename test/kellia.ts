@@ -7,7 +7,7 @@
  * lands on the work, an image that we find through an offset that we measured,
  * and a work that isn't available online.
  */
-import * as play from '@playwright/test';
+import * as play from './base.js';
 import * as cls from '../docs/crum/cls.js';
 import * as css from '../docs/css.js';
 import * as paths from '../docs/paths.js';

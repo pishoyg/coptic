@@ -2,7 +2,7 @@
  * Ensure website pages load correctly.
  */
 
-import * as play from '@playwright/test';
+import * as play from './base.js';
 import * as paths from '../docs/paths.js';
 import * as params from '../docs/params.js';
 import * as crum from '../docs/crum/params.js';
@@ -57,40 +57,10 @@ play.test(
   }
 );
 
-/**
- * TRACKER_HOSTS lists third-party analytics domains that our pages load.
- * Their requests can fail for reasons outside our control, which would trip
- * the `requestfailed` listener below.
- */
-const TRACKER_HOSTS: string[] = [
-  'clarity.ms',
-  'doubleclick.net',
-  'google-analytics.com',
-  'googleadservices.com',
-  'googletagmanager.com',
-];
-
-/**
- * @param url - A request URL.
- * @returns Whether the URL belongs to one of the TRACKER_HOSTS or their
- * subdomains.
- */
-const isTracker = (url: URL): boolean =>
-  TRACKER_HOSTS.some(
-    (host: string): boolean =>
-      url.hostname === host || url.hostname.endsWith(`.${host}`)
-  );
-
 PAGES_TO_TEST.forEach((path: string): void => {
   play.test(
     `loads ${path} without errors`,
     async ({ page }: { page: play.Page }): Promise<void> => {
-      // Block known trackers to prevent them from triggering listeners
-      // and to speed up the 'networkidle' state.
-      await page.route(isTracker, (route: play.Route) =>
-        route.fulfill({ status: 200, body: '' })
-      );
-
       // Add a listener to fail the test if we encounter any errors.
       page.on('pageerror', (error: Error): void => {
         throw new Error(error.message);
