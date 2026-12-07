@@ -1571,6 +1571,37 @@ function insertReference(
   }
 }
 
+// EDITION_RE matches text that ends with a reference key that ends with a
+// number. See `isEdition`.
+const EDITION_RE = new RegExp(
+  `${str.ASSERT_NON_WORD.source}${str.regex(
+    Object.keys(ref.MAPPING).filter((key: string): boolean => /\d$/.test(key)),
+    false
+  )}$`,
+  'u'
+);
+
+/**
+ * Crum marks the edition of some works with a superscript, as in "Erman
+ * Gr<sup>4</sup> 541". `bib.yaml` writes the superscript in plain digits
+ * ("Erman Gr4"), so it is part of the reference key, and it must join the
+ * chain for `ENRICHMENT_RE` to match it.
+ *
+ * @param node
+ * @returns Whether the node is a superscript that completes a reference key
+ * with the text before it.
+ */
+function isEdition(node: Node): boolean {
+  if (node.nodeName !== 'SUP') {
+    return false;
+  }
+  let text: string = node.textContent ?? '';
+  for (let prev = node.previousSibling; prev; prev = prev.previousSibling) {
+    text = (prev.textContent ?? '') + text;
+  }
+  return EDITION_RE.test(text);
+}
+
 /**
  *
  * @param root
@@ -1578,6 +1609,7 @@ function insertReference(
  * 1. Text nodes.
  * 2. Element nodes with the MANUAL class.
  * 3. Element nodes that are <i> tags.
+ * 4. Edition superscripts.
  */
 function walk(root: Node): Node[] {
   const walker = document.createTreeWalker(
@@ -1592,9 +1624,10 @@ function walk(root: Node): Node[] {
       }
 
       if (parent?.nodeName === 'SUP') {
-        // Superscripts are handled separately, by `suffixFollowups` and
-        // `handleFormSuperscripts`. They would otherwise cause some false
-        // positives.
+        // A superscript's text is never walked. An edition superscript joins
+        // the chain as a whole (see `isEdition`). The others are handled
+        // separately, by `suffixFollowups` and `handleFormSuperscripts`, as
+        // they would otherwise cause some false positives.
         return NodeFilter.FILTER_REJECT;
       }
 
@@ -1624,7 +1657,7 @@ function walk(root: Node): Node[] {
         return NodeFilter.FILTER_ACCEPT;
       }
 
-      if (node.nodeName === 'I') {
+      if (node.nodeName === 'I' || isEdition(node)) {
         return NodeFilter.FILTER_ACCEPT;
       }
 
