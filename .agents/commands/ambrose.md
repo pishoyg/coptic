@@ -65,7 +65,7 @@ Then read, in two tiers. The whole table is ~6,000 lines; the first tier is
 
 | Source | What to take from it |
 |---|---|
-| `docs/crum/annotations.ts` | The annotation roster. Its `NOTE`s name which abbreviations misfire and why, and which were deliberately *omitted* because they'd cost more than they earn. The `Abbreviation` fields (`interpretation`, which may be `Styled` per italic/roman type; `fixInterpretation`; `noCaseVariant`; `suffix`) are the levers. |
+| `docs/crum/annotations.ts` | The annotation roster. Its `NOTE`s name which abbreviations misfire and why, and which were deliberately *omitted* because they'd cost more than they earn. The `Abbreviation` fields (`interpretation`, which may be `Styled` per italic/roman type; `noCaseVariant`; `suffix`, which may also override the fix interpretation) are the levers. |
 | `docs/crum/references.ts` | How variants, postfixes and prefixes become a lookup table — and what a tooltip is allowed to omit. Read the `NOTE` on `Fix.tooltip` before ever reporting a postfix as swallowed. |
 | `docs/crum/pisaxo.d.ts` | The shape of a source: the `variants` / `postfixes` / `prefixes` distinction, and why a postfix is not a suffix. |
 | `docs/crum/book.ts` | `OFFSET`, for finding a printed page in the scans. |

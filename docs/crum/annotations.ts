@@ -72,21 +72,24 @@ export interface Abbreviation {
   // #528 and #522 should therefore recover the precision loss resulting from
   // case flexibility.
   noCaseVariant?: boolean;
-  // suffix indicates whether this annotation can occur as a Reference suffix.
-  // It doesn't govern prefixes and postfixes: `bib.yaml` can use any
+  // suffix indicates whether this annotation is matched as a Reference
+  // suffix. It doesn't govern prefixes and postfixes: `bib.yaml` can use any
   // annotation as one.
-  suffix?: boolean;
-  // fixInterpretation is the meaning of this abbreviation where it is attached
-  // to a reference: as a suffix, prefix, or postfix. The type isn't checked
-  // there. It defaults to the interpretation; for a Styled one, to the italic
-  // meaning, else the roman.
+  //
+  // A string also gives the fix interpretation: the meaning of this
+  // abbreviation where it is attached to a reference, as a suffix, prefix, or
+  // postfix. The type isn't checked there. Otherwise, the fix interpretation
+  // is the interpretation; for a Styled one, the italic meaning, else the
+  // roman.
   // We prefer the italic meaning because it is the Latin one (see `Styled`),
   // and what gets attached to a reference is mostly Latin: 'inf' after a
-  // reference is 'infra', never 'infinitive' ("BMis 264 inf"). Set this field
+  // reference is 'infra', never 'infinitive' ("BMis 264 inf"). Give a string
   // where that default is wrong: the roman meaning is the right one, or the
   // abbreviation means something else beside a reference ('l' is 'line', not
   // 'legendum'; 'pl' is 'plate', not 'plural').
-  fixInterpretation?: string;
+  // Only a suffix can override its fix interpretation. A prefix, postfix, or
+  // verse-position annotation that isn't a suffix gets the default.
+  suffix?: true | string;
 }
 
 /**
@@ -99,9 +102,9 @@ export class Annotation {
   public constructor(private readonly abb: Abbreviation) {}
 
   /**
-   * Check that no annotation spells out what it would get anyway: a Styled
+   * Check that no annotation spells out what it would get anyway (a Styled
    * interpretation that is the same in both types, or a fix interpretation
-   * that equals its default.
+   * that equals its default), or gives an empty fix interpretation.
    *
    * @param annotations
    */
@@ -120,10 +123,15 @@ export class Annotation {
     const fix: string[] = annotations
       .filter(
         (annot: Annotation): boolean =>
-          annot.abb.fixInterpretation === annot.defaultFixInterpretation()
+          annot.abb.suffix === annot.defaultFixInterpretation()
       )
       .flatMap(({ abb }: Annotation): string[] => abb.variants);
     log.ensure(!fix.length, 'redundant fix interpretations:', fix);
+
+    const empty: string[] = annotations
+      .filter(({ abb }: Annotation): boolean => abb.suffix === '')
+      .flatMap(({ abb }: Annotation): string[] => abb.variants);
+    log.ensure(!empty.length, 'empty fix interpretations:', empty);
   }
 
   /**
@@ -143,12 +151,14 @@ export class Annotation {
    * @returns The meaning where the abbreviation is attached to a reference.
    */
   public get fixInterpretation(): string {
-    return this.abb.fixInterpretation ?? this.defaultFixInterpretation();
+    return typeof this.abb.suffix === 'string'
+      ? this.abb.suffix
+      : this.defaultFixInterpretation();
   }
 
   /**
    * @returns The fix interpretation, in the absence of an explicit one. See
-   * `Abbreviation.fixInterpretation` for why italic wins.
+   * `Abbreviation.suffix` for why italic wins.
    */
   private defaultFixInterpretation(): string {
     return this.interpretation(true) ?? this.interpretation(false)!;
@@ -158,7 +168,7 @@ export class Annotation {
    * @returns Whether the annotation can occur as a Reference suffix.
    */
   public get suffix(): boolean {
-    return !!this.abb.suffix;
+    return this.abb.suffix !== undefined;
   }
 }
 
@@ -252,8 +262,7 @@ const DATA: Abbreviation[] = [
   {
     interpretation: { italic: 'legendum' },
     variants: ['l'],
-    suffix: true,
-    fixInterpretation: 'line',
+    suffix: 'line',
   },
   { interpretation: 'literally', variants: ['lit'] },
   {
@@ -288,8 +297,7 @@ const DATA: Abbreviation[] = [
   {
     interpretation: 'plural',
     variants: ['pl'],
-    suffix: true,
-    fixInterpretation: 'plate',
+    suffix: 'plate',
   },
   // 'pll' is definitely 'plates'.
   { interpretation: 'plates', variants: ['pll'], suffix: true },
