@@ -555,15 +555,15 @@ export enum EVENT {
  */
 interface Ambient {
   /**
-   * formSuperscripts maps the text content of a form-superscript element to the
-   * Coptic form it stands for, for the wiki currently being processed.
+   * formSuperscripts holds the form superscripts of the wiki currently being
+   * processed.
    *
    * It is populated by `collectFormSuperscripts` before enrichment, consulted
    * by `suffixFollowups` to decide whether a trailing `<sup>` belongs to a
    * reference suffix or is a form superscript, and read by
    * `handleFormSuperscripts` to add tooltips at the end.
    */
-  formSuperscripts: Map<string, string>;
+  formSuperscripts: FormSuperscripts;
 
   /**
    * crossParagraphs controls whether antecedent search (for `ib` elements and
@@ -587,7 +587,7 @@ interface Ambient {
  * for the duration of one `handleAux` call and restores it on exit.
  */
 let ambient: Ambient = {
-  formSuperscripts: new Map<string, string>(),
+  formSuperscripts: { definitions: new Set(), references: new Map() },
   crossParagraphs: true,
 };
 
@@ -1467,15 +1467,16 @@ function* suffixFollowups(context: html.Context): Generator<Node | string> {
 
   // No further suffix text was found behind the superscript: either nothing
   // follows it, or what does is a remainder `SUFFIX` can not match (the
-  // second unhandled case above). If the superscript matches a known form
-  // superscript, leave it alone — it will receive a form tooltip in
-  // `handleFormSuperscripts`. Otherwise, treat it as a trailing part of the
-  // suffix.
+  // second unhandled case above). If the superscript is a form superscript
+  // (one that defines a form or refers to one), leave it alone — it will
+  // receive a form tooltip in `handleFormSuperscripts`. Otherwise, treat it as
+  // a trailing part of the suffix.
   // NOTE: This check replaced a positional assumption — that a suffix
   // superscript only ever appears mid-suffix, so one reaching this point must
   // be a trailing part of the suffix. That pulled a form superscript trailing
   // a citation into the reference.
-  if (ambient.formSuperscripts.has(maybeSUP.textContent ?? '')) {
+  const { definitions, references } = ambient.formSuperscripts;
+  if (definitions.has(maybeSUP) || references.has(maybeSUP)) {
     return;
   }
 
@@ -2773,44 +2774,216 @@ function addTextCopyTriggers(root: HTMLElement): void {
 }
 
 /**
- * Sometimes, Crum uses a superscript to refer to Coptic word forms throughout a
- * paragraph. (Example: ⲛⲏⲏⲃⲉ[1] on 'p 222 a')
- *
- * A form superscript is a `<sup>` element whose immediate previous sibling is
- * a `<span class="coptic">`. This function walks the wiki and builds a map
- * from each such superscript's text content to its Coptic form. The map is
- * keyed by text content so that later occurrences of the same superscript
- * (without an adjacent Coptic sibling) can also be annotated.
- *
- * [1] https://remnqymi.com/crum/1174.html
- * @param root
- * @returns
+ * FORM_REMARKS holds the remarks that may stand between a form and its
+ * superscript.
  */
-function collectFormSuperscripts(root: HTMLElement): Map<string, string> {
-  const map: Map<string, string> = new Map<string, string>();
-  root.querySelectorAll('sup').forEach((sup: HTMLElement): void => {
-    const prev: ChildNode | null = sup.previousSibling;
-    if (
-      prev?.nodeType !== Node.ELEMENT_NODE ||
-      !(prev as Element).classList.contains(cls.COPTIC) ||
-      !prev.textContent
+const FORM_REMARKS: ReadonlySet<string> = new Set<string>([
+  ')', // "(ⲥⲉⲛⲧ-)²" (1438, ⲥⲓⲛⲉ)
+  '(once)', // "-ⲉⲑⲏ (once)³" (225, ϫⲓⲛⲑⲉ)
+  '(nn)', // "ϫⲓⲛϫⲓⲛ (nn)⁵" (2590, ϭⲛϭⲛ)
+  '(?)', // "ϭⲟⲩⲛⲁⲅ̣ⲉ̣ (?)⁴" (2586, ϭⲱⲛⲁϭ)
+]);
+
+/**
+ * Find the Coptic form that a superscript follows, if any.
+ *
+ * Either a remark (see `FORM_REMARKS`) or dialect sigla may stand between a
+ * form and its superscript, but not both.
+ *
+ * @param sup
+ * @returns The Coptic element preceding the superscript, or null if there is
+ * none.
+ */
+function precedingForm(sup: HTMLElement): HTMLElement | null {
+  let prev: ChildNode | null = sup.previousSibling;
+  if (prev && FORM_REMARKS.has(prev.textContent?.trim() ?? '')) {
+    prev = prev.previousSibling;
+  } else {
+    while (
+      (prev instanceof Element && prev.classList.contains(cls.DIALECT)) ||
+      (prev && !prev.textContent?.trim())
     ) {
-      return;
+      prev = prev.previousSibling;
     }
-    if (map.has(sup.textContent)) {
-      return;
-    }
-    map.set(sup.textContent, prev.textContent);
-  });
-  return map;
+  }
+  return prev instanceof HTMLElement && prev.classList.contains(cls.COPTIC)
+    ? prev
+    : null;
 }
 
 /**
- * Add form tooltips to `<sup>` elements that were not consumed as part of a
- * reference suffix during enrichment. Uses the form-superscript map built by
- * `collectFormSuperscripts`.
+ * Find the superscripts that make up form lists.
  *
- * Each such superscript is also linked to the one that defines its form, so
+ * Crum lists the forms of a word at the head of a paragraph, numbering them
+ * 1, 2, 3, ..., as in "ϩⲃⲟⲟⲥ¹ SAA2, ϩⲃⲟⲥ², ϩⲃⲱⲥ³ SB, ..."[1]. A form list is
+ * thus a run of two or more consecutive superscripts that follow forms and
+ * count up from 1, with no citation between them (see `digitBetween`).
+ *
+ * [1] https://remnqymi.com/crum/79.html (ϩⲱⲃⲥ)
+ * @param forms - Maps the superscripts of a wiki, in document order, to the
+ * forms they follow (see `precedingForm`).
+ * @returns The superscripts that belong to a form list.
+ */
+function formLists(
+  forms: ReadonlyMap<HTMLElement, HTMLElement | null>
+): Set<HTMLElement> {
+  const listed: Set<HTMLElement> = new Set<HTMLElement>();
+  let run: HTMLElement[] = [];
+  const end = (): void => {
+    if (run.length > 1) {
+      run.forEach((sup: HTMLElement): void => {
+        listed.add(sup);
+      });
+    }
+    run = [];
+  };
+  forms.forEach((form: HTMLElement | null, sup: HTMLElement): void => {
+    const last: HTMLElement | undefined = run.at(-1);
+    if (
+      form &&
+      last &&
+      sup.textContent === String(run.length + 1) &&
+      !digitBetween(last, sup)
+    ) {
+      run.push(sup);
+      return;
+    }
+    end();
+    if (form && sup.textContent === '1') {
+      run.push(sup);
+    }
+  });
+  end();
+  return listed;
+}
+
+/**
+ * Outside its superscripts and dialect sigla (some of which, such as "A2",
+ * carry digits), a form list has no digits, so a digit is taken to mark a
+ * citation that ends the list.
+ *
+ * This is only an approximation of a citation. A citation without numbers,
+ * such as the "(BKU)" or "(Si)" in a list[1], doesn't end the list, and
+ * shouldn't, as it annotates a form within it. A numbered citation within a
+ * list, such as the "(P 54 134)" in [2], does end it.
+ *
+ * [1] https://remnqymi.com/crum/1565.html
+ * [2] https://remnqymi.com/crum/1377.html
+ * @param start
+ * @param end
+ * @returns Whether a digit, outside dialect sigla, lies between the two nodes.
+ */
+function digitBetween(start: Node, end: Node): boolean {
+  const range: Range = document.createRange();
+  range.setStartAfter(start);
+  range.setEndBefore(end);
+  const between: DocumentFragment = range.cloneContents();
+  between
+    .querySelectorAll(css.c(cls.DIALECT))
+    .forEach((dialect: Element): void => {
+      dialect.remove();
+    });
+  return /\d/.test(between.textContent);
+}
+
+/**
+ * FormDefinition is where a form superscript is defined.
+ */
+interface FormDefinition {
+  /**
+   * form is the Coptic form.
+   */
+  readonly form: HTMLElement;
+  /**
+   * sup is the superscript that follows the form.
+   */
+  readonly sup: HTMLElement;
+}
+
+/**
+ * FormSuperscripts holds the form superscripts of a wiki.
+ */
+interface FormSuperscripts {
+  /**
+   * definitions holds every superscript that defines a form.
+   */
+  readonly definitions: ReadonlySet<Node>;
+  /**
+   * references maps each superscript that refers to a form to the definition
+   * it refers to.
+   */
+  readonly references: ReadonlyMap<Node, FormDefinition>;
+}
+
+/**
+ * Sometimes, Crum uses a superscript to refer to Coptic word forms throughout a
+ * paragraph. (Example: ⲛⲏⲏⲃⲉ[1] on 'p 222 a')
+ *
+ * A form superscript is defined by a `<sup>` element that follows a
+ * `<span class="coptic">` (see `precedingForm`). Later superscripts with the
+ * same text content refer back to that definition.
+ *
+ * In rare instances[2], two paragraphs in the entry use two different groups of
+ * form superscripts and their corresponding forms. A superscript therefore
+ * redefines its form if it belongs to a form list (see `formLists`).
+ * Otherwise, a form it follows is only a quotation, as in "stretch forth
+ * ⲧⲉⲩⲓ⁵"[4], and the superscript refers back to the existing definition.
+ *
+ * NOTE: Crum sometimes leaves the first form of a list unnumbered, as in
+ * "ϩⲗⲱⲙ, ⲗϩⲱⲙ², ϩⲗⲟⲙ³"[5], where ϩⲗⲱⲙ is form 1. We don't infer such a
+ * form, so its superscript (¹) has no definition, and the first form that
+ * a ¹ follows defines it instead ("ⲡⲉϩ.¹" in [5]). This is left unhandled
+ * because no tooltip goes wrong: no ¹ follows that quotation in [5].
+ *
+ * This must run before enrichment, which rewrites the text between a form and
+ * its superscript, as it does the "(?)" in "ϭⲟⲩⲛⲁⲅ̣ⲉ̣ (?)⁴"[3].
+ *
+ * [1] https://remnqymi.com/crum/1174.html
+ * [2] https://remnqymi.com/crum/79.html (ϩⲱⲃⲥ),
+ *     https://remnqymi.com/crum/369.html (ⲧⲱⲣⲉ),
+ *     https://remnqymi.com/crum/2523.html (ϭⲟ(ⲉ)ⲓⲗⲉ)
+ * [3] https://remnqymi.com/crum/2586.html
+ * [4] https://remnqymi.com/crum/294.html
+ * [5] https://remnqymi.com/crum/2163.html (ϩⲗⲱⲙ)
+ * @param root
+ * @returns The form superscripts of the wiki.
+ */
+function collectFormSuperscripts(root: HTMLElement): FormSuperscripts {
+  const definitions: Set<Node> = new Set<Node>();
+  const references: Map<Node, FormDefinition> = new Map<Node, FormDefinition>();
+  // Map the text content of a superscript to its latest definition.
+  const latest: Map<string, FormDefinition> = new Map<string, FormDefinition>();
+  const forms: Map<HTMLElement, HTMLElement | null> = new Map<
+    HTMLElement,
+    HTMLElement | null
+  >(
+    [...root.querySelectorAll('sup')].map(
+      (sup: HTMLElement): [HTMLElement, HTMLElement | null] => [
+        sup,
+        precedingForm(sup),
+      ]
+    )
+  );
+  const listed: Set<HTMLElement> = formLists(forms);
+  forms.forEach((form: HTMLElement | null, sup: HTMLElement): void => {
+    const definition: FormDefinition | undefined = latest.get(sup.textContent);
+    if (form && (!definition || listed.has(sup))) {
+      definitions.add(sup);
+      latest.set(sup.textContent, { form, sup });
+    } else if (definition) {
+      references.set(sup, definition);
+    }
+  });
+  return { definitions, references };
+}
+
+/**
+ * Add form tooltips to the superscripts that refer to a form, unless
+ * enrichment consumed them (as part of a reference suffix, for example). Warn
+ * about any other superscript that enrichment left alone, as it is likely a
+ * form superscript whose definition went unrecognized.
+ *
+ * Each such superscript is also linked to the definition it refers to, so
  * hovering it highlights the defining form and its superscript, the way
  * hovering an anaphor highlights its antecedent. Unlike anaphors, form
  * superscripts don't chain: every occurrence refers straight back to the
@@ -2819,57 +2992,22 @@ function collectFormSuperscripts(root: HTMLElement): Map<string, string> {
  * @param root
  */
 function handleFormSuperscripts(root: HTMLElement): void {
-  // Map the text content of a superscript to the elements that define its
-  // form: the Coptic form, and the superscript that follows it.
-  const definitions: Map<string, HTMLElement[]> = new Map<
-    string,
-    HTMLElement[]
-  >();
-  const define = (sup: HTMLElement): void => {
-    const prev: ChildNode | null = sup.previousSibling;
-    definitions.set(
-      sup.textContent,
-      prev instanceof HTMLElement ? [prev, sup] : [sup]
-    );
-  };
-
+  const { definitions, references } = ambient.formSuperscripts;
   root.querySelectorAll('sup').forEach((sup: HTMLElement): void => {
-    if (sup.parentElement?.matches(EXCLUDE)) {
-      // This superscript doesn't require annotation. It may be inside a
-      // reference span, a dialect siglum, or another excluded element.
+    if (sup.parentElement?.matches(EXCLUDE) || definitions.has(sup)) {
+      // This superscript doesn't require annotation. It defines a form, or
+      // it is inside a reference span, a dialect siglum, or another excluded
+      // element.
       return;
     }
-    const form: string | undefined = ambient.formSuperscripts.get(
-      sup.textContent
-    );
-    if (!form) {
+    const definition: FormDefinition | undefined = references.get(sup);
+    if (!definition) {
       log.warn('Unable to find the form of superscript', sup.textContent);
       return;
     }
-    if (sup.previousSibling?.textContent === form) {
-      // This is the element that defines the form.
-      define(sup);
-      return;
-    }
-
-    // In a singleton known instance[1], two paragraphs in the entry use two
-    // different groups of form superscripts and their corresponding forms.
-    // We detect this case by checking if the previous sibling is a spelled-out
-    // Coptic word, in which case we update the stored form for the superscript
-    // and refrain from adding a tooltip.
-    //
-    // [1]: https://remnqymi.com/crum/79.html (ϩⲱⲃⲥ)
-    const prev: string | null | undefined = sup.previousSibling?.textContent;
-    if (prev && /^\p{Script=Coptic}*$/u.test(prev)) {
-      ambient.formSuperscripts.set(sup.textContent, prev);
-      define(sup);
-      return;
-    }
-
-    tool.addTooltip(sup, [form]);
-    definitions.get(sup.textContent)?.forEach((definition: HTMLElement) => {
-      link(sup, definition);
-    });
+    tool.addTooltip(sup, [definition.form.textContent]);
+    link(sup, definition.form);
+    link(sup, definition.sup);
   });
 }
 /* eslint-enable max-lines */
