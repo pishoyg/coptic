@@ -83,6 +83,9 @@ const SUFFIX_ANNOTATION_RE = new RegExp(
  */
 export class Reference {
   private static readonly DATA_REF = 'ref';
+  private static readonly DATA_SUFFIX = 'suffix';
+  // Separates the abbreviations in `DATA_SUFFIX`. No abbreviation contains it.
+  private static readonly SUFFIX_SEPARATOR = ',';
 
   /**
    *
@@ -132,7 +135,7 @@ export class Reference {
    * Build a <span> for this reference and wire its tooltip in one pass.
    * Annotations detected in `suffix` (e.g. manuscript or page-number tokens
    * that follow the abbreviation) are folded into the tooltip at construction
-   * time.
+   * time, and recorded on the span (see `suffixOf`).
    *
    * @param content - Nodes/strings that make up the reference itself.
    * @param suffix - Suffix nodes/strings that follow the reference.
@@ -144,9 +147,17 @@ export class Reference {
   ): HTMLSpanElement {
     // We loop over `suffix` twice, so we make sure it's an array.
     suffix = Array.from(suffix);
+    const annotations: [string, boolean][] = Array.from(
+      Reference.suffixAnnotations(suffix)
+    );
     const span: HTMLSpanElement = document.createElement('span');
     span.classList.add(cls.REFERENCE);
     span.dataset[Reference.DATA_REF] = this.key();
+    if (annotations.length) {
+      span.dataset[Reference.DATA_SUFFIX] = annotations
+        .map(([abb]: [string, boolean]): string => abb)
+        .join(Reference.SUFFIX_SEPARATOR);
+    }
     span.append(...content, ...suffix);
     const tip: (Node | string)[] = [];
     if (ann.ib(span.textContent)) {
@@ -159,7 +170,11 @@ export class Reference {
       // necessary.
       return span;
     }
-    tip.push(...Reference.suffixAnnotations(suffix));
+    tip.push(
+      ...annotations.map(([abb, italic]: [string, boolean]): HTMLElement =>
+        tooltip(abb, [html.maybeI(SUFFIX_ANNOTATIONS[abb]!, italic)], italic)
+      )
+    );
 
     // Make all hyperlinks in the tooltip external.
     tip
@@ -223,15 +238,26 @@ export class Reference {
   }
 
   /**
-   * Extract annotation entries for any suffix
-   * tokens that match a known annotation abbreviation.
+   * @param span - A span built by `span`.
+   * @returns The abbreviations found in its suffix, in order, whether or not
+   * the span has a tooltip to show them in.
+   */
+  public static suffixOf(span: HTMLElement): string[] {
+    return (
+      span.dataset[Reference.DATA_SUFFIX]?.split(Reference.SUFFIX_SEPARATOR) ??
+      []
+    );
+  }
+
+  /**
+   * Find the suffix tokens that match a known annotation abbreviation.
    *
    * @param suffix
-   * @returns
+   * @yields Each abbreviation, and whether it is italic.
    */
   private static *suffixAnnotations(
     suffix: Iterable<Node | string>
-  ): Generator<Node> {
+  ): Generator<[string, boolean]> {
     // NOTE: Ideally, this should consider the text as a whole, rather than
     // one node at a time.
     // Multi-node annotations are extremely rare. Indeed, multi-node *suffix*
@@ -243,12 +269,7 @@ export class Reference {
       for (const match of html
         .textContent(node)
         .matchAll(SUFFIX_ANNOTATION_RE)) {
-        const abb: string = match[0];
-        yield tooltip(
-          abb,
-          [html.maybeI(SUFFIX_ANNOTATIONS[abb]!, italic)],
-          italic
-        );
+        yield [match[0], italic];
       }
     }
   }

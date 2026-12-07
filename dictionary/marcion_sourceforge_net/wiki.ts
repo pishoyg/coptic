@@ -50,8 +50,8 @@ const SHARD_RE = new RegExp(`^${RegExp.escape(SHARD_FLAG)}=(\\d+)/(\\d+)$`);
 /**
  * DOM_GLOBALS are the constructors that the enrichment engine dereferences
  * globally at call time — `Node.TEXT_NODE`, the `NodeFilter` constants that
- * `white.warnPotentiallyMissingReferences` passes to `createTreeWalker`, and
- * so on. jsdom hangs them off its window; Node.js has no such globals.
+ * `walk` (`docs/crum/wiki.ts`) passes to `createTreeWalker`, and so on. jsdom
+ * hangs them off its window; Node.js has no such globals.
  *
  * NOTE: `navigator` is deliberately absent. Node.js >= 21 defines it as a
  * getter-only global, so assigning to it throws — and nothing on the
@@ -598,6 +598,12 @@ class Serializer {
    * nothing besides, and a `.page` carries only the search query it forwards
    * to the scan — `scan.Lookup` resolves that to a folio at read time — so both
    * are taken verbatim from there.
+   *
+   * A reference also prints the abbreviations the engine matched in its
+   * suffix (`Reference.suffixOf`), whether or not it has a tooltip to show
+   * them in. Unlike the rest of its resolution, they cannot be told from the
+   * key: they are found per citation, by matching the suffix text, and a token
+   * that merely looks like an abbreviation can match.
    */
   private resolution(el: HTMLElement, kind: string): string | undefined {
     if (kind === cls.BIBLE) {
@@ -605,7 +611,11 @@ class Serializer {
     }
 
     if (kind === cls.REFERENCE) {
-      return `${kind}: ${ref.Reference.fromSpan(el).key()}`;
+      const key: string = ref.Reference.fromSpan(el).key();
+      const suffix: string[] = ref.Reference.suffixOf(el);
+      return suffix.length
+        ? `${kind}: ${key}, suffix: ${suffix.join('; ')}`
+        : `${kind}: ${key}`;
     }
 
     if (kind === cls.ANNOTATION) {

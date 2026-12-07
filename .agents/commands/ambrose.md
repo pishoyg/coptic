@@ -130,6 +130,7 @@ key, and anything it does not cover must be read there.
 |---|---|
 | `⟦text⟧{kind: resolution}` | An enriched span, and what it resolved to. Bible and reference resolutions are read back off the span's own data, so they are the engine's decision itself, not a reading of how it was rendered. |
 | `⟦text⟧{reference: Sh C}` | The `bib.yaml` key: a variant with its postfix or prefix composed in. Whether `bib.yaml` has real content behind that key is the bibliography's business — the key is what you check. |
+| `⟦Osir pl 37⟧{reference: Osir, suffix: pl}` | The abbreviations the engine matched in the citation's suffix, in order. A reference with a tooltip shows each one there with its `annotations.ts` interpretation; one whose source is not yet populated (#522) has no tooltip, but its suffix is listed all the same. Check that each token really is that abbreviation, and look for one the suffix holds but this list misses. |
 | `⟦text⟧{bible: Job 3:16}` | Book, chapter and verse in full. An `ib` that inherited the wrong chapter shows here. A book Crum left unnumbered resolves to no citation and lists the candidate books instead. |
 | `⟦text⟧{annotation: noun}` | An annotation, in full form. |
 | `⟦text⟧{page: 82a}` | A Crum page reference, and the search query it forwards to the book scan — *not* a scan file. The scan's own `Index` interprets the query (a page number with an optional `a`/`b` column, a Roman intro page, or a Coptic word), so this proves the link was built, not that it lands anywhere. To see the folio yourself, apply `OFFSET`. |
