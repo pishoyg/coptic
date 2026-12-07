@@ -1589,14 +1589,18 @@ const EDITION_RE = new RegExp(
  *
  * @param node
  * @returns Whether the node is a superscript that completes a reference key
- * with the text before it.
+ * with the text and `<i>` siblings that run up to it.
  */
 function isEdition(node: Node): boolean {
   if (node.nodeName !== 'SUP') {
     return false;
   }
   let text: string = node.textContent ?? '';
-  for (let prev = node.previousSibling; prev; prev = prev.previousSibling) {
+  for (
+    let prev = node.previousSibling;
+    prev?.nodeType === Node.TEXT_NODE || prev?.nodeName === 'I';
+    prev = prev.previousSibling
+  ) {
     text = (prev.textContent ?? '') + text;
   }
   return EDITION_RE.test(text);
