@@ -96,6 +96,13 @@
 # listed here. A number belongs here only if it names a distinct source, as
 # the '1' and '2' of 'Mani 1' and 'Mani 2' do.
 #
+# Crum marks the edition of some works with a superscript, as in the fourth
+# edition of 'Erman Gr', which the Wiki writes 'Erman _Gr_^4'. Write it in
+# plain digits. If Crum only ever cites the work in that edition, attach the
+# superscript to its variant or postfix, as in the postfix 'Gr4' of 'Erman'.
+# Otherwise, list it as a postfix of its own, as the '2' of 'Renaudot' or the
+# 'Mod Eg1' of 'Lane'.
+#
 # Each postfix or prefix is written as `key: value`, where the value says what
 # the tooltip shows for it. The value can be one of the following:
 #
@@ -2972,6 +2979,8 @@
   description:
   variants:
     - "Blümner"
+  postfixes:
+    1:
 
 - title:
   description:
@@ -2994,7 +3003,7 @@
 - title:
   description:
   variants:
-    - "Brockelmann Lex"
+    - "Brockelmann Lex1"
 
 - title:
   description:
@@ -3366,8 +3375,8 @@
   variants:
     - "Erman"
   postfixes:
-    Gr:
-    Aegypt. Relig.:
+    Gr4:
+    Aegypt. Relig.2:
 
 - title:
   description:
@@ -3920,6 +3929,7 @@
     - "Lane"
   postfixes:
     Mod Eg:
+    Mod Eg1:
     Lexicon:
 
 - title:
@@ -3971,7 +3981,7 @@
 - title:
   description:
   variants:
-    - "Liddell & Scott"
+    - "Liddell & Scott9"
 
 - title:
   description:
@@ -4507,6 +4517,8 @@
     - "Renaudot Lit"
     - "Renau. Lit"
     - "Renaudot"
+  postfixes:
+    2:
 
 - title:
   description:
