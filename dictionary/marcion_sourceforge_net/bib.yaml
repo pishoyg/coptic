@@ -1173,6 +1173,15 @@
   postfixes:
     Copt Palimp:
     Gosp of Jo:
+    # Prevent 'L' from being interpreted as a suffix annotation.
+    # Other single-letter manuscript numbers are treated as suffixes rather than
+    # postfixes.
+    # TODO: (#0) This is not a clean implementation. The problem stems from the
+    # fact that we can't make this annotation case-sensitive, because a
+    # case-insensitive annotation (for *legendum*) happens to share the
+    # abbreviation 'l'. They get defined together, with a single
+    # case-sensitivity flag, forcing us to use postfixes to hack the output!
+    L:
   prefixes:
     Pap: !annotation
 
@@ -2292,6 +2301,9 @@
     Cl Pr: !reference
     Ep: !reference
     HT: !reference
+    # Add `HT L` as a postfix to prevent `L` from being interpreted as a suffix
+    # annotation.
+    HT L: !reference
     IF: !reference
     Louvre: !reference
     Leyd: !reference
@@ -3612,7 +3624,7 @@
 - title:
   description:
   variants:
-    - "Guide"
+    - "Berggren Guide Fr-Ar"
 
 - title:
   description:
