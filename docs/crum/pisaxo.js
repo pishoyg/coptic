@@ -2727,7 +2727,10 @@ export const DATA = [
     "description": null,
     "variants": [
       "Blümner"
-    ]
+    ],
+    "postfixes": {
+      "1": null
+    }
   },
   {
     "title": null,
@@ -2757,7 +2760,7 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Brockelmann Lex"
+      "Brockelmann Lex1"
     ]
   },
   {
@@ -3263,8 +3266,8 @@ export const DATA = [
       "Erman"
     ],
     "postfixes": {
-      "Gr": null,
-      "Aegypt. Relig.": null
+      "Gr4": null,
+      "Aegypt. Relig.2": null
     }
   },
   {
@@ -3993,6 +3996,7 @@ export const DATA = [
     ],
     "postfixes": {
       "Mod Eg": null,
+      "Mod Eg1": null,
       "Lexicon": null
     }
   },
@@ -4062,7 +4066,7 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Liddell & Scott"
+      "Liddell & Scott9"
     ]
   },
   {
@@ -4758,7 +4762,10 @@ export const DATA = [
       "Renaudot Lit",
       "Renau. Lit",
       "Renaudot"
-    ]
+    ],
+    "postfixes": {
+      "2": null
+    }
   },
   {
     "title": null,
