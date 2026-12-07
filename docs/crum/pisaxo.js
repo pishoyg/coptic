@@ -844,7 +844,8 @@ export const DATA = [
     ],
     "postfixes": {
       "Copt Palimp": null,
-      "Gosp of Jo": null
+      "Gosp of Jo": null,
+      "L": null
     },
     "prefixes": {
       "Pap": ANNOTATION
@@ -1969,6 +1970,7 @@ export const DATA = [
       "Cl Pr": REFERENCE,
       "Ep": REFERENCE,
       "HT": REFERENCE,
+      "HT L": REFERENCE,
       "IF": REFERENCE,
       "Louvre": REFERENCE,
       "Leyd": REFERENCE,
@@ -3602,7 +3604,7 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "Guide"
+      "Berggren Guide Fr-Ar"
     ]
   },
   {
