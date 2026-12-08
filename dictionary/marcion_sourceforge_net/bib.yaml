@@ -166,8 +166,8 @@
 #    - Double underscores for dialects:
 #        __S__, __B__, etc.
 #      This is used where the text names the dialect of the manuscript it
-#      describes, be it in a title, or in a consolidated postfix whose siglum
-#      is a dialect (see the NOTE on postfixes below).
+#      describes, be it in a title, or in a paragraph that a dialect siglum
+#      introduces (see `Pcod`).
 #
 #      Crum's text doesn't use boldface, so we've conveniently repurposed both
 #      of markdown's strong delimiters, giving each a meaning of its own.
@@ -196,11 +196,12 @@
 # citation in the _ibidem_ that follows it ('ManiP …, ib K …'), and a bare
 # postfix is not a parsable key. Where an entry's postfixes merely name parts
 # of one work, we therefore CONSOLIDATE it: each postfix description moves into
-# the entry's own `description`, introduced by its own siglum (`**K**: …` as a
-# clue, or `__F__: …` where the postfix names a dialect), and the `postfixes`
-# key is left with an empty interpretation. Every postfixed form then shares
-# the entry's full tooltip, so it no longer matters whether the parser read
-# the postfix as part of the key. See `Mani` and `Pcod`.
+# the entry's own `description`, introduced by its own siglum as a clue
+# (`**K**: …`), and the `postfixes` key is left with an empty interpretation.
+# Every postfixed form then shares the entry's full tooltip, so it no longer
+# matters whether the parser read the postfix as part of the key. See `Mani`.
+# A postfix that merely names a dialect is no postfix at all: mark it as a
+# dialect in `wiki.tsv` instead, as in 'Pcod [[F]] {26}'.
 # Postfixes that name a DISTINCT source stay interpreted; the handful of
 # _ibidem_ citations they strand are marked by hand in `wiki.tsv`.
 
@@ -1938,8 +1939,6 @@
   variants:
     - "Pcod"
     - "PCod"
-  postfixes:
-    F:
 
 - title: "Mr. Pierpont Morgan’s papyrus volume of Psalms &c. (H. Thompson’s copy)"
   description:
