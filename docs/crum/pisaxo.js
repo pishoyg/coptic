@@ -1591,10 +1591,7 @@ export const DATA = [
     "variants": [
       "Pcod",
       "PCod"
-    ],
-    "postfixes": {
-      "F": null
-    }
+    ]
   },
   {
     "title": "Mr. Pierpont Morgan’s papyrus volume of Psalms &amp;c. (H. Thompson’s copy)",
@@ -2463,6 +2460,13 @@ export const DATA = [
       "Stricker": null,
       "L Keimer": null
     }
+  },
+  {
+    "title": null,
+    "description": null,
+    "variants": [
+      "Actes 5e Cong. Papyrol."
+    ]
   },
   {
     "title": null,

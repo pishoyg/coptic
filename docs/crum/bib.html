@@ -242,7 +242,7 @@
     <br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__S__, __B__, etc.
     <br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This is used where the text names the dialect of the manuscript it describes, be it in a title, or in a consolidated postfix whose siglum is a dialect (see the NOTE on postfixes below).
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This is used where the text names the dialect of the manuscript it describes, be it in a title, or in a paragraph that a dialect siglum introduces (see <a href="#Pcod"><code>Pcod</code></a>).
     <br>
     <br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Crum's text doesn't use boldface, so we've conveniently repurposed both of markdown's strong delimiters, giving each a meaning of its own.
@@ -279,7 +279,7 @@
   </div>
 
   <div class="note top">
-    NOTE: (<a href="https://github.com/pishoyg/coptic/issues/671" rel="noopener noreferrer" target="_blank">#671</a>) CONSOLIDATED POSTFIXES. Crum often repeats only the postfix of a citation in the _ibidem_ that follows it ('ManiP …, ib K …'), and a bare postfix is not a parsable key. Where an entry's postfixes merely name parts of one work, we therefore CONSOLIDATE it: each postfix description moves into the entry's own <code>description</code>, introduced by its own siglum (<code>**K**: …</code> as a clue, or <code>__F__: …</code> where the postfix names a dialect), and the <code>postfixes</code> key is left with an empty interpretation. Every postfixed form then shares the entry's full tooltip, so it no longer matters whether the parser read the postfix as part of the key. See <a href="#Ma"><code>Mani</code></a> and <a href="#Pcod"><code>Pcod</code></a>. Postfixes that name a DISTINCT source stay interpreted; the handful of _ibidem_ citations they strand are marked by hand in <code>wiki.tsv</code>.
+    NOTE: (<a href="https://github.com/pishoyg/coptic/issues/671" rel="noopener noreferrer" target="_blank">#671</a>) CONSOLIDATED POSTFIXES. Crum often repeats only the postfix of a citation in the _ibidem_ that follows it ('ManiP …, ib K …'), and a bare postfix is not a parsable key. Where an entry's postfixes merely name parts of one work, we therefore CONSOLIDATE it: each postfix description moves into the entry's own <code>description</code>, introduced by its own siglum as a clue (<code>**K**: …</code>), and the <code>postfixes</code> key is left with an empty interpretation. Every postfixed form then shares the entry's full tooltip, so it no longer matters whether the parser read the postfix as part of the key. See <a href="#Ma"><code>Mani</code></a>. A postfix that merely names a dialect is no postfix at all: mark it as a dialect in <code>wiki.tsv</code> instead, as in 'Pcod [[F]] {26}'. Postfixes that name a DISTINCT source stay interpreted; the handful of _ibidem_ citations they strand are marked by hand in <code>wiki.tsv</code>.
   </div>
 
   <div class="note top">
@@ -3342,7 +3342,7 @@
     <h3><span class="title">Papyruscodex saec. vi-vii… Cheltenham</span>, ed. Crum, 1915, acc to pp. of printed book</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pcod%7CPCod)(%20%3FF)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pcod(%20%3FF)%3F" rel="noopener noreferrer" target="_blank">Pcod</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=PCod(%20%3FF)%3F" rel="noopener noreferrer" target="_blank">PCod</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pcod%7CPCod)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pcod" rel="noopener noreferrer" target="_blank">Pcod</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=PCod" rel="noopener noreferrer" target="_blank">PCod</a>)
     </div>
 
     <ul class="description">
@@ -3355,20 +3355,6 @@
         </ul>
       </li>
     </ul>
-
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pcod%7CPCod)%20%3FF" rel="noopener noreferrer" target="_blank">F</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
   </section>
 
   <section id="Pcod-Mor" class="entry">
@@ -5174,6 +5160,17 @@
         </td>
       </tr>
     </table>
+  </section>
+
+  <section id="Actes-5e-Cong-Papyrol" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Actes%20%3F5e%20%3FCong%5C.%20%3FPapyrol%5C." rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Actes%20%3F5e%20%3FCong%5C.%20%3FPapyrol%5C." rel="noopener noreferrer" target="_blank">Actes 5e Cong. Papyrol.</a>)
+    </div>
+
+    <p class="missing">No description yet.</p>
   </section>
 
   <section id="Alexandr-Patriarchengesch-Hamburg" class="entry">
