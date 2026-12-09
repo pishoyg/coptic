@@ -24,10 +24,10 @@ simulation with the CPU slowed 6×, the time to first paint was:
 Without the script, the card renders almost identically. Only the reserved
 header and some link colors are missing.
 
-Web fonts play no part: `body:not(.android .card)` in `docs/style.css` already
-turns Antinoou off on AnkiDroid. A simulation of AnkiDroid must put
-`class="mobile android linux js"` on `<html>`, or the fonts load and blank the
-text, which never happens on a real device.
+This was measured while `docs/style.css` still turned Antinoou off on AnkiDroid
+(`body:not(.android .card)`, removed 2026-12-09), so web fonts played no part.
+They now load on AnkiDroid too, on every side. If the blank flash grows, check
+the font load as well as the script.
 
 **Why:** Playwright and Anki Desktop never reload between sides, so they can't
 show this. Playwright's `page.screenshot` also waits for fonts. Use CDP

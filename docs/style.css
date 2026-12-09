@@ -199,12 +199,7 @@ body {
   color: var(--text);
 }
 
-/* Although we strongly prefer Antinoou, it causes display jitter on AnkiDroid,
- * so we disable it. See
- * https://forums.ankiweb.net/t/card-layout-became-jumpy-after-adding-custom-font/42937.
- * It seems like a common problem that is not going to be resolved soon.
- *
- * Antinoou doesn't suffice. Characters such as the Latin Glottal I (U+A7BC,
+/* Antinoou doesn't suffice. Characters such as the Latin Glottal I (U+A7BC,
  * U+A7BD – used in Demotic text) aren't supported and require Noto Sans.
  *
  * `overrides` is a tiny font carrying the few glyphs that we want to override,
@@ -218,8 +213,8 @@ body {
  * TODO: (#0) Consider simply adding the Latin Glottal I to `overrides` and
  * getting rid of Noto Sans.
  * */
-body:not(.android .card),
-input:not(.android .card) {
+body,
+input {
   font-family: overrides, Antinoou, 'Noto Sans', sans-serif;
 }
 
