@@ -203,6 +203,10 @@ _BASES: list[str] = [
 ]
 
 # NOTE: Kasser's X only occurs as a superscript.
+# TODO: (#786) Replace this whitelist with a rule. A superscript is a lowercase
+# siglum (one of the bases, `a2` for A², or Kasser's `x`), or two of them,
+# optionally prefixed with `·`, `:` or `*`. A rule would accept new
+# combinations without an edit here for each, while still rejecting typos.
 _SUPERSCRIPTS: list[str] = [
     "a",
     "·a",
@@ -223,9 +227,12 @@ _SUPERSCRIPTS: list[str] = [
     "hg",
     "hm",
     "m",
+    "mp",
     "o",
     "p",
     "*p",
+    "pg",
+    "ph",
     "s",
     ":s",
     "sf",
@@ -233,6 +240,7 @@ _SUPERSCRIPTS: list[str] = [
     ":sx",
     "x",
     "xf",
+    "xg",
     "xm",
     "xs",
 ]
