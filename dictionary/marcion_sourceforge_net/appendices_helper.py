@@ -10,13 +10,15 @@
 # TODO: (#399) Use the new Crum interface, instead of reading raw sheet data.
 
 import argparse
+import re
 import threading
-import urllib
+import urllib.parse
 
 import gspread
 
+from dictionary.kellia_uni_goettingen_de import kellia, tei
 from dictionary.marcion_sourceforge_net import constants, crum, sheet
-from utils import ensure, gcp, log, system, text
+from utils import ensure, gcp, log, paths, system, text
 
 # TODO: (#399) There should be a central location for storing column names, so
 # they don't get duplicated all over the place.
@@ -33,6 +35,14 @@ _GREEK_SISTERS_COL: str = "greek-sisters"
 _TEXT_FRAG_PREFIX: str = ":~:text="
 
 _SISTER_SEP: str = "; "  # Sister separator.
+
+# _KELLIA_KEY tells KELLIA keys, Greek or Egyptian, from Crum keys, which are
+# plain numbers. Only membership in `kellia.greek_keys()` makes a key Greek.
+_KELLIA_KEY: re.Pattern[str] = re.compile(tei.ENTRY_ID)
+
+# _CDO_HOST is the host of the Coptic Dictionary Online, where Greek words
+# live.
+_CDO_HOST: str = urllib.parse.urlparse(paths.CDO).netloc
 
 SKIP_CAT_FOR_TYPES: set[str] = {
     "-",
@@ -103,6 +113,10 @@ _ = _argparser.add_argument(
     "\nrelates to a."
     "\nIf used in combination with --antonyms, then all entries in --antonyms"
     "\nwill also be marked as antonyms of the given sisters."
+    "\nGreek (DDGLC) keys, such as C1234, or their Coptic Dictionary Online"
+    "\nURLs, may also be given. They go to the greek-sisters column of every"
+    "\nCrum sister. Since Greek words have no rows of their own, this relation"
+    "\nis asymmetric."
     "\n\nExamples:"
     "\n\n`${SCRIPT} --sisters ${KEY_1} ${KEY_2}`:"
     "\n- Mark ${KEY_1} and ${KEY_2} as sisters of one another."
@@ -126,7 +140,7 @@ _ = _argparser.add_argument(
     nargs="*",
     default=[],
     help="Must be used in combination with --sisters."
-    " See --sisters for usage.",
+    " See --sisters for usage. Greek keys are not allowed.",
 )
 
 _ = _argparser.add_argument(
@@ -136,7 +150,7 @@ _ = _argparser.add_argument(
     nargs="*",
     default=[],
     help="Record a group of words as homonyms."
-    " This flag can only be used alone.",
+    " This flag can only be used alone. Greek keys are not allowed.",
 )
 
 _ = _argparser.add_argument(
@@ -190,6 +204,9 @@ class _Person:
 
     def string(self) -> str:
         return " ".join(filter(None, [self.key, self.fragment]))
+
+    def is_kellia(self) -> bool:
+        return bool(_KELLIA_KEY.fullmatch(self.key))
 
 
 class _House:
@@ -422,12 +439,17 @@ class _Matriarch:
         sisters: list[_Person] | None = None,
         antonyms: list[_Person] | None = None,
         homonyms: list[_Person] | None = None,
+        greek_sisters: list[_Person] | None = None,
     ) -> None:
         sisters = sisters or []
         antonyms = antonyms or []
         homonyms = homonyms or []
+        greek_sisters = greek_sisters or []
         assert bool(homonyms) != bool(sisters or antonyms)
         assert not antonyms or sisters
+        # Greek sisters have no rows of their own. They only get recorded
+        # under their Crum sisters.
+        assert not greek_sisters or sisters
 
         def has(members: list[_Person], key: str) -> bool:
             return any(m.key == key for m in members)
@@ -439,10 +461,10 @@ class _Matriarch:
             root.key: _Family(root.row) for root in roots.values()
         }
         for root in roots.values():
-            s, a, h = [], [], []
+            s, a, h, g = [], [], [], []
             if has(sisters, root.key):
                 assert not has(antonyms, root.key)
-                s, a = sisters, antonyms
+                s, a, g = sisters, antonyms, greek_sisters
             elif has(antonyms, root.key):
                 assert not has(sisters, root.key)
                 a, s = sisters, antonyms
@@ -453,14 +475,16 @@ class _Matriarch:
                 _SISTERS_COL: self.marry_house(root.row, _SISTERS_COL, s),
                 _ANTONYMS_COL: self.marry_house(root.row, _ANTONYMS_COL, a),
                 _HOMONYMS_COL: self.marry_house(root.row, _HOMONYMS_COL, h),
+                _GREEK_SISTERS_COL: self.marry_house(
+                    root.row,
+                    _GREEK_SISTERS_COL,
+                    g,
+                ),
             }
 
             # Validate the proposed marriages.
             _Family(
-                {
-                    _KEY_COL: root.key,
-                    _GREEK_SISTERS_COL: root.row[_GREEK_SISTERS_COL],
-                }
+                {_KEY_COL: root.key}
                 | {col: huis.string() for col, huis in houses.items()},
             ).validate(key_to_family, symmetry=False)
 
@@ -496,6 +520,9 @@ class Runner:
 
                 - Input: "https://remnqymi.com/crum/26.html#:~:text=calf"
                 - Output: "26 calf"
+
+                - Input: "https://coptic-dictionary.org/entry/C8364"
+                - Output: "C8364"
             """
             # NOTE: The following replacement of back slashes might be
             # problematic. It was introduced to appease an idiosyncratic shell!
@@ -508,10 +535,23 @@ class Runner:
             url = urllib.parse.unquote(url)
             parsed = urllib.parse.urlparse(url)
             basename: str = parsed.path.split("/")[-1]
-            assert basename.endswith(".html")
-            key: str = basename[:-5]
+            key: str = ""
+            if parsed.netloc.removeprefix("www.") == _CDO_HOST:
+                # This is a Greek word on the Coptic Dictionary Online.
+                key = basename
+                ensure.ensure(
+                    _KELLIA_KEY.fullmatch(key),
+                    url,
+                    "is not a Coptic Dictionary Online entry!",
+                )
+            else:
+                key = basename.removesuffix(".html")
+                ensure.ensure(
+                    basename.endswith(".html") and key.isdigit(),
+                    url,
+                    "is not a Crum entry!",
+                )
             del basename
-            assert key.isdigit()
             raw: str = ""
             if parsed.fragment.startswith(_TEXT_FRAG_PREFIX):
                 raw = key + " " + parsed.fragment[len(_TEXT_FRAG_PREFIX) :]
@@ -523,9 +563,29 @@ class Runner:
                 raw = key
             return _Person(raw)
 
-        self.args.sisters = list(map(url_to_person, self.args.sisters))
+        people: list[_Person] = list(map(url_to_person, self.args.sisters))
+        self.args.greek_sisters = [p for p in people if p.is_kellia()]
+        self.args.sisters = [p for p in people if not p.is_kellia()]
+        del people
         self.args.antonyms = list(map(url_to_person, self.args.antonyms))
         self.args.homonyms = list(map(url_to_person, self.args.homonyms))
+
+        # Only load KELLIA if needed, because it's expensive to load.
+        if self.args.greek_sisters:
+            unknown: set[str] = {
+                p.key for p in self.args.greek_sisters
+            } - kellia.greek_keys()
+            ensure.ensure(not unknown, "Unknown Greek sisters:", unknown)
+            ensure.ensure(
+                self.args.sisters,
+                "Greek sisters need at least one Crum sister to go under!",
+            )
+        ensure.ensure(
+            not any(
+                p.is_kellia() for p in self.args.antonyms + self.args.homonyms
+            ),
+            "Greek keys can only be given to --sisters!",
+        )
 
         if self.args.keys:
             ensure.members(self.args.keys, crum.Crum.roots)
@@ -624,6 +684,7 @@ class Runner:
             self.mother.marry_family(
                 sisters=self.args.sisters,
                 antonyms=self.args.antonyms,
+                greek_sisters=self.args.greek_sisters,
             )
 
         if self.args.homonyms:

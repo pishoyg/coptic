@@ -959,6 +959,24 @@ def greek(geos: tuple[str, ...] | None = None) -> dict[str, Word]:
     return words
 
 
+@functools.cache
+def greek_keys() -> set[str]:
+    """List the keys of Greek words, without building the words.
+
+    This only parses the TEI, so it's much cheaper than `greek()`, which also
+    reads the supplemental forms of every entry from the CDO snapshot.
+
+    Returns:
+        The keys of the words that `greek()` returns.
+    """
+    body: tei.Body = tei.parse(paths.KELLIA_XML)
+    keys: set[str] = {
+        e.xml_id for e in body.iter_entries() if not e.deprecated and e.ddglc
+    }
+    assert len(keys) == NUM_GREEK, len(keys)
+    return keys
+
+
 def _join(*parts: str) -> str:
     return "".join(parts)
 

@@ -306,6 +306,9 @@ _GREEK_LEMMA: regex.Pattern[str] = regex.compile(
     r"(?: \((?:I|II|\?)\))?",
 )
 _FORM_ID: str = r"CF\d+"
+# ENTRY_ID is the ID of an entry, Greek or Egyptian, which also serves as its
+# key.
+ENTRY_ID: str = r"C\d+"
 
 # Bibliography.
 # A citation gives a source, followed by a list of locations. A location is a
@@ -1331,7 +1334,7 @@ class Entry(Element[Form | GramGrp | Etym | Xr | Sense | Note]):
     """Entry is a dictionary entry."""
 
     TAG = "entry"
-    xml_id: typing.Annotated[str, Attr("xml:id", r"C\d+")]
+    xml_id: typing.Annotated[str, Attr("xml:id", ENTRY_ID)]
     type: typing.Annotated[EntryType | None, Attr()]
     change: typing.Annotated[Change | None, Attr()]
     forms: typing.Annotated[list[Form], Child(min_count=1)]
