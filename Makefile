@@ -160,27 +160,6 @@ crum_sentinels: FORCE
 	curl -L "$${PUB}&gid=1229285156" > "$${DIR}/greek.tsv"; \
 	curl -L "$${PUB}&gid=1297903664" > "$${DIR}/arabic.tsv";
 
-# TODO: (#258) This rule is broken. You used to mark camera images by a source
-# that doesn't start with 'http'. But you have been moving towards populating
-# a link pointing to the GPS location where they were taken.
-camera_images: FORCE
-	grep \
-		--invert \
-		-E "^http.*$$" \
-		-R "dictionary/marcion_sourceforge_net/data/img-sources" \
-		| grep -oE "[^/]+$$" \
-		| sed 's/\.txt:/ /' \
-		| awk '{ printf "\033[32m%-15s\t\033[31m%-15s\033[0;39m\n", $$1, $$2 }'
-
-	grep \
-		--invert \
-		-E "^http.*$$" \
-		-R "dictionary/marcion_sourceforge_net/data/img-sources" \
-		--files-with-matches \
-		| sed 's/img-sources/img/' \
-		| sed "s/\.txt$$/\.*/" \
-		| while read -r GLOB; do ls $${GLOB} | xargs open; done
-
 ########## KELLIA ##########
 kellia: FORCE
 	# Generate the KELLIA lexicon artefacts.
