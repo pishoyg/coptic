@@ -136,6 +136,30 @@ const DANGLING_SUFFIX_MARKERS: Record<string, boolean> = {
   '?': false,
 };
 
+// DANGLING_SUFFIX_MARKER matches a marker at the end of the text to the left
+// of a candidate dangling suffix. The `marker` group is the marker.
+const DANGLING_SUFFIX_MARKER = new RegExp(
+  `${str.ASSERT_NON_WORD.source}(?<marker>${str.regex(
+    Object.keys(DANGLING_SUFFIX_MARKERS),
+    false
+  )})$`,
+  'u'
+);
+
+// DANGLING_SUFFIX matches a candidate dangling suffix: a run of numbers,
+// together with the space that precedes it. See `replaceDanglingSuffix`.
+//
+// The leading space is part of the match because the parsers that read a
+// suffix (`CHAPTER_VERSE`, `SUFFIX`) expect one, as they find one after a key.
+// So a dangling suffix is parsed exactly like the suffix of a key.
+//
+// The cost is that a candidate starts a character before its first number,
+// and so wins over a key that starts at that number ('4 Kg', '3 sg'): the
+// leftmost match wins, whatever the order of the alternatives in
+// ENRICHMENT_RE. `replaceDanglingSuffix` checks for such a key, and rejects
+// the candidate.
+const DANGLING_SUFFIX = / \d+(?:,? \d+)*(?!\/\d)\b/;
+
 // ENRICHMENT_RE decides WHICH key matches. It is the first of the two stages
 // that together determine every enrichment decision; the second is
 // `replaceMatch`, which decides how the matched key is INTERPRETED.
@@ -150,8 +174,12 @@ const DANGLING_SUFFIX_MARKERS: Record<string, boolean> = {
 // and being longer it takes the match. The Bible's higher interpretation
 // priority never applies, and "Heb 11 38" would read as "Hebrew". It does not,
 // only because it is manually labeled in the data: `{Heb 11 38}{He}`.
+//
+// ENRICHMENT_RE also matches candidate dangling suffixes, which aren't keys.
+// They come last, but that doesn't make them lose to every key: see
+// DANGLING_SUFFIX.
 const ENRICHMENT_RE = new RegExp(
-  str.regex([
+  `${str.regex([
     // Bible:
     ...Object.keys(BIBLE_MAPPING),
     ...Object.keys(sept.DAN),
@@ -170,8 +198,7 @@ const ENRICHMENT_RE = new RegExp(
     // Bible book abbreviations that should be numbered, but occurred in the
     // text without a number.
     ...UNNUMBERED_BIBLE_BOOK,
-    ...Object.keys(DANGLING_SUFFIX_MARKERS),
-  ]),
+  ])}|(?<dangling>${DANGLING_SUFFIX.source})`,
   'u'
 );
 
@@ -1217,35 +1244,39 @@ export class Citation {
 
 /**
  *
- * @param context
+ * @param context - A context whose `match` field is a candidate dangling
+ * suffix.
+ * @returns Whether the candidate was a dangling suffix, and was replaced.
  */
-function replaceDanglingSuffix(context: html.Context): void {
-  context.advance(); // Skip the match (if it's not skipped already).
-
+function replaceDanglingSuffix(context: html.Context): boolean {
+  const marker: string | undefined = DANGLING_SUFFIX_MARKER.exec(context.left)
+    ?.groups?.['marker'];
+  if (marker === undefined) {
+    // Not a dangling suffix!
+    return false;
+  }
+  if (ENRICHMENT_RE.exec(context.remainder.slice(1))?.index === 0) {
+    // Not a dangling suffix! The number starts a key ('4 Kg').
+    return false;
+  }
   // If we're confident that this marker precedes dangling suffixes, a single
   // number suffices. Otherwise, we only treat it as a dangling suffix if at
   // least two numbers follow.
-  const regex: RegExp = DANGLING_SUFFIX_MARKERS[context.match[0]]
-    ? /^ \d+(?!\/\d)\b/
-    : /^ \d+,? \d+(?!\/\d)\b/;
-  if (!regex.test(context.remainder)) {
+  const count: number = context.match[0].match(/\d+/g)!.length;
+  if (!DANGLING_SUFFIX_MARKERS[marker] && count < 2) {
     // Not a dangling suffix!
-    return;
+    return false;
   }
-  if (ENRICHMENT_RE.exec(context.remainder)?.index === 1) {
-    // Not a dangling suffix! The number is part of some other enrichment key.
-    return;
-  }
-
   const antecedent: HTMLElement | null = findAntecedent(context);
   if (!antecedent) {
     log.error(
       'Unable to find antecedent for the dangling suffix at',
       context.remainder
     );
-    return;
+    return false;
   }
   replaceAnaphor(context, antecedent);
+  return true;
 }
 
 /**
@@ -1680,22 +1711,26 @@ function walk(root: Node): Node[] {
 }
 
 /**
- * Interpret the key that `ENRICHMENT_RE` matched.
+ * Interpret the key, or the candidate dangling suffix, that `ENRICHMENT_RE`
+ * matched.
  *
  * This is the second of the two stages described at `ENRICHMENT_RE`: which key
  * matched was settled there, longest-first; here we decide what it means. The
  * branches below are a priority ladder, in this order:
  *
  *   Bible → Reference → ibidem → page → unnumbered Bible book →
- *   annotation / semicolon / dangling suffix
+ *   annotation → semicolon → dangling suffix
+ *
+ * The last rung takes the candidate dangling suffixes, which aren't keys. For
+ * a key, the annotation is the bottom rung: the semicolon claims only itself.
  *
  * Two corollaries follow from annotations sitting at the bottom:
  *
  * 1. An annotation false positive is often not an annotation problem at all,
  *    but a *missing* reference or Bible variant upstream. The token fell
- *    through to the last rung because nothing above it claimed the key. Adding
- *    the variant to `bib.yaml` fixes the false positive at its source, which
- *    is why raising the recall of the higher-priority types also raises
+ *    through to the bottom rung because nothing above it claimed the key.
+ *    Adding the variant to `bib.yaml` fixes the false positive at its source,
+ *    which is why raising the recall of the higher-priority types also raises
  *    annotation precision (see the `noCaseVariant` note in `annotations.ts`).
  * 2. When a heuristic *declines* a match, the token is passed over silently and
  *    no alternative reading is attempted. Only the ambiguous abbreviations
@@ -1775,28 +1810,29 @@ function replaceMatch(context: html.Context): void {
     return;
   }
 
-  // `flag` is used to verify that the key is processed at least once.
-  let flag = false;
   if (key in ann.MAPPING) {
     // 'p' and 'pp' are also annotations, so it's important for annotation
     // handling to have less priority than page handling.
     replaceAnnotation(context);
-    // Do not return because some annotations are also dangling suffix markers.
-    flag = true;
+    return;
   }
 
   if (key === ';') {
     replaceSemicolon(context);
-    // Do not return because the semicolon is also a dangling suffix marker.
-    flag = true;
+    return;
   }
 
-  if (key in DANGLING_SUFFIX_MARKERS) {
-    // Dangling suffix detected!
-    replaceDanglingSuffix(context);
-    flag = true;
+  if (context.match.groups!['dangling'] !== undefined) {
+    if (replaceDanglingSuffix(context)) {
+      return;
+    }
+    // Not replaced. Skip the space alone: the number may start a key
+    // ('4 Kg'), and a marker may yet precede the rest of the run.
+    context.advance(1);
+    return;
   }
-  log.ensure(flag, 'This is impossible');
+
+  log.fatal('This is impossible.');
 }
 
 /**
