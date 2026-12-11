@@ -423,9 +423,22 @@ class Serializer {
   /**
    * @param nodes - Nodes to serialize in order.
    * @returns Their concatenated serialization.
+   *
+   * Adjacent italics are glued together. Enrichment splits a node wherever a
+   * match starts or ends, even one that it then declines, so an `<i>` can
+   * come out as several. They render as one, and how the text got split is not
+   * an enrichment decision.
+   *
+   * The enricher calls `normalize`[1], which glues adjacent text nodes back
+   * together, but not adjacent elements. Gluing those during enrichment would
+   * take far more code than gluing them here, for a split that is harmless.
+   *
+   * [1] https://developer.mozilla.org/en-US/docs/Web/API/Node/normalize
    */
   private nodes(nodes: Iterable<Node>): string {
-    return Array.from(nodes, (node: Node): string => this.node(node)).join('');
+    return Array.from(nodes, (node: Node): string => this.node(node))
+      .join('')
+      .replaceAll('›‹', '');
   }
 
   /**
