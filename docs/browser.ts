@@ -197,48 +197,87 @@ export function stem(path: string): string {
   return path.split('/').pop()!.replace('.html', '');
 }
 
-/**
- *
- * @param elem
- * @returns
- */
-export function height(elem: HTMLElement): number {
-  return elem.getBoundingClientRect().top + window.scrollY;
+/** The vertical extent of a box, relative to the viewport. */
+interface Extent {
+  top: number;
+  bottom: number;
 }
 
 /**
- * Find the next, previous, or current element in the page, that matches the
- * given query.
+ * Find the vertical extent of the part of an element that isn't clipped by
+ * an ancestor with hidden overflow. A collapsed collapsible, for example,
+ * clips its content to nothing, but leaves it laid out.
+ *
+ * @param el - The element.
+ * @param clips - A cache of the extents of the ancestors' clipping boxes.
+ * @returns The visible extent, or undefined if nothing of the element shows.
+ */
+function visibleExtent(
+  el: HTMLElement,
+  clips: Map<Element, Extent>
+): Extent | undefined {
+  let { top, bottom } = el.getBoundingClientRect();
+  for (let a = el.parentElement; a; a = a.parentElement) {
+    let clip: Extent | undefined = clips.get(a);
+    if (!clip) {
+      clip =
+        getComputedStyle(a).overflowY === 'visible'
+          ? { top: -Infinity, bottom: Infinity }
+          : a.getBoundingClientRect();
+      clips.set(a, clip);
+    }
+    top = Math.max(top, clip.top);
+    bottom = Math.min(bottom, clip.bottom);
+  }
+  // Elements that aren't rendered have an empty box.
+  return top < bottom ? { top, bottom } : undefined;
+}
+
+/**
+ * Find an element, among those that match the query and are visible,
+ * relative to the top edge of the viewport:
+ * - `cur`: The element whose box crosses the edge, or the one nearest to it.
+ * - `next`: The nearest element that starts below the edge.
+ * - `prev`: The nearest element that starts above the edge.
  *
  * @param query - The query to filter elements.
  * @param target - The target.
- * @returns The requested element. If none matches the query, returns undefined.
+ * @returns The requested element, or undefined if none qualifies.
  */
-export function findNextElement(
+export function findElement(
   query: string,
   target: 'next' | 'prev' | 'cur'
 ): HTMLElement | undefined {
+  // Elements whose top is within this many pixels of the edge count as
+  // current: `next` and `prev` skip them, and `cur` picks them. Scrolling to
+  // an element lands its top only near the edge, not exactly on it.
   const MIN_DELTA = 10;
 
-  const currentHeight: number = window.scrollY;
-
-  const delta = (el: HTMLElement): number => {
-    const elementHeight = height(el);
-    if (target === 'cur') {
-      return Math.abs(currentHeight - elementHeight);
+  // The distance from the edge to the element's visible part.
+  const distance = ({ top, bottom }: Extent): number => {
+    if (target === 'next') {
+      return top > MIN_DELTA ? top : Infinity;
     }
-    if (target === 'next' && elementHeight > currentHeight + MIN_DELTA) {
-      return elementHeight - currentHeight;
+    if (target === 'prev') {
+      return top < -MIN_DELTA ? -top : Infinity;
     }
-    if (target === 'prev' && elementHeight < currentHeight - MIN_DELTA) {
-      return currentHeight - elementHeight;
-    }
-    return Infinity;
+    return Math.max(top - MIN_DELTA, MIN_DELTA - bottom, 0);
   };
 
-  return Array.from(document.querySelectorAll<HTMLElement>(query)).reduce(
-    (best, el) => (delta(el) < delta(best) ? el : best)
-  );
+  const clips = new Map<Element, Extent>();
+  let best: HTMLElement | undefined;
+  let bestDistance = Infinity;
+  document.querySelectorAll<HTMLElement>(query).forEach((el) => {
+    const extent: Extent | undefined = visibleExtent(el, clips);
+    if (!extent) {
+      return;
+    }
+    const d: number = distance(extent);
+    if (d < bestDistance) {
+      [best, bestDistance] = [el, d];
+    }
+  });
+  return best;
 }
 
 /**
@@ -250,7 +289,7 @@ export function scrollToNextElement(
   query: string,
   target: 'next' | 'prev' | 'cur'
 ): void {
-  findNextElement(query, target)?.scrollIntoView({ block: 'start' });
+  findElement(query, target)?.scrollIntoView({ block: 'start' });
 }
 
 /**

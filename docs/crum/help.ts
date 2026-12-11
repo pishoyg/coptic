@@ -19,6 +19,22 @@ import * as mode from './mode.js';
 import * as html from '../html.js';
 
 /**
+ * Find an element in the table row at the top edge of the screen. We pick
+ * the row, rather than the element itself, because:
+ * - The row counts as soon as the edge touches it.
+ * - Some targets, such as the keys outside developer mode, are hidden, so
+ *   `findElement` would skip them.
+ *
+ * @param query - The query to filter elements.
+ * @returns The first element matching the query in the current row.
+ */
+function inCurrentRow(query: string): HTMLElement | null | undefined {
+  return browser
+    .findElement(`tr:has(${query})`, 'cur')
+    ?.querySelector<HTMLElement>(query);
+}
+
+/**
  * Actions shared with the header (Reset, Dev, Help) dispatch the header's
  * events, so the shortcut and the button behave alike.
  *
@@ -102,12 +118,11 @@ export function makeHelpPanel(highlighter: high.Highlighter): help.Help {
         'Open the word currently being viewed',
         ['lexicon', 'note', 'index'],
         () => {
-          const el: HTMLElement | undefined = browser.findNextElement(
+          const el: HTMLElement | null | undefined = inCurrentRow(
             // NOTE: It's important to click on the element that actually opens
             // the needed pages. Check Xooxle and Crum structure for which
             // element that is.
-            css.disjunction(xoox.CLS.VIEW, cls.SISTER_VIEW),
-            'cur'
+            css.disjunction(xoox.CLS.VIEW, cls.SISTER_VIEW)
           );
           // If the element has an anchor, click that. Otherwise, the element
           // itself may hold an event listener that responds to clicks, so we
@@ -118,18 +133,12 @@ export function makeHelpPanel(highlighter: high.Highlighter): help.Help {
     ],
     z: [
       new help.Shortcut(
-        [
-          'Yank the key of the word currently being viewed',
-          html.classify(html.span('(dev mode)'), cls.DEV_MODE_NOTE),
-        ],
+        'Yank the key of the word currently being viewed',
         ['lexicon', 'note', 'index'],
         (): void => {
-          const text: string | undefined = browser
-            .findNextElement(
-              css.disjunction(xoox.CLS.KEY, cls.SISTER_KEY, cls.DRV_KEY),
-              'cur'
-            )
-            ?.textContent.trim();
+          const text: string | undefined = inCurrentRow(
+            css.disjunction(xoox.CLS.KEY, cls.SISTER_KEY, cls.DRV_KEY)
+          )?.textContent.trim();
           if (!text) {
             return;
           }

@@ -43,7 +43,6 @@ export const COPY = 'copy';
 export const ADDENDUM = 'addendum';
 export const CRUM_PAGE = 'crum-page';
 export const DEMOTIC = 'demotic';
-export const DEV_MODE_NOTE = 'dev-mode-note';
 /**
  * DIALECT is the class of a dialect code, be it in Marcion or Wiki.
  */
