@@ -12,6 +12,13 @@ URL: str = f"https://{DOMAIN}"
 # it's not persisted to the source control.
 JSON_KEYFILE_NAME: pathlib.Path = pathlib.Path("google_cloud_keyfile.json")
 
+# The Crum Wiki sheet, and the gid of its tab.
+WIKI_SHEET_URL: str = (
+    "https://docs.google.com/spreadsheets/d/"
+    "1JSiEVWWS0N76cgMpV4NdX0tNvYsVL4I71A-jRDiWObc"
+)
+WIKI_SHEET_GID: int = 29611264
+
 
 def directory(*parts: str | pathlib.Path) -> pathlib.Path:
     d: pathlib.Path = pathlib.Path(*parts)

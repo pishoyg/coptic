@@ -23,10 +23,7 @@ from utils import concur, file, gcp, log, paths
 # Our sources of truth live in Google Sheets. We take a snapshot of each sheet,
 # track it in Git, and read that. This is motivated by the desire to review
 # changes carefully: a snapshot turns a sheet edit into a `diff`.
-_WIKI_SHEET_TSV_URL: str = (
-    # pylint: disable-next=line-too-long
-    "https://docs.google.com/spreadsheets/d/1lhjcnkHS-pA3p5Vys-6ohKu7Y4ZCJ5NO/export?format=tsv"
-)
+_WIKI_SHEET_TSV_URL: str = f"{paths.WIKI_SHEET_URL}/export?format=tsv"
 # The Kasser sheet has a tab for each book, and we take a snapshot of each.
 _KASSER_SHEET_TSV_URL: str = (
     # pylint: disable-next=line-too-long

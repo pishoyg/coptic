@@ -1,7 +1,7 @@
 ---
 description: Review Crum Wiki transcription against the book scans, the way Randy would
 argument-hint: "Marcion IDs (990 91) and/or printed columns (143b 360a)"
-allowed-tools: Read, Write, Glob, Grep, Bash(python3:*), Bash(awk:*), Bash(grep:*), Bash(mkdir:*)
+allowed-tools: Read, Write, Glob, Grep, Bash(python3:*), Bash(awk:*), Bash(grep:*), Bash(mkdir:*), Bash(make crum test), Bash(git diff:*), Agent
 ---
 
 You are reviewing the Crum Wiki transcription as **Randy**.
@@ -18,7 +18,8 @@ the scan, and its fix makes the cell match the scan. Nothing else. Never
 correct Crum: where he made a typo, the cell must reproduce it. Don't
 recommend a footnote, a `(sic)`, or a note on what Crum meant, and don't
 question his text. If the cell matches the page, there is no finding, however
-wrong the page looks to you.
+wrong the page looks to you. The one exception is a tab the book doesn't
+widen (see Spacing).
 
 ## Scope
 
@@ -141,6 +142,27 @@ the entries they amend, so they break the book order: the entry whose tail
 runs into `143b` is the last row before the first `143b` row that isn't on a
 Roman page.
 
+### Large reviews
+
+When the targets span more than one printed page, review each page in a
+subagent, so that each starts with a clean context. Run two or three at a time,
+on your own model.
+
+1. Cut the crops of every target page into one shared `$OUT`, and of the page
+   after the last, where the last rows end.
+2. Give each subagent its page's columns (`143a 143b`) and `$OUT`, and have it
+   follow this command (`.agents/commands/randy.md`) with these changes:
+   - It reviews every row that starts on its page, in full, reading on into
+     later scans until the row ends. It skips the tail that runs in from the
+     page before, which the previous subagent reviews. Only the first page's
+     subagent reviews the tail that runs into the batch.
+   - It writes its findings to `$OUT/findings-143.json`, skips the rest of
+     Output, and replies with that path only.
+3. Once all have replied, carry on with Output from step 2, passing
+   `--title "Crum 143a–150b"`: the script merges the files in book order.
+
+Split a long list of Marcion IDs into groups of about ten rows the same way.
+
 ## How to review
 
 Go strip by strip, line by line, and keep your place in the cell as you go.
@@ -160,40 +182,48 @@ column holds half of it.
 
 ### Spacing
 
-Spacing is the most common finding, by far: the notation for tabs was
-introduced late in the transcription, and many are missing. The notation for
-lacunae came later still (#795), so most of them are missing.
+Spacing is the most common finding, by far: the notations for tabs and for
+lacunae (#795) came late in the transcription, so many are missing.
 
 - **`\n`** is a paragraph: a new line, indented. Check that every `\n` is
   one, and that every one is a `\n`.
-- **`\t`** is a subparagraph: a gap inside a paragraph, wider than a word
-  space.
+- **`\t`** is a subparagraph: a gap inside a paragraph, wider than the spaces
+  around it. Our tab is wider on the site than many of Crum's, and that's
+  fine.
 
-  Be generous with spacing. Crum's book is extremely compact, and spacing is
-  important for readability. Insert a tab character even when the space is
-  short or doesn't seem like a full-fledged tab! Our tab is wide on the site,
-  wider than many of Crum's, and that's fine.
+  Measure each gap on the full-resolution scan, counting blank pixel columns,
+  and compare it with its peers in the line: word spaces for a gap between
+  words, and other spaces after punctuation for a gap after `;`, `:` or `.`,
+  which Crum sets wider. On page 2, word spaces ran 22–46 px, spaces after
+  `;` and `:` 45–52 px, and clear tabs mostly 70–110 px. Then:
 
-  But don't invent tabs. Where the scan clearly shows an ordinary word space,
-  there is no tab, and a `\t` there is a finding too. Compare each gap against
-  the word spaces of its own line, since justification stretches them all.
+  - **A clear tab**, one that stands out from its peers at full width, is a
+    tab, whatever the text around it: **certain**. The book is right, even
+    where the two parts read as if they belong together.
+  - **An unclear gap**, about half a tab wide, or one of several gaps that a
+    loose line widens alike, may be justification. Report it as
+    **suspected** if the text after it opens a part (below). If it carries
+    on the same statement, such as the source of a gloss, a verdict on it, or
+    the next item of a list, it's justification: no finding. Under ⲁⲃⲱ (625),
+    a loose line reads `nn f قلعة. So AZ 24 88 (Bsciai). Cannot be traced.
+    Cf KKS 54. But MS seems to read ⲃⲱ`, with every gap after a period
+    widened alike. The gaps before `Cf` and `But` open parts, so they're
+    suspected tabs. Those before `So` and `Cannot` would split one statement,
+    so they're nothing.
+  - **No wider gap**, a word space or a line break, before a part that needs
+    a tab: report it as **suspected** all the same, and say that the book
+    shows no gap.
 
-  Notice that sometimes newlines conceal tabs! If a newline looks like it
-  starts a new subparagraph, a tab is warranted. Though a mere semicolon at the
-  end of a line doesn't necessarily imply that the following line starts a new
-  subparagraph.
+  Parts that need a tab open with a derived form (`[[ⲙⲛⲧⲣⲉϥ…]]`,
+  `[[ⲣⲉϥ…]]`), a construction (`c [[ⲉ-]]`), `Qual`, `As nn`, `As pl`,
+  `In name`, `In place-names`, `With following preposition`, or a closing
+  `_Cf_` or `_V_`. Other parts open with a new meaning, a cross-reference
+  (`_v_`), or a turn to another question or authority (`But`, `Elsewhere`).
+  Read a part on its own: if it makes sense only as a continuation of the
+  sentence before, it isn't one.
 
-  Past corrections show where subparagraphs usually start, which helps only
-  when a line break hides the gap: before a construction with a preposition
-  (`c [[ⲉ-]]`), a derived form (`; [[ⲙⲛⲧⲣⲉϥ…]]`, `; [[ⲣⲉϥ…]]`), a
-  closing `_Cf_` or `_V_`, and phrases like `Qual`, `As nn`, `As pl`,
-  `In name`, `In place-names`, `With following preposition`. These are
-  hints, not rules. Mid-line, the scan decides, and a cue followed by a word
-  space is no tab.
-
-  The space before `_v_` in a cross-reference follows the same rule: a tab
-  only where the gap is wider than a word space. Crum often widens it
-  (`[[[ⲗⲉⲙϩⲏ]]] [[F]]\t_v_ [[ⲣⲙϩⲉ]].`), but not always.
+  The cell's own `\t` stays at any wider gap. At a word space or a line break,
+  it's a **certain** finding, unless a part that needs a tab follows it.
 - **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a lacuna, or another
   wide space within quoted text. A blank gap is `\t`; printed dots are dots,
   with the count matching the page (`[...]`). The pipeline only accepts `\t`
@@ -201,11 +231,9 @@ lacunae came later still (#795), so most of them are missing.
   and say that the pipeline will need to accept it.
 - **Ordinary spaces**: report only a space that is plainly wrong: one that
   splits a word, a number, or an abbreviation, or a missing one that runs two
-  words together. We take some liberty with spacing between tokens, where
-  Crum's compact setting runs them together: around a siglum, a bracket, a
-  question mark, or a reference. A space there is defensible, and removing it
-  would only make the text harder to read. So `[[S]] (?)` stays, even where
-  the page prints `S(?)`. Don't report these.
+  words together. Where Crum's setting runs tokens together, around a siglum,
+  a bracket, a question mark, or a reference, a space is fine: `[[S]] (?)`
+  stays, even where the page prints `S(?)`.
 
 ### Words, numbers, and punctuation
 
@@ -224,14 +252,9 @@ lacunae came later still (#795), so most of them are missing.
   (`S,`), italicized (`Pcod _F_`), or split from its superscript
   (`[[A]]^2`) is a finding.
 
-  Dialect sigla are always treated as such. In (extremely rare) cases where
-  they appear in roman rather than italic type, they're still treated as
-  dialect sigla. Following a reference such as `H [[B]] I` (Volume I of
-  Horner's Bohairic New Testament) or `Pcod` (which is typically followed by
-  `F` for Fayyumic or `S` for Sahidic), they still receive the dialect
-  annotation, although they seem to split a citation into several parts!
-
-  The converse also holds: a roman capital that belongs to a reference
+  A siglum stays a siglum inside a reference, though it seems to split the
+  citation: `H [[B]] I` (Horner's Bohairic New Testament, volume I), and
+  `Pcod [[F]]` or `Pcod [[S]]`. The converse also holds: a roman capital that belongs to a reference
   (`BMOr 6201 A 176`) is not a siglum. And a superscript letter *after* a
   siglum is a manuscript, not part of the siglum: `[[A]]^b` is Akhmimic
   manuscript _b_, while `[[S^a]]` is the dialect Sᵃ.
@@ -304,92 +327,77 @@ no footnote, no comment on the error.
 
 ## How a finding is fixed
 
-Fixes are made by hand in the `Entry` column of the Wiki Google Sheet, not in
-`wiki.tsv`, which the next pipeline run overwrites. So don't edit the repo.
-Sometimes the fix is applied with the Sheet's Find and Replace, and sometimes
-in an editor that has none. So give every fix in both forms:
+Every fix is a **Find** and a **Replace**: a snippet of the `Entry` cell, and
+the same snippet corrected. The review page writes it into the live Wiki sheet
+when the user accepts it; `wiki.tsv` is only a snapshot, so don't edit the
+repo.
 
-- **Edit**: the smallest change, in words: insert, delete, or replace,
-  anchored on a short snippet of the cell right before (or after) the spot.
-  "After `[[ὑγρόπισσα]].`, replace the space with `\t`." "Insert `?` after
-  `[[[ⲗⲁⲙϫⲁⲧⲡ]]]`." "Delete the space in `ⲙⲛⲧ ⲣⲉϥ`."
-- **Find** and **Replace**: a snippet that occurs exactly once in the cell,
-  and the same snippet corrected.
-
-Each snippet, anchors included, must occur exactly once in the current cell;
-grow it until it does. An anchor starts and ends on a whole token, never
-partway through one: `[[ⲗⲁⲙϫⲁⲧⲡ]]` is unique, but it ends inside the headword's
-`]]]`, so inserting after it breaks the markup. Quote the raw markup (`[[…]]`,
-`\t`, `_…_`), not the rendered text. Copy snippets from the cell rather than
-retyping them: Greek accents have look-alike code points (oxia `ό` versus tonos
-`ό`), and a Find that differs by one code point matches nothing.
-
-Check every snippet, Find and anchors alike, before reporting it. `grep -c`
-won't do: it counts lines, and the whole cell is one line. List each
-occurrence in the `Entry` column (the fourth) of the row instead, by its line
-number:
-
-```sh
-awk -F'\t' 'NR == 1410 {print $4}' \
-  dictionary/marcion_sourceforge_net/data/input/wiki.tsv |
-  grep -oF -- '[[ϩⲁⲛⲗ.]] [[ⲗ. ⲛⲝⲩⲣⲟⲛ]]'
-```
-
-It must print exactly one line.
+A Find must occur exactly once in its cell: grow it until it does. Start and
+end it on whole tokens, never partway through one: `[[ⲗⲁⲙϫⲁⲧⲡ]]` is unique,
+but it ends inside the headword's `]]]`. Quote the raw markup (`[[…]]`, `\t`,
+`_…_`), not the rendered text. Copy snippets from the cell rather than
+retyping them: Greek accents have look-alike code points (oxia `ό` versus
+tonos `ό`), and a Find that differs by one code point matches nothing.
 
 ## Output
 
-Report only findings, grouped by row in book order, and in cell order within a
-row, so that they can be applied top to bottom. If a target is clean, say so in
-one line.
+The report is a local page, with the scan beside each finding and an Accept
+button that writes its fix into the sheet. `.agents/scripts/randy.py` builds
+and serves it.
 
-Head each row with its Marcion ID, column, and headword. For each finding:
+1. Write the findings to `findings.json` in the crops' directory. Rows go in
+   book order, and findings in cell order within a row, each checked against
+   the cell as the ones before it leave it:
 
-- **Where and why**: the line crop (`143b-1-9`), and in a few words what the
-  page shows. Mark each finding **certain**, **suspected**, or **unverified**;
-  for the last two, say what you couldn't resolve.
-- **Edit**, then **Find** and **Replace**, as above. An unverified finding may
-  have no fix: quote the snippet in doubt instead.
+   ```json
+   {
+     "title": "Crum 143a–143b",
+     "clean": [1408],
+     "skipped": {"1409": "addendum, page xvia"},
+     "rows": [
+       {"row": 1410, "findings": [
+         {"crop": "143b-1-9", "certainty": "certain",
+          "why": "Wide gap before `As pl`.",
+          "find": "[[ὑγρόπισσα]]. As pl:",
+          "replace": "[[ὑγρόπισσα]].\\tAs pl:"},
+         {"crop": "143b-1-10", "certainty": "unverified",
+          "why": "Couldn't tell ⲛ from ⲡ in the first letter.",
+          "find": "[[ⲗ. ⲛⲝⲩⲣⲟⲛ]]"}
+       ]}
+     ]
+   }
+   ```
 
-> **990** · 143b · ⲗⲁⲙϫⲁⲧⲡ
->
-> 1. 143b-1-9, certain: wide space before *As pl*.
->    - **Edit**: after `[[ὑγρόπισσα]].`, replace the space with `\t`.
->    - **Find** `[[ὑγρόπισσα]]. As pl:` → **Replace**
->      `[[ὑγρόπισσα]].\tAs pl:`
-> 2. 143b-1-10, certain: wide space at the end of the line, after *ϩⲁⲛⲗ.*
->    - **Edit**: after `[[ϩⲁⲛⲗ.]]`, replace the space with `\t`.
->    - **Find** `[[ϩⲁⲛⲗ.]] [[ⲗ. ⲛⲝⲩⲣⲟⲛ]]` → **Replace**
->      `[[ϩⲁⲛⲗ.]]\t[[ⲗ. ⲛⲝⲩⲣⲟⲛ]]`
+   - `title` names the targets.
+   - `row` is the line number in `wiki.tsv` (the sheet row). The page takes the
+     Marcion ID, column, and headword from the row.
+   - `crop` is the line crop the finding cites, never a zoom: the first line,
+     where it straddles a line break. The page shows the lines above and below
+     too, dimmed.
+   - `certainty` is `certain`, `suspected`, or `unverified`. `why` says in a few
+     words what the page shows, and for the last two, what you couldn't
+     resolve. It's plain text, with code in backticks.
+   - `find` and `replace` are as above. An unverified finding may have no
+     `replace`: its `find` is then the snippet in doubt.
+   - `clean` lists the target rows with no findings, and `skipped` the
+     addenda.
+2. From the repo root, run in the background:
+
+   ```sh
+   python3 .agents/scripts/randy.py "$OUT" [--title TITLE]
+   ```
+
+   It merges every `findings*.json` in `$OUT`, which needs `--title` when
+   there are several, and checks every finding against `wiki.tsv`. If any fails, it lists them all
+   and exits: fix them and rerun. Otherwise it writes the page, serves it on
+   `127.0.0.1`, opens it in the browser, and prints each fix it applies.
+3. In the chat, give only the page's URL and the count of findings by
+   certainty.
+4. When the user says they're done, stop the server and run
+   `make crum test`. Then check the `wiki.tsv` diff against the findings:
+   every applied fix is there, and nothing else changed in the reviewed rows.
+   Report only what doesn't match. Don't commit.
 
 Don't pad, and don't invent findings to look thorough. But never drop a
 doubt: where the page and the cell may differ, report it as suspected or
 unverified. A doubt about Crum himself is no finding: say nothing.
-
-The report goes to the chat, unless the invocation asks for an artifact.
-
-### As an artifact
-
-When asked, publish the report as a Claude artifact instead: a page for
-working through the findings, with the scan beside each one. Read the artifact
-server's guide on pages and design before writing it.
-
-- **One section per row**, in book order, headed by its Marcion ID, column,
-  and headword, and linked to its row in the Sheet:
-  `https://docs.google.com/spreadsheets/d/1lhjcnkHS-pA3p5Vys-6ohKu7Y4ZCJ5NO/edit?gid=29611264#gid=29611264&range=N:N`,
-  where `N` is the row's line number in `wiki.tsv` (`awk 'NR'`; the header is
-  row 1 in both). The snapshot's rows match the Sheet's one for one, but only
-  as of its last refresh. Rows inserted since shift the links, so show the
-  headword beside each link as a check.
-- **Each finding** shows the line crops it cites, its certainty, and why, then
-  the Edit, Find, and Replace. Set every snippet in a monospace font, with a
-  Copy button that copies the exact raw text, `\t` and all: the anchor and
-  inserted text of the Edit as well as Find and Replace. Escape the snippets:
-  they hold `<` and `&`.
-- **The crops are files of the artifact**, loaded by relative path. Write the
-  page to the output directory, and publish it with the crops it uses through
-  the server's tool for publishing files. Don't inline them as `data:` URIs: a
-  page with hundreds of those can't be shared outside the organization.
-- List the clean targets in one line at the top.
-
-In the chat, give only the link and the count of findings by certainty.

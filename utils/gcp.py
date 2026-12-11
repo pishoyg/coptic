@@ -160,6 +160,27 @@ def write_column(
     _ = worksheet.update([[v] for v in values], range_name, **args)
 
 
+def write_cell(
+    worksheet: gspread.worksheet.Worksheet,
+    row: int,
+    col: int,
+    value: str,
+) -> None:
+    """Write a value to a cell as is, without the sheet parsing it.
+
+    Args:
+        worksheet: Google sheet.
+        row: Row number, 1-based.
+        col: Column number, 1-based.
+        value: New value.
+    """
+    _ = worksheet.update(
+        [[value]],
+        gspread.utils.rowcol_to_a1(row, col),
+        value_input_option=gspread.utils.ValueInputOption.raw,
+    )
+
+
 def overwrite_column(
     worksheet: gspread.worksheet.Worksheet,
     dst: str,
