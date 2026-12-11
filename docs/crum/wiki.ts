@@ -106,34 +106,45 @@ const UNNUMBERED_BIBLE_BOOK: Set<string> = new Set<string>(
     .filter((key: string): boolean => !(key in BIBLE_MAPPING))
 );
 
-// DANGLING_SUFFIX_MARKERS are tokens that precede dangling suffixes. The
-// boolean value indicates confidence levels. A value of true means that we can
-// safely assume that whenever this token is followed by a number, that number
-// is a dangling suffix. False indicates that we should exercise some caution.
-const DANGLING_SUFFIX_MARKERS: Record<string, boolean> = {
-  cf: true,
-  Cf: true,
-  v: true,
-  V: true,
-  as: true,
-  also: true,
-  but: true,
-  esp: true,
-  paral: true,
-  var: true,
-  varr: true,
-  'e g': true,
-  nos: true,
-  which: true,
-  with: false,
-  in: false,
-  for: false,
-  ':': false,
-  ',': false,
-  ';': false,
-  '=': false,
-  '&': false,
-  '?': false,
+// Confidence is how much a marker tells us about the number after it:
+// - SURE: a single number is a dangling suffix.
+// - QUOTE: a single number is one if a quote follows it ('ⲛϧⲏⲧϥ, 70 ⲉⲣ
+//   ⲫⲟⲣⲓⲛ'). See QUOTE_QUERY.
+// - WEAK: only two numbers or more are.
+enum Confidence {
+  SURE,
+  QUOTE,
+  WEAK,
+}
+
+// DANGLING_SUFFIX_MARKERS are tokens that precede dangling suffixes, with the
+// confidence of each.
+const DANGLING_SUFFIX_MARKERS: Record<string, Confidence> = {
+  cf: Confidence.SURE,
+  Cf: Confidence.SURE,
+  v: Confidence.SURE,
+  V: Confidence.SURE,
+  as: Confidence.SURE,
+  also: Confidence.SURE,
+  but: Confidence.SURE,
+  esp: Confidence.SURE,
+  paral: Confidence.SURE,
+  var: Confidence.SURE,
+  varr: Confidence.SURE,
+  'e g': Confidence.SURE,
+  nos: Confidence.SURE,
+  which: Confidence.SURE,
+
+  ',': Confidence.QUOTE,
+  ';': Confidence.QUOTE,
+  '=': Confidence.QUOTE,
+
+  with: Confidence.WEAK,
+  in: Confidence.WEAK,
+  for: Confidence.WEAK,
+  ':': Confidence.WEAK,
+  '&': Confidence.WEAK,
+  '?': Confidence.WEAK,
 };
 
 // DANGLING_SUFFIX_MARKER matches a marker at the end of the text to the left
@@ -156,8 +167,7 @@ const DANGLING_SUFFIX_MARKER = new RegExp(
 // The cost is that a candidate starts a character before its first number,
 // and so wins over a key that starts at that number ('4 Kg', '3 sg'): the
 // leftmost match wins, whatever the order of the alternatives in
-// ENRICHMENT_RE. `replaceDanglingSuffix` checks for such a key, and rejects
-// the candidate.
+// ENRICHMENT_RE. `dangling` checks for such a key, and rejects the candidate.
 const DANGLING_SUFFIX = / \d+(?:,? \d+)*(?!\/\d)\b/;
 
 // ENRICHMENT_RE decides WHICH key matches. It is the first of the two stages
@@ -1242,6 +1252,16 @@ export class Citation {
   }
 }
 
+// QUOTE_QUERY matches a quote, or the dialect that introduces one. Right after
+// a single number, it suggests that the number is a dangling suffix: the
+// number cites the quote.
+const QUOTE_QUERY: string = css.disjunction(
+  cls.COPTIC,
+  cls.GREEK,
+  cls.ARABIC,
+  cls.DIALECT
+);
+
 /**
  *
  * @param context - A context whose `match` field is a candidate dangling
@@ -1249,24 +1269,11 @@ export class Citation {
  * @returns Whether the candidate was a dangling suffix, and was replaced.
  */
 function replaceDanglingSuffix(context: html.Context): boolean {
-  const marker: string | undefined = DANGLING_SUFFIX_MARKER.exec(context.left)
-    ?.groups?.['marker'];
-  if (marker === undefined) {
+  if (!dangling(context)) {
     // Not a dangling suffix!
     return false;
   }
-  if (ENRICHMENT_RE.exec(context.remainder.slice(1))?.index === 0) {
-    // Not a dangling suffix! The number starts a key ('4 Kg').
-    return false;
-  }
-  // If we're confident that this marker precedes dangling suffixes, a single
-  // number suffices. Otherwise, we only treat it as a dangling suffix if at
-  // least two numbers follow.
-  const count: number = context.match[0].match(/\d+/g)!.length;
-  if (!DANGLING_SUFFIX_MARKERS[marker] && count < 2) {
-    // Not a dangling suffix!
-    return false;
-  }
+
   const antecedent: HTMLElement | null = findAntecedent(context);
   if (!antecedent) {
     log.error(
@@ -1277,6 +1284,78 @@ function replaceDanglingSuffix(context: html.Context): boolean {
   }
   replaceAnaphor(context, antecedent);
   return true;
+}
+
+/**
+ * @param context - A context whose `match` field is a candidate dangling
+ * suffix.
+ * @returns Whether the surroundings of the candidate confirm that it is a
+ * dangling suffix.
+ */
+function dangling(context: html.Context): boolean {
+  if (ENRICHMENT_RE.exec(context.remainder.slice(1))?.index === 0) {
+    return false;
+  }
+
+  if (afterPagelessReference(context)) {
+    return true;
+  }
+
+  const marker: string | undefined = DANGLING_SUFFIX_MARKER.exec(context.left)
+    ?.groups?.['marker'];
+  if (marker === undefined) {
+    return false;
+  }
+
+  const confidence: Confidence | undefined = DANGLING_SUFFIX_MARKERS[marker];
+  if (confidence === Confidence.SURE) {
+    return true;
+  }
+  if (context.match[0].match(/\d+/g)!.length > 1) {
+    // We have several numbers.
+    return true;
+  }
+  if (
+    confidence === Confidence.QUOTE &&
+    !context.remainder.slice(context.match[0].length).trim() &&
+    context.nextSibling instanceof HTMLElement &&
+    context.nextSibling.matches(QUOTE_QUERY)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * @param context - A context whose `match` field is a candidate dangling
+ * suffix.
+ * @returns Whether the candidate follows a reference that has no page, and
+ * one or more dialects ('Pcod F 29'). The reference names the work, and the
+ * dialects name the version, so the number can only be the page.
+ */
+function afterPagelessReference(context: html.Context): boolean {
+  if (context.left) {
+    return false;
+  }
+  let dialects = false;
+  for (const node of backtrack(context)) {
+    if (node instanceof HTMLElement && node.classList.contains(cls.DIALECT)) {
+      dialects = true;
+      continue;
+    }
+    if (node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()) {
+      // Whitespace between elements ('Pcod F').
+      continue;
+    }
+    // A page would contain a digit, unlike the key of most references.
+    return (
+      dialects &&
+      node instanceof HTMLElement &&
+      node.classList.contains(cls.REFERENCE) &&
+      !/\d/.test(node.textContent)
+    );
+  }
+  return false;
 }
 
 /**
