@@ -2,7 +2,9 @@
 
 The dictionary combines the TLA / DDGLC core data (see `paths.KELLIA_XML`)
 with supplemental forms maintained by Coptic Scriptorium, which we read from
-the Coptic Dictionary Online's entries (see `cdo.py`).
+the Coptic Dictionary Online's entries (see `cdo.py`). We omit the forms that
+the Coptic Dictionary Online retrieves from our own version of Crum (see
+`cdo.py` for why).
 
 The code was originally inspired by https://github.com/KELLIA/dictionary, but
 both our code base and theirs have significantly diverged since then, so the
@@ -888,7 +890,8 @@ def _words() -> abc.Generator[Word]:
 # forms. As of the time of writing, the CDO is capable of expanding an entry by
 # adding variant forms, but it can't add any new entries that lack an ID.
 # We take the supplemental forms from the CDO's entries, so we show the same set
-# that the CDO shows.
+# that the CDO shows, except for the forms that the CDO retrieves from our own
+# version of Crum (see `cdo.py`).
 def _augmented_words() -> abc.Generator[Word]:
     """Augment the stream of words with supplemental forms.
 

@@ -12,8 +12,22 @@ The ID of a form tells where it comes from:
   We skip them all, and rely on our XML instead.
 - A numeric ID (such as `1396.1`) starts with the Marcion key of an entry of
   Crum's dictionary (`1396` is `ⲥⲟⲕⲥⲉⲕ`), and the form is retrieved from
-  remnqymi.com's version of Crum's dictionary.
+  remnqymi.com's version of Crum's dictionary. We skip them too (see below).
 - A null or absent ID indicates that the form comes from Coptic Scriptorium.
+  These are the only forms that we take.
+
+We skip the forms that CDO retrieves from our own version of Crum, for the
+following reasons:
+- The mapping of Crum's entries to KELLIA's was done clumsily by Coptic
+  Scriptorium, so many of these forms are attached to the wrong entries.
+- The forms are already present in our version of Crum, so they add nothing to
+  the site.
+- Reproducing them in KELLIA would only lend false credibility to the errors
+  of our version of Crum (and of the mapping). An error that appears in two
+  dictionaries looks corroborated, although both copies share one origin.
+  There is virtue in independently produced databases, as they can be
+  cross-examined: Where KELLIA and Crum agree, the agreement means something,
+  and where they disagree, the disagreement points to an error in one of them.
 
 The IDs come from two sources:
 - `index.json`, which CDO's frontend loads to search the dictionary. It lists
@@ -36,6 +50,7 @@ expand the purpose of the JSON from supplemental forms to supplemental entries.
 import concurrent.futures
 import json
 import pathlib
+import re
 import threading
 import typing
 
@@ -62,6 +77,8 @@ _RETRY: util.Retry = util.Retry(
 _UNSERVED: set[str] = {"C4760", "C4954"}
 # The prefix of the IDs of the forms of the XML.
 _XML_FORM_ID_PREFIX: str = "CF"
+# The IDs of the forms retrieved from our version of Crum, such as `1396.1`.
+_CRUM_FORM_ID_RE: re.Pattern[str] = re.compile(r"[0-9]+\.[0-9]+")
 
 # A `requests.Session` isn't guaranteed to be thread-safe, so each thread gets
 # its own.
@@ -208,7 +225,9 @@ class Form(typing.NamedTuple):
 def supplemental_forms(entry_id: str) -> list[Form]:
     """Read the supplemental forms that CDO adds to an entry.
 
-    These are the forms that carry no `CF` ID (see the module docstring).
+    These are the forms that carry no ID, which come from Coptic Scriptorium.
+    We skip those of our XML, and those of our version of Crum (see the module
+    docstring).
 
     Args:
         entry_id: The ID of the entry, such as `C1`.
@@ -238,12 +257,22 @@ def supplemental_forms(entry_id: str) -> list[Form]:
     )
     supplemental: list[Form] = []
     for form in forms:
-        form_id: str | None = form.get("id")
-        if form_id and form_id.startswith(_XML_FORM_ID_PREFIX):
+        form_id: str = form.get("id") or ""
+        if form_id.startswith(_XML_FORM_ID_PREFIX):
             # TODO: (#305) Consider incorporating the forms whose values
             # differ from those in our XML (spellings, and occasionally
             # dialects), and the forms that are absent from our XML.
             continue
+        if _CRUM_FORM_ID_RE.fullmatch(form_id):
+            # This form comes from our version of Crum. See the module
+            # docstring for why we skip it.
+            continue
+        ensure.ensure(
+            not form_id,
+            entry_id,
+            "has a form with an unknown ID:",
+            form_id,
+        )
         dialect: str | None = form["dialect"]
         if dialect is None:
             log.fatal(
