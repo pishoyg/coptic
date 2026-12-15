@@ -39,7 +39,7 @@ clean: FORCE
 
 ########## CONTENT GENERATION, TESTS and FORMATTING ##########
 .PHONY: all
-all: crum kellia andreas anki kindle bible transpile test
+all: crum kellia andreas anki bible transpile test
 
 .PHONY: test
 test: FORCE
@@ -211,26 +211,6 @@ anki_publish: REQUIRE_DRIVE_DIR FORCE
 	cp \
 		"docs/crum/anki/coptic.apkg" \
 		"$${DRIVE_DIR}"
-
-########## MORPHOLOGY ##########
-# TODO: (#44) Restore the rules (with appropriate paths) once the pipeline is
-# designed:
-# kindle: FORCE
-# 	./archive/kindlegen/kindlegen \
-# 	-gen_ff_mobi7 \
-# 	-dont_append_source \
-# 	-c0 \
-# 	"dictionary/marcion_sourceforge_net/data/output/mobi/dialect-B/dialect-B.opf"
-#
-# mobi_publish: REQUIRE_DRIVE_DIR FORCE
-# 	# Publish the Mobi Kindle dictionary to Drive.
-# 	cp \
-# 	"dictionary/marcion_sourceforge_net/data/output/mobi/dialect-B/dialect-B.mobi" \
-# 	"$${DRIVE_DIR}"
-kindle: FORCE
-	echo -e "$${YELLOW}Work in progress!$${RESET}"
-mobi_publish: FORCE
-	echo -e "$${YELLOW}Work in progress!$${RESET}"
 
 ########## FONTS ##########
 # NOTE: The rule is phony because the `woff2` clone occupies a directory that
