@@ -1839,12 +1839,108 @@
 
 - title: "MSS. in the Bibliothèque Nationale, Paris (Crum’s copies)"
   description:
-  # NOTE: In a Manichaean entry, a bare 'P' is the Manichaean Psalm-Book
-  # ('Mani P'). Label such citations by hand: `{P 42}{Mani P}`.
+    # NOTE: I am not sure whether the list below covers all "Copte" manuscripts
+    # in the Bibliothèque Nationale, but it covers every citation we found in
+    # the book.
+    # MSS 203, 4776, and 4893 are "Arabe", not "Copte".
+    # We link the record page, instead of directly to a scan, as a manuscript can
+    # have multiple scans, and new (colored) scans are being made available.
+    # A direct link to an old microfilm scan would miss any new scans added.
+    # This has the disadvantage that a user needs one more click to find the MS.
+    - "[1](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97382p), [2](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104902b),
+      [2A](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc111588q), [3](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104904w),
+      [4](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103664j), [5](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1049055),
+      [6](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104906f), [7](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108539v),
+      [8](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108540m), [9](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036620),
+      [10](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108541w), [11](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc91215z),
+      [12](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085425), [13](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103661q),
+      [14](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108543f), [14A](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108544q),
+      [15](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085450), [16](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085468),
+      [17](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108547j), [19](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085493),
+      [20](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108550v), [21](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085514),
+      [22](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108552d), [23](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108553p),
+      [24](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108554z), [25](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085557),
+      [26](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108556h), [27](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108557s),
+      [28](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085582), [29](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108559b),
+      [30](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036663), [31](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085603),
+      [32](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108561c), [33](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108562n),
+      [34](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108563x), [35](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085646),
+      [36](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108565g), [39](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036638),
+      [40](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085689), [41](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108569k),
+      [42](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108570b), [43](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc114097),
+      [44](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc3897j), [45](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc39217),
+      [46](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108572w), [47](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085735),
+      [48](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108574f), [49](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108575q),
+      [50](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085760), [51](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085778),
+      [51B](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108579t), [52](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108580k),
+      [53](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108581v), [54](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085824),
+      [55](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108583d), [57](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108585z),
+      [58](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085867), [59](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108587h),
+      [60](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108588s), [61](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085892),
+      [62](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108590t), [63](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085913),
+      [64](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108592c), [65](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108593n),
+      [66](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108594x), [68](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103668n),
+      [69](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108596g), [70](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108597r),
+      [71](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085981), [72](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1085999),
+      [73](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108600v), [74](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086014),
+      [75](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108602d), [76](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108603p),
+      [77](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108604z), [78](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc105281q),
+      [81](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108607s), [82](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086082),
+      [83](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108609b), [84](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086103),
+      [85](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108611c), [86](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108612n),
+      [87](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108613x), [88](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086146),
+      [89](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108615g), [91](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086171),
+      [92](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086189), [93](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108619k),
+      [94](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108620b), [96](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108622w),
+      [97](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086235), [98](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108624f),
+      [99](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108625q), [100](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103667c),
+      [101](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086260), [102](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc958188),
+      [103](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086278), [104](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108628j),
+      [105](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108629t), [106](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108630k),
+      [107](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108631v), [109](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108633d),
+      [110](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108634p), [111](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108635z),
+      [112](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086367), [114](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103665t),
+      [122](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086456), [123](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108646g),
+      [124](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108647r), [126](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086499),
+      [127](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086502), [129^1](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96025h),
+      [129^2–3](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96521d), [129^4–5](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96529b),
+      [129^6](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96531m), [129^7–8](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96532v),
+      [129^9–10](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96534b), [129^11](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc953815),
+      [129^12](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc95838p), [129^13](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc958171),
+      [129^14](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc996817), [129^15](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99683q),
+      [129^16](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc996572), [129^17](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103566w),
+      [129^18](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103565m), [129^19–21](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc94762j),
+      [129^22](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99682g), [130^1](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99652v),
+      [130^2](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99649b), [130^3](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc996533),
+      [130^4](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99655k), [130^5](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99656t),
+      [131^1–2](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc960198), [131^3](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc960209),
+      [131^4](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96021j), [131^5](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc95690n),
+      [131^6](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc96022s), [131^7](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc960231),
+      [131^8](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc960248), [132](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc99684z),
+      [133^1–2](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc95090m), [134](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108652m),
+      [135](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1029462), [136](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108653w),
+      [137](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086545), [138](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108655f),
+      [139](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108656q), [140](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086570),
+      [141](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086588), [142](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108659j),
+      [143](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086609), [145](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1052820),
+      [146](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108662v), [147](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086634),
+      [148](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108664d), [152](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1086677),
+      [153](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108668h), [155](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103647w),
+      [156](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc100151x), [157](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036485),
+      [161^1](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1052838), [161^6](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc95382d),
+      [161^9](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc105290p), [162](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036531),
+      [163](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036549), [164](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103655k),
+      [166](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc906916), [167](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036574),
+      [168](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036816), [173](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103686k),
+      [203](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc894771), [4776](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89632b),
+      [4893](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89678m)"
   variants:
+    # NOTE: In a Manichaean entry, a bare 'P' is the Manichaean Psalm-Book
+    # ('Mani P'). Label such citations by hand: `{P 42}{Mani P}`.
     - "P"
   postfixes:
     ar: !annotation
+    copte:
   prefixes:
     Lect: !annotation
 
