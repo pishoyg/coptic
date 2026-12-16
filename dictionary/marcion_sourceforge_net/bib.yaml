@@ -2755,12 +2755,14 @@
   description:
     - "Manuscripts are available on [Biblioteca Apostolica Vaticana](https://digi.vatlib.it/),
       Coptic manuscripts under [Vat.copt](https://digi.vatlib.it/mss/Vat.copt); numbered
-      according to modern foliation."
+      according to modern foliation. (Few are not digitised yet, but are described
+      in [CCVa I](https://archive.org/details/BiblotacheaTomIcomplete/page/n7/mode/2up).)"
   variants:
     - "Va"
     - "Vat"
   postfixes:
     172: "*[Vat. Arabo 172](https://digi.vatlib.it/view/MSS_Vat.ar.172)*"
+    866: "*[Vat. gr. 866](https://digi.vatlib.it/view/MSS_Vat.gr.866)*"
     ar 172: "*[Vat. Arabo 172](https://digi.vatlib.it/view/MSS_Vat.ar.172)*"
     arab 172: "*[Vat. Arabo 172](https://digi.vatlib.it/view/MSS_Vat.ar.172)*"
 
