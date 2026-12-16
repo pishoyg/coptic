@@ -175,6 +175,11 @@
 #    - The bracket notation for hyperlinks:
 #        [name](https://example.com/)
 #
+#    - A caret for superscripts:
+#        129^1, 133^1–2
+#      The superscript is the run of letters, digits, and dashes that follows
+#      the caret. This isn't standard Markdown.
+#
 #    Each value must be a single paragraph, optionally followed by a nested
 #    list (see rule 7). Don't separate paragraphs with blank lines.
 # 5. Double-quote all values, except the `!reference` and `!annotation` tags.

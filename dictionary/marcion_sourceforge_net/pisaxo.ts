@@ -88,7 +88,19 @@ const SCHEMA: zod.ZodArray = z.array(
 );
 
 const TAG_REGEX = /<([a-z]+)/gi;
-const VALID_TAGS: Set<string> = new Set<string>(['a', 'span', 'i', 'ul', 'li']);
+const VALID_TAGS: Set<string> = new Set<string>([
+  'a',
+  'span',
+  'i',
+  'sup',
+  'ul',
+  'li',
+]);
+
+// A caret raises the run of letters, digits, and dashes that follows it, as
+// in `129^1` or `133^1–2`. Markdown has no superscript of its own, and Crum's
+// numbering of manuscripts and editions needs one.
+const SUPERSCRIPT = /^\^([\p{L}\p{N}\-–]+)/u;
 
 // Markdown conflates its two delimiters at each level of emphasis, rendering
 // both `*…*` and `_…_` as `<em>`, and both `**…**` and `__…__` as `<strong>`.
@@ -109,6 +121,23 @@ const VALID_TAGS: Set<string> = new Set<string>(['a', 'span', 'i', 'ul', 'li']);
 // Delimiters nest independently, so a link or an italicized phrase inside a
 // title renders as written.
 const MARKED = new Marked({
+  extensions: [
+    {
+      name: 'superscript',
+      level: 'inline',
+      start: (src: string): number => src.indexOf('^'),
+      tokenizer(src: string): Tokens.Generic | undefined {
+        const match: RegExpExecArray | null = SUPERSCRIPT.exec(src);
+        return match
+          ? { type: 'superscript', raw: match[0], text: match[1]! }
+          : undefined;
+      },
+      // The text consists of letters, digits, and dashes, so it needs no
+      // escaping.
+      renderer: (token: Tokens.Generic): string =>
+        `<sup>${String(token['text'])}</sup>`,
+    },
+  ],
   renderer: {
     em(token: Tokens.Em): string {
       const parsed = this.parser.parseInline(token.tokens);
