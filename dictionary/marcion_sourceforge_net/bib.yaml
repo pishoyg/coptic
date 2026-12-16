@@ -715,27 +715,26 @@
     - "BSM"
 
 - title: "*Corpus Scriptorum Christian. Oriental.*, acc. to the “numéros d’ ordre”"
-  # TODO: (#522) This description is unnecessarily huge.
   description:
-    - |-
-      **41**: *Sinuthii Vita*, ed. J. Leipoldt, 1906.
-
-      - Leipoldt, J. (1906). *[Sinuthii archimandritae Vita et Opera omnia](https://archive.org/details/sinuthiiarchiman0000shen_i0u5/page/n7/mode/2up)*. (Corpus Scriptorum Christianorum Orientalium, Vol. 41; Scriptores Coptici, Tom. 1). Paris: Imprimérie nationale. (Reprinted 1951, Louvain: L. Durbecq).
-    - |-
-      **42**, **73**: *Sinuthii Opera*, do., 1908, 1913.
-
-      - Leipoldt, J. (1908). *[Sinuthii archimandritae Vita et Opera omnia, III](https://archive.org/details/sinuthiiarchiman0000shen_z1m2/page/n7/mode/2up)*, with the assistance of W. E. Crum. (Corpus Scriptorum Christianorum Orientalium, Vol. 42; Scriptores Coptici, Tom. 2). Paris: Imprimérie nationale. (Reprinted 1955, Louvain: L. Durbecq).
-      - Leipoldt, J. (1913). *[Sinuthii archimandritae Vita et Opera omnia, IV](https://archive.org/details/sinuthiiarchiman0000shen/page/n7/mode/2up)*, with the assistance of W. E. Crum. (Corpus Scriptorum Christianorum Orientalium, Vol. 73; Scriptores Coptici, Tom. 5). Paris: Imprimérie nationale. (Reprinted 1954, Louvain: L. Durbecq).
-    - |-
-      **43**, **86**: *Acta Martyrum*, edd. I. Balestri & H. Hyvernat, 1907, 1924.
-
-      - Balestri, J. & Hyvernat, H. (1907). *[Acta martyrum, I](https://archive.org/details/actamartyrum0043bale/page/n7/mode/2up)*. (Corpus Scriptorum Christianorum Orientalium, Vol. 43; Scriptores Coptici, Tom. 3). Paris: Imprimérie nationale. (Reprinted 1955, Louvain: L. Durbecq).
-      - Balestri, J. & Hyvernat, H. (1924). *[Acta martyrum, II](https://archive.org/details/actamartyrum0086bale/page/n7/mode/2up)*. (Corpus Scriptorum Christianorum Orientalium, Vol. 86; Scriptores Coptici, Tom. 6). Paris: Imprimérie nationale. (Reprinted 1953, Louvain: L. Durbecq).
-    - |-
-      **89**, **99**, **100**: S. *Pachomii Vitae*, ed. L. Th. Lefort, 1925, 1933.
-
-      - Lefort, L. Th. (1925). *[S. Pachomii vita bohairice scripta](https://archive.org/details/spachomiivitaboh0000unse/page/n7/mode/2up)*. (Corpus Scriptorum Christianorum Orientalium, Vol. 89; Scriptores Coptici, Tom. 7). Paris: Imprimérie nationale. (Reprinted 1953, Louvain: L. Durbecq).
-      - Lefort, L. Th. (1933-1934). *[S. Pachomii Vitae sahidice scriptae, fasc. 1-2](https://archive.org/details/spachomiivitaesa9910unse/page/n7/mode/2up)*. (Corpus Scriptorum Christianorum Orientalium, Vol. 99-100; Scriptores Coptici, Tom. 9-10). Paris: Imprimérie nationale. (Reprinted 1952, Louvain: L. Durbecq).
+    - "*Corpus Scriptorum Christianorum Orientalium*, Paris: Imprimerie nationale;
+      reprinted Louvain: L. Durbecq, 1951–55."
+    - "**41**: J. Leipoldt, *[Sinuthii archimandritae Vita et Opera omnia](https://archive.org/details/sinuthiiarchiman0000shen_i0u5/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 1, 1906: *Sinuthii Vita*."
+    - "**42**: J. Leipoldt, with W. E. Crum, *[Sinuthii archimandritae Vita et Opera
+      omnia, III](https://archive.org/details/sinuthiiarchiman0000shen_z1m2/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 2, 1908: *Sinuthii Opera*."
+    - "**43**: I. Balestri & H. Hyvernat, *[Acta martyrum, I](https://archive.org/details/actamartyrum0043bale/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 3, 1907: *Acta Martyrum*."
+    - "**73**: J. Leipoldt, with W. E. Crum, *[Sinuthii archimandritae Vita et Opera
+      omnia, IV](https://archive.org/details/sinuthiiarchiman0000shen/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 5, 1913: *Sinuthii Opera*."
+    - "**86**: I. Balestri & H. Hyvernat, *[Acta martyrum, II](https://archive.org/details/actamartyrum0086bale/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 6, 1924: *Acta Martyrum*."
+    - "**89**: L. Th. Lefort, *[S. Pachomii vita bohairice scripta](https://archive.org/details/spachomiivitaboh0000unse/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 7, 1925: S. *Pachomii Vitae*."
+    - "**99**, **100**: L. Th. Lefort, *[S. Pachomii Vitae sahidice scriptae, fasc.
+      1–2](https://archive.org/details/spachomiivitaesa9910unse/page/n7/mode/2up)*,
+      Scriptores Coptici, Tom. 9–10, 1933–34: S. *Pachomii Vitae*."
   variants:
     - "C"
 
@@ -1872,15 +1871,16 @@
 
 - title: "MSS. in the Bibliothèque Nationale, Paris (Crum’s copies)"
   description:
-    # NOTE: I am not sure whether the list below covers all "Copte" manuscripts
-    # in the Bibliothèque Nationale, but it covers every citation we found in
-    # the book.
-    # MSS 203, 4776, and 4893 are "Arabe", not "Copte".
-    # We link the record page, instead of directly to a scan, as a manuscript can
+    - "BnF’s [Archives et manuscrits](https://archivesetmanuscrits.bnf.fr/) hosts
+      manuscript records, with links to scans on [Gallica](https://gallica.bnf.fr/)."
+    # NOTE: We link the record page, instead of directly to a scan, as a manuscript can
     # have multiple scans, and new (colored) scans are being made available.
     # A direct link to an old microfilm scan would miss any new scans added.
     # This has the disadvantage that a user needs one more click to find the MS.
-    - "[1](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97382p), [2](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104902b),
+    # NOTE: I am not sure whether the list below covers all "Copte" manuscripts
+    # in the Bibliothèque Nationale, but it covers every citation we found in
+    # the book.
+    - "Copte: [1](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97382p), [2](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104902b),
       [2A](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc111588q), [3](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104904w),
       [4](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103664j), [5](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1049055),
       [6](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc104906f), [7](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc108539v),
@@ -1964,15 +1964,17 @@
       [161^9](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc105290p), [162](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036531),
       [163](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036549), [164](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103655k),
       [166](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc906916), [167](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036574),
-      [168](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036816), [173](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103686k),
-      [203](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc894771), [4776](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89632b),
-      [4893](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89678m)"
+      [168](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc1036816), [173](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc103686k)"
+    - "Arabe: [154](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc894287), [203](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc894771),
+      [4776](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89632b), [4785](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89642j),
+      [4793](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc896530), [4878](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89664f),
+      [4888](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89673d), [4893](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89678m)"
   variants:
     # NOTE: In a Manichaean entry, a bare 'P' is the Manichaean Psalm-Book
     # ('Mani P'). Label such citations by hand: `{P 42}{Mani P}`.
     - "P"
   postfixes:
-    ar: !annotation
+    ar: "Arabe"
     copte:
   prefixes:
     Lect: !annotation
