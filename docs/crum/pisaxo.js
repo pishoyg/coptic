@@ -226,7 +226,11 @@ export const DATA = [
   },
   {
     "title": "Berlin Gnostic Papyrus 8502 (<i>cf.</i> Preuss. Akad., <span class=\"title\">Sitz.</span> xxxvi, 839), from photographs",
-    "description": null,
+    "description": [
+      "Till, W. C. (1955). <span class=\"title\"><a href=\"https://archive.org/details/die-gnostischen-schriften-des-koptischen-papyrus-berolinensis-8502\">Die gnostischen Schriften des koptischen Papyrus Berolinensis 8502</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60). Berlin: Akademie-Verlag.",
+      "Till, W. C., &amp; Schenke, H.-M. (1972). <span class=\"title\"><a href=\"https://archive.org/details/diegnostischen\">Die gnostischen Schriften des koptischen Papyrus Berolinensis 8502</a></span>. 2nd, expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60). Berlin: Akademie-Verlag.",
+      "Schmidt, C. (1896). <a href=\"https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&amp;tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&amp;tx_bbaw_academicpublicationshow%5Bpage%5D=114&amp;tx_bbaw_academicpublicationshow%5Bvolume%5D=254&amp;cHash=063324063a21b5c77bb1172a38b6b05d\">Ein vorirenäisches gnostisches Originalwerk in koptischer Sprache</a>. <span class=\"title\">Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin</span>, 1896, xxxvi, pp. 839–847."
+    ],
     "variants": [
       "BG"
     ]
@@ -1705,7 +1709,10 @@ export const DATA = [
   },
   {
     "title": "Papyri at Michigan University, with year of acquisition where no. not ascertained",
-    "description": null,
+    "description": [
+      "The papyri are catalogued, with images, in the University of Michigan’s <a href=\"https://quod.lib.umich.edu/cgi/i/image/image-idx?rgn1=ic_all&amp;q1=*&amp;type=boolean&amp;c=apis&amp;type=boolean&amp;view=reslist&amp;fn1=apis_lang&amp;fq1=Coptic\">Advanced Papyrological Information System</a> (APIS), where they can be searched by inventory number.",
+      "Worrell, W. H. (1942). <span class=\"title\"><a href=\"https://archive.org/details/coptictextsinuni0000worr\">Coptic Texts in the University of Michigan Collection</a></span>. (University of Michigan Studies, Humanistic Series, 46). Ann Arbor: University of Michigan Press. Some of the texts that Crum cites are published here, and others elsewhere. The preface and an incomplete concordance tell where to find them."
+    ],
     "variants": [
       "P Mich",
       "Mich",
@@ -2262,7 +2269,7 @@ export const DATA = [
   {
     "title": "MSS. in Vatican Library, acc. to photographs or to copies by H. De Vis",
     "description": [
-      "Manuscripts are available on <a href=\"https://digi.vatlib.it/\">Biblioteca Apostolica Vaticana</a>, Coptic manuscripts under <a href=\"https://digi.vatlib.it/mss/Vat.copt\">Vat.copt</a>; numbered according to modern foliation."
+      "Manuscripts are available on <a href=\"https://digi.vatlib.it/\">Biblioteca Apostolica Vaticana</a>, Coptic manuscripts under <a href=\"https://digi.vatlib.it/mss/Vat.copt\">Vat.copt</a>; numbered according to modern foliation. (Few are not digitised yet, but are described in <a href=\"https://archive.org/details/BiblotacheaTomIcomplete/page/n7/mode/2up\">CCVa I</a>.)"
     ],
     "variants": [
       "Va",
@@ -2270,20 +2277,23 @@ export const DATA = [
     ],
     "postfixes": {
       "172": "<span class=\"title\"><a href=\"https://digi.vatlib.it/view/MSS_Vat.ar.172\">Vat. Arabo 172</a></span>",
+      "866": "<span class=\"title\"><a href=\"https://digi.vatlib.it/view/MSS_Vat.gr.866\">Vat. gr. 866</a></span>",
       "ar 172": "<span class=\"title\"><a href=\"https://digi.vatlib.it/view/MSS_Vat.ar.172\">Vat. Arabo 172</a></span>",
       "arab 172": "<span class=\"title\"><a href=\"https://digi.vatlib.it/view/MSS_Vat.ar.172\">Vat. Arabo 172</a></span>"
     }
   },
   {
     "title": "Vienna, MSS. &amp; ostraca in the Staats(<i>olim</i> Hof)bibliothek",
-    "description": null,
+    "description": [
+      "The Coptic items of the Papyrus Collection are catalogued, many with images, in the Austrian National Library’s <a href=\"https://search.onb.ac.at/primo-explore/search?vid=ONB&amp;lang=en_US\">online catalogue</a>. Search for the inventory number, padded to five digits, after “K” for manuscripts or “K. O.” for ostraca: <span class=\"clue\">Vi K 7033</span> is <a href=\"https://search.onb.ac.at/primo-explore/search?query=any,contains,K%2007033&amp;tab=default_tab&amp;search_scope=ONB_papyri&amp;vid=ONB&amp;lang=en_US\">K 07033</a>, and <span class=\"clue\">Vi ostr 293</span> is <a href=\"https://search.onb.ac.at/primo-explore/search?query=any,contains,K.%20O.%2000293&amp;tab=default_tab&amp;search_scope=ONB_papyri&amp;vid=ONB&amp;lang=en_US\">K. O. 00293</a>."
+    ],
     "variants": [
       "Vi",
       "Vienna"
     ],
     "postfixes": {
       "K": null,
-      "Nat Bibl": null
+      "Nat Bibl": "Nationalbibliothek"
     }
   },
   {
