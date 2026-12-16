@@ -666,6 +666,14 @@
     Marsh Or: "Marshall Oriental Collection"
 
 - title: "Codex Borgianus (where not printed by Zoega)"
+  # TODO: (#522) Populate. 'Bor' accounts for roughly 1.2% of the reference
+  # citations in the dictionary (counting 'Sh Bor'), which makes it one of the
+  # few sources without a link that account for more than 0.5% each.
+  # Crum cites the manuscripts by Zoega's numbers ('Bor 226 158'), nearly all of
+  # them Sahidic fragments now in the Biblioteca Nazionale, Naples, which don't
+  # seem to be digitised. Alin Suciu's notes on Buzi's catalogue of them match
+  # some of Zoega's numbers to their Naples shelfmarks:
+  # https://alinsuciu.com/wp-content/uploads/2011/04/suciu-borgia-mss-in-naples.pdf
   description:
   variants:
     - "Bor"
