@@ -355,6 +355,10 @@
     - "Almk 2"
 
 - title: "Accademia dei Lincei, *Rendiconti*"
+  # TODO: (#522) The periodici.librari.beniculturali.it link below is dead: the
+  # domain no longer resolves. Find where BiASA Periodici Italiani Digitalizzati
+  # has moved, or another scan of the Rendiconti. 'Tst Ab' links to the same
+  # site.
   # NOTE: Rendiconti occurs as a standalone abbreviation in Crum, but we
   # treat it as a variant to simplify the pipeline.
   description:
@@ -534,6 +538,18 @@
 - title: "Berlin Gnostic Papyrus 8502 (_cf._ Preuss. Akad., *Sitz.* xxxvi, 839), from
     photographs"
   description:
+    - "Till, W. C. (1955). *[Die gnostischen Schriften des koptischen Papyrus Berolinensis
+      8502](https://archive.org/details/die-gnostischen-schriften-des-koptischen-papyrus-berolinensis-8502)*.
+      (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60).
+      Berlin: Akademie-Verlag."
+    - "Till, W. C., & Schenke, H.-M. (1972). *[Die gnostischen Schriften des koptischen
+      Papyrus Berolinensis 8502](https://archive.org/details/diegnostischen)*. 2nd,
+      expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur,
+      60). Berlin: Akademie-Verlag."
+    - "Schmidt, C. (1896). [Ein vorirenäisches gnostisches Originalwerk in koptischer
+      Sprache](https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&tx_bbaw_academicpublicationshow%5Bpage%5D=114&tx_bbaw_academicpublicationshow%5Bvolume%5D=254&cHash=063324063a21b5c77bb1172a38b6b05d).
+      *Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu
+      Berlin*, 1896, xxxvi, pp. 839–847."
   variants:
     - "BG"
 
@@ -625,6 +641,12 @@
     - "B Mis"
 
 - title: "Coptic MSS. in Bodleian, as (P) a 1 e, where italic = folio"
+  # TODO: (#522) Populate. 'Bodl' accounts for roughly 0.6% of the reference
+  # citations in the dictionary, which makes it one of the few sources without a
+  # link that account for more than 0.5% each.
+  # Most citations ('Bodl 325 151') are of MS. Bodl. Or. 325, a Coptic-Arabic
+  # lexicon. Its catalogue record shows no images yet:
+  # https://archives.bodleian.ox.ac.uk/repositories/2/archival_objects/202135
   description:
   variants:
     - "Bodl"
@@ -793,6 +815,9 @@
     - "C Dan"
 
 - title: "M. Chaîne, *Eléments de gram. dialectale copte*, 1933"
+  # NOTE: "[via US access only]" is probably inaccurate. HathiTrust lists its
+  # only copy of this book as "Limited (search-only)", which isn't viewable in
+  # the US either.
   description:
     - "Chaîne, M. (1933). *[Éléments de grammaire dialectale copte: Bohairique, Sahidique,
       Achmimique, Fayoumique](https://catalog.hathitrust.org/Record/001231946?type%5B%5D=all&lookfor%5B%5D=%C3%89l%C3%A9ments%20de%20grammaire%20dialectale%20copte&ft=)*.
@@ -2141,6 +2166,14 @@
 
 - title: "Papyri at Michigan University, with year of acquisition where no. not ascertained"
   description:
+    - "The papyri are catalogued, with images, in the University of Michigan’s [Advanced
+      Papyrological Information System](https://quod.lib.umich.edu/cgi/i/image/image-idx?rgn1=ic_all&q1=*&type=boolean&c=apis&type=boolean&view=reslist&fn1=apis_lang&fq1=Coptic)
+      (APIS), where they can be searched by inventory number."
+    - "Worrell, W. H. (1942). *[Coptic Texts in the University of Michigan Collection](https://archive.org/details/coptictextsinuni0000worr)*.
+      (University of Michigan Studies, Humanistic Series, 46). Ann Arbor: University
+      of Michigan Press. Some of the texts that Crum cites are published here, and
+      others elsewhere. The preface and an incomplete concordance tell where to find
+      them."
   variants:
     - "P Mich"
     - "Mich"
@@ -2607,6 +2640,8 @@
     - "TSBA"
 
 - title: "I. Guidi, *Testo copto del Testam. di Abramo &c.* (= ALR, 1900)"
+  # TODO: (#522) The periodici.librari.beniculturali.it links below are dead:
+  # the domain no longer resolves. See 'ALR'.
   description:
     - "Guidi, I. (1900). [Il testo copto del testamento di Abramo](http://periodici.librari.beniculturali.it/visualizzatore.aspx?anno=1900&ID_testata=30&ID_periodico=9057).
       *Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche
@@ -2723,12 +2758,17 @@
 
 - title: "Vienna, MSS. & ostraca in the Staats(_olim_ Hof)bibliothek"
   description:
+    - "The Coptic items of the Papyrus Collection are catalogued, many with images,
+      in the Austrian National Library’s [online catalogue](https://search.onb.ac.at/primo-explore/search?vid=ONB&lang=en_US).
+      Search for the inventory number, padded to five digits, after “K” for manuscripts
+      or “K. O.” for ostraca: **Vi K 7033** is [K 07033](https://search.onb.ac.at/primo-explore/search?query=any,contains,K%2007033&tab=default_tab&search_scope=ONB_papyri&vid=ONB&lang=en_US),
+      and **Vi ostr 293** is [K. O. 00293](https://search.onb.ac.at/primo-explore/search?query=any,contains,K.%20O.%2000293&tab=default_tab&search_scope=ONB_papyri&vid=ONB&lang=en_US)."
   variants:
     - "Vi"
     - "Vienna"
   postfixes:
     K:
-    Nat Bibl:
+    Nat Bibl: "Nationalbibliothek"
 
 - title: "C. Wessely, *Studien z. Paläographie &c.*, acc. to vol. & page"
   description:
