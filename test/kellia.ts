@@ -5,7 +5,8 @@
  * its citations links to. The cases cover every kind of link: a scan that our
  * website hosts, a page or a volume on the Internet Archive, a section that
  * lands on the work, an image that we find through an offset that we measured,
- * and a work that isn't available online.
+ * and a work that isn't available online. They also cover the citations that
+ * give several locations, each of which has a link of its own.
  */
 import * as play from './base.js';
 import * as cls from '../docs/crum/cls.js';
@@ -15,7 +16,11 @@ import * as paths from '../docs/paths.js';
 interface Case {
   /** query finds the KELLIA entry that gives the citation. */
   query: string;
-  /** citation is the text of the citation. */
+  /**
+   * citation is the text of the citation. If the citation gives several
+   * locations, it's the text of one of them, with the abbreviation if it's the
+   * first.
+   */
   citation: string;
   /** href is where the citation links to, or null if it isn't a link. */
   href: string | null;
@@ -99,8 +104,36 @@ const CASES: Case[] = [
   },
   {
     query: 'Umstandsatzkonverter',
-    citation: 'LCG § 396, 413',
+    citation: 'LCG § 396',
     href: 'https://archive.org/details/copticgrammarwit0000layt/mode/1up',
+  },
+  {
+    // The section sign applies to the second number too.
+    query: 'LCG § 396, 413',
+    citation: '413',
+    href: 'https://archive.org/details/copticgrammarwit0000layt/mode/1up',
+  },
+  {
+    // A range has a single link, to its first page.
+    query: 'KoptHWb 23-24, 494',
+    citation: 'KoptHWb 23-24',
+    href: 'https://archive.org/details/koptischeshandwr0000west/page/23/mode/1up',
+  },
+  {
+    query: 'KoptHWb 23-24, 494',
+    citation: '494',
+    href: 'https://archive.org/details/koptischeshandwr0000west/page/494/mode/1up',
+  },
+  {
+    // The comma before a footnote doesn't separate locations.
+    query: 'KoptHWb 422, Anm. 1',
+    citation: 'KoptHWb 422, Anm. 1',
+    href: 'https://archive.org/details/koptischeshandwr0000west/page/422/mode/1up',
+  },
+  {
+    query: 'Preisigke 1:250, 3:256',
+    citation: '3:256',
+    href: 'https://archive.org/details/wrterbuchdergrie0003prei/page/256/mode/1up',
   },
   {
     query: 'red lead, minium',
@@ -160,5 +193,22 @@ play.test.describe('KELLIA Citation Links', () => {
     await play.expect(link).toHaveCSS('color', color);
     await link.hover();
     await play.expect(link).toHaveCSS('color', color);
+  });
+
+  play.test('the comma between locations is plain text', async ({ page }) => {
+    // The query finds the entry that cites `KoptHWb 23-24, 494` by its meaning,
+    // because the highlights of a query for the citation wrap the comma.
+    const source: play.Locator = await find(
+      page,
+      'personne aveugle',
+      'KoptHWb 23-24'
+    );
+    const next: (string | null | undefined)[] = await source.evaluate(
+      (el: Element): (string | null | undefined)[] => [
+        el.nextSibling?.nodeName,
+        el.nextSibling?.textContent,
+      ]
+    );
+    play.expect(next).toEqual(['#text', ', ']);
   });
 });

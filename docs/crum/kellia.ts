@@ -372,50 +372,114 @@ const PAGE = String.raw`(?:\d+|X[IVX]*)${COLUMN}(?:ff?\.?)?`;
 // ANNOTATION is the headword that a source lists the word under, a quoted
 // note, or a footnote, as in `ChLCS 71b (s. v. ⲱⲃ)` or `KoptHWb 456, Anm. 7`.
 const ANNOTATION = String.raw`(?: \((?:s\. v\.|unter) [Ϣ-ϯϗⲀ-⳪]+\)| \("[^";]+"\)|, Anm\. \d+)`;
-// LOCATION is a page, or a range of pages, optionally preceded by a section
-// sign and by a volume (such as `2:` in `Preisigke 2:190`, or `I ` in
-// `ONB I 23`), and optionally annotated.
-const LOCATION = String.raw`(?:§§? ?)?(?:\d+:|[IVX]+ )?${PAGE}(?:-${PAGE})?${ANNOTATION}?`;
+// LOCATION is a page, or a range of pages, optionally preceded by a volume
+// (such as `2:` in `Preisigke 2:190`, or `I ` in `ONB I 23`), and optionally
+// annotated.
+const LOCATION = String.raw`(?:\d+:|[IVX]+ )?${PAGE}(?:-${PAGE})?${ANNOTATION}?`;
 // PLACEHOLDER stands in for a location that a citation fails to give, as in
 // `LBG xxx` or `LBG ???`.
 const PLACEHOLDER = String.raw`xxx|\?\?\?`;
-// SOURCE_RE matches a citation: the abbreviation of a cited work, captured,
-// followed by the locations cited (or a placeholder), if any, of which the
-// first is captured. A location is separated from the abbreviation by a space,
-// a comma, or a colon (as in `Muraoka 2009, 30a` or `Denniston 1959: 108-11`).
-// Anything that follows the locations, such as a headword or a note, is left
-// out of the citation.
+// SOURCE_RE matches a citation, and captures the abbreviation of the cited
+// work, the section sign, if any, and the list of locations cited, if any. A
+// placeholder may stand in for the list. The list is separated from the
+// abbreviation by a space, a comma, or a colon (as in `Muraoka 2009, 30a` or
+// `Denniston 1959: 108-11`). Anything that follows the locations, such as a
+// headword or a note, is left out of the citation.
+// The section sign only occurs before the first location, and applies to all of
+// them, as in `LCG § 396, 413`.
 // NOTE: The regex must not be global. See `html.replaceText`.
 const SOURCE_RE = new RegExp(
   `(${str.regex(Object.keys(SOURCES))})` +
-    `(?:(?: |, |: )(?:(${LOCATION})(?:, ?${LOCATION})*|${PLACEHOLDER}))?`,
+    `(?:(?: |, |: )(?:(§§? )?(${LOCATION}(?:, ?${LOCATION})*)|${PLACEHOLDER}))?`,
   'u'
 );
+// LOCATION_RE matches a location in a list, and captures the comma that
+// precedes it, if any, and the location.
+const LOCATION_RE = new RegExp(`(, ?)?(${LOCATION})`, 'gu');
 
-// LOCATION_PARTS splits a location that `LOCATION` matched into its section
-// sign, its volume (Arabic or Roman), its page, and its column. A range of
-// pages, or of columns, lands on its start.
-const LOCATION_PARTS = /^(§§? ?)?(?:(\d+):|([IVX]+) )?(\d+|X[IVX]*)([abcB])?/;
+// LOCATION_PARTS splits a location that `LOCATION` matched into its volume
+// (Arabic or Roman), its page, and its column. A range of pages, or of columns,
+// lands on its start.
+const LOCATION_PARTS = /^(?:(\d+):|([IVX]+) )?(\d+|X[IVX]*)([abcB])?/;
 
 /**
  * @param source - The cited work.
- * @param location - The first location cited, if any.
+ * @param location - The location cited.
+ * @param section - Whether the location is a section, rather than a page.
  * @returns The URL of the cited work, landing on the location cited if we can,
  * or undefined if the work isn't available online.
  */
-function url(source: Source, location: string | undefined): string | undefined {
-  if (location === undefined) {
-    return source.url;
-  }
+function url(
+  source: Source,
+  location: string,
+  section: boolean
+): string | undefined {
   const parts: RegExpExecArray | null = LOCATION_PARTS.exec(location);
   log.ensure(parts, 'Unable to parse location:', location);
   return (
     source.locate?.({
-      section: !!parts[1],
-      volume: parts[2] ?? parts[3],
-      page: parts[4]!.toLowerCase(),
-      column: parts[5],
+      section,
+      volume: parts[1] ?? parts[2],
+      page: parts[3]!.toLowerCase(),
+      column: parts[4],
     }) ?? source.url
+  );
+}
+
+/**
+ * @param text - The text of a citation, or of one of its locations.
+ * @param abbreviation - The abbreviation of the cited work.
+ * @param source - The cited work.
+ * @param href - The URL that the text links to, if any.
+ * @returns The text, linked to the URL, with a tooltip that explains the
+ * abbreviation.
+ */
+function cite(
+  text: string,
+  abbreviation: string,
+  source: Source,
+  href: string | undefined
+): HTMLSpanElement {
+  const span: HTMLSpanElement = html.classify(html.span(text), cls.SOURCE);
+  if (href) {
+    // The link keeps the color of the citation, even when hovered.
+    html.linkify(span, href, ccls.HOVER_ACTION);
+  }
+  tool.addTooltip(span, [
+    html.classify(html.span(abbreviation, ': '), cls.ABBREVIATION),
+    source.title,
+  ]);
+  return span;
+}
+
+/**
+ * Cite each location in a citation separately, leaving the commas between them
+ * as plain text. The abbreviation goes with the first location, so
+ * `KoptHWb 23-24, 494` becomes `KoptHWb 23-24`, a plain comma, and `494`.
+ *
+ * @param match - A match of `SOURCE_RE`.
+ * @returns The nodes that replace the citation.
+ */
+function citeAll(match: RegExpExecArray): (Node | string)[] {
+  const citation: string = match[0];
+  const abbreviation: string = match[1]!;
+  const section = !!match[2];
+  const locations: string | undefined = match[3];
+  const source: Source = SOURCES[abbreviation]!;
+  if (!locations) {
+    return [cite(citation, abbreviation, source, source.url)];
+  }
+  // The list of locations ends the citation.
+  const prefix: string = citation.slice(0, -locations.length);
+  return [...locations.matchAll(LOCATION_RE)].flatMap(
+    (item: RegExpExecArray): (Node | string)[] => {
+      const comma: string | undefined = item[1];
+      const location: string = item[2]!;
+      const href: string | undefined = url(source, location, section);
+      return comma
+        ? [comma, cite(location, abbreviation, source, href)]
+        : [cite(prefix + location, abbreviation, source, href)];
+    }
   );
 }
 
@@ -474,7 +538,8 @@ function handleCrossReferences(root: HTMLElement): void {
 /**
  * Wrap the citations in the bibliography, and in the notes and Greek references
  * of the etymology, explain the abbreviations of the cited works in tooltips,
- * and link the citations of the works that are available online.
+ * and link the citations of the works that are available online. Each location
+ * cited has a link of its own.
  *
  * We only search the text whose citations the pipeline validates. The rest of
  * the etymology is free text, where an abbreviation could be a word of its own
@@ -486,27 +551,6 @@ function handleSources(root: HTMLElement): void {
   root
     .querySelectorAll(css.disjunction(cls.BIBL, cls.ETYM_NOTE, cls.GREEK_REF))
     .forEach((el: Element): void => {
-      html.replaceText(
-        el,
-        SOURCE_RE,
-        (match: RegExpExecArray): (Node | string)[] => {
-          const abbreviation: string = match[1]!;
-          const source: Source = SOURCES[abbreviation]!;
-          const span: HTMLSpanElement = html.classify(
-            html.span(match[0]),
-            cls.SOURCE
-          );
-          const href: string | undefined = url(source, match[2]);
-          if (href) {
-            // The link keeps the color of the citation, even when hovered.
-            html.linkify(span, href, ccls.HOVER_ACTION);
-          }
-          tool.addTooltip(span, [
-            html.classify(html.span(abbreviation, ': '), cls.ABBREVIATION),
-            source.title,
-          ]);
-          return [span];
-        }
-      );
+      html.replaceText(el, SOURCE_RE, citeAll);
     });
 }

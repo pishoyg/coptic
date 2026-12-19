@@ -119,8 +119,9 @@ export const SISTER_INDEX = 'sister-index';
 export const SISTER_KEY = 'sister-key';
 export const SISTER_VIEW = 'sister-view';
 /**
- * SOURCE is the class of a KELLIA citation: the abbreviation of a cited work,
- * and the locations cited.
+ * SOURCE is the class of a location that a KELLIA citation gives. The first
+ * location in a citation includes the abbreviation of the cited work. A
+ * citation that gives no location, such as `TLG`, has the class as a whole.
  */
 export const SOURCE = 'source';
 export const SPELLING = 'spelling';
