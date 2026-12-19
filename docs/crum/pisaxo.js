@@ -1304,7 +1304,10 @@ export const DATA = [
   },
   {
     "title": "a series of vellum leaves at Michigan University, independently numbered thus (but <i>cf</i> note in Preface)",
-    "description": null,
+    "description": [
+      "Crum wrote: “The vellum leaves Mich 550 were subsequently numbered Mich 158, an alteration which I overlooked. The Librarian has, however, kindly arranged to leave the number 550 unused.”",
+      "The leaves are kept in the University of Michigan Library (Special Collections Research Center). The Shenoute leaves are digitised in the library’s collection <span class=\"title\"><a href=\"https://quod.lib.umich.edu/s/sclshenute\">Shenute, a White Monastery Codex</a></span>, and a selection of the others in its online exhibit <span class=\"title\"><a href=\"https://apps.lib.umich.edu/online-exhibits/exhibits/show/coptic-manuscripts/gallery\">Written Culture of Christian Egypt</a></span>."
+    ],
     "variants": [
       "Mich 550"
     ]
