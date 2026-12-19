@@ -38,9 +38,9 @@ const GUTTER = 8;
 /* The height of a trigger that wraps across lines, in pixels. */
 const TALL = 100;
 
-/* A viewport height, in pixels, that Shenoute's tooltip is taller than on
- * every project. */
-const SHORT = 480;
+/* The height of a short viewport, as a fraction of the height of the tooltip
+ * that shouldn't fit in it. */
+const SHORT = 0.8;
 
 /* Pixel tolerance for comparing edges. */
 const TOLERANCE = 1;
@@ -279,15 +279,19 @@ play.test.describe('Tooltip Placement Near the Viewport Edges', () => {
   play.test(
     'Fits a tooltip taller than the viewport next to its trigger.',
     async ({ page }: { page: play.Page }): Promise<void> => {
-      // Shorten the viewport, so that the tooltip is taller than it on every
-      // project, desktop included.
       const size = page.viewportSize();
       if (!size) {
         throw new Error('The page has no viewport!');
       }
-      await page.setViewportSize({ width: size.width, height: SHORT });
       // Shenoute's tooltip lists many works, which makes it the tallest.
       const trigger = await pick(page, 'long');
+      // Shorten the viewport, so that the tooltip is taller than it on every
+      // project, desktop included. Measure the tooltip rather than assume its
+      // height, which changes whenever we edit the bibliography.
+      const { content } = await hover(page, trigger, AT.MIDDLE);
+      await unhover(page);
+      const height = Math.floor(content * SHORT);
+      await page.setViewportSize({ width: size.width, height });
       const placements: Placement[] = [];
       for (const at of [AT.TOP, AT.MIDDLE, AT.LOW]) {
         placements.push(await hover(page, trigger, at));
@@ -299,7 +303,7 @@ play.test.describe('Tooltip Placement Near the Viewport Edges', () => {
         .expect(
           Math.min(...placements.map((p: Placement): number => p.content))
         )
-        .toBeGreaterThan(SHORT);
+        .toBeGreaterThan(height);
       for (const p of placements) {
         expectNextToTrigger(p);
         // The tooltip doesn't fit, so it scrolls.
