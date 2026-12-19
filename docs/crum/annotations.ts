@@ -199,6 +199,7 @@ const DATA: Abbreviation[] = [
   // SECTION 1: ABBREVIATIONS LISTED IN CRUM'S LIST OF ABBREVIATIONS.
   { interpretation: 'accusative', variants: ['acc', 'accus'] },
   { interpretation: 'adjective', variants: ['adj'] },
+  { interpretation: 'adjectives', variants: ['adjs'] },
   { interpretation: 'Arabic', variants: ['ar', 'arab'], suffix: true },
   // NOTE: 'art' is a common source of false positives, as it occasionally
   // refers to the copula (as in 'thou art' or 'art thou?').
@@ -281,6 +282,7 @@ const DATA: Abbreviation[] = [
     noCaseVariant: true,
   },
   { interpretation: 'noun', variants: ['nn'], noCaseVariant: true },
+  { interpretation: 'nouns', variants: ['nns'], noCaseVariant: true },
   { interpretation: 'object', variants: ['obj'] },
   { interpretation: 'omits, omitted', variants: ['om'] },
   { interpretation: 'as opposed to, contrasted with', variants: ['opp'] },
@@ -311,6 +313,7 @@ const DATA: Abbreviation[] = [
   { interpretation: 'probably', variants: ['prob'] },
   { interpretation: 'pronominal', variants: ['pronom'] },
   { interpretation: 'pronoun', variants: ['pron'] },
+  { interpretation: 'pronouns', variants: ['pronns'] },
   {
     interpretation: 'qualitative of verb; also indicated by †',
     variants: ['qual'],
