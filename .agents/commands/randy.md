@@ -27,8 +27,10 @@ Compare the text against the scan, and nothing else. **Out of scope**, each
 handled elsewhere:
 
 - The `Marcion` and `_v_` columns.
-- Addenda (`//removed//added//`). The added half is not on the page, and the
-  placement is a matter of editorial judgment. Leave both halves alone.
+- Addenda (`//removed//added//`), which a later phase reviews. The added half
+  is not on the page, and the placement is a matter of editorial judgment.
+  Leave both halves alone, and the separators we added around them (see
+  Around an addendum).
 - Which Coptic combining mark encodes a visible one (#768): a macron versus an
   overline, or a nomen sacrum stroke versus either. A Coptic mark that is
   missing, extra, or clearly of the wrong kind (an accent where the page shows
@@ -223,7 +225,8 @@ lacunae (#795) came late in the transcription, so many are missing.
   sentence before, it isn't one.
 
   The cell's own `\t` stays at any wider gap. At a word space or a line break,
-  it's a **certain** finding, unless a part that needs a tab follows it.
+  it's a **certain** finding, unless a part that needs a tab follows it, or
+  it sits beside an addendum (see Around an addendum).
 - **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a lacuna, or another
   wide space within quoted text. A blank gap is `\t`; printed dots are dots,
   with the count matching the page (`[...]`). The pipeline only accepts `\t`
@@ -234,6 +237,22 @@ lacunae (#795) came late in the transcription, so many are missing.
   words together. Where Crum's setting runs tokens together, around a siglum,
   a bracket, a question mark, or a reference, a space is fine: `[[S]] (?)`
   stays, even where the page prints `S(?)`.
+
+### Around an addendum
+
+Fitting an addendum into the text sometimes takes a separator that Crum didn't
+print: a comma, a semicolon, a period, a `\t`. For looks, we write it outside
+the `//…//` block, so it reads as if it were his (rule 3 of `replace_addendum`
+in `dictionary/marcion_sourceforge_net/randy.py`). Under ⲕⲗϫⲉ (405), the page
+has `error), _angle_`, and the cell has
+`error), ////Pcod [[F]] 29 [[ⲕⲉⲗϫⲓ]]//, __angle__`: one of the two commas is
+ours.
+
+So read the cell as if the block weren't there, and allow for an extra
+separator on either side of it. An extra one is no finding, not even a
+suspected one, and no fix may remove or move it. Crum's own text and
+punctuation around the block are still in scope: report a separator that the
+page prints and the cell has on neither side.
 
 ### Words, numbers, and punctuation
 
