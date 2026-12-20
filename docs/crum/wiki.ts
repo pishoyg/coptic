@@ -741,10 +741,15 @@ function addFinePrint(wiki: HTMLElement): void {
     wiki,
     'See ',
     html.anchor(paths.crumScan(PREFACE_PAGE), 'preface'),
-    ' and ',
+    ', ',
     html.anchor(
       paths.crumScan(LIST_OF_ABBREVIATIONS_PAGE),
       'list of abbreviations'
+    ),
+    ' and ',
+    html.anchor(
+      'https://docs.google.com/document/d/1VTUtwPsDyVjeTQLbgj_Ph59O_CdSacvysK-OY9A9Vkc',
+      'digitization decisions'
     ),
     '.'
   );
