@@ -361,7 +361,9 @@ export const DATA = [
   },
   {
     "title": "Papyri &amp; ostraca in Staatsmuseum, Berlin",
-    "description": null,
+    "description": [
+      "Crum cites the items by their inventory numbers. A few of them are described, with images, in the <a href=\"https://berlpap.smb.museum/?lang=en\">Berlin Papyrus Database</a>, where they can be searched by number."
+    ],
     "variants": [
       "BP",
       "PB"
@@ -2183,8 +2185,8 @@ export const DATA = [
   {
     "title": "I. Guidi, <span class=\"title\">Testo copto del Testam. di Abramo &amp;c.</span> (= ALR, 1900)",
     "description": [
-      "Guidi, I. (1900). <a href=\"http://periodici.librari.beniculturali.it/visualizzatore.aspx?anno=1900&amp;ID_testata=30&amp;ID_periodico=9057\">Il testo copto del testamento di Abramo</a>. <span class=\"title\">Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche e Filologiche</span>, Ser. 5, 9(3–4), pp. 157–180.",
-      "Guidi, I. (1900). <a href=\"http://periodici.librari.beniculturali.it/visualizzatore.aspx?anno=1900&amp;ID_testata=30&amp;ID_periodico=9057\">Il testamento di Isacco e il testamento di Giacobbe</a>. <span class=\"title\">Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche e Filologiche</span>, Ser. 5, 9(3–4), pp. 223-264."
+      "Guidi, I. (1900). <a href=\"https://alinsuciu.com/wp-content/uploads/2012/05/guidi-testamenti.pdf\">Il testo copto del testamento di Abramo</a>. <span class=\"title\">Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche e Filologiche</span>, Ser. 5, 9(3–4), pp. 157–180.",
+      "Guidi, I. (1900). <a href=\"https://alinsuciu.com/wp-content/uploads/2012/05/guidi-testamenti.pdf#page=26\">Il testamento di Isacco e il testamento di Giacobbe</a>. <span class=\"title\">Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche e Filologiche</span>, Ser. 5, 9(3–4), pp. 223-264."
     ],
     "variants": [
       "Tst Ab",
@@ -2459,7 +2461,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Shams al-Riʾāsa Abû&#39;l-Barakât ibn Kabar",
     "description": null,
     "variants": [
       "Abû'l-Barakât"
@@ -3165,8 +3167,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "L. Deubner, <span class=\"title\">Kosmas und Damian</span>, 1907",
+    "description": [
+      "Deubner, L. (1907). <span class=\"title\"><a href=\"https://archive.org/details/kosmasunddamian00deubgoog\">Kosmas und Damian: Texte und Einleitung</a></span>. Leipzig und Berlin: B. G. Teubner."
+    ],
     "variants": [
       "Deubner Kosm. u. Dam."
     ]
@@ -3377,8 +3381,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "F. X. Kraus, <span class=\"title\">Real-Encyklopädie der christlichen Alterthümer</span>, 1882-86",
+    "description": [
+      "Kraus, F. X. (ed.) (1882–1886). <span class=\"title\">Real-Encyklopädie der christlichen Alterthümer</span>. 2 vols. Freiburg im Breisgau: Herder’sche Verlagshandlung. <ul> <li><span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/realencyklopadie01krauiala\">A–H</a></span> (1882);</li> <li><span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/realencyklopadie02krauiala\">I–Z</a></span> (1886).</li> </ul>"
+    ],
     "variants": [
       "F X Kraus Realencycl"
     ]
@@ -3862,8 +3868,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "<span class=\"title\">Journal of Egyptian Archaeology</span>",
+    "description": [
+      "The <span class=\"title\">Journal of Egyptian Archaeology</span> has been published since 1914, and is available digitised on <a href=\"https://www.jstor.org/journal/jegyparch\">JSTOR</a>."
+    ],
     "variants": [
       "JEA"
     ]
@@ -3876,8 +3884,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "M. R. James, <span class=\"title\">Apocrypha Anecdota</span>, 1893",
+    "description": [
+      "James, M. R. (1893). <span class=\"title\"><a href=\"https://archive.org/details/apocryphaanecdot00jame\">Apocrypha Anecdota: A Collection of Thirteen Apocryphal Books and Fragments</a></span>. (Texts and Studies, Vol. II, No. 3). Cambridge: University Press."
+    ],
     "variants": [
       "James Apocr Anecd",
       "Apocr Anecd"
@@ -3952,8 +3962,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "C. B. Klunzinger, <span class=\"title\">Bilder aus Oberägypten</span>, 1878",
+    "description": [
+      "Klunzinger, C. B. (1878). <span class=\"title\"><a href=\"https://archive.org/details/bilderausoberag00klun\">Bilder aus Oberägypten, der Wüste und dem Rothen Meere</a></span>. 2nd ed. Stuttgart: Levy &amp; Müller."
+    ],
     "variants": [
       "Klunzinger Bilder"
     ]
@@ -4027,8 +4039,10 @@ export const DATA = [
     }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "B. Langkavel, <span class=\"title\">Botanik der spaeteren Griechen</span>, 1866",
+    "description": [
+      "Langkavel, B. (1866). <span class=\"title\"><a href=\"https://archive.org/details/botanikderspaet00langgoog\">Botanik der spaeteren Griechen vom dritten bis dreizehnten Jahrhunderte</a></span>. Berlin: F. Berggold."
+    ],
     "variants": [
       "Langkavel"
     ]
@@ -4057,8 +4071,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "J. Leipoldt, <span class=\"title\">Schenute von Atripe</span>, 1903",
+    "description": [
+      "Leipoldt, J. (1903). <span class=\"title\"><a href=\"https://archive.org/details/schenutevonatrip00leip\">Schenute von Atripe und die Entstehung des national ägyptischen Christentums</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, Neue Folge, Band 10, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung."
+    ],
     "variants": [
       "Leipoldt Schen",
       "Leipoldt"
@@ -4275,8 +4291,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "G. W. Murray, <span class=\"title\">An English-Nubian Comparative Dictionary</span>, 1923",
+    "description": [
+      "Murray, G. W. (1923). <span class=\"title\"><a href=\"https://digi.ub.uni-heidelberg.de/diglit/murray1923\">An English-Nubian Comparative Dictionary</a></span>. (Harvard African Studies, 4). London: Oxford University Press."
+    ],
     "variants": [
       "Murray Engl Nub Dict",
       "Murray Engl. Nub. Dict."
@@ -4677,8 +4695,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "E. Preuschen, <span class=\"title\">Palladius und Rufinus</span>, 1897",
+    "description": [
+      "Preuschen, E. (1897). <span class=\"title\"><a href=\"https://archive.org/details/palladiusundrufi0000unse\">Palladius und Rufinus: Ein Beitrag zur Quellenkunde des ältesten Mönchtums</a></span>. Giessen: J. Ricker’sche Buchhandlung."
+    ],
     "variants": [
       "Preuschen Pallad u Rufin",
       "Preuschen Pall. u. Ruf."
@@ -4748,8 +4768,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Th. Reil, <span class=\"title\">Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten</span>, 1913",
+    "description": [
+      "Reil, T. (1913). <span class=\"title\"><a href=\"https://archive.org/details/beitragezurken00reil\">Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten</a></span>. Phil. Diss., Leipzig. Borna-Leipzig: Buchdruckerei Robert Noske."
+    ],
     "variants": [
       "Reil Beitr",
       "Reil Beiträge",
@@ -4837,8 +4859,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "W. Riedel, <span class=\"title\">Die Kirchenrechtsquellen des Patriarchats Alexandrien</span>, 1900",
+    "description": [
+      "Riedel, W. (1900). <span class=\"title\"><a href=\"https://archive.org/details/diekirchenrechts00ried\">Die Kirchenrechtsquellen des Patriarchats Alexandrien</a></span>. Leipzig: A. Deichert’sche Verlagsbuchhandlung Nachf. (Georg Böhme)."
+    ],
     "variants": [
       "Riedel Kirchenr",
       "Riedel Kirchenrechtsq"
@@ -4859,8 +4883,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "M. Schnebel, <span class=\"title\">Die Landwirtschaft im hellenistischen Ägypten</span>, 1925",
+    "description": [
+      "Schnebel, M. (1925). <span class=\"title\"><a href=\"https://archive.org/details/die-landwirtschaft-im-hellenistischen-a\">Die Landwirtschaft im hellenistischen Ägypten</a></span>. Vol. <span class=\"clue\">1</span>: <span class=\"title\">Der Betrieb der Landwirtschaft</span>. (Münchener Beiträge zur Papyrusforschung und antiken Rechtsgeschichte, 7). München: C. H. Beck’sche Verlagsbuchhandlung. [No further volumes were published.]"
+    ],
     "variants": [
       "Schnebel",
       "Schnebel Landw",
@@ -4914,8 +4940,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "K. Sethe, <span class=\"title\">Das aegyptische Verbum</span>, 1899-1902",
+    "description": [
+      "Sethe, K. (1899–1902). <span class=\"title\">Das aegyptische Verbum im Altaegyptischen, Neuaegyptischen und Koptischen</span>. 3 vols. Leipzig: J. C. Hinrichs’sche Buchhandlung. <ul> <li><span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/dasaegyptischeve01sethuoft\">Laut- und Stammeslehre</a></span> (1899);</li> <li><span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/dasaegyptischeve02sethuoft\">Formenlehre und Syntax der Verbalformen</a></span> (1899);</li> <li><span class=\"clue\">3</span>: <span class=\"title\"><a href=\"https://archive.org/details/dasaegyptischeve03sethuoft\">Indices</a></span> (1902).</li> </ul>"
+    ],
     "variants": [
       "Sethe Verb",
       "Sethe Verbum"
@@ -4968,11 +4996,16 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "W. Spiegelberg, <span class=\"title\">Der ägyptische Mythus vom Sonnenauge</span>, 1917",
+    "description": [
+      "Spiegelberg, W. (1917). <span class=\"title\">Der ägyptische Mythus vom Sonnenauge (der Papyrus der Tierfabeln – „Kufi“) nach dem Leidener demotischen Papyrus I 384</span>. Strassburg: Strassburger Druckerei und Verlagsanstalt, vorm. R. Schultz &amp; Co. Available in full on <a href=\"https://catalog.hathitrust.org/Record/001854586\">HathiTrust</a> [via US access only], and as a <a href=\"https://archive.org/details/dergyptischemyth0000spie\">1994 reprint</a> on the Internet Archive [borrowing required]. <a href=\"https://archive.org/details/dergyptischemy01leyduoft\">Pages 1–189</a> are freely available."
+    ],
     "variants": [
       "Spg Mythus"
-    ]
+    ],
+    "postfixes": {
+      "Gloss": null
+    }
   },
   {
     "title": null,
@@ -4982,8 +5015,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "W. Spiegelberg, <span class=\"title\">Demotische Grammatik</span>, 1925",
+    "description": [
+      "Spiegelberg, W. (1925). <span class=\"title\"><a href=\"https://archive.org/details/demotischegramma00spie\">Demotische Grammatik</a></span>. Heidelberg: Carl Winters Universitätsbuchhandlung."
+    ],
     "variants": [
       "Spg Dem Gr",
       "Spg Dem Gram"
@@ -5020,8 +5055,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "W. Spiegelberg, <span class=\"title\">Der Sagenkreis des Königs Petubastis</span>, 1910",
+    "description": [
+      "Spiegelberg, W. (1910). <span class=\"title\"><a href=\"https://archive.org/details/dersagenkreisdes00spie\">Der Sagenkreis des Königs Petubastis nach dem Strassburger demotischen Papyrus sowie den Wiener und Pariser Bruchstücken</a></span>. (Demotische Studien, 3). Leipzig: J. C. Hinrichs’sche Buchhandlung."
+    ],
     "variants": [
       "Spg Petub",
       "Spg Petubastis"
@@ -5049,8 +5086,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "J. Strzygowski, <span class=\"title\">Koptische Kunst</span>, 1904",
+    "description": [
+      "Strzygowski, J. (1904). <span class=\"title\"><a href=\"https://archive.org/details/koptischekunst00strz\">Koptische Kunst</a></span>. (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 7001-7394 et 8742-9200). Vienne: Imprimerie Adolf Holzhausen."
+    ],
     "variants": [
       "Cai Kopt Kunst",
       "Strzygowski Kopt Kunst",
@@ -5246,8 +5285,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "W. H. Worrell, <span class=\"title\">Coptic Sounds</span>, 1934",
+    "description": [
+      "Worrell, W. H. (1934). <span class=\"title\"><a href=\"https://archive.org/details/copticsounds0000worr\">Coptic Sounds</a></span>. (University of Michigan Studies, Humanistic Series, 26). Ann Arbor: University of Michigan Press."
+    ],
     "variants": [
       "Worrell Copt Sounds",
       "Worrell Coptic Sounds"
@@ -5312,8 +5353,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "U. Wilcken, <span class=\"title\">Griechische Ostraka aus Aegypten und Nubien</span>, 1899",
+    "description": [
+      "Wilcken, U. (1899). <span class=\"title\">Griechische Ostraka aus Aegypten und Nubien: Ein Beitrag zur antiken Wirtschaftsgeschichte</span>. 2 vols. Leipzig und Berlin: Giesecke &amp; Devrient. <ul> <li><span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/griechischeostra01wilcuoft\">Erstes Buch</a></span>;</li> <li><span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/griechischeostra02wilcuoft\">Zweites Buch</a></span>.</li> </ul>"
+    ],
     "variants": [
       "Wilcken Ostr"
     ]
@@ -5358,8 +5401,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "<span class=\"title\">Zeitschrift der Deutschen Morgenländischen Gesellschaft</span>",
+    "description": [
+      "The <span class=\"title\">Zeitschrift der Deutschen Morgenländischen Gesellschaft</span> has been published since 1847, and is available digitised on <a href=\"https://www.jstor.org/journal/zeitdeutmorggese\">JSTOR</a>."
+    ],
     "variants": [
       "ZDMG"
     ]
