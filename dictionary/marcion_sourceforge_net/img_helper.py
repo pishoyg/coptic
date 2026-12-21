@@ -11,6 +11,7 @@ import argparse
 import glob
 import os
 import pathlib
+import shlex
 import shutil
 import sys
 import urllib
@@ -147,23 +148,7 @@ _ = _argparser.add_argument(
     "--skip_existing",
     action="store_true",
     default=False,
-    help="If true, skip word with existing images."
-    " If --batch is given, this flag has a different interpretation."
-    " It means don't convert already converted files."
-    "You should only use this"
-    f" flag if there are no obsolete images in {constants.IMG_DST_DIR}/."
-    " Images can be obsolete if, for example, an image was modified"
-    f" in {constants.IMG_SRC_DIR}/, and the generated version of the old image"
-    f" is still present in ${constants.IMG_DST_DIR}/."
-    " If run with --skip_existing, this script (as the flag name suggests)"
-    " will generate only the absent images, but (unlike other scripts in"
-    " this repo) won't look at the file modification timestamps."
-    " It does NOT convert images based on their timestamps, but rather"
-    " based on their mere existence or absence."
-    " In other words, the script would *generate an absent file*, but"
-    " wouldn't *regenerate an outdated file*."
-    " In other words, you might have to manually delete the artefacts in"
-    " order for this script to generate replacements.",
+    help="If true, skip words with existing images.",
 )
 
 _ = _argparser.add_argument(
@@ -193,28 +178,6 @@ _ = _argparser.add_argument(
     nargs="*",
     help="If given, copy the artifacts for the given stem, and exit. Exactly"
     " two arguments must be given, the source and destination stems.",
-)
-
-_ = _argparser.add_argument(
-    "-n",
-    "--convert",
-    type=str,
-    default=[],
-    nargs="*",
-    help="If given, (re)convert the image(s) with the given stem, and exit.",
-)
-
-_ = _argparser.add_argument(
-    "-b",
-    "--batch",
-    default=False,
-    action="store_true",
-    help=f"If true, batch-process images in {constants.IMG_SRC_DIR} and exit."
-    "Batch-processing includes converting images, and deleting obsolete images"
-    " and sources."
-    " NOTE: We intentionally refrain from populating absent sources with a"
-    " default value, since now we have become stricter with collecting image"
-    " sources.",
 )
 
 
@@ -284,13 +247,12 @@ def _is_wiki(url: str) -> bool:
     return url.startswith("https://upload.wikimedia.org/")
 
 
-def _convert(img: crum.Image, skip_existing: bool = False) -> None:
-    if os.path.exists(img.dst_path) and skip_existing:
-        return
-    # Write the converted image.
+def _convert(src: str, dst: pathlib.Path) -> None:
+    # The command runs in a shell, and the source is a downloaded file with an
+    # arbitrary name, so it must be quoted.
     _ = system.run(
         "magick",
-        str(img.src_path),
+        shlex.quote(src),
         # Set the background before flattening the transparency onto it.
         "-background",
         "white",
@@ -300,9 +262,9 @@ def _convert(img: crum.Image, skip_existing: bool = False) -> None:
         "off",
         "-resize",
         f"{_TARGET_WIDTH}x",
-        str(img.dst_path),
+        shlex.quote(str(dst)),
     )
-    log.wrote(img.dst_path)
+    log.wrote(dst)
 
 
 def main():
@@ -312,11 +274,9 @@ def main():
         filter(
             None,
             [
-                args.batch,
                 args.rm,
                 args.mv,
                 args.cp,
-                args.convert,
             ],
         ),
     )
@@ -325,10 +285,6 @@ def main():
         "Up to one action argument can be given at a time.",
     )
     del actions
-
-    if args.batch:
-        _batch(args)
-        sys.exit()
 
     if args.rm:
         for stem in args.rm:
@@ -341,11 +297,6 @@ def main():
 
     if args.cp:
         _cp(*args.cp)
-        sys.exit()
-
-    if args.convert:
-        for stem in args.convert:
-            _convert(_stem_to_img(stem))
         sys.exit()
 
     _Prompter(args).prompt()
@@ -383,7 +334,7 @@ def _stem_to_img(stem: str, ext: str = "") -> crum.Image:
         basename = stem + ext
     else:
         files: list[str] = glob.glob(
-            os.path.join(constants.IMG_SRC_DIR, stem + ".*"),
+            os.path.join(constants.IMG_DIR, stem + ".*"),
         )
         if not files:
             raise FileNotFoundError
@@ -409,7 +360,7 @@ def _exists(stem: str) -> bool:
 def _mv(a_stem: str, b_stem: str) -> None:
     ensure.ensure(not _exists(b_stem), b_stem, "already exists!")
     a: crum.Image = _stem_to_img(a_stem)
-    b: crum.Image = _stem_to_img(b_stem, a.src_ext)
+    b: crum.Image = _stem_to_img(b_stem, a.ext)
     for aa, bb in zip(a.artifacts, b.artifacts):
         _ = pathlib.Path(aa).rename(bb)
 
@@ -417,7 +368,7 @@ def _mv(a_stem: str, b_stem: str) -> None:
 def _cp(a_stem: str, b_stem: str) -> None:
     ensure.ensure(not _exists(b_stem), b_stem, "already exists!")
     a: crum.Image = _stem_to_img(a_stem)
-    b: crum.Image = _stem_to_img(b_stem, a.src_ext)
+    b: crum.Image = _stem_to_img(b_stem, a.ext)
     for aa, bb in zip(a.artifacts, b.artifacts):
         _ = shutil.copyfile(aa, bb)
 
@@ -545,7 +496,7 @@ class _Prompter:
         log.info("- Key:", self.root.key)
         log.info("- Link:", self.root.url)
         log.info("- Existing:")
-        _pretty([str(img.src_path) for img in self.root.images])
+        _pretty([str(img.path) for img in self.root.images])
         log.info("- Downloads:")
         _pretty(_get_downloads(self.args))
         log.info("- Senses:")
@@ -670,7 +621,7 @@ class _Prompter:
             return True
 
         system.open_files(
-            *[img.src_path for img in self.root.images],
+            *[img.path for img in self.root.images],
             self.root.url,
         )
 
@@ -736,7 +687,7 @@ class _Prompter:
             for key in params:
                 self.root = crum.Crum.roots[key]
                 system.open_files(
-                    *[img.src_path for img in self.root.images],
+                    *[img.path for img in self.root.images],
                     self.root.url,
                 )
             return True
@@ -840,26 +791,21 @@ class _Prompter:
         if not move:
             return True
 
-        # Move the files.
+        # Store the resized images, and discard the originals.
         idx: int = self.root.max_img_idx(sense)
         for f in files:
             idx += 1
-            basename: str = f"{self.root.key}-{sense}-{idx}{file.ext(f)}"
-            img: crum.Image = crum.Image(basename)
-            _ = pathlib.Path(f).rename(img.src_path)
-            _convert(img)
+            ext: str = file.ext(f)
+            ext = constants.EXT_MAP.get(ext, ext)
+            img: crum.Image = crum.Image(f"{self.root.key}-{sense}-{idx}{ext}")
+            _convert(f, img.path)
             file.writelines(
                 (f"{line}\n" for line in self.sources[f]),
                 img.sources_path,
             )
+            os.remove(f)
 
         return True
-
-
-def _batch(args: argparse.Namespace):
-    for root in crum.Crum.roots.values():
-        for img in root.images:
-            _convert(img, args.skip_existing)
 
 
 if __name__ == "__main__":

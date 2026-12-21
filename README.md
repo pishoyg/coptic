@@ -426,7 +426,8 @@ retrieved from. Our [`img_helper`](
 dictionary/marcion_sourceforge_net/img_helper.py) script, which we use to
 process images, can be supplied by a URL, and it will download the image and
 store the source (and also resize the image to the final version). This
-simplifies the process.
+simplifies the process. We don't retain the original, which makes recording
+its URL all the more important.
 
 1. We make extensive use of *icons*. They can capture the meaning of a word in
 situations when it's otherwise hard to describe a word using an image

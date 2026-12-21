@@ -290,37 +290,27 @@ class Image:
     """Image represents a Crum explanatory image."""
 
     def __init__(self, basename: str) -> None:
-        self.src_basename: str = basename
+        self.basename: str = basename
         match: re.Match[str] | None = constants.BASENAME_RE.fullmatch(basename)
         assert match
         self.key_word: str = match.group(1)
         self.sense_num: int = int(match.group(2))
         self.idx: int = int(match.group(3))
-        self.src_ext: str = match.group(4)
+        self.ext: str = match.group(4)
         ensure.ensure(
-            self.src_ext in constants.VALID_SRC_EXTENSIONS,
-            self.src_path,
+            self.ext in constants.VALID_DST_EXTENSIONS,
+            self.path,
             "has an invalid extension",
-            self.src_ext,
+            self.ext,
         )
 
     @functools.cached_property
-    def dst_basename(self) -> str:
-        dst_ext: str = constants.EXT_MAP.get(self.src_ext, self.src_ext)
-        assert dst_ext in constants.VALID_DST_EXTENSIONS
-        return f"{self.stem}{dst_ext}"
-
-    @functools.cached_property
-    def src_path(self) -> pathlib.Path:
-        return constants.IMG_SRC_DIR / self.src_basename
-
-    @functools.cached_property
-    def dst_path(self) -> pathlib.Path:
-        return constants.IMG_DST_DIR / self.dst_basename
+    def path(self) -> pathlib.Path:
+        return constants.IMG_DIR / self.basename
 
     @functools.cached_property
     def stem(self) -> str:
-        return file.stem(self.src_basename)
+        return file.stem(self.basename)
 
     @functools.cached_property
     def sources_path(self) -> pathlib.Path:
@@ -364,7 +354,7 @@ class Image:
 
     @functools.cached_property
     def artifacts(self) -> list[pathlib.Path]:
-        return [self.src_path, self.dst_path, self.sources_path]
+        return [self.path, self.sources_path]
 
     def caption_aux(self, sense: str | None) -> abc.Generator[str]:
         yield f'<span hidden="" class="{cls.EXPLANATORY_KEY}">'
@@ -771,7 +761,7 @@ class Root(Row):
                     id_=f"{cls.EXPLANATORY}{img.stem}",
                     class_=cls.EXPLANATORY,
                     alt=img.alt,
-                    path=relpath(img.dst_path),
+                    path=relpath(img.path),
                     caption=img.caption(self.sense(img)),
                 )
             yield "</div>"
@@ -885,22 +875,17 @@ class Crum:
     @cache.StaticProperty
     @staticmethod
     def images_by_key() -> dict[str, list[Image]]:
-        stems: list[str] = list(
-            map(file.stem, os.listdir(constants.IMG_SRC_DIR)),
-        )
+        basenames: list[str] = os.listdir(constants.IMG_DIR)
+        stems: list[str] = list(map(file.stem, basenames))
         ensure.unique(stems)
         ensure.equal_sets(
             stems,
             map(file.stem, os.listdir(constants.SOURCES_DIR)),
         )
-        ensure.equal_sets(
-            stems,
-            map(file.stem, os.listdir(paths.CRUM_EXPLANATORY_DIR)),
-        )
         return {
             key: list(group)
             for key, group in itertools.groupby(
-                sorted(map(Image, os.listdir(constants.IMG_SRC_DIR))),
+                sorted(map(Image, basenames)),
                 lambda img: img.key_word,
             )
         }

@@ -1,6 +1,7 @@
 """System utilities."""
 
 import pathlib
+import shlex
 import subprocess
 
 from utils import log
@@ -32,4 +33,4 @@ def run(*command: str) -> str:
 def open_files(*args: str | pathlib.Path):
     if not args:
         return
-    _ = run("open", *map(str, args))
+    _ = run("open", *(shlex.quote(str(arg)) for arg in args))
