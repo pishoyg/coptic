@@ -4,6 +4,11 @@
 # This file is largely based on ⲡⲓⲥⲁϧⲟ's bibliography:
 #   https://www.coptist.com/2025/07/30/digitised-bibliography-crum/
 #
+# NOTE: We don't host copies of the sources, so we have to rely on external
+# ones. Wherever possible, we prefer the Internet Archive, due to its relative
+# durability and reliability. Where publications of the same work can be found
+# in another location besides the Internet Archive, we include them as well.
+#
 # Each entry below is a SOURCE that Crum cites: a book, an edition, a
 # periodical, a collection of manuscripts, etc. On our website, hovering over
 # a citation in Crum's text shows a tooltip with what this file says about the
@@ -357,8 +362,7 @@
 - title: "Accademia dei Lincei, *Rendiconti*"
   # TODO: (#522) The periodici.librari.beniculturali.it link below is dead: the
   # domain no longer resolves. Find where BiASA Periodici Italiani Digitalizzati
-  # has moved, or another scan of the Rendiconti. 'Tst Ab' links to the same
-  # site.
+  # has moved, or another scan of the Rendiconti.
   # NOTE: Rendiconti occurs as a standalone abbreviation in Crum, but we
   # treat it as a variant to simplify the pipeline.
   description:
@@ -683,6 +687,10 @@
 
 - title: "Papyri & ostraca in Staatsmuseum, Berlin"
   description:
+    - "Crum cites the items by their inventory numbers. A few of them are described,
+      with images, in the [Berlin Papyrus Database](https://berlpap.smb.museum/?lang=en),
+      where they can be searched by number."
+    # TODO: (#522) Try to find another location. The database is too sparse!
   variants:
     - "BP"
     - "PB"
@@ -1243,6 +1251,19 @@
     - "Stat"
 
 - title: "Institut français, Cairo, MS. of Shenoute’s Epistles (H. Munier’s copy)"
+  # TODO: (#522) Verify the following, then populate. This is likely the
+  # manuscript now known as Ifao Copte 2, which contains Shenoute's Canon 8. This
+  # is only an inference from the page numbers; we found no source that says so:
+  # - Ifao holds 128 of the manuscript's 160 leaves:
+  #   https://manuscrits.hypotheses.org/173
+  # - Its f. 71v is p. 206 of the manuscript:
+  #   https://www.ifao.egnet.net/image/42/
+  # - If the leaves are continuous, it therefore spans pp. 65-320. Crum's
+  #   citations range from p. 65 to p. 308.
+  # To verify, compare Crum's citations with the edition, of which we found no
+  # scan: A. Boud'hors, Le Canon 8 de Chénouté, 2013 (Bibliothèque d'études
+  # coptes, 21), https://www.ifao.egnet.net/publications/catalogue/9782724706178/
+  # For example, 'ShIF 91' should mention soft bandages (φασκία).
   description:
   variants:
     - "IF"
@@ -2663,13 +2684,17 @@
     - "TSBA"
 
 - title: "I. Guidi, *Testo copto del Testam. di Abramo &c.* (= ALR, 1900)"
-  # TODO: (#522) The periodici.librari.beniculturali.it links below are dead:
-  # the domain no longer resolves. See 'ALR'.
+  # NOTE: The scan below covers both articles. It came from BiASA, whose site is
+  # now dead (see 'ALR'). If the site comes back online, restore its link, which
+  # we used for both articles:
+  # http://periodici.librari.beniculturali.it/visualizzatore.aspx?anno=1900&ID_testata=30&ID_periodico=9057
+  # Until then, we link to the copy hosted on Alin Suciu's blog:
+  # https://alinsuciu.com/2012/05/03/an-old-testament-pseudepigraphon-in-coptic-yet-another-manuscript-from-the-sahidic-version-of-the-testament-of-isaac/
   description:
-    - "Guidi, I. (1900). [Il testo copto del testamento di Abramo](http://periodici.librari.beniculturali.it/visualizzatore.aspx?anno=1900&ID_testata=30&ID_periodico=9057).
+    - "Guidi, I. (1900). [Il testo copto del testamento di Abramo](https://alinsuciu.com/wp-content/uploads/2012/05/guidi-testamenti.pdf).
       *Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche
       e Filologiche*, Ser. 5, 9(3–4), pp. 157–180."
-    - "Guidi, I. (1900). [Il testamento di Isacco e il testamento di Giacobbe](http://periodici.librari.beniculturali.it/visualizzatore.aspx?anno=1900&ID_testata=30&ID_periodico=9057).
+    - "Guidi, I. (1900). [Il testamento di Isacco e il testamento di Giacobbe](https://alinsuciu.com/wp-content/uploads/2012/05/guidi-testamenti.pdf#page=26).
       *Rendiconti della Reale Accademia dei Lincei. Classe di Scienze Morali, Storiche
       e Filologiche*, Ser. 5, 9(3–4), pp. 223-264."
   variants:
@@ -3454,8 +3479,10 @@
   variants:
     - "Descensus in Infern."
 
-- title:
+- title: "L. Deubner, *Kosmas und Damian*, 1907"
   description:
+    - "Deubner, L. (1907). *[Kosmas und Damian: Texte und Einleitung](https://archive.org/details/kosmasunddamian00deubgoog)*.
+      Leipzig und Berlin: B. G. Teubner."
   variants:
     - "Deubner Kosm. u. Dam."
 
@@ -3614,8 +3641,13 @@
     - "F Petrie fragm Athribis"
     - "F Petrie MS Athribis"
 
-- title:
+- title: "F. X. Kraus, *Real-Encyklopädie der christlichen Alterthümer*, 1882-86"
   description:
+    - |-
+      Kraus, F. X. (ed.) (1882–1886). *Real-Encyklopädie der christlichen Alterthümer*. 2 vols. Freiburg im Breisgau: Herder’sche Verlagshandlung.
+
+      - **1**: *[A–H](https://archive.org/details/realencyklopadie01krauiala)* (1882);
+      - **2**: *[I–Z](https://archive.org/details/realencyklopadie02krauiala)* (1886).
   variants:
     - "F X Kraus Realencycl"
 
@@ -3980,8 +4012,10 @@
   variants:
     - "Jernstedt"
 
-- title:
+- title: "*Journal of Egyptian Archaeology*"
   description:
+    - "The *Journal of Egyptian Archaeology* has been published since 1914, and is
+      available digitised on [JSTOR](https://www.jstor.org/journal/jegyparch)."
   variants:
     - "JEA"
 
@@ -3990,8 +4024,14 @@
   variants:
     - "Jablonski"
 
-- title:
+- title: "M. R. James, *Apocrypha Anecdota*, 1893"
+  # NOTE: James published a second series in 1897 (Texts and Studies, Vol. V,
+  # No. 1): https://archive.org/details/apocryphaanecdot05jame. We omit it because
+  # both of Crum's citations (pp. 34 and 153) are of the first series.
   description:
+    - "James, M. R. (1893). *[Apocrypha Anecdota: A Collection of Thirteen Apocryphal
+      Books and Fragments](https://archive.org/details/apocryphaanecdot00jame)*. (Texts
+      and Studies, Vol. II, No. 3). Cambridge: University Press."
   variants:
     - "James Apocr Anecd"
     - "Apocr Anecd"
@@ -4045,8 +4085,11 @@
   variants:
     - "Klio"
 
-- title:
+- title: "C. B. Klunzinger, *Bilder aus Oberägypten*, 1878"
   description:
+    - "Klunzinger, C. B. (1878). *[Bilder aus Oberägypten, der Wüste und dem Rothen
+      Meere](https://archive.org/details/bilderausoberag00klun)*. 2nd ed. Stuttgart:
+      Levy & Müller."
   variants:
     - "Klunzinger Bilder"
 
@@ -4104,8 +4147,11 @@
     Mod Eg1:
     Lexicon:
 
-- title:
+- title: "B. Langkavel, *Botanik der spaeteren Griechen*, 1866"
   description:
+    - "Langkavel, B. (1866). *[Botanik der spaeteren Griechen vom dritten bis dreizehnten
+      Jahrhunderte](https://archive.org/details/botanikderspaet00langgoog)*. Berlin:
+      F. Berggold."
   variants:
     - "Langkavel"
 
@@ -4126,8 +4172,12 @@
   variants:
     - "Lefort"
 
-- title:
+- title: "J. Leipoldt, *Schenute von Atripe*, 1903"
   description:
+    - "Leipoldt, J. (1903). *[Schenute von Atripe und die Entstehung des national
+      ägyptischen Christentums](https://archive.org/details/schenutevonatrip00leip)*.
+      (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, Neue
+      Folge, Band 10, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung."
   variants:
     - "Leipoldt Schen"
     - "Leipoldt"
@@ -4291,8 +4341,10 @@
   variants:
     - "Munier"
 
-- title:
+- title: "G. W. Murray, *An English-Nubian Comparative Dictionary*, 1923"
   description:
+    - "Murray, G. W. (1923). *[An English-Nubian Comparative Dictionary](https://digi.ub.uni-heidelberg.de/diglit/murray1923)*.
+      (Harvard African Studies, 4). London: Oxford University Press."
   variants:
     - "Murray Engl Nub Dict"
     - "Murray Engl. Nub. Dict."
@@ -4596,8 +4648,11 @@
     - "Preisigke Wb"
     - "Preisigke Wörterb"
 
-- title:
+- title: "E. Preuschen, *Palladius und Rufinus*, 1897"
   description:
+    - "Preuschen, E. (1897). *[Palladius und Rufinus: Ein Beitrag zur Quellenkunde
+      des ältesten Mönchtums](https://archive.org/details/palladiusundrufi0000unse)*.
+      Giessen: J. Ricker’sche Buchhandlung."
   variants:
     - "Preuschen Pallad u Rufin"
     - "Preuschen Pall. u. Ruf."
@@ -4650,8 +4705,11 @@
     - "Reg. Pachom."
     - "Reg Pachom"
 
-- title:
+- title: "Th. Reil, *Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten*,
+    1913"
   description:
+    - "Reil, T. (1913). *[Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten](https://archive.org/details/beitragezurken00reil)*.
+      Phil. Diss., Leipzig. Borna-Leipzig: Buchdruckerei Robert Noske."
   variants:
     - "Reil Beitr"
     - "Reil Beiträge"
@@ -4723,8 +4781,10 @@
   variants:
     - "Revillout"
 
-- title:
+- title: "W. Riedel, *Die Kirchenrechtsquellen des Patriarchats Alexandrien*, 1900"
   description:
+    - "Riedel, W. (1900). *[Die Kirchenrechtsquellen des Patriarchats Alexandrien](https://archive.org/details/diekirchenrechts00ried)*.
+      Leipzig: A. Deichert’sche Verlagsbuchhandlung Nachf. (Georg Böhme)."
   variants:
     - "Riedel Kirchenr"
     - "Riedel Kirchenrechtsq"
@@ -4739,8 +4799,12 @@
   variants:
     - "Schermann Prophet Vitae"
 
-- title:
+- title: "M. Schnebel, *Die Landwirtschaft im hellenistischen Ägypten*, 1925"
   description:
+    - "Schnebel, M. (1925). *[Die Landwirtschaft im hellenistischen Ägypten](https://archive.org/details/die-landwirtschaft-im-hellenistischen-a)*.
+      Vol. **1**: *Der Betrieb der Landwirtschaft*. (Münchener Beiträge zur Papyrusforschung
+      und antiken Rechtsgeschichte, 7). München: C. H. Beck’sche Verlagsbuchhandlung.
+      [No further volumes were published.]"
   variants:
     - "Schnebel"
     - "Schnebel Landw"
@@ -4783,8 +4847,14 @@
   variants:
     - "Sethe Untersuch."
 
-- title:
+- title: "K. Sethe, *Das aegyptische Verbum*, 1899-1902"
   description:
+    - |-
+      Sethe, K. (1899–1902). *Das aegyptische Verbum im Altaegyptischen, Neuaegyptischen und Koptischen*. 3 vols. Leipzig: J. C. Hinrichs’sche Buchhandlung.
+
+      - **1**: *[Laut- und Stammeslehre](https://archive.org/details/dasaegyptischeve01sethuoft)* (1899);
+      - **2**: *[Formenlehre und Syntax der Verbalformen](https://archive.org/details/dasaegyptischeve02sethuoft)* (1899);
+      - **3**: *[Indices](https://archive.org/details/dasaegyptischeve03sethuoft)* (1902).
   variants:
     - "Sethe Verb"
     - "Sethe Verbum"
@@ -4826,18 +4896,34 @@
     - "Spg Aeg u Gr Eigennamen"
     - "Spg Eigenn"
 
-- title:
+- title: "W. Spiegelberg, *Der ägyptische Mythus vom Sonnenauge*, 1917"
+  # NOTE: Toronto's copy, bound in two volumes, was scanned in two parts, but
+  # the second (`dergyptischemy02leyduoft`) has been taken down from the Internet
+  # Archive. The other scan of the first part (`dergyptischemy01rijk`) is just as
+  # incomplete. Crum cites p. 190 and no. 670 of the glossary, which are both in
+  # the second part.
   description:
+    - "Spiegelberg, W. (1917). *Der ägyptische Mythus vom Sonnenauge (der Papyrus
+      der Tierfabeln – „Kufi“) nach dem Leidener demotischen Papyrus I 384*. Strassburg:
+      Strassburger Druckerei und Verlagsanstalt, vorm. R. Schultz & Co. Available
+      in full on [HathiTrust](https://catalog.hathitrust.org/Record/001854586) [via
+      US access only], and as a [1994 reprint](https://archive.org/details/dergyptischemyth0000spie)
+      on the Internet Archive [borrowing required]. [Pages 1–189](https://archive.org/details/dergyptischemy01leyduoft)
+      are freely available."
   variants:
     - "Spg Mythus"
+  postfixes:
+    Gloss:
 
 - title:
   description:
   variants:
     - "Spg Aeg Mitteil"
 
-- title:
+- title: "W. Spiegelberg, *Demotische Grammatik*, 1925"
   description:
+    - "Spiegelberg, W. (1925). *[Demotische Grammatik](https://archive.org/details/demotischegramma00spie)*.
+      Heidelberg: Carl Winters Universitätsbuchhandlung."
   variants:
     - "Spg Dem Gr"
     - "Spg Dem Gram"
@@ -4864,8 +4950,11 @@
   variants:
     - "Spg Krugtexte"
 
-- title:
+- title: "W. Spiegelberg, *Der Sagenkreis des Königs Petubastis*, 1910"
   description:
+    - "Spiegelberg, W. (1910). *[Der Sagenkreis des Königs Petubastis nach dem Strassburger
+      demotischen Papyrus sowie den Wiener und Pariser Bruchstücken](https://archive.org/details/dersagenkreisdes00spie)*.
+      (Demotische Studien, 3). Leipzig: J. C. Hinrichs’sche Buchhandlung."
   variants:
     - "Spg Petub"
     - "Spg Petubastis"
@@ -4886,8 +4975,11 @@
   variants:
     - "Steinwenter"
 
-- title:
+- title: "J. Strzygowski, *Koptische Kunst*, 1904"
   description:
+    - "Strzygowski, J. (1904). *[Koptische Kunst](https://archive.org/details/koptischekunst00strz)*.
+      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 7001-7394
+      et 8742-9200). Vienne: Imprimerie Adolf Holzhausen."
   variants:
     - "Cai Kopt Kunst"
     - "Strzygowski Kopt Kunst"
@@ -5043,8 +5135,11 @@
     - "Vita Sinuth"
     - "Vita Sin"
 
-- title:
+- title: "W. H. Worrell, *Coptic Sounds*, 1934"
   description:
+    - "Worrell, W. H. (1934). *[Coptic Sounds](https://archive.org/details/copticsounds0000worr)*.
+      (University of Michigan Studies, Humanistic Series, 26). Ann Arbor: University
+      of Michigan Press."
   variants:
     - "Worrell Copt Sounds"
     - "Worrell Coptic Sounds"
@@ -5091,8 +5186,13 @@
   variants:
     - "Wessely"
 
-- title:
+- title: "U. Wilcken, *Griechische Ostraka aus Aegypten und Nubien*, 1899"
   description:
+    - |-
+      Wilcken, U. (1899). *Griechische Ostraka aus Aegypten und Nubien: Ein Beitrag zur antiken Wirtschaftsgeschichte*. 2 vols. Leipzig und Berlin: Giesecke & Devrient.
+
+      - **1**: *[Erstes Buch](https://archive.org/details/griechischeostra01wilcuoft)*;
+      - **2**: *[Zweites Buch](https://archive.org/details/griechischeostra02wilcuoft)*.
   variants:
     - "Wilcken Ostr"
 
@@ -5126,8 +5226,10 @@
     - "Zeits f Kircheng"
     - "Z. f. Kirchengesch."
 
-- title:
+- title: "*Zeitschrift der Deutschen Morgenländischen Gesellschaft*"
   description:
+    - "The *Zeitschrift der Deutschen Morgenländischen Gesellschaft* has been published
+      since 1847, and is available digitised on [JSTOR](https://www.jstor.org/journal/zeitdeutmorggese)."
   variants:
     - "ZDMG"
 
