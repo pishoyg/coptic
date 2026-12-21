@@ -291,12 +291,13 @@ def _convert(img: crum.Image, skip_existing: bool = False) -> None:
     _ = system.run(
         "magick",
         str(img.src_path),
+        # Set the background before flattening the transparency onto it.
+        "-background",
+        "white",
         "-alpha",
         "remove",
         "-alpha",
         "off",
-        "-background",
-        "white",
         "-resize",
         f"{_TARGET_WIDTH}x",
         str(img.dst_path),
