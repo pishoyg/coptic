@@ -660,10 +660,6 @@ sup.antecedent {
 
 .senses {
   color: var(--text-muted);
-}
-
-.senses,
-.quality {
   font-size: small;
   font-style: italic;
 }
@@ -681,7 +677,6 @@ body:not(.dev) {
   .sister-key,
   .nag-hammadi,
   .senses,
-  .quality,
   .drv-key {
     display: none;
   }
@@ -692,7 +687,6 @@ body.dev {
   .sister-key,
   .nag-hammadi,
   .senses,
-  .quality,
   .drv-key {
     display: block;
   }

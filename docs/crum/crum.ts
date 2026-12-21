@@ -19,7 +19,6 @@ import * as log from '../logger.js';
 import * as wiki from './wiki.js';
 import * as kasser from './kasser.js';
 import * as tool from '../tooltip.js';
-import * as roots from './roots.js';
 import * as derivations from './derivations.js';
 
 const GREEK_WORD_RE = /^[\p{Script=Greek}][\p{Script=Greek}\p{Mark}]*$/u;
@@ -60,7 +59,6 @@ export function handle(
   handleSisterView(root);
   handleAnkiNavigation(root);
   handleNagHammadi(root);
-  handleQuality(root);
 }
 
 /**
@@ -388,22 +386,4 @@ export function marcion(): number | undefined {
     return undefined;
   }
   return parseInt(content);
-}
-
-/**
- *
- * @param root
- */
-function handleQuality(root: HTMLElement): void {
-  const rowNum: number | undefined = roots.MAPPING[marcion() ?? 0];
-  if (!rowNum) {
-    log.error('Unable to retrieve root row number!');
-    return;
-  }
-
-  root
-    .querySelectorAll<HTMLElement>(`.${cls.QUALITY}`)
-    .forEach((el: HTMLElement) => {
-      html.linkify(el, paths.rowUrl(paths.CRUM_ROOTS_URL, rowNum));
-    });
 }

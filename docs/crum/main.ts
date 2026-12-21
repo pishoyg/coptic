@@ -10,6 +10,7 @@ import * as dev from '../dev.js';
 import * as head from '../header.js';
 import * as numeral from '../numeral.js';
 import * as log from '../logger.js';
+import * as roots from './roots.js';
 
 /**
  * Mount the header and footer of a Crum note.
@@ -22,11 +23,16 @@ import * as log from '../logger.js';
 function mountNote(): void {
   const key: number = crum.marcion()!;
   const card: boolean = iam.amI('card');
+
   const label: HTMLElement = head.label(
     numeral.coptic(key),
     // On Anki, the hyperlink helps take you to the web version.
-    // On web, it's pointless, as it simply points to itself.
-    card ? paths.crum(key.toString()) : undefined
+    // On web, it takes you to the source sheet.
+    // TODO: (#0) Showing the source sheet outside developer mode may not be
+    // ideal.
+    card
+      ? paths.crum(key.toString())
+      : paths.rowUrl(paths.CRUM_ROOTS_URL, roots.MAPPING[crum.marcion() ?? 0]!)
   );
   // Search points to the Lexicon, rather than `<link rel=search>`, so it works
   // on Anki.

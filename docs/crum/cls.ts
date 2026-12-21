@@ -105,7 +105,6 @@ export const NAVIGATE = 'navigate';
 /** OLD marks Coptic text that is rendered in the Old Coptic typeface. */
 export const OLD = 'old';
 export const PAGE = 'page';
-export const QUALITY = 'quality';
 export const QUIRE = 'quire';
 /**
  * REFERENCE is the class of a reference in the Crum Wiki.

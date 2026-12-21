@@ -59,7 +59,6 @@ class COL(enum.Enum):
     ANTONYMS = "antonyms"
     HOMONYMS = "homonyms"
     GREEK_SISTERS = "greek-sisters"
-    QUALITY = "quality"
     # The following columns are only found in the derivations sheet.
     KEY_WORD = "key_word"
     KEY_DERIV = "key_deriv"

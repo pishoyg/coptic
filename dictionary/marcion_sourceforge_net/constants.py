@@ -355,13 +355,6 @@ ENGLISH_PROCESSING: list[
     (GREEK_WORD_RE, rf'<span class="{dict_cls.GREEK}">\1</span>'),
 ]
 
-QUALITY: list[str] = [
-    "complete",
-    "complete+",
-    "complete++",
-    "complete+cz",
-]
-
 # Image constants:
 _SCRIPT_DIR: pathlib.Path = pathlib.Path(__file__).parent
 IMG_SRC_DIR: pathlib.Path = _SCRIPT_DIR / "data" / "img"

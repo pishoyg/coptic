@@ -503,17 +503,6 @@ class Root(Row):
         return self.senses.get(img.sense_num, None)
 
     @functools.cached_property
-    def quality(self) -> str:
-        quality: str = self.get(sheet.COL.QUALITY)
-        ensure.ensure(
-            quality in constants.QUALITY,
-            self.key,
-            "has an invalid value for quality:",
-            quality,
-        )
-        return quality
-
-    @functools.cached_property
     def categories(self) -> list[str]:
         cats: list[str] = text.ssplit(self.get(sheet.COL.CATEGORIES), ",")
         ensure.members(
@@ -803,11 +792,6 @@ class Root(Row):
                 for k in sorted(self.senses.keys(), key=int)
             )
             yield "</div>"
-
-        # Quality.
-        yield f'<div id="{ids.QUALITY}" class="{cls.QUALITY}">'
-        yield self.quality
-        yield "</div>"
 
         # Derivations.
         # TODO: (#338) Parentheses should be used at the source. This is not a
@@ -1425,7 +1409,6 @@ XOOXLE: xooxle.Xooxle = xooxle.Xooxle(
         xooxle.Selector({"class_": cls.NAG_HAMMADI}, force=False),
         xooxle.Selector({"class_": cls.SISTERS}, force=False),
         xooxle.Selector({"id": ids.CATEGORIES}, force=False),
-        xooxle.Selector({"id": ids.QUALITY}),
         xooxle.Selector({"id": ids.SENSES}, force=False),
         xooxle.Selector({"class_": cls.KASSER_PAGE}, force=False),
     ],
