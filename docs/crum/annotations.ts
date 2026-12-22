@@ -412,6 +412,7 @@ const DATA: Abbreviation[] = [
     noCaseVariant: true,
     suffix: true,
   },
+  { interpretation: 'corrected', variants: ['corr'] },
   { interpretation: 'dative', variants: ['dat'] },
   { interpretation: 'dativus commodi', variants: ['dat commodi'] },
   { interpretation: 'definite', variants: ['def', 'defin'] },
