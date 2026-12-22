@@ -8,7 +8,7 @@ import regex
 from dictionary import cls as dict_cls
 from dictionary.marcion_sourceforge_net import cls, lexical
 from morphology import inflect
-from utils import page, paths
+from utils import page
 
 # Dialects.
 DIALECTS: list[str] = [
@@ -357,18 +357,9 @@ ENGLISH_PROCESSING: list[
 
 # Image constants:
 _SCRIPT_DIR: pathlib.Path = pathlib.Path(__file__).parent
-# We only retain the resized images, not the originals.
-IMG_DIR: pathlib.Path = paths.CRUM_EXPLANATORY_DIR
 SOURCES_DIR: pathlib.Path = _SCRIPT_DIR / "data" / "img-sources"
 BASENAME_RE: re.Pattern[str] = re.compile(r"(\d+)-(\d+)-(\d+)(\.[^\d]+)")
 NAME_RE: re.Pattern[str] = re.compile("[A-Z][a-zA-Z ]*")
-
-# NOTE: SVG conversion is nondeterministic, which is badly disruptive to our
-# pipelines, so we ban it.
-# We accept PNG downloads, but store them as JPG.
-EXT_MAP: dict[str, str] = {
-    ".png": ".jpg",
-}
 
 IMAGE_EXTENSIONS: set[str] = {
     ".avif",
@@ -380,7 +371,13 @@ IMAGE_EXTENSIONS: set[str] = {
     ".webp",
     ".svg",
 }
-# Extensions of the images that we can process.
-VALID_SRC_EXTENSIONS: set[str] = IMAGE_EXTENSIONS.difference({".svg"})
-# Extensions of the images that we retain.
-VALID_DST_EXTENSIONS: set[str] = VALID_SRC_EXTENSIONS.difference({".png"})
+# NOTE: We ban SVG, because:
+# - PIL, which we use to check image sizes, can't read it.
+# - Depending on how it was built, ImageMagick may render SVG with its
+#   internal renderer, which is weak on CSS, gradients, and filters. The
+#   user reviews the downloaded SVG, not our rendering of it, so a bad
+#   rendering would go unnoticed.
+# Supporting SVG would also require `-density`, since ImageMagick renders an
+# SVG at its intrinsic size before resizing it, so a small SVG would come out
+# blurry. Icon sites offer raster downloads anyway.
+VALID_EXTENSIONS: set[str] = IMAGE_EXTENSIONS.difference({".svg"})

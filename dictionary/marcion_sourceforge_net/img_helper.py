@@ -334,7 +334,7 @@ def _stem_to_img(stem: str, ext: str = "") -> crum.Image:
         basename = stem + ext
     else:
         files: list[str] = glob.glob(
-            os.path.join(constants.IMG_DIR, stem + ".*"),
+            os.path.join(paths.CRUM_EXPLANATORY_DIR, stem + ".*"),
         )
         if not files:
             raise FileNotFoundError
@@ -751,7 +751,7 @@ class _Prompter:
         # Force valid extension.
         ensure.members(
             map(file.ext, files),
-            constants.VALID_SRC_EXTENSIONS,
+            constants.VALID_EXTENSIONS,
             "Invalid file extensions! Remove the images, or add the"
             + " extensions to the list if you're sure your script can"
             + " process them.",
@@ -795,9 +795,8 @@ class _Prompter:
         idx: int = self.root.max_img_idx(sense)
         for f in files:
             idx += 1
-            ext: str = file.ext(f)
-            ext = constants.EXT_MAP.get(ext, ext)
-            img: crum.Image = crum.Image(f"{self.root.key}-{sense}-{idx}{ext}")
+            basename: str = f"{self.root.key}-{sense}-{idx}{file.ext(f)}"
+            img: crum.Image = crum.Image(basename)
             _convert(f, img.path)
             file.writelines(
                 (f"{line}\n" for line in self.sources[f]),

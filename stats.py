@@ -361,7 +361,10 @@ _CRUM_STATS: list[Stat] = [
         "crum_img",
         "Words with images",
         lambda: len(
-            {basename.split("-")[0] for basename in os.listdir(const.IMG_DIR)},
+            {
+                basename.split("-")[0]
+                for basename in os.listdir(paths.CRUM_EXPLANATORY_DIR)
+            },
         ),
         700,
         const.MAX_NUM_ROOTS,
@@ -370,7 +373,7 @@ _CRUM_STATS: list[Stat] = [
     Stat(
         "crum_img_sum",
         "Total number of images",
-        lambda: len(os.listdir(const.IMG_DIR)),
+        lambda: len(os.listdir(paths.CRUM_EXPLANATORY_DIR)),
         1200,
         const.MAX_NUM_ROOTS * 10,
     ),

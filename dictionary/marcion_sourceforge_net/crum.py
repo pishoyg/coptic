@@ -298,7 +298,7 @@ class Image:
         self.idx: int = int(match.group(3))
         self.ext: str = match.group(4)
         ensure.ensure(
-            self.ext in constants.VALID_DST_EXTENSIONS,
+            self.ext in constants.VALID_EXTENSIONS,
             self.path,
             "has an invalid extension",
             self.ext,
@@ -306,7 +306,7 @@ class Image:
 
     @functools.cached_property
     def path(self) -> pathlib.Path:
-        return constants.IMG_DIR / self.basename
+        return paths.CRUM_EXPLANATORY_DIR / self.basename
 
     @functools.cached_property
     def stem(self) -> str:
@@ -875,7 +875,7 @@ class Crum:
     @cache.StaticProperty
     @staticmethod
     def images_by_key() -> dict[str, list[Image]]:
-        basenames: list[str] = os.listdir(constants.IMG_DIR)
+        basenames: list[str] = os.listdir(paths.CRUM_EXPLANATORY_DIR)
         stems: list[str] = list(map(file.stem, basenames))
         ensure.unique(stems)
         ensure.equal_sets(
