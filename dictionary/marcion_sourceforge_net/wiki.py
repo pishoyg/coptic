@@ -242,6 +242,7 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
     "ARABIC": (
         "ء-ي",  # The standard Arabic letters.
         "ﹰ-ﻼ",  # Presentation forms-B, isolated diacritics included.
+        "ٮ",  # Dotless Beh.
         "گ",  # Gaf and
         "ݣ",  # keheh with three dots above: the two Persian letters
         # that occur in our transcription. We intentionally refrain
