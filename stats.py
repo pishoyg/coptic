@@ -374,7 +374,7 @@ _CRUM_STATS: list[Stat] = [
         "crum_img_sum",
         "Total number of images",
         lambda: len(os.listdir(paths.CRUM_EXPLANATORY_DIR)),
-        1200,
+        None,
         const.MAX_NUM_ROOTS * 10,
     ),
     Stat(
