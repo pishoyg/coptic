@@ -118,7 +118,6 @@ PATTERNS: list[Pattern] = [
     Pattern(["fonts/**"]),
     Pattern([".nojekyll"]),
     Pattern(["CNAME"]),
-    Pattern(["marcion/index.html"]),
     # Auto-generated (JavaScript):
     Pattern(["**.js"]),
     Pattern(["**.js.map"]),
