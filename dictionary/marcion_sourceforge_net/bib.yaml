@@ -8,6 +8,9 @@
 # ones. Wherever possible, we prefer the Internet Archive, due to its relative
 # durability and reliability. Where publications of the same work can be found
 # in another location besides the Internet Archive, we include them as well.
+# Where the Internet Archive itself has several versions of the same work, we
+# choose between them based on the quality of the scan, and the reliability of
+# the uploader (an institution is preferable to an individual).
 #
 # Each entry below is a SOURCE that Crum cites: a book, an edition, a
 # periodical, a collection of manuscripts, etc. On our website, hovering over
@@ -541,11 +544,10 @@
 
 - title: "Berlin Gnostic Papyrus 8502 (_cf._ Preuss. Akad., *Sitz.* xxxvi, 839), from
     photographs"
+  # NOTE: We omit the first edition (Till, 1955), because the revised edition
+  # below supersedes it:
+  # https://archive.org/details/die-gnostischen-schriften-des-koptischen-papyrus-berolinensis-8502
   description:
-    - "Till, W. C. (1955). *[Die gnostischen Schriften des koptischen Papyrus Berolinensis
-      8502](https://archive.org/details/die-gnostischen-schriften-des-koptischen-papyrus-berolinensis-8502)*.
-      (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60).
-      Berlin: Akademie-Verlag."
     - "Till, W. C., & Schenke, H.-M. (1972). *[Die gnostischen Schriften des koptischen
       Papyrus Berolinensis 8502](https://archive.org/details/diegnostischen)*. 2nd,
       expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur,
