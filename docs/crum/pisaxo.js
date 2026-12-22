@@ -227,7 +227,6 @@ export const DATA = [
   {
     "title": "Berlin Gnostic Papyrus 8502 (<i>cf.</i> Preuss. Akad., <span class=\"title\">Sitz.</span> xxxvi, 839), from photographs",
     "description": [
-      "Till, W. C. (1955). <span class=\"title\"><a href=\"https://archive.org/details/die-gnostischen-schriften-des-koptischen-papyrus-berolinensis-8502\">Die gnostischen Schriften des koptischen Papyrus Berolinensis 8502</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60). Berlin: Akademie-Verlag.",
       "Till, W. C., &amp; Schenke, H.-M. (1972). <span class=\"title\"><a href=\"https://archive.org/details/diegnostischen\">Die gnostischen Schriften des koptischen Papyrus Berolinensis 8502</a></span>. 2nd, expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60). Berlin: Akademie-Verlag.",
       "Schmidt, C. (1896). <a href=\"https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&amp;tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&amp;tx_bbaw_academicpublicationshow%5Bpage%5D=114&amp;tx_bbaw_academicpublicationshow%5Bvolume%5D=254&amp;cHash=063324063a21b5c77bb1172a38b6b05d\">Ein vorirenäisches gnostisches Originalwerk in koptischer Sprache</a>. <span class=\"title\">Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin</span>, 1896, xxxvi, pp. 839–847."
     ],
