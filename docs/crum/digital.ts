@@ -73,8 +73,14 @@ enum Bucket {
   INACTIVE_DIALECT_MATCH,
 
   // Group 4: Wiki buckets
-  HEADWORD_OR_GLOSS_MATCH,
+  WIKI_HEADWORD_OR_GLOSS_MATCH,
   OTHER_WIKI,
+
+  // Group 5: Kasser buckets
+  // Kasser's glosses bear the same class as Wiki's, so Kasser needs its own
+  // buckets in order to always show below Wiki.
+  KASSER_GLOSS_MATCH,
+  OTHER_KASSER,
 }
 
 /**
@@ -231,11 +237,15 @@ class CrumSearchResult extends SearchResult {
     // A workaround might be prioritizing results with matches closer to the
     // beginning of the text.
     // TODO: (#243) Consider overriding the parent's `compareKey` method.
-    return row.querySelector(
+    const prominent = !!row.querySelector(
       `.${cls.HEADWORD} .${xoox.CLS.MATCH}, .${cls.GLOSS} .${xoox.CLS.MATCH}`
-    )
-      ? Bucket.HEADWORD_OR_GLOSS_MATCH
-      : Bucket.OTHER_WIKI;
+    );
+    if (this.wiki()) {
+      return prominent
+        ? Bucket.WIKI_HEADWORD_OR_GLOSS_MATCH
+        : Bucket.OTHER_WIKI;
+    }
+    return prominent ? Bucket.KASSER_GLOSS_MATCH : Bucket.OTHER_KASSER;
   }
 
   /**
