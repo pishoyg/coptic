@@ -3635,8 +3635,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "J. Berggren, <span class=\"title\">Guide français-arabe vulgaire</span>, 1844",
+    "description": [
+      "Berggren, J. (1844). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_5XQPAAAAQAAJ/page/n2/mode/1up\">Guide français-arabe vulgaire des voyageurs et des Francs en Syrie et en Égypte</a></span>. Upsal: Leffler et Sebell. Also available in color on the <a href=\"https://www.digitale-sammlungen.de/en/view/bsb10521865?page=5\">Münchener DigitalisierungsZentrum</a>."
+    ],
     "variants": [
       "Berggren Guide Fr-Ar"
     ]
