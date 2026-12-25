@@ -547,6 +547,16 @@ class Entry(randy.Entry[randy.Column]):
             self,
             "has a `sim.` outside double brackets",
         )
+        if len(self.keys) > 1 and not self.vide:
+            # Non-vide entries with multiple keys are extremely rare, and
+            # generally belong to entries that are being investigated for
+            # merging. See #634.
+            log.warn(
+                "Non-vide entry:",
+                self.entry,
+                "has multiple Marcion keys:",
+                self.keys,
+            )
 
     @typing.override
     def subs(self) -> abc.Generator[randy.Substitution]:

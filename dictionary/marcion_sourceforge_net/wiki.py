@@ -650,6 +650,14 @@ class Entry(randy.Entry[Column]):
         # TODO: (#503) Ban all superfluous space in the entry, then get rid of
         # the line below.
         self.entry = self.entry.replace("  ", " ").removesuffix(" ")
+        if len(self.keys) > 1:
+            ensure.ensure(
+                self.vide,
+                "Non-vide entry:",
+                self.entry,
+                "has multiple keys:",
+                self.keys,
+            )
 
     @property
     @typing.override
