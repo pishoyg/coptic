@@ -14,7 +14,7 @@ from collections import abc
 import regex
 
 from dictionary import cls as dict_cls
-from dictionary.marcion_sourceforge_net import cls, ids, randy
+from dictionary.marcion_sourceforge_net import cls, ids, randy, wiki
 from utils import ensure, file, log, page, paths
 
 # RAW_RE should match a raw entry.
@@ -398,6 +398,36 @@ def replace_unopened(match: regex.Match[str]) -> str:
     return _CLOSE_GUILLEMET
 
 
+# A Crum page that Kasser prints in the margin: `\164b `. The space is part of
+# the notation. A marker that lacks it isn't recognized, and trips the ban on
+# backslashes.
+_CRUM_PAGE_SUB_RE: str = r"\\(\d+[ab]) "
+
+
+def replace_crum_page(match: regex.Match[str]) -> str:
+    """Render the Crum page that Kasser prints in the margin.
+
+    A page opens the line that it's printed beside. In the middle of an entry,
+    that line is a new paragraph, so the marker doubles as a `\\n`.
+
+    Args:
+        match: The marker match. Its first group is the page and column.
+
+    Returns:
+        The page's HTML, preceded by a paragraph break unless the marker opens
+        the entry.
+    """
+    # Constructing the column validates it.
+    column: wiki.Column = wiki.Column(match.group(1))
+    # NOTE: The space that ends the marker is dropped. The search index extracts
+    # the page, so a space would be left leading the indexed line, and would
+    # break the text fragments that link to it.
+    html: str = f'<span class="{cls.CRUM_PAGE}">{column}</span>'
+    if match.start() == 0:
+        return html
+    return randy.CLOSE_PARAGRAPH + randy.OPEN_PARAGRAPH + html
+
+
 _SUBSTITUTIONS: list[randy.Substitution] = [
     # Replace occurrences of ampersand with the HTML encoding.
     # NOTE: The ampersand substitution must precede the substitutions that
@@ -453,6 +483,7 @@ _SUBSTITUTIONS: list[randy.Substitution] = [
     # block can hang, so the break opens a paragraph, styled to hang without a
     # gap. It must precede `PARAGRAPH`, which would consume its trailing `\n`.
     randy.Substitution(r"\\\\n", f'</p><p class="{cls.HANGING}">'),
+    randy.Substitution(_CRUM_PAGE_SUB_RE, replace_crum_page),
     randy.PARAGRAPH,
 ]
 
@@ -521,11 +552,32 @@ class Entry(randy.Entry[randy.Column]):
         self,
         record: dict[typing.Hashable, typing.Any],
         book: Book,
+        last_crum_page: wiki.Column | None,
     ) -> None:
+        """Initialize and validate the entry.
+
+        Kasser only prints a Crum page where it changes, so an entry without
+        one falls under the last page printed before it. Our site shows an
+        entry apart from its predecessors in the book, so we make every entry
+        open with its page.
+
+        Args:
+            record: The entry's row in the sheet.
+            book: The book that the entry belongs to.
+            last_crum_page: The last Crum page marked before the entry, or None
+                if there is none.
+        """
         self.book: Book = book
+        text: str = record[Col.ENTRY]
+        # TODO: (#0) Kasser sometimes omits a page where it does change, so the
+        # inherited one is wrong. For example, he prints none beside ϩⲏⲧ
+        # «nord», which inherits 717a, while Crum has it on 717b. Consider
+        # correcting such pages, or marking the inherited ones as inferred.
+        if last_crum_page and not regex.match(_CRUM_PAGE_SUB_RE, text):
+            text = f"\\{last_crum_page} {text}"
         super().__init__(
             COLUMN[book](record[Col.KASSER]),
-            record[Col.ENTRY],
+            text,
             record[Col.MARCION],
             record[Col.VIDE],
             RAW_RE,
@@ -541,6 +593,29 @@ class Entry(randy.Entry[randy.Column]):
             self,
             "has a double space",
         )
+        ensure.ensure(
+            regex.match(_CRUM_PAGE_SUB_RE, self.entry),
+            self,
+            "has no Crum page, and neither do the entries before it",
+        )
+        # The entries that follow may inherit the page, so a typo in it would
+        # spread. Verifying the order catches some.
+        for crum_page in map(
+            wiki.Column,
+            regex.findall(_CRUM_PAGE_SUB_RE, self.entry),
+        ):
+            ensure.ensure(
+                last_crum_page is None or last_crum_page <= crum_page,
+                self,
+                "has Crum page",
+                crum_page,
+                "out of order, following",
+                last_crum_page,
+            )
+            last_crum_page = crum_page
+        assert last_crum_page
+        # The page that the next entry falls under, unless it has its own.
+        self.last_crum_page: wiki.Column = last_crum_page
         # See the NOTE on `⟨sim.⟩` in `_ALPHABETS`.
         ensure.ensure(
             "sim." not in _BRACKETED_RE.sub("", self.entry),
@@ -611,7 +686,12 @@ def entries(book: Book) -> list[Entry]:
     ).to_dict(orient="records")
     # TODO: (#808) Remove this filter once all the data is populated.
     records = [r for r in records if r[Col.ENTRY] and r[Col.KASSER]]
-    return [Entry(r, book) for r in records]
+    result: list[Entry] = []
+    last_crum_page: wiki.Column | None = None
+    for r in records:
+        result.append(Entry(r, book, last_crum_page))
+        last_crum_page = result[-1].last_crum_page
+    return result
 
 
 @functools.cache
