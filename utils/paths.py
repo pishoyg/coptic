@@ -19,6 +19,14 @@ WIKI_SHEET_URL: str = (
 )
 WIKI_SHEET_GID: int = 29611264
 
+# The Kasser sheet, and the gids of its tabs, one for each book.
+KASSER_SHEET_URL: str = (
+    "https://docs.google.com/spreadsheets/d/"
+    "1sGTjLGFtehosDszPNPur_isYfIDo-jRoAfKax9mJJbU"
+)
+KASSER_COMPLEMENTS_SHEET_GID: int = 0
+KASSER_MORPHOLOGIQUES_SHEET_GID: int = 550010503
+
 
 def directory(*parts: str | pathlib.Path) -> pathlib.Path:
     d: pathlib.Path = pathlib.Path(*parts)

@@ -25,13 +25,10 @@ from utils import concur, file, gcp, log, paths
 # changes carefully: a snapshot turns a sheet edit into a `diff`.
 _WIKI_SHEET_TSV_URL: str = f"{paths.WIKI_SHEET_URL}/export?format=tsv"
 # The Kasser sheet has a tab for each book, and we take a snapshot of each.
-_KASSER_SHEET_TSV_URL: str = (
-    # pylint: disable-next=line-too-long
-    "https://docs.google.com/spreadsheets/d/1sGTjLGFtehosDszPNPur_isYfIDo-jRoAfKax9mJJbU/export?format=tsv"
-)
+_KASSER_SHEET_TSV_URL: str = f"{paths.KASSER_SHEET_URL}/export?format=tsv"
 _KASSER_SHEET_GIDS: dict[kasser.Book, int] = {
-    kasser.Book.COMPLEMENTS: 0,
-    kasser.Book.MORPHOLOGIQUES: 550010503,
+    kasser.Book.COMPLEMENTS: paths.KASSER_COMPLEMENTS_SHEET_GID,
+    kasser.Book.MORPHOLOGIQUES: paths.KASSER_MORPHOLOGIQUES_SHEET_GID,
 }
 
 _argparser = argparse.ArgumentParser("Generate Crum artifacts (by default).")
