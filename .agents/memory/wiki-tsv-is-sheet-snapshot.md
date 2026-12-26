@@ -24,7 +24,10 @@ The Kasser snapshots (`data/input/kasser/complements.tsv`,
 them on every run, `--html` included. So do the Marcion snapshots
 (`data/input/marcion/roots.tsv`, `derivations.tsv`), which `Crum.roots`
 reads; only `Crum.read_roots(live=True)` (used by the helpers that write
-to the sheet) reads the sheet directly. To test a local fix before the sheet has
+to the sheet) reads the sheet directly. The reviews of Crum
+(`data/input/reviews/*.tsv`) are snapshots too: every tab of the Kasser sheet
+that isn't a Kasser book, so adding, renaming, or deleting a tab does the same
+to its file. To test a local fix before the sheet has
 it, pass `--notsv`.
 
 KELLIA no longer snapshots a sheet. Its supplemental forms come from the
