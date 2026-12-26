@@ -413,6 +413,10 @@ def _pretty(j: dict[str, str] | dict[str, list[str]] | list[str]):
 
 
 def _is_image_url(url: str) -> bool:
+    # Wiki file pages end with an image extension, but they're HTML pages, e.g.
+    # https://commons.wikimedia.org/wiki/File:Red_Apple.jpg.
+    if urllib.parse.urlparse(url).path.startswith("/wiki/"):
+        return False
     basename: str = _basename(url).lower()
     return any(
         basename.endswith(ext.lower()) for ext in constants.IMAGE_EXTENSIONS
