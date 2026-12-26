@@ -19,7 +19,8 @@ WIKI_SHEET_URL: str = (
 )
 WIKI_SHEET_GID: int = 29611264
 
-# The Kasser sheet, and the gids of its tabs, one for each book.
+# The Kasser sheet, and the gids of its tabs, one for each book. The remaining
+# tabs are transcribed reviews of Crum.
 KASSER_SHEET_URL: str = (
     "https://docs.google.com/spreadsheets/d/"
     "1sGTjLGFtehosDszPNPur_isYfIDo-jRoAfKax9mJJbU"
@@ -64,6 +65,9 @@ KASSER_MORPHOLOGIQUES_TSV: pathlib.Path = file(
     MARCION,
     "data/input/kasser/morphologiques.tsv",
 )
+# The snapshots of the reviews of Crum, one for each review. Neither the
+# directory nor its content is verified, as the snapshot creates them.
+CRUM_REVIEWS_DIR: pathlib.Path = MARCION / "data/input/reviews"
 # KELLIA_XML is the path to the dataset that contains both Greek and Egyptian
 # words. It comprises the core of the dictionary, and is retrieved from
 # "Comprehensive Coptic Lexicon: Including Loanwords from Ancient Greek v 1.2":

@@ -8,6 +8,7 @@ import operator
 import pathlib
 from collections import abc
 
+import gspread
 import pandas as pd
 
 from dictionary.marcion_sourceforge_net import (
@@ -18,7 +19,7 @@ from dictionary.marcion_sourceforge_net import (
     wiki,
 )
 from flashcards import deck
-from utils import concur, file, gcp, log, paths
+from utils import concur, ensure, file, gcp, log, paths
 
 # Our sources of truth live in Google Sheets. We take a snapshot of each sheet,
 # track it in Git, and read that. This is motivated by the desire to review
@@ -26,6 +27,9 @@ from utils import concur, file, gcp, log, paths
 _WIKI_SHEET_TSV_URL: str = f"{paths.WIKI_SHEET_URL}/export?format=tsv"
 # The Kasser sheet has a tab for each book, and we take a snapshot of each.
 _KASSER_SHEET_TSV_URL: str = f"{paths.KASSER_SHEET_URL}/export?format=tsv"
+
+# The columns that we retain from each review of Crum.
+_REVIEW_COLS: list[str] = ["Line", "Status"]
 
 _argparser = argparse.ArgumentParser("Generate Crum artifacts (by default).")
 
@@ -54,7 +58,7 @@ _ = _helpers.add_argument(
     "--tsv",
     action="store_true",
     default=False,
-    help="Refresh the Crum, Wiki, and Kasser TSV snapshots and exit.",
+    help="Refresh the Crum, Wiki, Kasser, and review TSV snapshots and exit.",
 )
 
 _ = _helpers.add_argument(
@@ -80,8 +84,8 @@ _ = _argparser.add_argument(
     "--notsv",
     action="store_true",
     default=False,
-    help="Skip refreshing the Crum, Wiki, and Kasser TSV snapshots; read the"
-    " tracked copies as is.",
+    help="Skip refreshing the Crum, Wiki, Kasser, and review TSV snapshots;"
+    " read the tracked copies as is.",
 )
 
 
@@ -112,6 +116,56 @@ def _snapshot_kasser(book: kasser.Book) -> None:
     file.to_tsv(df[[col.value for col in kasser.Col]], kasser.TSV[book])
 
 
+def _review_tsv(worksheet: gspread.worksheet.Worksheet) -> pathlib.Path:
+    ensure.ensure(
+        "/" not in worksheet.title,
+        "Review tab",
+        worksheet.title,
+        "can't be used as a file name",
+    )
+    return paths.CRUM_REVIEWS_DIR / f"{worksheet.title}.tsv"
+
+
+def _snapshot_review(worksheet: gspread.worksheet.Worksheet) -> None:
+    """Refresh the local snapshot of a review, dropping the noise.
+
+    Like the Wiki snapshot, we only save the columns listed in
+    `_REVIEW_COLS`.
+
+    Args:
+        worksheet: The review's tab.
+    """
+    header, *rows = worksheet.get_all_values()
+    df: pd.DataFrame = pd.DataFrame(rows, columns=header)
+    file.to_tsv(df[_REVIEW_COLS], _review_tsv(worksheet))
+
+
+def _snapshot_reviews() -> None:
+    """Refresh the local snapshots of the reviews of Crum.
+
+    The reviews live in the Kasser sheet: every tab that isn't one of Kasser's
+    books is a review. We discover them dynamically, so a tab that is added to
+    the sheet gets tracked, and the snapshot of one that is renamed or deleted
+    gets removed.
+    """
+    books: set[int] = set(kasser.GID.values())
+    reviews: list[gspread.worksheet.Worksheet] = [
+        worksheet
+        for worksheet in gcp.spreadsheet(paths.KASSER_SHEET_URL).worksheets()
+        if worksheet.id not in books
+    ]
+    file.mkdir(paths.CRUM_REVIEWS_DIR)
+    for stale in set(paths.CRUM_REVIEWS_DIR.glob("*.tsv")) - set(
+        map(_review_tsv, reviews),
+    ):
+        stale.unlink()
+        log.warn("Removed", stale, "because its tab is no longer in the sheet")
+
+    with concur.thread_pool_executor() as executor:
+        # Consume the results, so that a task's exception propagates.
+        _ = list(executor.map(_snapshot_review, reviews))
+
+
 def _snapshot() -> None:
     """Refresh all the snapshots, concurrently.
 
@@ -121,6 +175,7 @@ def _snapshot() -> None:
     tasks: list[abc.Callable[[], None]] = [
         sheet.snapshot,
         _snapshot_wiki,
+        _snapshot_reviews,
         *(functools.partial(_snapshot_kasser, book) for book in kasser.Book),
     ]
     with concur.thread_pool_executor() as executor:
