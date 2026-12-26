@@ -8,7 +8,7 @@
 # execution.
 
 import argparse
-import glob
+import dataclasses
 import os
 import pathlib
 import shlex
@@ -21,7 +21,7 @@ import colorama
 import requests
 from PIL import Image
 
-from dictionary.marcion_sourceforge_net import constants, crum
+from dictionary.marcion_sourceforge_net import crum, explanatory
 from utils import ensure, file, log, paths, system, text
 
 # TODO: (#5) Prevent users from updating an image without updating its source.
@@ -370,49 +370,69 @@ def _retrieve(
     return filename
 
 
-def _stem_to_img(stem: str, ext: str = "") -> crum.Image:
-    basename: str
-    if ext:
-        basename = stem + ext
-    else:
-        files: list[str] = glob.glob(
-            os.path.join(paths.CRUM_EXPLANATORY_DIR, stem + ".*"),
-        )
-        if not files:
-            raise FileNotFoundError
-        assert len(files) == 1, files
-        basename = os.path.basename(files[0])
-    return crum.Image(basename)
-
-
 def _rm(stem: str) -> None:
-    ensure.ensure(_exists(stem), stem, "doesn't exist!")
-    for art in _stem_to_img(stem).artifacts:
-        os.remove(art)
-
-
-def _exists(stem: str) -> bool:
-    try:
-        assert all(map(os.path.isfile, _stem_to_img(stem).artifacts))
-        return True
-    except FileNotFoundError:
-        return False
+    table: dict[str, explanatory.Image] = explanatory.read()
+    ensure.ensure(stem in table, stem, "doesn't exist!")
+    os.remove(table.pop(stem).path)
+    explanatory.write(table.values())
 
 
 def _mv(a_stem: str, b_stem: str) -> None:
-    ensure.ensure(not _exists(b_stem), b_stem, "already exists!")
-    a: crum.Image = _stem_to_img(a_stem)
-    b: crum.Image = _stem_to_img(b_stem, a.ext)
-    for aa, bb in zip(a.artifacts, b.artifacts):
-        _ = pathlib.Path(aa).rename(bb)
+    _cp(a_stem, b_stem)
+    _rm(a_stem)
 
 
 def _cp(a_stem: str, b_stem: str) -> None:
-    ensure.ensure(not _exists(b_stem), b_stem, "already exists!")
-    a: crum.Image = _stem_to_img(a_stem)
-    b: crum.Image = _stem_to_img(b_stem, a.ext)
-    for aa, bb in zip(a.artifacts, b.artifacts):
-        _ = shutil.copyfile(aa, bb)
+    table: dict[str, explanatory.Image] = explanatory.read()
+    ensure.ensure(a_stem in table, a_stem, "doesn't exist!")
+    ensure.ensure(b_stem not in table, b_stem, "already exists!")
+    a: explanatory.Image = table[a_stem]
+    b: explanatory.Image = dataclasses.replace(a, image=b_stem + a.ext)
+    _ = shutil.copyfile(a.path, b.path)
+    explanatory.write([*table.values(), b])
+
+
+def _add(src: str, key: str, sense: int, sources: list[str]) -> None:
+    """Process an image, and add it to our dataset.
+
+    Args:
+        src: Path to the original image.
+        key: Root key.
+        sense: Sense number.
+        sources: The URLs of the image. The last one should be the one that it
+            was downloaded from.
+
+    Raises:
+        Exception: If the image can't be processed.
+    """
+    # NOTE: We read the images afresh, because `Crum.roots` doesn't reflect the
+    # changes that we make while running.
+    table: dict[str, explanatory.Image] = explanatory.read()
+    idx: int = 1 + max(
+        (
+            img.idx
+            for img in table.values()
+            if (img.key_word, img.sense_num) == (key, sense)
+        ),
+        default=0,
+    )
+    img: explanatory.Image = explanatory.Image(
+        f"{key}-{sense}-{idx}{file.ext(src)}",
+        " ".join(sources),
+    )
+    try:
+        _convert(src, img.path)
+    except Exception:
+        # Don't leave behind an image that may have private metadata.
+        img.path.unlink(missing_ok=True)
+        raise
+    explanatory.write([*table.values(), img])
+    log.warn(
+        "Please populate the title, author, license, and page of",
+        img.stem,
+        "in",
+        paths.MARCION_IMAGES_TSV,
+    )
 
 
 def _pretty(j: dict[str, str] | dict[str, list[str]] | list[str]):
@@ -458,7 +478,7 @@ def _is_image_url(url: str) -> bool:
         return False
     basename: str = _basename(url).lower()
     return any(
-        basename.endswith(ext.lower()) for ext in constants.IMAGE_EXTENSIONS
+        basename.endswith(ext.lower()) for ext in explanatory.IMAGE_EXTENSIONS
     )
 
 
@@ -802,7 +822,7 @@ class _Prompter:
         # Force valid extension.
         ensure.members(
             map(file.ext, files),
-            constants.VALID_EXTENSIONS,
+            explanatory.VALID_EXTENSIONS,
             "Invalid file extensions! Remove the images, or add the"
             + " extensions to the list if you're sure your script can"
             + " process them.",
@@ -843,16 +863,8 @@ class _Prompter:
             return True
 
         # Store the resized images, and discard the originals.
-        idx: int = self.root.max_img_idx(sense)
         for f in files:
-            idx += 1
-            basename: str = f"{self.root.key}-{sense}-{idx}{file.ext(f)}"
-            img: crum.Image = crum.Image(basename)
-            _convert(f, img.path)
-            file.writelines(
-                (f"{line}\n" for line in self.sources[f]),
-                img.sources_path,
-            )
+            _add(f, self.root.key, sense, self.sources[f])
             os.remove(f)
 
         return True

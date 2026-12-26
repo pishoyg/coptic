@@ -251,6 +251,9 @@ def _write_one(obj: deck.Note | crum.IndexIndex) -> None:
 
 
 def _write_html() -> None:
+    for images in crum.Crum.images_by_key.values():
+        for img in images:
+            img.validate_credit()
     with concur.thread_pool_executor() as executor:
         _ = [
             *executor.map(_write_one, crum.notes_aux()),

@@ -429,6 +429,13 @@ store the source (and also resize the image to the final version). This
 simplifies the process. We don't retain the original, which makes recording
 its URL all the more important.
 
+1. Recording the author and license is mandatory too. The script adds a row for
+each new image to [`images.tsv`](
+dictionary/marcion_sourceforge_net/data/input/images.tsv), and you should
+populate the rest of the row by hand. The pipeline fails if an image has an
+unknown license, or requires a credit that we don't have. Only use images that
+we're allowed to host.
+
 1. We make extensive use of *icons*. They can capture the meaning of a word in
 situations when it's otherwise hard to describe a word using an image
 ([example](https://remnqymi.com/crum/11.html)).

@@ -1,6 +1,5 @@
 """Crum dictionary and parsing constants."""
 
-import pathlib
 import re
 
 import regex
@@ -354,29 +353,3 @@ ENGLISH_PROCESSING: list[
     ("\n", page.LINE_BREAK),
     (GREEK_WORD_RE, rf'<span class="{dict_cls.GREEK}">\1</span>'),
 ]
-
-# Image constants:
-_SCRIPT_DIR: pathlib.Path = pathlib.Path(__file__).parent
-SOURCES_DIR: pathlib.Path = _SCRIPT_DIR / "data" / "img-sources"
-BASENAME_RE: re.Pattern[str] = re.compile(r"(\d+)-(\d+)-(\d+)(\.[^\d]+)")
-
-IMAGE_EXTENSIONS: set[str] = {
-    ".avif",
-    ".gif",
-    ".jpeg",
-    ".jpg",
-    ".JPG",
-    ".png",
-    ".webp",
-    ".svg",
-}
-# NOTE: We ban SVG, because:
-# - PIL, which we use to check image sizes, can't read it.
-# - Depending on how it was built, ImageMagick may render SVG with its
-#   internal renderer, which is weak on CSS, gradients, and filters. The
-#   user reviews the downloaded SVG, not our rendering of it, so a bad
-#   rendering would go unnoticed.
-# Supporting SVG would also require `-density`, since ImageMagick renders an
-# SVG at its intrinsic size before resizing it, so a small SVG would come out
-# blurry. Icon sites offer raster downloads anyway.
-VALID_EXTENSIONS: set[str] = IMAGE_EXTENSIONS.difference({".svg"})

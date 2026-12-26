@@ -51,6 +51,7 @@ KEYBOARD: pathlib.Path = directory("keyboard/")
 MORPHOLOGY: pathlib.Path = directory("morphology/")
 
 # Component Files
+MARCION_IMAGES_TSV: pathlib.Path = file(MARCION, "data/input/images.tsv")
 MARCION_ROOTS_TSV: pathlib.Path = file(MARCION, "data/input/marcion/roots.tsv")
 MARCION_DERIVATIONS_TSV: pathlib.Path = file(
     MARCION,

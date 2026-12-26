@@ -17,7 +17,6 @@ import functools
 import itertools
 import os
 import pathlib
-import re
 import typing
 from collections import abc, defaultdict
 
@@ -26,7 +25,13 @@ import yaml
 
 from dictionary import cls as dict_cls
 from dictionary.kellia_uni_goettingen_de import kellia
-from dictionary.marcion_sourceforge_net import cls, constants, ids, kasser
+from dictionary.marcion_sourceforge_net import (
+    cls,
+    constants,
+    explanatory,
+    ids,
+    kasser,
+)
 from dictionary.marcion_sourceforge_net import lexical as lex
 from dictionary.marcion_sourceforge_net import parse, randy, sheet, wiki
 from flashcards import deck
@@ -286,78 +291,6 @@ class House:
         return bool(self.relations)
 
 
-class Image:
-    """Image represents a Crum explanatory image."""
-
-    def __init__(self, basename: str) -> None:
-        self.basename: str = basename
-        match: re.Match[str] | None = constants.BASENAME_RE.fullmatch(basename)
-        assert match
-        self.key_word: str = match.group(1)
-        self.sense_num: int = int(match.group(2))
-        self.idx: int = int(match.group(3))
-        self.ext: str = match.group(4)
-        ensure.ensure(
-            self.ext in constants.VALID_EXTENSIONS,
-            self.path,
-            "has an invalid extension",
-            self.ext,
-        )
-
-    @functools.cached_property
-    def path(self) -> pathlib.Path:
-        return paths.CRUM_EXPLANATORY_DIR / self.basename
-
-    @functools.cached_property
-    def stem(self) -> str:
-        return file.stem(self.basename)
-
-    @functools.cached_property
-    def sources_path(self) -> pathlib.Path:
-        return constants.SOURCES_DIR / f"{self.stem}.txt"
-
-    @functools.cached_property
-    def _sort_key(self) -> list[int]:
-        return [int(self.key_word), self.sense_num, self.idx]
-
-    @functools.cached_property
-    def sources(self) -> list[str]:
-        sources: list[str] = [
-            s.removesuffix("\n") for s in file.readlines(self.sources_path)
-        ]
-        ensure.ensure(sources, self.sources_path, "has no sources!")
-        for s in sources:
-            ensure.ensure(
-                text.is_https_url(s),
-                self.sources_path,
-                "has a source that is not a well-formed HTTPS URL:",
-                repr(s),
-            )
-        return sources
-
-    @functools.cached_property
-    def alt(self) -> str:
-        return self.sources[0]
-
-    def __lt__(self, other: typing.Self) -> bool:
-        return self._sort_key < other._sort_key
-
-    @functools.cached_property
-    def artifacts(self) -> list[pathlib.Path]:
-        return [self.path, self.sources_path]
-
-    def caption_aux(self, sense: str | None) -> abc.Generator[str]:
-        yield f'<span hidden="" class="{cls.EXPLANATORY_KEY}">'
-        yield self.stem
-        yield "</span>"
-        if not sense:
-            return
-        yield f' <span class="{cls.EXPLANATORY_CAPTION}">{sense}</span>'
-
-    def caption(self, sense: str | None) -> str:
-        return "".join(self.caption_aux(sense))
-
-
 @dataclasses.dataclass
 class Drv:
     """Drv is used to verify the tree structure."""
@@ -432,7 +365,7 @@ class Root(Row):
         return entries
 
     @functools.cached_property
-    def images(self) -> list[Image]:
+    def images(self) -> list[explanatory.Image]:
         return Crum.images_by_key.get(self.key, [])
 
     def update_cell(self, col: sheet.COL, value: str) -> None:
@@ -470,15 +403,9 @@ class Root(Row):
         )
         return senses
 
-    def max_img_idx(self, sense: int) -> int:
-        return max(
-            (img.idx for img in self.images if img.sense_num == sense),
-            default=0,
-        )
-
     # TODO: (#189) Require the presence of a sense once the sense data has been
     # fully populated.
-    def sense(self, img: Image) -> str | None:
+    def sense(self, img: explanatory.Image) -> str | None:
         assert img.key_word == self.key
         return self.senses.get(img.sense_num, None)
 
@@ -864,18 +791,11 @@ class Crum:
 
     @cache.StaticProperty
     @staticmethod
-    def images_by_key() -> dict[str, list[Image]]:
-        basenames: list[str] = os.listdir(paths.CRUM_EXPLANATORY_DIR)
-        stems: list[str] = list(map(file.stem, basenames))
-        ensure.unique(stems)
-        ensure.equal_sets(
-            stems,
-            map(file.stem, os.listdir(constants.SOURCES_DIR)),
-        )
+    def images_by_key() -> dict[str, list[explanatory.Image]]:
         return {
             key: list(group)
             for key, group in itertools.groupby(
-                sorted(map(Image, basenames)),
+                explanatory.read().values(),
                 lambda img: img.key_word,
             )
         }
