@@ -26,10 +26,6 @@ from utils import concur, file, gcp, log, paths
 _WIKI_SHEET_TSV_URL: str = f"{paths.WIKI_SHEET_URL}/export?format=tsv"
 # The Kasser sheet has a tab for each book, and we take a snapshot of each.
 _KASSER_SHEET_TSV_URL: str = f"{paths.KASSER_SHEET_URL}/export?format=tsv"
-_KASSER_SHEET_GIDS: dict[kasser.Book, int] = {
-    kasser.Book.COMPLEMENTS: paths.KASSER_COMPLEMENTS_SHEET_GID,
-    kasser.Book.MORPHOLOGIQUES: paths.KASSER_MORPHOLOGIQUES_SHEET_GID,
-}
 
 _argparser = argparse.ArgumentParser("Generate Crum artifacts (by default).")
 
@@ -111,7 +107,7 @@ def _snapshot_kasser(book: kasser.Book) -> None:
         book: The book whose tab to snapshot.
     """
     df: pd.DataFrame = gcp.tsv_spreadsheet(
-        f"{_KASSER_SHEET_TSV_URL}&gid={_KASSER_SHEET_GIDS[book]}",
+        f"{_KASSER_SHEET_TSV_URL}&gid={kasser.GID[book]}",
     )
     file.to_tsv(df[[col.value for col in kasser.Col]], kasser.TSV[book])
 

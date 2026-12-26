@@ -95,13 +95,13 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "ϣ-ϯ",  # those of them borrowed from Demotic,
         "ⳉ",  # Akhmimic khei,
         "ⳃ",  # crossed shei, also Akhmimic: ⳃⲱⲡⲉ,
-        "ⳤ",  # the kai symbol,
-        "ⲹ",  # and the letters of dialect P: kapa,
+        # The kai symbol, which also encodes a letter of dialect P: the kapa
+        # with a hook that stands for ϭ (Morphologiques, p. 20).
+        "ⳤ",
+        "ⲹ",  # The other letters of dialect P: kapa,
         "ⲻ",  # ni,
         "ⲳ",  # alef,
         "ⳋ",  # and hori.
-        # TODO: (#786) Dialect P has a fifth letter, a kapa with a hook that
-        # stands for ϭ (Morphologiques, p. 20). Pick a character for it.
         "ⳓ",  # Old Coptic hei.
         "⸗",  # Double oblique hyphen, marking a pronominal form,
         "†",  # and dagger, marking a qualitative one.
@@ -516,6 +516,13 @@ TSV: dict[Book, pathlib.Path] = {
     Book.MORPHOLOGIQUES: paths.KASSER_MORPHOLOGIQUES_TSV,
 }
 ensure.equal_sets(Book, TSV.keys(), "Kasser snapshots")
+
+# The gid of each book's sheet.
+GID: dict[Book, int] = {
+    Book.COMPLEMENTS: paths.KASSER_COMPLEMENTS_SHEET_GID,
+    Book.MORPHOLOGIQUES: paths.KASSER_MORPHOLOGIQUES_SHEET_GID,
+}
+ensure.equal_sets(Book, GID.keys(), "Kasser sheets")
 
 # Each book's entries are rendered under an element of its own.
 ID: dict[Book, str] = {

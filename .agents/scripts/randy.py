@@ -91,15 +91,16 @@ class Book:
         )
 
 
-def kasser_book(book: kasser.Book, gid: int) -> Book:
+def kasser_book(book: kasser.Book) -> Book:
     return Book(
         tsv=kasser.TSV[book],
         url=paths.KASSER_SHEET_URL,
-        gid=gid,
+        gid=kasser.GID[book],
         cols=tuple(kasser.Col),
         page=kasser.Col.KASSER,
-        # An entry opens with its headword, after a Crum page, if any. Kasser's
-        # own brackets are part of it: `[[[ⲁⲃⲱⲕ]]]`, `[[[ⲁ]ⲧϫⲉⲛ-]]`.
+        # The headword is the first bracketed text, with Kasser's own brackets:
+        # `[[[ⲁⲃⲱⲕ]]]`, `[[[ⲁ]ⲧϫⲉⲛ-]]`. A few entries have none: they only
+        # correct a line of Crum's.
         headword=r"\[\[(.+?)\]\](?!\])",
     )
 
@@ -113,14 +114,8 @@ BOOKS = {
         page=wiki.Col.CRUM,
         headword=r"\[\[\[(.+?)\]\]\]",
     ),
-    "complements": kasser_book(
-        kasser.Book.COMPLEMENTS,
-        paths.KASSER_COMPLEMENTS_SHEET_GID,
-    ),
-    "morphologiques": kasser_book(
-        kasser.Book.MORPHOLOGIQUES,
-        paths.KASSER_MORPHOLOGIQUES_SHEET_GID,
-    ),
+    "complements": kasser_book(kasser.Book.COMPLEMENTS),
+    "morphologiques": kasser_book(kasser.Book.MORPHOLOGIQUES),
 }
 
 

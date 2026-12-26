@@ -258,9 +258,11 @@ in `kasser.py`.
 - **Coptic**, letter by letter: `ⲛ`/`ⲡ`/`ⲏ`, `ⲗ`/`ⲁ`, `ⲥ`/`ⲉ`/`ⲟ`, and
   doubled vowels. Forms in an entry differ by a letter, which is their whole
   point, so don't let one form prime you for the next.
-- **Dialect P's letters** are easily confused: `ⲹ` looks like a small lambda on
-  a baseline stroke, `ⲻ` like a shallow bowl, `ⲳ` like an upside-down T.
-  `ⳤ` stands for the kappa with a hook.
+- **Rare letters**, by their shape in print. Those of dialect P: `ⲹ` is a small
+  lambda on a baseline stroke, `ⲻ` a shallow bowl, `ⲳ` an upside-down T, `ⳋ` a
+  small `9`, and `ⳤ` a kappa with a hook. Elsewhere: `ⳓ` is a tall `6` (_O_,
+  unlike the lower, flat-topped `ϭ`), `ⳉ` a `ϩ` with a bar through it (_A_), and
+  `ⳃ` a `ϣ` with dots above (_A_). Don't take `ⳉ` for `ϩ`, or `ⳋ` for `ϧ`.
 - **Strokes**: a stroke that is missing, extra, or over the wrong letters. `ⲙ̄`
   has one over a single letter, `ⲧ︤ⲛ︥` one that joins two, and `ⲙ︤ⲛ︦ⲧ︥` three.
 - **Other marks**: the diaeresis (`ⲓ̈`), the dots under uncertain letters (`ⲁ̣`),
@@ -294,7 +296,7 @@ Don't report these:
 - Which character encodes a visible mark: a macron versus an overline, or a
   nomen sacrum stroke versus either.
 - `†` for the raised cross that marks a qualitative, and `⸗` in all its shapes.
-- The stand-ins for dialect P's letters, listed above.
+- The characters that stand for the rare letters, listed above.
 - An en dash for a hyphen in a range of numbers (`33–34`).
 - Separate spans for separate items: `[[ⲁ]], [[ⲃ]]`.
 - A word that the page breaks at the end of a line, joined in the cell.
