@@ -37,6 +37,23 @@ _PREFER_MIN_RESIZE_HEIGHT = 200
 _MAX_RESIZE_HEIGHT = 500  # Maximum allowed height of the resized image. (#240)
 _PREFER_MAX_RESIZE_HEIGHT = 400
 
+# _KEPT_TAGS are the metadata tags that we keep in our images, in ExifTool's
+# syntax: the ones that affect rendering, and the ones that credit the author.
+_KEPT_TAGS: list[str] = [
+    "ColorSpaceTags",
+    "EXIF:Orientation",
+    "EXIF:Artist",
+    "EXIF:Copyright",
+    "IPTC:By-line",
+    "IPTC:Credit",
+    "IPTC:CopyrightNotice",
+    "XMP-dc:Creator",
+    "XMP-dc:Rights",
+    "XMP-photoshop:Credit",
+    "XMP-xmpRights:all",
+    "XMP-cc:all",
+]
+
 _BANNED_TOP_LEVEL_DOMAINS = {
     "gstatic.com",
 }
@@ -264,7 +281,29 @@ def _convert(src: str, dst: pathlib.Path) -> None:
         f"{_TARGET_WIDTH}x",
         shlex.quote(str(dst)),
     )
+    _strip_metadata(dst)
     log.wrote(dst)
+
+
+def _strip_metadata(*images: pathlib.Path) -> None:
+    """Delete private metadata, such as GPS coordinates and serial numbers.
+
+    This is lossless, as ExifTool doesn't re-encode the images.
+
+    Args:
+        *images: The images to strip in place.
+    """
+    _ = system.run(
+        "exiftool",
+        "-overwrite_original",
+        "-ignoreMinorErrors",
+        "-all=",
+        # Restore the tags that we want to keep from the original file.
+        "-tagsFromFile",
+        "@",
+        *(f"-{tag}" for tag in _KEPT_TAGS),
+        *(shlex.quote(str(img)) for img in images),
+    )
 
 
 def main():

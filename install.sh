@@ -102,6 +102,11 @@ _install() {
     EXIT_CODE=1
   fi
 
+  if ! command -v exiftool &> /dev/null; then
+    echo -e "${RED}Please install ${YELLOW}exiftool${RED} from ${YELLOW}https://exiftool.org/${RED}.${RESET}"
+    EXIT_CODE=1
+  fi
+
   if ! command -v gh &> /dev/null; then
     echo -e "${RED}Please install ${YELLOW}gh${RED} from ${YELLOW}https://cli.github.com/${RED}.${RESET}"
     EXIT_CODE=1
