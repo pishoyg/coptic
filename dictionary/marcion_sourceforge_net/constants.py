@@ -359,7 +359,6 @@ ENGLISH_PROCESSING: list[
 _SCRIPT_DIR: pathlib.Path = pathlib.Path(__file__).parent
 SOURCES_DIR: pathlib.Path = _SCRIPT_DIR / "data" / "img-sources"
 BASENAME_RE: re.Pattern[str] = re.compile(r"(\d+)-(\d+)-(\d+)(\.[^\d]+)")
-NAME_RE: re.Pattern[str] = re.compile("[A-Z][a-zA-Z ]*")
 
 IMAGE_EXTENSIONS: set[str] = {
     ".avif",

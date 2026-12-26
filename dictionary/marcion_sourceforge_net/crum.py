@@ -325,29 +325,19 @@ class Image:
         sources: list[str] = [
             s.removesuffix("\n") for s in file.readlines(self.sources_path)
         ]
-        ensure.ensure(
-            all(sources),
-            "source file",
-            self.sources_path,
-            "appears to have empty lines!",
-        )
+        ensure.ensure(sources, self.sources_path, "has no sources!")
         for s in sources:
             ensure.ensure(
-                s.startswith("http") or constants.NAME_RE.fullmatch(s),
+                text.is_https_url(s),
                 self.sources_path,
-                "has an invalid source",
-                s,
+                "has a source that is not a well-formed HTTPS URL:",
+                repr(s),
             )
         return sources
 
     @functools.cached_property
-    def http_sources(self) -> list[str]:
-        return [s for s in self.sources if s.startswith("http")]
-
-    @functools.cached_property
     def alt(self) -> str:
-        # TODO: (#258) An HTTP source should always be present.
-        return self.http_sources[0] if self.http_sources else self.stem
+        return self.sources[0]
 
     def __lt__(self, other: typing.Self) -> bool:
         return self._sort_key < other._sort_key

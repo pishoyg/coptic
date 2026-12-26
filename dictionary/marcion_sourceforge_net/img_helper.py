@@ -426,8 +426,8 @@ def _is_invalid_url(url: str) -> list[str]:
         list if valid.
 
     """
-    if not url.startswith("http"):
-        return ["Invalid URL!"]
+    if not text.is_https_url(url):
+        return ["Not a well-formed HTTPS URL:", repr(url)]
     top_level_domain = ".".join(
         urllib.parse.urlparse(url).netloc.split(".")[-2:],
     )
