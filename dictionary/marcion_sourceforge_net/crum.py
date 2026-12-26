@@ -473,7 +473,7 @@ class Root(Row):
     def max_img_idx(self, sense: int) -> int:
         return max(
             (img.idx for img in self.images if img.sense_num == sense),
-            default=1,
+            default=0,
         )
 
     # TODO: (#189) Require the presence of a sense once the sense data has been
