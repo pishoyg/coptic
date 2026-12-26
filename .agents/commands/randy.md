@@ -296,8 +296,10 @@ page prints and the cell has on neither side.
 - **Coptic**: `ⲛ` and `ⲡ` are near twins in Crum's typeface; measure rather
   than squint (`ⲛ` carries a diagonal through its centre, `ⲡ` is hollow there
   with a flat top bar). `⳪`, `ϭ︤ⲥ︥` and `ⲟ︤ⲥ︥` are three different sorts,
-  often confused; Crum prints all three side by side at 832a. Under the stroke,
-  `⳪` is one connected ink blob, and the other two are two.
+  often confused; Crum prints all three side by side at 832a. Zoom in on every
+  one. In `⳪`, a flat bar joins the ring to the `ⲥ`, so that under the stroke
+  it is one connected ink blob; the other two are two. `ϭ` has a rising hook
+  and an inner curl, and `ⲟ` is a plain ring.
 - **Arabic**: letters were often confused, mostly in their dots (`سقرط` for
   `سقوط`). Zoom on every Arabic word.
 - **Greek**: letters, accents, and breathings.
