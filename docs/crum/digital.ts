@@ -487,6 +487,12 @@ export async function init(): Promise<void> {
   );
   SearchResult.init(manager, highlighter);
 
+  // Wire these before loading the indexes, which takes a lot of time.
+  // The developer-mode highlighter listens for the Dev event.
+  new dev.Highlighter(isActive);
+  // Create the help panel.
+  help.makeHelpPanel(highlighter);
+
   // Initialize searchers. Ownership of the `?query=` URL
   // parameter lives in `docs/crum/mode.ts`.
   await Promise.all(
@@ -520,9 +526,4 @@ export async function init(): Promise<void> {
       );
     })
   );
-
-  // The developer-mode highlighter listens for the Dev event.
-  new dev.Highlighter(isActive);
-  // Create the help panel.
-  help.makeHelpPanel(highlighter);
 }

@@ -341,45 +341,6 @@ function updateLanguageSelection(
 }
 
 /**
- * Wire up the search box and dialect-selection event listeners.
- *
- * @param form
- * @param xooxle
- * @param manager
- * @param highlighter
- */
-function addEventListeners(
-  form: xoox.Form,
-  xooxle: xoox.Xooxle,
-  manager: dial.Manager,
-  highlighter: high.Highlighter
-): void {
-  // On input to the search box: update the URL parameters, and auto-enable a
-  // language whose script the user just typed.
-  form.searchBox.addEventListener('input', (e: Event): void => {
-    browser.setParams({
-      [params.QUERY]: form.searchBox.value,
-      // Delete the book parameter in case it's present. A URL with both the
-      // query and book parameter wouldn't render properly.
-      [params.BOOK]: null,
-    });
-
-    // Only auto-enable a language when the user adds text (typing, pasting, or
-    // dropping), not when they remove it (e.g. Backspace, cut). The `insert`
-    // input types are exactly the additive ones.
-    if (e instanceof InputEvent && e.inputType.startsWith('insert')) {
-      updateLanguageSelection(form, manager, highlighter);
-    }
-  });
-
-  // Since dialect selection affects the subset of fields that gets searched,
-  // we need to rerun the search query whenever dialects are set.
-  document.addEventListener(ddial.EVENT, () => {
-    xooxle.search();
-  });
-}
-
-/**
  *
  */
 async function main(): Promise<void> {
@@ -427,18 +388,42 @@ async function main(): Promise<void> {
   // The form is now populated with query parameters. Update language selection.
   updateLanguageSelection(form, manager, highlighter);
 
+  // Wire the search box before loading the index, so that typing in the
+  // meantime updates the URL and the language selection.
+  form.searchBox.addEventListener('input', (e: Event): void => {
+    // On input to the search box: update the URL parameters, and auto-enable a
+    // language whose script the user just typed.
+    browser.setParams({
+      [params.QUERY]: form.searchBox.value,
+      // Delete the book parameter in case it's present. A URL with both the
+      // query and book parameter wouldn't render properly.
+      [params.BOOK]: null,
+    });
+
+    // Only auto-enable a language when the user adds text (typing, pasting, or
+    // dropping), not when they remove it (e.g. Backspace, cut). The `insert`
+    // input types are exactly the additive ones.
+    if (e instanceof InputEvent && e.inputType.startsWith('insert')) {
+      updateLanguageSelection(form, manager, highlighter);
+    }
+  });
+
   const json: xoox.XooxleRaw = (await fetch('bible.json').then(
     (raw: Response) => raw.json()
   )) as xoox.XooxleRaw;
   const xooxle: xoox.Xooxle = new xoox.Xooxle(json, form, SearchResult);
+
+  // Since dialect selection affects the subset of fields that gets searched,
+  // we need to rerun the search query whenever dialects are set.
+  document.addEventListener(ddial.EVENT, () => {
+    xooxle.search();
+  });
 
   // Focus after reading the index, to give the user an indication that the page
   // has loaded.
   if (!books.length) {
     form.searchBox.focus();
   }
-
-  addEventListeners(form, xooxle, manager, highlighter);
 }
 
 await main();

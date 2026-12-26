@@ -275,6 +275,15 @@ export async function init(): Promise<void> {
 
   const isActive: scan.IsActive = () => mode.active(MODE);
 
+  // The Greek checkbox forces the interpretation of Coptic letters as Greek
+  // ones, searching them in the Greek index. Its state is mirrored to the
+  // `?greek=` URL parameter, and restored from it. Wire it before the first
+  // `await`, so that it works while the indexes are loading.
+  const greekCheckbox = document.getElementById(
+    id.GREEK_CHECKBOX
+  ) as HTMLInputElement;
+  wireGreekCheckbox(greekCheckbox);
+
   const [coptic, greek, arabic]: [scan.Index, scan.Index, scan.Index] =
     await Promise.all([
       fetchIndex(COPTIC, Coptic),
@@ -288,14 +297,9 @@ export async function init(): Promise<void> {
     [scan.Language.ARABIC]: arabic,
   });
 
-  // The Greek checkbox forces the interpretation of Coptic letters as Greek
-  // ones, searching them in the Greek index. Its state is mirrored to the
-  // `?greek=` URL parameter, and restored from it before the first search.
-  const greekCheckbox = document.getElementById(
-    id.GREEK_CHECKBOX
-  ) as HTMLInputElement;
-  if (browser.getParam(params.GREEK)) {
-    greekCheckbox.checked = true;
+  // Apply the checkbox before the first search. Read the checkbox rather than
+  // the URL parameter, since the user may have clicked it in the meantime.
+  if (greekCheckbox.checked) {
     lookup.alias(scan.Language.COPTIC, scan.Language.GREEK);
   }
 
@@ -315,20 +319,23 @@ export async function init(): Promise<void> {
     isActive
   );
 
-  wireGreekCheckbox(greekCheckbox, dictionary);
+  greekCheckbox.addEventListener('change', (): void => {
+    dictionary.alias(
+      scan.Language.COPTIC,
+      greekCheckbox.checked ? scan.Language.GREEK : undefined
+    );
+  });
 }
 
 /**
- * Explain the Greek checkbox in a tooltip, and mirror its state to the URL and
- * the dictionary whenever it changes.
+ * Restore the Greek checkbox from the URL, mirror its state to the URL whenever
+ * it changes, and explain it in a tooltip.
  *
  * @param checkbox - The Greek checkbox.
- * @param dictionary - The Dawoud dictionary.
  */
-function wireGreekCheckbox(
-  checkbox: HTMLInputElement,
-  dictionary: scan.Dictionary
-): void {
+function wireGreekCheckbox(checkbox: HTMLInputElement): void {
+  checkbox.checked = !!browser.getParam(params.GREEK);
+
   tool.addTooltip(
     document.querySelector<HTMLLabelElement>(`label[for="${checkbox.id}"]`)!,
     ["Search Dawoud's Greek Appendix"],
@@ -339,9 +346,5 @@ function wireGreekCheckbox(
     // TODO: (#640) Remove the parameter from the URL on mode switches. It only
     // applies to Dawoud, but it currently lingers in the other modes.
     browser.setParam(params.GREEK, checkbox.checked);
-    dictionary.alias(
-      scan.Language.COPTIC,
-      checkbox.checked ? scan.Language.GREEK : undefined
-    );
   });
 }
