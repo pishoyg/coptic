@@ -267,7 +267,11 @@ that line has a `674a` in the margin (while the `ϩⲁⲙ` entry is part of `673
 and line 18 is the start of a separate entry. We resolved this instance by
 splitting the paragraph into two, assigning separate entries in the sheet and
 separate Marcion IDs. If you suspect that part of a paragraph belongs to another
-entry, point it out.
+entry, point it out, unless one of the following proves that it's in the right
+place:
+- It sits between two lines that obviously belong to the entry.
+- The Crum page that it refers to lies entirely within the entry, i.e. the entry
+  starts before that page and ends after it.
 
 Due to limited capacity, and lack of support for Kasser's dialects (#810), we do
 not expand our dialectal forms with the ones added by Kasser (#811).
@@ -284,3 +288,9 @@ snapshot of the Coptic Dictionary Online is in `raw/cdo/`.
 
 We use it for the same purposes as Kasser (see Fidelity), and, as with Kasser,
 fully integrating its content is out of scope.
+
+# Nag Hammadi
+
+Marcion includes some forms that are absent from Crum, and marks them with a Nag
+Hammadi citation. If fixing a typo reveals that Crum does have such a form, then
+the citation is no longer necessary, so suggest removing it.
