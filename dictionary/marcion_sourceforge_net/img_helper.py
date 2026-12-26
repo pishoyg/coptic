@@ -319,6 +319,9 @@ def _retrieve(
     if _is_wiki(url):
         headers = _WIKI_HEADERS
     filename = filename or _basename(url)
+    # URLs may have uppercase extensions, but we store lowercase ones.
+    root, ext = os.path.splitext(filename)
+    filename = root + ext.lower()
     download = requests.get(url, headers=headers, timeout=_TIMEOUT_S)
     ensure.ensure(download.ok, download.text)
     filename = os.path.join(args.downloads, filename)
@@ -410,8 +413,9 @@ def _pretty(j: dict[str, str] | dict[str, list[str]] | list[str]):
 
 
 def _is_image_url(url: str) -> bool:
+    basename: str = _basename(url).lower()
     return any(
-        _basename(url).endswith(ext) for ext in constants.IMAGE_EXTENSIONS
+        basename.endswith(ext.lower()) for ext in constants.IMAGE_EXTENSIONS
     )
 
 
@@ -448,8 +452,9 @@ def _infer_urls(*urls: str) -> tuple[list[str], list[str]]:
         log.warn(
             "We encourage you to provide both reference and download URLs.",
         )
-        extras = text.ssplit(input("URLs: (s to skip)").lower())
-        if extras == ["s"]:
+        # NOTE: URLs are case-sensitive, so we mustn't change their case.
+        extras = text.ssplit(input("URLs: (s to skip)"))
+        if extras in (["s"], ["S"]):
             break
         valid = True
         for ext in extras:
@@ -657,8 +662,11 @@ class _Prompter:
         if not command:
             return True
         split: list[str] = command.split()
-        command, params = split[0].lower(), split[1:]
+        command, params = split[0], split[1:]
         del split
+        # NOTE: Commands are case-insensitive, but URLs are case-sensitive.
+        if not command.startswith("http"):
+            command = command.lower()
 
         if command == "s":
             # S for skip!
