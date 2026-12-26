@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Serve Randy's review page, whose Accept buttons fix the Wiki sheet.
+"""Serve a transcription's review page, whose Accept buttons fix its sheet.
 
 Run from the repo root:
 
-    python3 .agents/scripts/randy.py OUT [--tsv WIKI_TSV] [--no-serve]
+    python3 .agents/scripts/randy.py OUT [--book BOOK] [--no-serve]
+
+BOOK is `wiki` (Crum, the default, for Randy), or one of Kasser's books,
+`complements` or `morphologiques` (for Burt).
 
 OUT holds the line crops and `findings.json`, or several
 `findings-*.json` from subagents, which it merges in book order under
-`--title`. The script checks every
-finding against the snapshot of the sheet, writes OUT/index.html, and
-serves OUT on 127.0.0.1. Each Accept button writes its fix into the
-live sheet, through the service account's local key file.
+`--title`. The script checks every finding against the snapshot of the
+sheet, writes OUT/index.html, and serves OUT on 127.0.0.1. Each Accept
+button writes its fix into the live sheet, through the service account's
+local key file.
 
 The findings file:
 
@@ -28,11 +31,11 @@ The findings file:
       ]
     }
 
-Rows are line numbers in wiki.tsv, which are sheet rows. A finding
-cites the crop of its line, or of the first where it spans a line break.
-`certainty` is certain, suspected, or unverified. `why` is plain text,
-with `code` in backticks. An unverified finding may omit `replace`:
-its `find` is then the snippet in doubt.
+Rows are line numbers in the book's TSV snapshot, which are sheet rows.
+A finding cites the crop of its line, or of the first where it spans a
+line break. `certainty` is certain, suspected, or unverified. `why` is
+plain text, with `code` in backticks. An unverified finding may omit
+`replace`: its `find` is then the snippet in doubt.
 
 The page shows each finding's lines between the lines above and below
 them, dimmed. Every Find must occur exactly once in its cell. The
@@ -40,8 +43,8 @@ findings of a row are checked in order, each against the cell as the
 ones before it left it.
 """
 
-# TODO: (#503) Delete this file when the review is complete. It's AI-generated,
-# and not intended to stay in the repo in the long term.
+# TODO: (#503, #808) Delete this file when the reviews are complete.
+# It's AI-generated, and not intended to stay in the repo in the long term.
 
 import argparse
 import dataclasses
@@ -58,18 +61,67 @@ from typing import Any
 
 import gspread
 
-from dictionary.marcion_sourceforge_net import wiki
+from dictionary.marcion_sourceforge_net import kasser, wiki
 from utils import gcp, paths
 
 FONT = Path("docs/fonts/AntinoouFont-1.0.6/Antinoou.woff2")
-SHEET = (
-    f"{paths.WIKI_SHEET_URL}/edit?gid={paths.WIKI_SHEET_GID}"
-    f"#gid={paths.WIKI_SHEET_GID}&range={{n}}:{{n}}"
-)
 LEXICON = f"{paths.URL}/crum/{{id}}.html"
 CERTAINTIES = ("certain", "suspected", "unverified")
-MARCION = list(wiki.Col).index(wiki.Col.MARCION)
-ENTRY = list(wiki.Col).index(wiki.Col.ENTRY)
+
+
+@dataclasses.dataclass(frozen=True)
+class Book:
+    """A transcription, its sheet, and the snapshot of it."""
+
+    tsv: Path
+    url: str
+    gid: int
+    # The columns, by name, in the snapshot's order.
+    cols: tuple[str, ...]
+    # The column that gives the printed page.
+    page: str
+    # Matches an entry's headword.
+    headword: str
+    marcion: str = "Marcion"
+    entry: str = "Entry"
+
+    def sheet_link(self, row: int) -> str:
+        return (
+            f"{self.url}/edit?gid={self.gid}#gid={self.gid}&range={row}:{row}"
+        )
+
+
+def kasser_book(book: kasser.Book, gid: int) -> Book:
+    return Book(
+        tsv=kasser.TSV[book],
+        url=paths.KASSER_SHEET_URL,
+        gid=gid,
+        cols=tuple(kasser.Col),
+        page=kasser.Col.KASSER,
+        # An entry opens with its headword, after a Crum page, if any. Kasser's
+        # own brackets are part of it: `[[[ⲁⲃⲱⲕ]]]`, `[[[ⲁ]ⲧϫⲉⲛ-]]`.
+        headword=r"\[\[(.+?)\]\](?!\])",
+    )
+
+
+BOOKS = {
+    "wiki": Book(
+        tsv=paths.WIKI_TSV,
+        url=paths.WIKI_SHEET_URL,
+        gid=paths.WIKI_SHEET_GID,
+        cols=tuple(wiki.Col),
+        page=wiki.Col.CRUM,
+        headword=r"\[\[\[(.+?)\]\]\]",
+    ),
+    "complements": kasser_book(
+        kasser.Book.COMPLEMENTS,
+        paths.KASSER_COMPLEMENTS_SHEET_GID,
+    ),
+    "morphologiques": kasser_book(
+        kasser.Book.MORPHOLOGIQUES,
+        paths.KASSER_MORPHOLOGIQUES_SHEET_GID,
+    ),
+}
 
 
 @dataclasses.dataclass(frozen=True)
@@ -98,21 +150,16 @@ def count(hay: str, needle: str) -> int:
     return n
 
 
-def headword(cell: str) -> str:
-    match = re.search(r"\[\[\[(.+?)\]\]\]", cell)
-    return match.group(1) if match else ""
-
-
 @functools.cache
-def worksheet() -> gspread.worksheet.Worksheet:
-    sheet = gcp.spreadsheet(paths.WIKI_SHEET_URL)
-    return sheet.get_worksheet_by_id(paths.WIKI_SHEET_GID)
+def worksheet(book: Book) -> gspread.worksheet.Worksheet:
+    return gcp.spreadsheet(book.url).get_worksheet_by_id(book.gid)
 
 
-def accept(fix: Fix) -> str:
+def accept(book: Book, fix: Fix) -> str:
     """Write a fix into the live sheet.
 
     Args:
+        book: The book whose sheet to fix.
         fix: The fix.
 
     Returns:
@@ -121,31 +168,39 @@ def accept(fix: Fix) -> str:
     Raises:
         ValueError: The fix doesn't apply to the live cell.
     """
-    ws, row = worksheet(), fix.row
+    ws, row = worksheet(book), fix.row
     cols = gcp.column_nums(ws)
     values = ws.row_values(row) + [""] * len(cols)
-    if values[cols[wiki.Col.MARCION] - 1] != fix.marcion:
-        raise ValueError(f"Row {row} isn't Marcion {fix.marcion}.")
-    cell = values[cols[wiki.Col.ENTRY] - 1]
+    if values[cols[book.marcion] - 1] != fix.marcion:
+        raise ValueError(f"Row {row} isn't Marcion {fix.marcion or "(none)"}.")
+    cell = values[cols[book.entry] - 1]
     n = count(cell, fix.find)
     if count(cell, fix.replace) == 1 and n == count(fix.replace, fix.find):
         return f"Already applied to row {row}."
     if n != 1:
         raise ValueError(f"Find occurs {n} times in row {row}.")
     new = cell.replace(fix.find, fix.replace, 1)
-    gcp.write_cell(ws, row, cols[wiki.Col.ENTRY], new)
+    gcp.write_cell(ws, row, cols[book.entry], new)
     return f"Applied to row {row}."
 
 
 class Snapshot:
     """The snapshot, with the fixes applied so far."""
 
-    def __init__(self, tsv: Path) -> None:
+    def __init__(self, book: Book, tsv: Path) -> None:
+        self.book = book
         text = tsv.read_text(encoding="utf-8")
         self.rows = [line.split("\t") for line in text.split("\n")]
 
+    def get(self, row: int, col: str) -> str:
+        return self.rows[row - 1][self.book.cols.index(col)]
+
     def cell(self, row: int) -> str:
-        return self.rows[row - 1][ENTRY]
+        return self.get(row, self.book.entry)
+
+    def headword(self, row: int) -> str:
+        match = re.search(self.book.headword, self.cell(row))
+        return match.group(1) if match else ""
 
     def check(self, row: int, find: str, after: int) -> tuple[str, int]:
         """Check that a Find picks out one spot in the row's cell.
@@ -167,8 +222,8 @@ class Snapshot:
         return "", i
 
     def fix(self, row: int, find: str, replace: str) -> None:
-        r = self.rows[row - 1]
-        r[ENTRY] = r[ENTRY].replace(find, replace, 1)
+        entry = self.book.cols.index(self.book.entry)
+        self.rows[row - 1][entry] = self.cell(row).replace(find, replace, 1)
 
 
 def diff(find: str, replace: str) -> tuple[str, str]:
@@ -280,9 +335,9 @@ def build(
     n = 0
     for row_spec in spec["rows"]:
         row = int(row_spec["row"])
-        marcion = snapshot.rows[row - 1][MARCION]
-        col = snapshot.rows[row - 1][list(wiki.Col).index(wiki.Col.CRUM)]
-        hw = headword(snapshot.cell(row))
+        marcion = snapshot.get(row, snapshot.book.marcion)
+        col = snapshot.get(row, snapshot.book.page)
+        hw = snapshot.headword(row)
         after, items = 0, []
         for f in row_spec["findings"]:
             n += 1
@@ -312,11 +367,12 @@ def build(
         links = [
             f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
             for url, text in [
-                (SHEET.format(n=row), f"Sheet row {row}"),
+                (snapshot.book.sheet_link(row), f"Sheet row {row}"),
                 *((LEXICON.format(id=i), f"Marcion {i}") for i in ids),
             ]
         ]
-        nav.append(f'<a href="#r{row}">{html.escape(marcion)}</a>')
+        # An entry that isn't in Crum has no Marcion ID.
+        nav.append(f'<a href="#r{row}">{html.escape(marcion or hw)}</a>')
         sections.append(
             f'<section id="r{row}"><h2><span class="mid">'
             f"{html.escape(marcion)}</span>"
@@ -330,8 +386,8 @@ def build(
 
     def names(rows: list[int]) -> str:
         return ", ".join(
-            f"{snapshot.rows[r - 1][MARCION]} <span class=hw>"
-            f"{html.escape(headword(snapshot.cell(r)))}</span>"
+            f"{snapshot.get(r, snapshot.book.marcion)} <span class=hw>"
+            f"{html.escape(snapshot.headword(r))}</span>"
             for r in rows
         )
 
@@ -359,10 +415,11 @@ def build(
     return page, fixes
 
 
-def serve(out: Path, fixes: dict[int, Fix]) -> None:
+def serve(book: Book, out: Path, fixes: dict[int, Fix]) -> None:
     """Serve the page, and apply the fixes it accepts.
 
     Args:
+        book: The book whose sheet to fix.
         out: The page's directory.
         fixes: The fixes, by finding number.
     """
@@ -393,7 +450,7 @@ def serve(out: Path, fixes: dict[int, Fix]) -> None:
             try:
                 if n not in fixes:
                     raise ValueError(f"No finding {n} has a fix.")
-                message = accept(fixes[n])
+                message = accept(book, fixes[n])
             except (ValueError, gspread.exceptions.APIError) as e:
                 status, message = 409, str(e)
             print(f"Finding {n}: {message}", flush=True)
@@ -536,7 +593,7 @@ two-character token.</p>
 </div></header>
 <nav><div class="wrap">$NAV</div></nav>
 <main class="wrap">$SECTIONS</main>
-<footer class="wrap">Line crops are from the book scans at half scale. \
+<footer class="wrap">Line crops are from the book scans. \
 Sheet links follow the snapshot's row numbers: check the headword beside \
 each.</footer>
 <script>"""
@@ -582,17 +639,19 @@ def main() -> None:
         description=__doc__.split("\n", maxsplit=1)[0],
     )
     parser.add_argument("out", type=Path)
-    parser.add_argument("--tsv", type=Path, default=paths.WIKI_TSV)
+    parser.add_argument("--book", choices=BOOKS, default="wiki")
+    parser.add_argument("--tsv", type=Path)
     parser.add_argument("--title")
     parser.add_argument("--no-serve", action="store_true")
     args = parser.parse_args()
     spec = merge(sorted(args.out.glob("findings*.json")), args.title)
-    page, fixes = build(spec, args.out, Snapshot(args.tsv))
+    book = BOOKS[args.book]
+    page, fixes = build(spec, args.out, Snapshot(book, args.tsv or book.tsv))
     (args.out / "index.html").write_text(page, encoding="utf-8")
     (args.out / "fonts").mkdir(exist_ok=True)
     shutil.copy(FONT, args.out / "fonts" / FONT.name)
     if not args.no_serve:
-        serve(args.out, fixes)
+        serve(book, args.out, fixes)
 
 
 if __name__ == "__main__":
