@@ -5148,6 +5148,15 @@ export const DATA = [
     ]
   },
   {
+    "title": "<span class=\"title\">Fouilles franco-polonaises: Tell Edfou</span>, 1937",
+    "description": [
+      "<span class=\"clue\">1</span>: Bruyère, B., Manteuffel, J., Michałowski, K., &amp; Sainte Fare Garnot, J. (1937). <span class=\"title\"><a href=\"https://archive.org/details/TellEdfou-1937-1/page/n2/mode/1up\">Tell Edfou 1937</a></span>. (Fouilles franco-polonaises, Rapports, I). Le Caire: Imprimerie de l’Institut français d’archéologie orientale."
+    ],
+    "variants": [
+      "Tell Edfou"
+    ]
+  },
+  {
     "title": null,
     "description": null,
     "variants": [
