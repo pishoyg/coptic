@@ -108,10 +108,11 @@ for col, (x0, x1) in zip("ab", [(0, gutter), (gutter, w)]):
         group = split[s : s + 10]
         strip = f"{page}{col}-{s // 10}"
         y0, y1 = group[0][0], group[-1][1]
-        scan.crop((x0, y0 - 8, x1, y1 + 8)).reduce(2).save(out / f"{strip}.png")
+        scan.crop((x0, y0 - 8, x1, y1 + 40)).reduce(2).save(out / f"{strip}.png")
         print(out / f"{strip}.png", f"x={x0}-{x1} y={y0}-{y1}")
         for n, (y0, y1) in enumerate(group, 1):
-            crop = scan.crop((x0, y0 - 8, x1, y1 + 8)).reduce(2)
+            # Dots can hang below a line, detached from it: leave them room.
+            crop = scan.crop((x0, y0 - 8, x1, y1 + 40)).reduce(2)
             crop.save(out / f"{strip}-{n}.png")
 EOF
 ```
@@ -300,13 +301,65 @@ page prints and the cell has on neither side.
   one. In `⳪`, a flat bar joins the ring to the `ⲥ`, so that under the stroke
   it is one connected ink blob; the other two are two. `ϭ` has a rising hook
   and an inner curl, and `ⲟ` is a plain ring.
-- **Arabic**: letters were often confused, mostly in their dots (`سقرط` for
-  `سقوط`). Zoom on every Arabic word.
+- **Arabic**: see Arabic, below.
+- **Syriac, Hebrew, and Ethiopic**: a human will verify every word of these by
+  hand. Report what plainly differs from the page, and don't spend time on the
+  rest, nor report it as unverified.
 - **Greek**: letters, accents, and breathings.
 - **Marks**: a Coptic mark that is missing, extra, or clearly of the wrong kind
   (see the scope above); and every mark in the other scripts.
 - **Abbreviations**: Crum shortens the headword in examples (`ⲗ.`); the dot and
   the letters before it must match.
+
+### Arabic
+
+You were new to the alphabet when you transcribed the Arabic, so any letter may
+be wrong, and there is too much of it for a human to check. Zoom in on every
+word, and read it off the page before you look at the cell. Then compare the
+letters, dots, vowel signs, and word breaks.
+
+- Marks can hang well below the line, such as the dots of a final yeh. Before
+  you report one missing, look at the spot in the full scan.
+- A comma goes between spans, not inside one: `[[…]], [[…]]`. List the spans in
+  the order the page has them from left to right. If the list wraps, give the
+  items at the end of the first line, then those on the next.
+- If a word makes no sense beside Crum's gloss, or the Coptic or Greek, look at
+  the page again. But never normalize: Crum quotes manuscripts whose spelling
+  is often not standard.
+- If the print allows a better reading but doesn't settle it, report it as
+  **suspected**, with the word's meaning and the letters in doubt in `why`.
+
+### Strange glyphs
+
+You often replaced a letter or a sign you didn't recognize with a simple
+look-alike, without researching it: the nomisma sign was `νο`, stacked letters
+were written side by side, and Old Coptic letters were replaced with whatever
+looked similar. Many of these have since been fixed, but expect more.
+
+If a glyph on the page looks strange, or isn't quite the character in the cell,
+report it, even if the cell seems a reasonable approximation. Describe its
+shape in `why`, along with any candidates you have, and we will research it.
+Report it as **unverified**, or as **suspected** if you have a good candidate
+for `replace`. Never pick a character by its looks alone.
+
+These are settled. Don't report them, unless the page shows something else:
+
+- `[[[[ϩ]]]]` (shaped like a reversed S), `[[[[ϧ]]]]` (in two strokes), and
+  `[[[[ϭ]]]]` (an early Fayyumic form) are the ordinary letters, in an unusual
+  form. A special font gives them, and `[[[[&]]]]` (the sign for _and_, which
+  looks like an `s`), their appearance on the site.
+- `ⳗ`, `ⳓ`, and `ⳙ` are the Old Coptic letters under ϫ (745a). `ⳙ` is right,
+  though the page seems to show `ⲓⳗ`: Unicode introduced it to encode the very
+  papyrus that Crum cites
+  ([N2744](https://www.unicode.org/L2/L2004/04130-n2744-coptic.pdf)). The
+  answer may lie outside the page, so tell us, rather than settle for what the
+  glyph looks like.
+- `𐆎` is the nomisma sign, whether its base is a Greek `ν` or a Coptic `ⲛ`, and
+  `𐅵` is one half.
+- `Ꞩ` is a Coptic sign that Unicode lacks.
+- `𓊮` is the only hieroglyph in the book.
+- `ﹶ` marks an abbreviated Arabic word, whose letters are written in their
+  presentation forms (`ﻛﹶ`). An oblique line above marks a Syriac one.
 
 ### When you can't be sure
 
@@ -316,11 +369,10 @@ it, even after zooming and measuring, report it as **unverified**: quote it,
 and say what you couldn't make out. An unverified report costs a reviewer a
 glance at the scan. A wrong letter passed in silence is never found.
 
-Expect this mostly in the weak spots: `ⲛ`/`ⲡ`, the `⳪` family, Arabic dots,
-Greek accents and breathings, small or broken type, and the rarer scripts:
-Syriac, Hebrew, Ethiopic, Demotic transliteration, and the hieroglyph. In
+Expect this mostly in the weak spots: Arabic, `ⲛ`/`ⲡ`, the `⳪` family, Greek
+accents and breathings, small or broken type, and Demotic transliteration. In
 those, compare letter by letter, and report every word you couldn't verify
-in full.
+in full. Syriac, Hebrew, and Ethiopic are the exception (see above).
 
 ## Deliberate departures from the book
 
@@ -337,9 +389,8 @@ https://docs.google.com/document/d/1VTUtwPsDyVjeTQLbgj_Ph59O_CdSacvysK-OY9A9Vkc.
   otherwise indicated for that entry. A siglum missing from the page may be
   one of these: report it as a question, not an error.
 - The encoding of symbols: `⸺` for Crum's long dash standing in for the
-  headword, `.` for each dot of an ellipsis (so the count must match), `s` for
-  the Coptic sign for _and_, `Ꞩ`, `𐆎`, `𐅵`, `ﹶ`, and others listed in the
-  document.
+  headword, `.` for each dot of an ellipsis (so the count must match), and
+  the signs listed under Strange glyphs.
 
 Crum's typos are not departures: they are kept. A typo of Crum's that the
 transcription corrected is therefore a finding, like any other place where the
