@@ -2005,6 +2005,7 @@
       [4776](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89632b), [4785](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89642j),
       [4793](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc896530), [4878](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89664f),
       [4888](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89673d), [4893](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc89678m)"
+    - "Syriaque: [235](https://archivesetmanuscrits.bnf.fr/ark:/12148/cc101802m)"
   variants:
     # NOTE: In a Manichaean entry, a bare 'P' is the Manichaean Psalm-Book
     # ('Mani P'). Label such citations by hand: `{P 42}{Mani P}`.
@@ -2012,6 +2013,7 @@
   postfixes:
     ar: "Arabe"
     copte:
+    syr: "Syriaque"
   prefixes:
     Lect: !annotation
 
