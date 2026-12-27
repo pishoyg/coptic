@@ -302,9 +302,6 @@ page prints and the cell has on neither side.
   it is one connected ink blob; the other two are two. `ϭ` has a rising hook
   and an inner curl, and `ⲟ` is a plain ring.
 - **Arabic**: see Arabic, below.
-- **Syriac, Hebrew, and Ethiopic**: a human will verify every word of these by
-  hand. Report what plainly differs from the page, and don't spend time on the
-  rest, nor report it as unverified.
 - **Greek**: letters, accents, and breathings.
 - **Marks**: a Coptic mark that is missing, extra, or clearly of the wrong kind
   (see the scope above); and every mark in the other scripts.
@@ -370,9 +367,9 @@ and say what you couldn't make out. An unverified report costs a reviewer a
 glance at the scan. A wrong letter passed in silence is never found.
 
 Expect this mostly in the weak spots: Arabic, `ⲛ`/`ⲡ`, the `⳪` family, Greek
-accents and breathings, small or broken type, and Demotic transliteration. In
-those, compare letter by letter, and report every word you couldn't verify
-in full. Syriac, Hebrew, and Ethiopic are the exception (see above).
+accents and breathings, small or broken type, and the rarer scripts: Syriac,
+Hebrew, Ethiopic, and Demotic transliteration. In those, compare letter by
+letter, and report every word you couldn't verify in full.
 
 ## Deliberate departures from the book
 
