@@ -38,7 +38,7 @@ RAW_RE: regex.Pattern[str] = regex.compile(
                 r"[\p{Latin}ʿβ0-9"
                 "٠-٩"  # Arabic-Indic digits, citing the pages of Arabic books,
                 "۴"  # and the extended four, which they use for theirs.
-                r" !\"&'()*+,\-./:;=?\[\]\^_{}§°·½–‘’†"
+                r" !&'()*+,\-./:;=?\[\]\^_{}§°·½–‘’†"
                 r"\\]"  # The backslash of `\n`, `\t`, and `\*`.
             ),
         ),
