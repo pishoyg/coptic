@@ -253,7 +253,6 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "\u0650",  # Kasra.
         "\u0651",  # Shadda.
         "\u0652",  # Sukun.
-        "،",  # Arabic comma.
         " ",
         ".",
         "?",
