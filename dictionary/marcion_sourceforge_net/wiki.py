@@ -27,13 +27,17 @@ COMMA_OR_SPACE: regex.Pattern[str] = regex.compile(r"[ ,]")
 # "ʿ" is a modifier letter, rather than a Latin one, so it needs listing.
 # "β" is added for a singleton violation of this rule:
 # - https://remnqymi.com/crum/3075.html#:~:text=%CE%B2
-# 'Lab ⲡⲓϩⲟⲩⲓⲧ ⲛⲧⲱⲧⲉⲣ' is the only non-Latin reference key in our bibliography,
-# and it must be given special treatment.
+# A number of non-Latin references keys in the bibliography need special
+# treatment.
 RAW_RE: regex.Pattern[str] = regex.compile(
     "|".join(
         (
             r"\[\[.*?\]\]",
             "Lab ⲡⲓϩⲟⲩⲓⲧ ⲛⲧⲱⲧⲉⲣ",
+            "Lab ⲡⲓϩⲟⲩⲓⲧ ⲛⲧⲱⲣⲧⲉⲣ",
+            r"Kerameus _Ἀνάλ\. Ἱεροσ\._",
+            r"PKerameus _Ἀνάλ\. Ἱερ\._",
+            "PKerameus _Συλλογή_",
             (
                 r"[\p{Latin}ʿβ0-9"
                 "٠-٩"  # Arabic-Indic digits, citing the pages of Arabic books,
@@ -449,9 +453,6 @@ _GLOSS_RE: regex.Pattern[str] = regex.compile(
     r"[\p{Latin}0-9 '‘’\-.,;?!&()\[]+",
 )
 _BULLET_RE: regex.Pattern[str] = regex.compile(r"[a-zA-Z]+\.?")
-# An italic may contain a superscript, which is substituted later:
-# _^e m_, _Actes 5^e Cong._
-_ITALIC_RE: regex.Pattern[str] = regex.compile(r"[\p{Latin}ʿ0-9 '\-.:?&\^]+")
 
 
 def replace_gloss(match: regex.Match[str]) -> str:
@@ -464,12 +465,6 @@ def replace_bullet(match: regex.Match[str]) -> str:
     bullet: str = match.group(1)
     ensure.fullmatch(_BULLET_RE, bullet, "bullet")
     return f'<span class="{cls.BULLET}">{bullet}</span>'
-
-
-def replace_italic(match: regex.Match[str]) -> str:
-    italic: str = match.group(1)
-    ensure.fullmatch(_ITALIC_RE, italic, "italic")
-    return f"<i>{italic}</i>"
 
 
 # The footnote marker is fixed. We don't use an enumerated marker, for the
@@ -503,7 +498,7 @@ _SUBSTITUTIONS: list[randy.Substitution] = [
         replace_bullet,
         ban=["*"],
     ),
-    randy.Substitution(r"_(.+?)_", replace_italic, ban=["_"]),
+    randy.Substitution(r"_(.+?)_", r"<i>\1</i>", ban=["_"]),
     # Replace occurrences of ampersand with the HTML encoding.
     # NOTE: While most browsers and pipelines can deal with a literal ampersand,
     # BeautifulSoup often misinterprets the combination "&c;" so we convert it
