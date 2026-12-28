@@ -107,7 +107,12 @@
     <br>
     &nbsp;&nbsp;&nbsp;&nbsp;description:
     <br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "Amélineau, E. (1907). *[Œuvres de Schenoudi …](https://…)*. Tome 1. Paris: E. Leroux."
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- |- Amélineau, E. (1907–1914). *Œuvres de Schenoudi …*. Paris: E. Leroux.
+    <br>
+    <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- **1**: [Tome 1](https://…) (1907).
+    <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- **2**: [Tome 2](https://…) (1914).
     <br>
     &nbsp;&nbsp;&nbsp;&nbsp;variants:
     <br>
@@ -122,7 +127,7 @@
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;…
     <br>
     <br>
-    - <code>title</code>: The name of the source, shown in the first line of the tooltip, after the abbreviation (as in "A: E. Amélineau, Œuvres de Schenoudi …"). In Section 1, this is Crum's own wording. In Section 2, there is no wording of Crum's to reproduce. If the title and the description would largely overlap, put everything in the title, including the hyperlink, and omit the description. Use the description only for what the title doesn't say, such as a list of volumes, or a note. <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) The above convention was not applied uniformly. Apply everywhere below.
+    - <code>title</code>: The name of the source, shown in the first line of the tooltip, after the abbreviation (as in "A: E. Amélineau, Œuvres de Schenoudi …"). In Section 1, this is Crum's own wording. In Section 2, there is no wording of Crum's to reproduce. If the title and the description would largely overlap, put everything in the title, including the hyperlink, and omit the description. Use the description only for what the title doesn't say, such as a list of volumes, or a note.
     <br>
     - <code>description</code> (optional): A list of lines, shown as a bulleted list under the title. In Section 1, this is typically a full bibliographic reference, with a link to a scan where one is available. It may also contain notes for the reader, such as where a manuscript is kept today.
     <br>
@@ -175,7 +180,7 @@
     Postfixes are NOT the numbers that locate a passage within a source (page, column, line, etc.). Those are recognized automatically, and should not be listed here. A number belongs here only if it names a distinct source, as the '1' and '2' of 'Mani 1' and 'Mani 2' do, or a volume that we chose to express this way (see "VOLUMES" in part 5).
     <br>
     <br>
-    An edition, unlike a volume, IS part of the abbreviation. Crum marks it with a superscript, as in the fourth edition of 'Erman Gr', which the Wiki writes 'Erman _Gr_^4'. Write it in plain digits, as in the postfix 'Gr4' of 'Erman', or the variant 'Brockelmann Lex1'.
+    An edition, unlike a volume, IS part of the abbreviation. Crum marks it with a superscript, as in the fourth edition of 'Erman Gr', which the Wiki writes 'Erman _Gr_^4'. Write it in plain digits, as in the variants 'Erman Gr4' and 'Brockelmann Lex1'.
     <br>
     <br>
     Each postfix or prefix is written as <code>key: value</code>, where the value says what the tooltip shows for it. The value can be one of the following:
@@ -290,7 +295,7 @@
     5. CONVENTIONS
     <br>
     <br>
-    A reader who hovers over a citation should see the work that is cited, and nothing that leaves them wondering why it's there. <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Some entries predate these conventions. Apply them everywhere.
+    A reader who hovers over a citation should see the work that is cited, and nothing that leaves them wondering why it's there.
   </div>
 
   <div class="note top">
@@ -298,7 +303,7 @@
   </div>
 
   <div class="note top">
-    NOTE: VOLUMES. The title is the full title of the whole work, and each volume adds only what is specific to it.
+    NOTE: VOLUMES. The title is the full title of the whole work, and each volume adds only what is specific to it. In Section 1, the title is Crum's own, so the full title opens the description instead, with the volumes nested under it. See <a href="#Dozy"><code>Dozy</code></a>.
     <br>
     1. If Crum cites MOST VOLUMES, or a reader of one would be interested in the others, list them all in the description, one item per volume. See <a href="#BGU"><code>BGU</code></a>.
     <br>
@@ -346,9 +351,17 @@
     </div>
 
     <ul class="description">
-      <li>Amélineau, E. (1907). <span class="title"><a href="https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Œuvres de Schenoudi: texte copte et traduction française</a></span>. Tome 1. Paris: E. Leroux.</li>
+      <li>Amélineau, E. (1907–1914). <span class="title">Œuvres de Schenoudi: texte copte et traduction française</span>. Paris: E. Leroux.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Tome 1</a> (1907).
+          </li>
 
-      <li>Amélineau, E. (1914). <span class="title"><a href="https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">Œuvres de Schenoudi: texte copte et traduction française</a></span>. Tome 2. Paris: E. Leroux.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">Tome 2</a> (1914).
+          </li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -752,7 +765,7 @@
     </div>
 
     <ul class="description">
-      <li>Erman, A. (1904). <span class="title"><a href="https://archive.org/details/mdp.39015020865393/page/n9/mode/2up" rel="noopener noreferrer" target="_blank">Aegyptische Urkunden aus den Königlichen Museen zu Berlin: Koptische Urkunden (BKU)</a></span>. Vol. 1. Berlin: Weidmannsche Buchhandlung. [Several of the BKU I texts (along with other collections) have been digitised at the <a href="https://berlpap.smb.museum/bku-i/" rel="noopener noreferrer" target="_blank">Berliner Papyrusdatenbank</a>.]
+      <li>Erman, A. (1904). <span class="title"><a href="https://archive.org/details/mdp.39015020865393/page/n9/mode/2up" rel="noopener noreferrer" target="_blank">Aegyptische Urkunden aus den Königlichen Museen zu Berlin: Koptische Urkunden (BKU)</a></span>. Vol. <span class="clue">1</span>. Berlin: Weidmannsche Buchhandlung. [Several of the BKU I texts (along with other collections) have been digitised at the <a href="https://berlpap.smb.museum/bku-i/" rel="noopener noreferrer" target="_blank">Berliner Papyrusdatenbank</a>.]
       </li>
 
       <li>Some of the texts are catalogued as the <span class="title">bku</span> series on <a href="https://papyri.info/search?SERIES=bku" rel="noopener noreferrer" target="_blank">papyri.info</a>.
@@ -1489,9 +1502,17 @@
     </div>
 
     <ul class="description">
-      <li>De Vis, H. (1922). <span class="title"><a href="https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">Homélies coptes de la Vaticane</a></span>. (Coptica, vol. I). Hauniae [Copenhagen]: Gyldendal.</li>
+      <li>De Vis, H. (1922–1929). <span class="title">Homélies coptes de la Vaticane</span>. Hauniae [Copenhagen]: Gyldendal.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">Vol. I</a> (Coptica, vol. I, 1922).
+          </li>
 
-      <li>De Vis, H. (1929). <span class="title"><a href="https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">Homélies coptes de la Vaticane</a></span>. (Coptica, vol. V). Hauniae [Copenhagen]: Gyldendal.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">Vol. II</a> (Coptica, vol. V, 1929).
+          </li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -1502,16 +1523,20 @@
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Dif" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Dif" rel="noopener noreferrer" target="_blank">Dif</a>)
     </div>
 
+    <div class="note">
+      NOTE: Part II is also available at <a href="https://www.copticplace.org/files/Difnar2.pdf" rel="noopener noreferrer" target="_blank">https://www.copticplace.org/files/Difnar2.pdf</a>.
+    </div>
+
     <ul class="description">
-      <li>O’Leary, De L. (1926). <span class="title"><a href="https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=5" rel="noopener noreferrer" target="_blank">The Difnar (Antiphonarium) of the Coptic Church (first four months) from the Manuscript in the John Rylands Library, Manchester, with fragments of a Difnar recently recovered at the Der Abu Makar in the Wadi n-Natrun</a></span>. London: Luzac & Co.</li>
+      <li>O’Leary, De L. (1926–1930). <span class="title">The Difnar (Antiphonarium) of the Coptic Church</span>. London: Luzac & Co.
+        <ul>
+          <li><span class="clue">1</span>: <span class="title"><a href="https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=5" rel="noopener noreferrer" target="_blank">First four months, from the Manuscript in the John Rylands Library, Manchester, with fragments of a Difnar recently recovered at the Der Abu Makar in the Wadi n-Natrun</a></span> (1926).</li>
 
-      <li>O’Leary, De L. (1928). <span class="title"><a href="https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=137" rel="noopener noreferrer" target="_blank">The Difnar (Antiphonarium) of the Coptic Church</a><a href="https://www.copticplace.org/files/Difnar2.pdf" rel="noopener noreferrer" target="_blank">: Part II (second four months, Tubeh, Amshir, Barmahat and Barmuda) from the Vatican Codex Copt. Borgia 59</a></span>. London: Luzac & Co.
-        <div class="note">
-          <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) The two links below are confusing!
-        </div>
+          <li><span class="clue">2</span>: <span class="title"><a href="https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=137" rel="noopener noreferrer" target="_blank">Part II (second four months, Tubeh, Amshir, Barmahat and Barmuda) from the Vatican Codex Copt. Borgia 59</a></span> (1928).</li>
+
+          <li><span class="clue">3</span>: <span class="title"><a href="https://nrs.lib.harvard.edu/URN-3:FHCL:103552226:VIEW?n=1" rel="noopener noreferrer" target="_blank">Part III (Months Bashons, Baounah, Abib, Mesre and the intercalary days of Nasi) from the Vatican Codex Copt. Borgia 53 (2). With an Appendix containing Hymn fragments preserved in Bristol Museum and Art Gallery</a></span> (1930).</li>
+        </ul>
       </li>
-
-      <li>O’Leary, De L. (1930). <span class="title"><a href="https://nrs.lib.harvard.edu/URN-3:FHCL:103552226:VIEW?n=1" rel="noopener noreferrer" target="_blank">The Difnar (Antiphonarium) of the Coptic Church: Part III (Months Bashons, Baounah, Abib, Mesre and the intercalary days of Nasi) from the Vatican Codex Copt. Borgia 53 (2). With an Appendix containing Hymn fragments preserved in Bristol Museum and Art Gallery</a></span>. London: Luzac & Co.</li>
     </ul>
   </section>
 
@@ -1523,11 +1548,21 @@
     </div>
 
     <ul class="description">
-      <li>Griffith, F. Ll., & Thompson, H. (1904). <span class="title"><a href="https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-1/page/n3/mode/2up" rel="noopener noreferrer" target="_blank">The Demotic Magical Papyrus of London and Leiden</a></span>. London: H. Grevel & Co.</li>
+      <li>Griffith, F. Ll., & Thompson, H. (1904–1909). <span class="title">The Demotic Magical Papyrus of London and Leiden</span>. London: H. Grevel & Co.
+        <ul>
+          <li>
+            <a href="https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-1/page/n3/mode/2up" rel="noopener noreferrer" target="_blank">Vol. I</a> (1904).
+          </li>
 
-      <li>Griffith, F. Ll., & Thompson, H. (1905). <span class="title"><a href="https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-2/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">The Demotic Magical Papyrus of London and Leiden</a></span>, Vol. II: hand copy of the text. London: H. Grevel & Co.</li>
+          <li>
+            <a href="https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-2/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">Vol. II</a>: hand copy of the text (1905).
+          </li>
 
-      <li>Griffith, F. Ll., & Thompson, H. (1909). <span class="title"><a href="https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-3/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">The Demotic Magical Papyrus of London and Leiden</a></span>, Vol. III: Indices. London: H. Grevel & Co.</li>
+          <li>
+            <a href="https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-3/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">Vol. III</a>: Indices (1909).
+          </li>
+        </ul>
+      </li>
     </ul>
 
     <table class="fixes">
@@ -1575,9 +1610,17 @@
     </div>
 
     <ul class="description">
-      <li>Dozy, R. (1881). <span class="title"><a href="https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage" rel="noopener noreferrer" target="_blank">Supplément aux dictionnaires arabes</a></span>. Tome I. Leyde: E. J. Brill.</li>
+      <li>Dozy, R. (1881). <span class="title">Supplément aux dictionnaires arabes</span>. Leyde: E. J. Brill.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage" rel="noopener noreferrer" target="_blank">Tome I</a>.
+          </li>
 
-      <li>Dozy, R. (1881). <span class="title"><a href="https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage" rel="noopener noreferrer" target="_blank">Supplément aux dictionnaires arabes</a></span>. Tome II. Leyde: E. J. Brill.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage" rel="noopener noreferrer" target="_blank">Tome II</a>.
+          </li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -1630,9 +1673,9 @@
     </div>
 
     <ul class="description">
-      <li>Winlock, H. E, & Crum, W. E. (1926). <span class="title"><a href="https://archive.org/details/monasteryofepiph01winl/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Monastery of Epiphanius at Thebes. Part I: The archaeological material by H. E. Winlock, and the literary material by W. E. Crum</a></span>. New York: The Metropolitan Museum of Art.</li>
+      <li><span class="clue">1</span>: Winlock, H. E, & Crum, W. E. (1926). <span class="title"><a href="https://archive.org/details/monasteryofepiph01winl/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Monastery of Epiphanius at Thebes. Part I: The archaeological material by H. E. Winlock, and the literary material by W. E. Crum</a></span>. New York: The Metropolitan Museum of Art.</li>
 
-      <li>Crum, W. E., & Evelyn White, H. G. (1926). <span class="title"><a href="https://archive.org/details/monasteryofepiph02winl/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Monastery of Epiphanius at Thebes. Part II: Coptic ostraca and papyri edited with translations and commentaries by W. E. Crum, and Greek ostraca and papyri edited with translations and commentaries by H. G. Evelyn White</a></span>. New York: The Metropolitan Museum of Art.</li>
+      <li><span class="clue">2</span>: Crum, W. E., & Evelyn White, H. G. (1926). <span class="title"><a href="https://archive.org/details/monasteryofepiph02winl/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Monastery of Epiphanius at Thebes. Part II: Coptic ostraca and papyri edited with translations and commentaries by W. E. Crum, and Greek ostraca and papyri edited with translations and commentaries by H. G. Evelyn White</a></span>. New York: The Metropolitan Museum of Art.</li>
 
       <li>The texts are catalogued on papyri.info as the <span class="title"><a href="https://papyri.info/search?SERIES=o.mon.epiph" rel="noopener noreferrer" target="_blank">o.mon.epiph</a></span> (ostraca) and <span class="title"><a href="https://papyri.info/search?SERIES=p.mon.epiph" rel="noopener noreferrer" target="_blank">p.mon.epiph</a></span> (papyri) series, where transcriptions are available for some of the texts, and images for many of them.</li>
     </ul>
@@ -1694,13 +1737,16 @@
     </div>
 
     <ul class="description">
-      <li>Griffith, F. Ll. (1926). <a href="https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_1-2/page/n37/mode/2up" rel="noopener noreferrer" target="_blank">Oxford Excavations in Nubia</a>. <span class="title">Annals of Archaeology and Anthropology</span>, XIII(1-2), 17-37, plus plates.
+      <li>
+        <span class="clue">1</span>: Griffith, F. Ll. (1926). <a href="https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_1-2/page/n37/mode/2up" rel="noopener noreferrer" target="_blank">Oxford Excavations in Nubia</a>. <span class="title">Annals of Archaeology and Anthropology</span>, XIII(1-2), 17-37, plus plates.
       </li>
 
-      <li>Griffith, F. Ll. (1926). <a href="https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_3-4/page/48/mode/2up" rel="noopener noreferrer" target="_blank">Oxford Excavations in Nubia</a>. <span class="title">Annals of Archaeology and Anthropology</span>, XIII(3-4), 49-93, plus plates.
+      <li>
+        <span class="clue">2</span>: Griffith, F. Ll. (1926). <a href="https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_3-4/page/48/mode/2up" rel="noopener noreferrer" target="_blank">Oxford Excavations in Nubia</a>. <span class="title">Annals of Archaeology and Anthropology</span>, XIII(3-4), 49-93, plus plates.
       </li>
 
-      <li>Griffith, F. Ll. (1927). <a href="https://archive.org/details/annals-of-archaeology-and-anthropology_1927_14_3-4/page/56/mode/2up" rel="noopener noreferrer" target="_blank">Oxford Excavations in Nubia</a>. <span class="title">Annals of Archaeology and Anthropology</span>, XIV(3-4), 57-116, plus plates.
+      <li>
+        <span class="clue">3</span>: Griffith, F. Ll. (1927). <a href="https://archive.org/details/annals-of-archaeology-and-anthropology_1927_14_3-4/page/56/mode/2up" rel="noopener noreferrer" target="_blank">Oxford Excavations in Nubia</a>. <span class="title">Annals of Archaeology and Anthropology</span>, XIV(3-4), 57-116, plus plates.
       </li>
     </ul>
   </section>
@@ -1950,23 +1996,37 @@
     </ul>
   </section>
 
-  <div class="note top">
-    <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Split the following. It's confusing!
-  </div>
-
   <section id="HL" class="entry">
-    <h3>E. Amélineau, <span class="title">De Historia Lausiaca</span>, 1887; but <span class="clue">Hist Laus</span> = E. C. Butler’s edition of Greek text (= <span class="title">Texts & Studies</span> vi)</h3>
+    <h3>E. Amélineau, <span class="title">De Historia Lausiaca</span>, 1887</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(HL%7CHist%20%3FLaus%7CHist%5C.%20%3FLaus%5C.%7CHL%20%3FButler)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HL" rel="noopener noreferrer" target="_blank">HL</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hist%20%3FLaus" rel="noopener noreferrer" target="_blank">Hist Laus</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hist%5C.%20%3FLaus%5C." rel="noopener noreferrer" target="_blank">Hist. Laus.</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HL%20%3FButler" rel="noopener noreferrer" target="_blank">HL Butler</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HL" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HL" rel="noopener noreferrer" target="_blank">HL</a>)
+    </div>
+
+    <div class="note">
+      NOTE: Crum lists this and the following under one item, but they are distinct works.
     </div>
 
     <ul class="description">
       <li>Amélineau, E. (1887). <span class="title"><a href="https://archive.org/details/dehistorialausia00am/page/n1/mode/2up" rel="noopener noreferrer" target="_blank">De Historia Lausiaca: Quænam sit hujus ad monachorum Aegyptiorum historiam scribendam utilitas</a></span>. Paris: E. Leroux.</li>
+    </ul>
+  </section>
 
-      <li>Butler, D. C. (1898). <span class="title"><a href="https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Lausiac History of Palladius. Vol. I: A Critical Discussion Together with Notes on Early Egyptian Monachism</a></span>. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6, No. 1). Cambridge: University Press.</li>
+  <section id="Hist-Laus" class="entry">
+    <h3>E. C. Butler’s edition of Greek text (= <span class="title">Texts & Studies</span> vi)</h3>
 
-      <li>Butler, D. C. (1904). <span class="title"><a href="https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Lausiac History of Palladius. Vol. II: The Greek Text edited with Introduction and Notes</a></span>. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6, No. 2). Cambridge: University Press.</li>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Hist%20%3FLaus%7CHist%5C.%20%3FLaus%5C.%7CHL%20%3FButler)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hist%20%3FLaus" rel="noopener noreferrer" target="_blank">Hist Laus</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hist%5C.%20%3FLaus%5C." rel="noopener noreferrer" target="_blank">Hist. Laus.</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HL%20%3FButler" rel="noopener noreferrer" target="_blank">HL Butler</a>)
+    </div>
+
+    <ul class="description">
+      <li>Butler, D. C. (1898–1904). <span class="title">The Lausiac History of Palladius</span>. 2 vols. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6). Cambridge: University Press.
+        <ul>
+          <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">A Critical Discussion Together with Notes on Early Egyptian Monachism</a></span> (No. 1, 1898).</li>
+
+          <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">The Greek Text edited with Introduction and Notes</a></span> (No. 2, 1904).</li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -1987,29 +2047,13 @@
     <h3>Sir Herbert Thompson’s Sa’îdic MSS. (now in Cambridge Univ. Library), acc. to letters (<span class="clue">B-Z</span>) which distinguish them; or other references to him</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pap%20%3F)%3FHT(%20%3F(Copt%20%3FPalimp%7CGosp%20%3Fof%20%3FJo%7CL))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pap%20%3F)%3FHT(%20%3F(Copt%20%3FPalimp%7CGosp%20%3Fof%20%3FJo%7CL))%3F" rel="noopener noreferrer" target="_blank">HT</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pap%20%3F)%3FHT(%20%3FL)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pap%20%3F)%3FHT(%20%3FL)%3F" rel="noopener noreferrer" target="_blank">HT</a>)
     </div>
 
     <table class="fixes">
       <caption>
         Postfixes
       </caption>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pap%20%3F)%3FHT%20%3FCopt%20%3FPalimp" rel="noopener noreferrer" target="_blank">Copt Palimp</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pap%20%3F)%3FHT%20%3FGosp%20%3Fof%20%3FJo" rel="noopener noreferrer" target="_blank">Gosp of Jo</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
 
       <tr>
         <td class="abbreviation">
@@ -2031,7 +2075,7 @@
 
       <tr>
         <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pap%20%3FHT(%20%3F(Copt%20%3FPalimp%7CGosp%20%3Fof%20%3FJo%7CL))%3F" rel="noopener noreferrer" target="_blank">Pap</a>
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pap%20%3FHT(%20%3FL)%3F" rel="noopener noreferrer" target="_blank">Pap</a>
         </td>
         <td><span class="kind">annotation</span> papyrus</td>
       </tr>
@@ -2338,11 +2382,15 @@
     </div>
 
     <ul class="description">
-      <li>Kropp, A. M. (1931). <span class="title"><a href="https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up" rel="noopener noreferrer" target="_blank">Ausgewählte koptische Zaubertexte. Band I: Textpublikation</a></span>. Bruxelles: Fondation Égyptologique Reine Élisabeth.</li>
+      <li>Kropp, A. M. (1930–1931). <span class="title">Ausgewählte koptische Zaubertexte</span>. Bruxelles: Fondation Égyptologique Reine Élisabeth.
+        <ul>
+          <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up" rel="noopener noreferrer" target="_blank">Textpublikation</a></span> (1931).</li>
 
-      <li>Kropp, A. M. (1931). <span class="title"><a href="https://archive.org/details/ausgewhltekoptis0012krop/page/n163" rel="noopener noreferrer" target="_blank">Ausgewählte koptische Zaubertexte. Band II: Übersetzungen und Anmerkungen</a></span>. Bruxelles: Fondation Égyptologique Reine Élisabeth.</li>
+          <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/ausgewhltekoptis0012krop/page/n163" rel="noopener noreferrer" target="_blank">Übersetzungen und Anmerkungen</a></span> (1931).</li>
 
-      <li>Kropp, A. M. (1930). <span class="title"><a href="https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Ausgewählte koptische Zaubertexte. Band III: Einleitung in koptische Zaubertexte</a></span>. Bruxelles: Fondation Égyptologique Reine Élisabeth.</li>
+          <li><span class="clue">3</span>: <span class="title"><a href="https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Einleitung in koptische Zaubertexte</a></span> (1930).</li>
+        </ul>
+      </li>
     </ul>
 
     <table class="fixes">
@@ -2492,62 +2540,8 @@
     <h3>P. de Lagarde, his editions of Coptic texts</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)(%20%3F(Ges%20%3FAbh%7CGes%5C.%20%3FAbh%5C.%7CGesam%5C.%20%3FAbh%5C.%7COnom%20%3FSacr%7CMitteil%5C.%7CMitth))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lag(%20%3F(Ges%20%3FAbh%7CGes%5C.%20%3FAbh%5C.%7CGesam%5C.%20%3FAbh%5C.%7COnom%20%3FSacr%7CMitteil%5C.%7CMitth))%3F" rel="noopener noreferrer" target="_blank">Lag</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde(%20%3F(Ges%20%3FAbh%7CGes%5C.%20%3FAbh%5C.%7CGesam%5C.%20%3FAbh%5C.%7COnom%20%3FSacr%7CMitteil%5C.%7CMitth))%3F" rel="noopener noreferrer" target="_blank">Lagarde</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lag" rel="noopener noreferrer" target="_blank">Lag</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde" rel="noopener noreferrer" target="_blank">Lagarde</a>)
     </div>
-
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)%20%3FGes%20%3FAbh" rel="noopener noreferrer" target="_blank">Ges Abh</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)%20%3FGes%5C.%20%3FAbh%5C." rel="noopener noreferrer" target="_blank">Ges. Abh.</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)%20%3FGesam%5C.%20%3FAbh%5C." rel="noopener noreferrer" target="_blank">Gesam. Abh.</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)%20%3FOnom%20%3FSacr" rel="noopener noreferrer" target="_blank">Onom Sacr</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)%20%3FMitteil%5C." rel="noopener noreferrer" target="_blank">Mitteil.</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%7CLagarde)%20%3FMitth" rel="noopener noreferrer" target="_blank">Mitth</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
   </section>
 
   <section id="Lakan" class="entry">
@@ -2619,13 +2613,16 @@
     </div>
 
     <ul class="description">
-      <li>Lemm, O. von. (1890). <a href="https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_02_lemm.pdf" rel="noopener noreferrer" target="_blank">Sahidische Bibelfragmente. I</a>. <span class="title">Bulletin de l’Académie impériale des sciences de St.-Pétersbourg</span>, X, 5-16.
+      <li>
+        <span class="clue">1</span>: Lemm, O. von. (1890). <a href="https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_02_lemm.pdf" rel="noopener noreferrer" target="_blank">Sahidische Bibelfragmente. I</a>. <span class="title">Bulletin de l’Académie impériale des sciences de St.-Pétersbourg</span>, X, 5-16.
       </li>
 
-      <li>Lemm, O. von. (1890). <a href="https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_04_lemm.pdf" rel="noopener noreferrer" target="_blank">Sahidische Bibelfragmente. II</a>. <span class="title">Bulletin de l’Académie impériale des sciences de St.-Pétersbourg</span>, X, 79-97.
+      <li>
+        <span class="clue">2</span>: Lemm, O. von. (1890). <a href="https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_04_lemm.pdf" rel="noopener noreferrer" target="_blank">Sahidische Bibelfragmente. II</a>. <span class="title">Bulletin de l’Académie impériale des sciences de St.-Pétersbourg</span>, X, 79-97.
       </li>
 
-      <li>Lemm, O. von. (1906). <a href="https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_12_1902-1906_08_lemm.pdf" rel="noopener noreferrer" target="_blank">Sahidische Bibelfragmente. III</a>. <span class="title">Bulletin de l’Académie impériale des sciences de St.-Pétersbourg</span>, XII, 79-97.
+      <li>
+        <span class="clue">3</span>: Lemm, O. von. (1906). <a href="https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_12_1902-1906_08_lemm.pdf" rel="noopener noreferrer" target="_blank">Sahidische Bibelfragmente. III</a>. <span class="title">Bulletin de l’Académie impériale des sciences de St.-Pétersbourg</span>, XII, 79-97.
       </li>
     </ul>
   </section>
@@ -3193,11 +3190,7 @@
     <h3><span class="title">Oratio Cypriani</span> in <span class="title">Veröffentl. a. d. badischen Papyrussamml.</span>, Heft 5, 1934, p. 305 ff</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Orat%20%3FCyp%7COr%20%3FCyp%7CP%20%3FBad%7CP%20%3FBaden)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Orat%20%3FCyp" rel="noopener noreferrer" target="_blank">Orat Cyp</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Or%20%3FCyp" rel="noopener noreferrer" target="_blank">Or Cyp</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=P%20%3FBad" rel="noopener noreferrer" target="_blank">P Bad</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=P%20%3FBaden" rel="noopener noreferrer" target="_blank">P Baden</a>)
-    </div>
-
-    <div class="note">
-      NOTE: PBad occurs as a standalone abbreviation in Crum, but we treat it as a variant to simplify the pipeline. <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Merging <a href="#Orat-Cyp"><code>PBad</code></a> and <a href="#Orat-Cyp"><code>Orat Cyp</code></a> was a mistake, they're distinct.
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Orat%20%3FCyp%7COr%20%3FCyp)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Orat%20%3FCyp" rel="noopener noreferrer" target="_blank">Orat Cyp</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Or%20%3FCyp" rel="noopener noreferrer" target="_blank">Or Cyp</a>)
     </div>
 
     <ul class="description">
@@ -3383,6 +3376,40 @@
     </ul>
   </section>
 
+  <section id="P-Bad" class="entry">
+    <h3><span class="title">Veröffentl. a. d. badischen Papyrussamml.</span>, Heft 5</h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(P%20%3FBad%7CP%20%3FBaden)(%20%3F93)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=P%20%3FBad(%20%3F93)%3F" rel="noopener noreferrer" target="_blank">P Bad</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=P%20%3FBaden(%20%3F93)%3F" rel="noopener noreferrer" target="_blank">P Baden</a>)
+    </div>
+
+    <ul class="description">
+      <li>Bilabel, F., & Grohmann, A. (1934). <span class="title">Griechische, koptische und arabische Texte zur Religion und religiösen Literatur in Ägyptens Spätzeit</span>. (Veröffentlichungen aus den badischen Papyrus-Sammlungen, Heft <span class="clue">5</span>). Heidelberg: Verlag der Universitätsbibliothek. [If you know of a digital copy, please <a href="https://www.coptist.com/contact-%e2%b2%a7%e2%b2%81%e2%b2%99%e2%b2%9f%e2%b2%93/" rel="noopener noreferrer" target="_blank">contact me</a>]
+      </li>
+
+      <li>The texts of Heft 5 are catalogued as volume 5 of the <span class="title">p.bad</span> series on <a href="https://papyri.info/search?SERIES=p.bad&amp;VOLUME=5" rel="noopener noreferrer" target="_blank">papyri.info</a>.
+      </li>
+    </ul>
+
+    <table class="fixes">
+      <caption>
+        Postfixes
+      </caption>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(P%20%3FBad%7CP%20%3FBaden)%20%3F93" rel="noopener noreferrer" target="_blank">93</a>
+        </td>
+        <td>
+          No. 93 is in Heft 4: Bilabel, F. (1924). <span class="title">Griechische Papyri</span>. (Veröffentlichungen aus den badischen Papyrus-Sammlungen, Heft 4). Heidelberg.
+          <div class="note">
+            NOTE: Crum's list only names Heft 5, but No. 93, which he cites twice, is in Heft 4 (<a href="https://beehive.zaw.uni-heidelberg.de/dev/info/6384" rel="noopener noreferrer" target="_blank">https://beehive.zaw.uni-heidelberg.de/dev/info/6384</a>).
+          </div>
+        </td>
+      </tr>
+    </table>
+  </section>
+
   <section id="P-Beatty" class="entry">
     <h3>Papyri in collection of Mr. Chester Beatty, London (Crum’s copies)</h3>
 
@@ -3407,11 +3434,21 @@
     </div>
 
     <ul class="description">
-      <li>Maspero, J. (1911). <span class="title"><a href="https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Papyrus grecs d’époque byzantine, Tome I</a></span> (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67001-67124). Le Caire: Impr. de l’Institut français d’archéologie orientale.</li>
+      <li>Maspero, J. (1911–1916). <span class="title">Papyrus grecs d’époque byzantine</span>. (Catalogue général des antiquités égyptiennes du Musée du Caire). Le Caire: Impr. de l’Institut français d’archéologie orientale.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Tome I</a> (1911, N. 67001-67124).
+          </li>
 
-      <li>Maspero, J. (1913). <span class="title"><a href="https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Papyrus grecs d’époque byzantine, Tome II</a></span> (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67125-67278). Le Caire: Impr. de l’Institut français d’archéologie orientale.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Tome II</a> (1913, N. 67125-67278).
+          </li>
 
-      <li>Maspero, J. (1916). <span class="title"><a href="https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">Papyrus grecs d’époque byzantine, Tome III</a></span> (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67279-67359). Le Caire: Impr. de l’Institut français d’archéologie orientale.</li>
+          <li>
+            <span class="clue">3</span>: <a href="https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up" rel="noopener noreferrer" target="_blank">Tome III</a> (1916, N. 67279-67359).
+          </li>
+        </ul>
+      </li>
 
       <li>The texts are catalogued as the <span class="title">p.cair.masp</span> series on <a href="https://papyri.info/search?SERIES=p.cair.masp" rel="noopener noreferrer" target="_blank">papyri.info</a>, where images are available for nearly all of the texts, and transcriptions for most of them.
       </li>
@@ -3502,9 +3539,17 @@
     </div>
 
     <ul class="description">
-      <li>Preisendanz, K. (1928). <span class="title"><a href="https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1" rel="noopener noreferrer" target="_blank">Papyri Graecae Magicae: Die griechischen Zauberpapyri</a></span>, Band I. Leipzig: B. G. Teubner.</li>
+      <li>Preisendanz, K. (1928–1931). <span class="title">Papyri Graecae Magicae: Die griechischen Zauberpapyri</span>. Leipzig: B. G. Teubner.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1" rel="noopener noreferrer" target="_blank">Band I</a> (1928).
+          </li>
 
-      <li>Preisendanz, K. (1931). <span class="title"><a href="https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2" rel="noopener noreferrer" target="_blank">Papyri Graecae Magicae: Die griechischen Zauberpapyri</a></span>, Band II. Leipzig: B. G. Teubner.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2" rel="noopener noreferrer" target="_blank">Band II</a> (1931).
+          </li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -3549,15 +3594,30 @@
     </div>
 
     <ul class="description">
-      <li>Kenyon, F. G. (1893). <span class="title"><a href="https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Greek Papyri in the British Museum: Catalogue with Texts</a></span>, Vol. I. London: British Museum.</li>
+      <li>
+        <span class="title">Greek Papyri in the British Museum: Catalogue with Texts</span>. London: British Museum.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Vol. I</a>, ed. F. G. Kenyon (1893).
+          </li>
 
-      <li>Kenyon, F. G. (1898). <span class="title"><a href="https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Greek Papyri in the British Museum: Catalogue with Texts</a></span>. Vol. II. London: British Museum.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Vol. II</a>, ed. F. G. Kenyon (1898).
+          </li>
 
-      <li>Kenyon, F. G., & Bell, H. I. (1907). <span class="title"><a href="https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Greek Papyri in the British Museum: Catalogue with Texts</a></span>. Vol. III. London: British Museum.</li>
+          <li>
+            <span class="clue">3</span>: <a href="https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Vol. III</a>, ed. F. G. Kenyon & H. I. Bell (1907).
+          </li>
 
-      <li>Bell, H. I., (1910). <span class="title"><a href="https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Greek Papyri in the British Museum: Catalogue with Texts</a></span>, Vol. IV: <span class="title">The Aphrodito Papyri</span> (with an appendix of Coptic Papyri edited by W. E. Crum). London: British Museum.</li>
+          <li>
+            <span class="clue">4</span>: <a href="https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Vol. IV</a>: <span class="title">The Aphrodito Papyri</span> (with an appendix of Coptic Papyri edited by W. E. Crum), ed. H. I. Bell (1910).
+          </li>
 
-      <li>Bell, H. I. (1917). <span class="title"><a href="https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Greek Papyri in the British Museum: Catalogue with Texts</a></span>. Vol. V. London: British Museum.</li>
+          <li>
+            <span class="clue">5</span>: <a href="https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Vol. V</a>, ed. H. I. Bell (1917).
+          </li>
+        </ul>
+      </li>
 
       <li>The texts are catalogued as the <span class="title">p.lond</span> series on <a href="https://papyri.info/search?SERIES=p.lond" rel="noopener noreferrer" target="_blank">papyri.info</a>, where transcriptions are available for most of them.
       </li>
@@ -3755,10 +3815,17 @@
     </div>
 
     <ul class="description">
-      <li>Rossi, F. (1887). <span class="title">I Papiri Copti del Museo Egizio di Torino</span>, Vol. I (five fascicles). Torino: Ermanno Loescher. The five fascicles of this volume available on <a href="https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/" rel="noopener noreferrer" target="_blank">Alin Suciu’s blog</a>.
-      </li>
+      <li>Rossi, F. (1887–1892). <span class="title">I Papiri Copti del Museo Egizio di Torino</span>. Torino: Ermanno Loescher.
+        <ul>
+          <li>
+            <span class="clue">1</span>: Vol. I (1887). Its five fascicles are available on <a href="https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/" rel="noopener noreferrer" target="_blank">Alin Suciu’s blog</a>.
+          </li>
 
-      <li>Rossi, F. (1892). <span class="title"><a href="https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&amp;gbpv=1&amp;pg=PP9&amp;printsec=frontcover" rel="noopener noreferrer" target="_blank">I Papiri Copti del Museo Egizio di Torino</a></span>. Vol. II (four fascicles). Torino: Ermanno Loescher.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&amp;gbpv=1&amp;pg=PP9&amp;printsec=frontcover" rel="noopener noreferrer" target="_blank">Vol. II</a> (1892, four fascicles).
+          </li>
+        </ul>
+      </li>
     </ul>
   </section>
 
@@ -4501,9 +4568,17 @@
     </div>
 
     <ul class="description">
-      <li>Forget, I. (1905). <span class="title"><a href="https://archive.org/details/synaxariumalexan0047copt" rel="noopener noreferrer" target="_blank">Synaxarium Alexandrinum, I, 1</a></span>. (Corpus Scriptorum Christianorum Orientalium, Vol. 47. Scriptores Arabici, Tomus 3). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq.</li>
+      <li>Forget, I. (1905–1912). <span class="title">Synaxarium Alexandrinum</span>. (Corpus Scriptorum Christianorum Orientalium. Scriptores Arabici). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq.
+        <ul>
+          <li>
+            <span class="clue">1</span>: <a href="https://archive.org/details/synaxariumalexan0047copt" rel="noopener noreferrer" target="_blank">I, 1</a> (CSCO Vol. 47, Tomus 3, 1905).
+          </li>
 
-      <li>Forget, I. (1912). <span class="title"><a href="https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up" rel="noopener noreferrer" target="_blank">Synaxarium Alexandrinum, II</a></span>. (Corpus Scriptorum Christianorum Orientalium, Vol. 67. Scriptores Arabici, Tomus 11). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq.</li>
+          <li>
+            <span class="clue">2</span>: <a href="https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up" rel="noopener noreferrer" target="_blank">II</a> (CSCO Vol. 67, Tomus 11, 1912).
+          </li>
+        </ul>
+      </li>
     </ul>
 
     <table class="fixes">
@@ -4710,12 +4785,68 @@
     <h3>Gebhardt, Harnack & C. Schmidt, <span class="title">Texte u. Untersuchungen</span> (Bd. 43 <span class="title">Gespräche Jesu</span>)</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU" rel="noopener noreferrer" target="_blank">TU</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU(%20%3F(9%7C20%7C24%7C26%7C32%7C43))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU(%20%3F(9%7C20%7C24%7C26%7C32%7C43))%3F" rel="noopener noreferrer" target="_blank">TU</a>)
     </div>
 
-    <ul class="description">
-      <li>Schmidt, C. (1919). <span class="title"><a href="https://archive.org/details/texteunduntersuc43akad/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Gespräche Jesu mit seinen Jüngern nach der Auferstehung: Ein katholisch-apostolisches Sendschreiben des 2. Jahrhunderts. Nach einem koptischen Papyrus des Institut de la Mission Archéologique Française au Caire unter Mitarbeit von Herrn Pierre Lacau derzeitigem Generaldirektor der Ägypt. Museen. Herausgegeben, übersetzt und untersucht nebst drei Exkursen. Übersetzung des äthiopischen Textes von Isaak Wajnberg</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 3. Reihe, Band 13 = Der ganzen Reihe Band 43). Leipzig: J. C. Hinrichs’sche Buchhandlung.</li>
-    </ul>
+    <table class="fixes">
+      <caption>
+        Postfixes
+      </caption>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU%20%3F9" rel="noopener noreferrer" target="_blank">9</a>
+        </td>
+        <td>
+          Schmidt, C. (1903). <span class="title"><a href="https://archive.org/details/texteunduntersuc23akad/page/n616/mode/1up" rel="noopener noreferrer" target="_blank">Die alten Petrusakten im Zusammenhang der apokryphen Apostellitteratur nebst einem neuentdeckten Fragment</a></span>. (Neue Folge, Band 9, Heft 1 = Der ganzen Reihe Band 24, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung.
+          <div class="note">
+            NOTE: This is cited once, as 'TU 9 1 6', by its number in the new series. The quote is on p. 6 of the work that Crum otherwise cites as 'TU 24'.
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU%20%3F20" rel="noopener noreferrer" target="_blank">20</a>
+        </td>
+        <td>
+          Schmidt, C. (1901). <span class="title"><a href="https://archive.org/details/texteunduntersuc20akad/page/n754/mode/1up" rel="noopener noreferrer" target="_blank">Fragmente einer Schrift des Märtyrerbischofs Petrus von Alexandrien</a></span>. (Neue Folge, Band 5, Heft 4b = Der ganzen Reihe Band 20, Heft 4b). Leipzig: J. C. Hinrichs’sche Buchhandlung.
+          <div class="note">
+            NOTE: This also covers 'TU 20 5 6', which is likely a slip for 'TU 20 4 b 6':
+            <br>
+            the quote is on p. 6 of this work.
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU%20%3F24" rel="noopener noreferrer" target="_blank">24</a>
+        </td>
+        <td>Schmidt, C. (1903). <span class="title"><a href="https://archive.org/details/texteunduntersuc23akad/page/n616/mode/1up" rel="noopener noreferrer" target="_blank">Die alten Petrusakten im Zusammenhang der apokryphen Apostellitteratur nebst einem neuentdeckten Fragment</a></span>. (Neue Folge, Band 9, Heft 1 = Der ganzen Reihe Band 24, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung.</td>
+      </tr>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU%20%3F26" rel="noopener noreferrer" target="_blank">26</a>
+        </td>
+        <td>Leipoldt, J. (1904). <span class="title"><a href="https://archive.org/details/texteunduntersuc26akad/page/n126/mode/1up" rel="noopener noreferrer" target="_blank">Saïdische Auszüge aus dem 8. Buche der Apostolischen Konstitutionen</a></span>. (Neue Folge, Band 11, Heft 1b = Der ganzen Reihe Band 26, Heft 1b). Leipzig: J. C. Hinrichs’sche Buchhandlung.</td>
+      </tr>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU%20%3F32" rel="noopener noreferrer" target="_blank">32</a>
+        </td>
+        <td>Lietzmann, H. (1908). <span class="title"><a href="https://archive.org/details/texteunduntersuc32akad/page/n612/mode/1up" rel="noopener noreferrer" target="_blank">Das Leben des heiligen Symeon Stylites</a></span>. (3. Reihe, Band 2, Heft 4 = Der ganzen Reihe Band 32, Heft 4). Leipzig: J. C. Hinrichs’sche Buchhandlung.</td>
+      </tr>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=TU%20%3F43" rel="noopener noreferrer" target="_blank">43</a>
+        </td>
+        <td>Schmidt, C. (1919). <span class="title"><a href="https://archive.org/details/texteunduntersuc43akad/page/n5/mode/2up" rel="noopener noreferrer" target="_blank">Gespräche Jesu mit seinen Jüngern nach der Auferstehung: Ein katholisch-apostolisches Sendschreiben des 2. Jahrhunderts. Nach einem koptischen Papyrus des Institut de la Mission Archéologique Française au Caire unter Mitarbeit von Herrn Pierre Lacau derzeitigem Generaldirektor der Ägypt. Museen. Herausgegeben, übersetzt und untersucht nebst drei Exkursen. Übersetzung des äthiopischen Textes von Isaak Wajnberg</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 3. Reihe, Band 13 = Der ganzen Reihe Band 43). Leipzig: J. C. Hinrichs’sche Buchhandlung.</td>
+      </tr>
+    </table>
   </section>
 
   <section id="Tuki" class="entry">
@@ -5063,22 +5194,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller(%20%3FKrit%20%3FViertelj%20%3Ff%20%3FGesetzg)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller(%20%3FKrit%20%3FViertelj%20%3Ff%20%3FGesetzg)%3F" rel="noopener noreferrer" target="_blank">A Schiller</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller" rel="noopener noreferrer" target="_blank">A Schiller</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="A-Schiller-Krit-Viertelj-f-Gesetzg" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller%20%3FKrit%20%3FViertelj%20%3Ff%20%3FGesetzg" rel="noopener noreferrer" target="_blank">Krit Viertelj f Gesetzg</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller%20%3FKrit%20%3FViertelj%20%3Ff%20%3FGesetzg" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FSchiller%20%3FKrit%20%3FViertelj%20%3Ff%20%3FGesetzg" rel="noopener noreferrer" target="_blank">A Schiller Krit Viertelj f Gesetzg</a>)
+    </div>
   </section>
 
   <section id="Acta-SS" class="entry">
@@ -5603,7 +5729,7 @@
     </div>
 
     <div class="note">
-      <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Same as <a href="#Rahlfs"><code>Rahlfs Psalt</code></a>?
+      <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Same as <a href="#Rahlfs-Psalt"><code>Rahlfs Psalt</code></a>?
     </div>
   </section>
 
@@ -5797,22 +5923,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(C%20%3FBaynes%7CC%20%3FA%20%3FBaynes)(%20%3FGnostic%20%3FTreatise)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=C%20%3FBaynes(%20%3FGnostic%20%3FTreatise)%3F" rel="noopener noreferrer" target="_blank">C Baynes</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=C%20%3FA%20%3FBaynes(%20%3FGnostic%20%3FTreatise)%3F" rel="noopener noreferrer" target="_blank">C A Baynes</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(C%20%3FBaynes%7CC%20%3FA%20%3FBaynes)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=C%20%3FBaynes" rel="noopener noreferrer" target="_blank">C Baynes</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=C%20%3FA%20%3FBaynes" rel="noopener noreferrer" target="_blank">C A Baynes</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="C-A-Baynes-Gnostic-Treatise" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(C%20%3FBaynes%7CC%20%3FA%20%3FBaynes)%20%3FGnostic%20%3FTreatise" rel="noopener noreferrer" target="_blank">Gnostic Treatise</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=C%20%3FA%20%3FBaynes%20%3FGnostic%20%3FTreatise" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=C%20%3FA%20%3FBaynes%20%3FGnostic%20%3FTreatise" rel="noopener noreferrer" target="_blank">C A Baynes Gnostic Treatise</a>)
+    </div>
   </section>
 
   <section id="Bell" class="entry">
@@ -5870,46 +5991,35 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge(%20%3F(Bibl%20%3FTexts%7CGeorge%20%3Fof%20%3FLydda%7CParadise%7CSt%20%3FGeorge%20%3Fof%20%3FLydda))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge(%20%3F(Bibl%20%3FTexts%7CGeorge%20%3Fof%20%3FLydda%7CParadise%7CSt%20%3FGeorge%20%3Fof%20%3FLydda))%3F" rel="noopener noreferrer" target="_blank">Budge</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge" rel="noopener noreferrer" target="_blank">Budge</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Budge-Bibl-Texts" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FBibl%20%3FTexts" rel="noopener noreferrer" target="_blank">Bibl Texts</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FBibl%20%3FTexts" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FBibl%20%3FTexts" rel="noopener noreferrer" target="_blank">Budge Bibl Texts</a>)
+    </div>
+  </section>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FGeorge%20%3Fof%20%3FLydda" rel="noopener noreferrer" target="_blank">George of Lydda</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+  <section id="Budge-George-of-Lydda" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FParadise" rel="noopener noreferrer" target="_blank">Paradise</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Budge%20%3FGeorge%20%3Fof%20%3FLydda%7CBudge%20%3FSt%20%3FGeorge%20%3Fof%20%3FLydda)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FGeorge%20%3Fof%20%3FLydda" rel="noopener noreferrer" target="_blank">Budge George of Lydda</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FSt%20%3FGeorge%20%3Fof%20%3FLydda" rel="noopener noreferrer" target="_blank">Budge St George of Lydda</a>)
+    </div>
+  </section>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FSt%20%3FGeorge%20%3Fof%20%3FLydda" rel="noopener noreferrer" target="_blank">St George of Lydda</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+  <section id="Budge-Paradise" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FParadise" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Budge%20%3FParadise" rel="noopener noreferrer" target="_blank">Budge Paradise</a>)
+    </div>
   </section>
 
   <section id="C-H-Becker-Beiträge" class="entry">
@@ -6125,15 +6235,11 @@
   </section>
 
   <section id="Commentar-Philol-I-Pomialovski" class="entry">
-    <h3><span class="title">Commentationes Philologicae</span> in honour of I. V. Pomialovskii, 1897</h3>
+    <h3><span class="title"><a href="https://archive.org/details/commentationesp00pomigoog" rel="noopener noreferrer" target="_blank">Commentationes philologicae: Сборникъ статей въ честь Ивана Васильевича Помяловскаго</a></span> [collected articles in honour of I. V. Pomialovskii]. (1897). St. Petersburg: Imperial Academy of Sciences.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Commentar%20%3FPhilol%20%3FI%20%3FPomialovski" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Commentar%20%3FPhilol%20%3FI%20%3FPomialovski" rel="noopener noreferrer" target="_blank">Commentar Philol I Pomialovski</a>)
     </div>
-
-    <ul class="description">
-      <li><span class="title"><a href="https://archive.org/details/commentationesp00pomigoog" rel="noopener noreferrer" target="_blank">Commentationes philologicae: Сборникъ статей въ честь Ивана Васильевича Помяловскаго</a></span>. (1897). St. Petersburg: Imperial Academy of Sciences.</li>
-    </ul>
   </section>
 
   <section id="Confessio-Cypr" class="entry">
@@ -6249,15 +6355,11 @@
   </section>
 
   <section id="Deubner-Kosm-u-Dam" class="entry">
-    <h3>L. Deubner, <span class="title">Kosmas und Damian</span>, 1907</h3>
+    <h3>Deubner, L. (1907). <span class="title"><a href="https://archive.org/details/kosmasunddamian00deubgoog" rel="noopener noreferrer" target="_blank">Kosmas und Damian: Texte und Einleitung</a></span>. Leipzig und Berlin: B. G. Teubner.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Deubner%20%3FKosm%5C.%20%3Fu%5C.%20%3FDam%5C." rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Deubner%20%3FKosm%5C.%20%3Fu%5C.%20%3FDam%5C." rel="noopener noreferrer" target="_blank">Deubner Kosm. u. Dam.</a>)
     </div>
-
-    <ul class="description">
-      <li>Deubner, L. (1907). <span class="title"><a href="https://archive.org/details/kosmasunddamian00deubgoog" rel="noopener noreferrer" target="_blank">Kosmas und Damian: Texte und Einleitung</a></span>. Leipzig und Berlin: B. G. Teubner.</li>
-    </ul>
   </section>
 
   <section id="Dict-Arch-Chrét" class="entry">
@@ -6352,30 +6454,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud(%20%3F(E%CC%81t%7CE%CC%81tudes))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud(%20%3F(E%CC%81t%7CE%CC%81tudes))%3F" rel="noopener noreferrer" target="_blank">Dévaud</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud" rel="noopener noreferrer" target="_blank">Dévaud</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Dévaud-Ét" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud%20%3FE%CC%81t" rel="noopener noreferrer" target="_blank">Ét</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud%20%3FE%CC%81tudes" rel="noopener noreferrer" target="_blank">Études</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(De%CC%81vaud%20%3FE%CC%81t%7CDe%CC%81vaud%20%3FE%CC%81tudes)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud%20%3FE%CC%81t" rel="noopener noreferrer" target="_blank">Dévaud Ét</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=De%CC%81vaud%20%3FE%CC%81tudes" rel="noopener noreferrer" target="_blank">Dévaud Études</a>)
+    </div>
   </section>
 
   <section id="E-R-Ayrton" class="entry">
@@ -6485,30 +6574,26 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman(%20%3F(Gr4%7CAegypt%5C.%20%3FRelig%5C.2))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman(%20%3F(Gr4%7CAegypt%5C.%20%3FRelig%5C.2))%3F" rel="noopener noreferrer" target="_blank">Erman</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman" rel="noopener noreferrer" target="_blank">Erman</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Erman-Aegypt-Relig-2" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman%20%3FGr4" rel="noopener noreferrer" target="_blank">Gr4</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman%20%3FAegypt%5C.%20%3FRelig%5C.2" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman%20%3FAegypt%5C.%20%3FRelig%5C.2" rel="noopener noreferrer" target="_blank">Erman Aegypt. Relig.2</a>)
+    </div>
+  </section>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman%20%3FAegypt%5C.%20%3FRelig%5C.2" rel="noopener noreferrer" target="_blank">Aegypt. Relig.2</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+  <section id="Erman-Gr4" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman%20%3FGr4" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Erman%20%3FGr4" rel="noopener noreferrer" target="_blank">Erman Gr4</a>)
+    </div>
   </section>
 
   <section id="Erman-Lange-Pap-Lansing" class="entry">
@@ -6533,22 +6618,12 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Euseb%7CEusebius)(%20%3FHE)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Euseb(%20%3FHE)%3F" rel="noopener noreferrer" target="_blank">Euseb</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Eusebius(%20%3FHE)%3F" rel="noopener noreferrer" target="_blank">Eusebius</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Euseb%7CEusebius%7CEuseb%20%3FHE)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Euseb" rel="noopener noreferrer" target="_blank">Euseb</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Eusebius" rel="noopener noreferrer" target="_blank">Eusebius</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Euseb%20%3FHE" rel="noopener noreferrer" target="_blank">Euseb HE</a>)
     </div>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Euseb%7CEusebius)%20%3FHE" rel="noopener noreferrer" target="_blank">HE</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="note">
+      NOTE: All of Crum's citations are to the *Historia Ecclesiastica*, even those that only name Eusebius.
+    </div>
   </section>
 
   <section id="EW-Hist" class="entry">
@@ -6640,20 +6715,16 @@
   </section>
 
   <section id="F-X-Kraus-Realencycl" class="entry">
-    <h3>F. X. Kraus, <span class="title">Real-Encyklopädie der christlichen Alterthümer</span>, 1882-86</h3>
+    <h3>Kraus, F. X. (ed.) (1882–1886). <span class="title">Real-Encyklopädie der christlichen Alterthümer</span>. 2 vols. Freiburg im Breisgau: Herder’sche Verlagshandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=F%20%3FX%20%3FKraus%20%3FRealencycl" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=F%20%3FX%20%3FKraus%20%3FRealencycl" rel="noopener noreferrer" target="_blank">F X Kraus Realencycl</a>)
     </div>
 
     <ul class="description">
-      <li>Kraus, F. X. (ed.) (1882–1886). <span class="title">Real-Encyklopädie der christlichen Alterthümer</span>. 2 vols. Freiburg im Breisgau: Herder’sche Verlagshandlung.
-        <ul>
-          <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/realencyklopadie01krauiala" rel="noopener noreferrer" target="_blank">A–H</a></span> (1882);</li>
+      <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/realencyklopadie01krauiala" rel="noopener noreferrer" target="_blank">A–H</a></span> (1882).</li>
 
-          <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/realencyklopadie02krauiala" rel="noopener noreferrer" target="_blank">I–Z</a></span> (1886).</li>
-        </ul>
-      </li>
+      <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/realencyklopadie02krauiala" rel="noopener noreferrer" target="_blank">I–Z</a></span> (1886).</li>
     </ul>
   </section>
 
@@ -6829,22 +6900,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner(%20%3FGram)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner(%20%3FGram)%3F" rel="noopener noreferrer" target="_blank">Gardiner</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner" rel="noopener noreferrer" target="_blank">Gardiner</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Gardiner-Gram" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner%20%3FGram" rel="noopener noreferrer" target="_blank">Gram</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner%20%3FGram" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Gardiner%20%3FGram" rel="noopener noreferrer" target="_blank">Gardiner Gram</a>)
+    </div>
   </section>
 
   <section id="R-G-Gayer-Anderson" class="entry">
@@ -6967,30 +7033,26 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Grohmann%7CA%20%3FGrohmann)(%20%3F(Aperc%CC%A7u%7CAr%20%3FPapyri))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Grohmann(%20%3F(Aperc%CC%A7u%7CAr%20%3FPapyri))%3F" rel="noopener noreferrer" target="_blank">Grohmann</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FGrohmann(%20%3F(Aperc%CC%A7u%7CAr%20%3FPapyri))%3F" rel="noopener noreferrer" target="_blank">A Grohmann</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Grohmann%7CA%20%3FGrohmann)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Grohmann" rel="noopener noreferrer" target="_blank">Grohmann</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FGrohmann" rel="noopener noreferrer" target="_blank">A Grohmann</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="A-Grohmann-Aperçu" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Grohmann%7CA%20%3FGrohmann)%20%3FAperc%CC%A7u" rel="noopener noreferrer" target="_blank">Aperçu</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FGrohmann%20%3FAperc%CC%A7u" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=A%20%3FGrohmann%20%3FAperc%CC%A7u" rel="noopener noreferrer" target="_blank">A Grohmann Aperçu</a>)
+    </div>
+  </section>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Grohmann%7CA%20%3FGrohmann)%20%3FAr%20%3FPapyri" rel="noopener noreferrer" target="_blank">Ar Papyri</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+  <section id="Grohmann-Ar-Papyri" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Grohmann%20%3FAr%20%3FPapyri" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Grohmann%20%3FAr%20%3FPapyri" rel="noopener noreferrer" target="_blank">Grohmann Ar Papyri</a>)
+    </div>
   </section>
 
   <section id="Gött-Anz" class="entry">
@@ -7025,22 +7087,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Griffith%7CGriff)(%20%3FStories)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Griffith(%20%3FStories)%3F" rel="noopener noreferrer" target="_blank">Griffith</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Griff(%20%3FStories)%3F" rel="noopener noreferrer" target="_blank">Griff</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Griffith%7CGriff)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Griffith" rel="noopener noreferrer" target="_blank">Griffith</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Griff" rel="noopener noreferrer" target="_blank">Griff</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Griffith-Stories" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Griffith%7CGriff)%20%3FStories" rel="noopener noreferrer" target="_blank">Stories</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Griffith%20%3FStories%7CGriff%20%3FStories)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Griffith%20%3FStories" rel="noopener noreferrer" target="_blank">Griffith Stories</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Griff%20%3FStories" rel="noopener noreferrer" target="_blank">Griff Stories</a>)
+    </div>
   </section>
 
   <section id="Grossouw" class="entry">
@@ -7062,14 +7119,14 @@
   </section>
 
   <section id="Berggren-Guide-Fr-Ar" class="entry">
-    <h3>J. Berggren, <span class="title">Guide français-arabe vulgaire</span>, 1844</h3>
+    <h3>Berggren, J. (1844). <span class="title"><a href="https://archive.org/details/bub_gb_5XQPAAAAQAAJ/page/n2/mode/1up" rel="noopener noreferrer" target="_blank">Guide français-arabe vulgaire des voyageurs et des Francs en Syrie et en Égypte</a></span>. Upsal: Leffler et Sebell.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Berggren%20%3FGuide%20%3FFr-Ar" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Berggren%20%3FGuide%20%3FFr-Ar" rel="noopener noreferrer" target="_blank">Berggren Guide Fr-Ar</a>)
     </div>
 
     <ul class="description">
-      <li>Berggren, J. (1844). <span class="title"><a href="https://archive.org/details/bub_gb_5XQPAAAAQAAJ/page/n2/mode/1up" rel="noopener noreferrer" target="_blank">Guide français-arabe vulgaire des voyageurs et des Francs en Syrie et en Égypte</a></span>. Upsal: Leffler et Sebell. Also available in color on the <a href="https://www.digitale-sammlungen.de/en/view/bsb10521865?page=5" rel="noopener noreferrer" target="_blank">Münchener DigitalisierungsZentrum</a>.
+      <li>Also available in color on the <a href="https://www.digitale-sammlungen.de/en/view/bsb10521865?page=5" rel="noopener noreferrer" target="_blank">Münchener DigitalisierungsZentrum</a>.
       </li>
     </ul>
   </section>
@@ -7106,38 +7163,26 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Winkler%7CH%20%3FA%20%3FWinkler)(%20%3F(Bauern%7CVolkskunde%7CVolksk%5C.))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Winkler(%20%3F(Bauern%7CVolkskunde%7CVolksk%5C.))%3F" rel="noopener noreferrer" target="_blank">Winkler</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FA%20%3FWinkler(%20%3F(Bauern%7CVolkskunde%7CVolksk%5C.))%3F" rel="noopener noreferrer" target="_blank">H A Winkler</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Winkler%7CH%20%3FA%20%3FWinkler)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Winkler" rel="noopener noreferrer" target="_blank">Winkler</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FA%20%3FWinkler" rel="noopener noreferrer" target="_blank">H A Winkler</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="H-A-Winkler-Bauern" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Winkler%7CH%20%3FA%20%3FWinkler)%20%3FBauern" rel="noopener noreferrer" target="_blank">Bauern</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FA%20%3FWinkler%20%3FBauern" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FA%20%3FWinkler%20%3FBauern" rel="noopener noreferrer" target="_blank">H A Winkler Bauern</a>)
+    </div>
+  </section>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Winkler%7CH%20%3FA%20%3FWinkler)%20%3FVolkskunde" rel="noopener noreferrer" target="_blank">Volkskunde</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
+  <section id="H-A-Winkler-Volkskunde" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Winkler%7CH%20%3FA%20%3FWinkler)%20%3FVolksk%5C." rel="noopener noreferrer" target="_blank">Volksk.</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(H%20%3FA%20%3FWinkler%20%3FVolkskunde%7CH%20%3FA%20%3FWinkler%20%3FVolksk%5C.)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FA%20%3FWinkler%20%3FVolkskunde" rel="noopener noreferrer" target="_blank">H A Winkler Volkskunde</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FA%20%3FWinkler%20%3FVolksk%5C." rel="noopener noreferrer" target="_blank">H A Winkler Volksk.</a>)
+    </div>
   </section>
 
   <section id="Lange" class="entry">
@@ -7145,30 +7190,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lange%7CH%20%3FO%20%3FLange)(%20%3F(Amenemope%7CAmenope))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lange(%20%3F(Amenemope%7CAmenope))%3F" rel="noopener noreferrer" target="_blank">Lange</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FO%20%3FLange(%20%3F(Amenemope%7CAmenope))%3F" rel="noopener noreferrer" target="_blank">H O Lange</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lange%7CH%20%3FO%20%3FLange)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lange" rel="noopener noreferrer" target="_blank">Lange</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FO%20%3FLange" rel="noopener noreferrer" target="_blank">H O Lange</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Lange-Amenemope" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lange%7CH%20%3FO%20%3FLange)%20%3FAmenemope" rel="noopener noreferrer" target="_blank">Amenemope</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lange%7CH%20%3FO%20%3FLange)%20%3FAmenope" rel="noopener noreferrer" target="_blank">Amenope</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lange%20%3FAmenemope%7CLange%20%3FAmenope%7CH%20%3FO%20%3FLange%20%3FAmenemope%7CH%20%3FO%20%3FLange%20%3FAmenope)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lange%20%3FAmenemope" rel="noopener noreferrer" target="_blank">Lange Amenemope</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lange%20%3FAmenope" rel="noopener noreferrer" target="_blank">Lange Amenope</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FO%20%3FLange%20%3FAmenemope" rel="noopener noreferrer" target="_blank">H O Lange Amenemope</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FO%20%3FLange%20%3FAmenope" rel="noopener noreferrer" target="_blank">H O Lange Amenope</a>)
+    </div>
   </section>
 
   <section id="H-Ranke" class="entry">
@@ -7176,22 +7208,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(H%20%3FRanke%7CRanke)(%20%3FKara%CC%82ra)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FRanke(%20%3FKara%CC%82ra)%3F" rel="noopener noreferrer" target="_blank">H Ranke</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ranke(%20%3FKara%CC%82ra)%3F" rel="noopener noreferrer" target="_blank">Ranke</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(H%20%3FRanke%7CRanke)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FRanke" rel="noopener noreferrer" target="_blank">H Ranke</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ranke" rel="noopener noreferrer" target="_blank">Ranke</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="H-Ranke-Karâra" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(H%20%3FRanke%7CRanke)%20%3FKara%CC%82ra" rel="noopener noreferrer" target="_blank">Karâra</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FRanke%20%3FKara%CC%82ra" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=H%20%3FRanke%20%3FKara%CC%82ra" rel="noopener noreferrer" target="_blank">H Ranke Karâra</a>)
+    </div>
   </section>
 
   <section id="H-Schäfer" class="entry">
@@ -7204,18 +7231,37 @@
   </section>
 
   <section id="HM" class="entry">
-    <h3>W. Till, <span class="title">Koptische Heiligen- und Märtyrerlegenden</span>, 1935-36</h3>
+    <h3>Till, W. (1935–1936). <span class="title">Koptische Heiligen- und Märtyrerlegenden: Texte, Übersetzungen und Indices</span>. (Orientalia Christiana Analecta, 102 & 108). Roma: Pont. Institutum Orientalium Studiorum.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HM" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HM" rel="noopener noreferrer" target="_blank">HM</a>)
     </div>
 
     <ul class="description">
-      <li>Till, W. (1935). <span class="title"><a href="https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf" rel="noopener noreferrer" target="_blank">Koptische Heiligen- und Märtyrerlegenden: Texte, Übersetzungen und Indices</a></span>. Teil I. (Orientalia Christiana Analecta, 102). Roma: Pont. Institutum Orientalium Studiorum.</li>
+      <li>
+        <span class="clue">1</span>: <a href="https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf" rel="noopener noreferrer" target="_blank">Teil I</a> (1935).
+      </li>
 
-      <li>Till, W. (1936). <span class="title"><a href="https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf" rel="noopener noreferrer" target="_blank">Koptische Heiligen- und Märtyrerlegenden: Texte, Übersetzungen und Indices</a></span>. Teil II. (Orientalia Christiana Analecta, 108). Roma: Pont. Institutum Orientalium Studiorum. [Also available on <a href="https://archive.org/details/koptischeheilige0000till" rel="noopener noreferrer" target="_blank">archive.org</a>.]
+      <li>
+        <span class="clue">2</span>: <a href="https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf" rel="noopener noreferrer" target="_blank">Teil II</a> (1936). Also available on <a href="https://archive.org/details/koptischeheilige0000till" rel="noopener noreferrer" target="_blank">archive.org</a>.
       </li>
     </ul>
+  </section>
+
+  <section id="HT-Copt-Palimp" class="entry">
+    <h3>Thompson, H. (1911). <span class="title"><a href="https://archive.org/details/copticpalimpsest00thom" rel="noopener noreferrer" target="_blank">A Coptic Palimpsest containing Joshua, Judges, Ruth, Judith and Esther in the Sahidic Dialect</a></span>. London: Oxford University Press.</h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HT%20%3FCopt%20%3FPalimp" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HT%20%3FCopt%20%3FPalimp" rel="noopener noreferrer" target="_blank">HT Copt Palimp</a>)
+    </div>
+  </section>
+
+  <section id="HT-Gosp-of-Jo" class="entry">
+    <h3>Thompson, H. (1924). <span class="title"><a href="https://archive.org/details/the-gospel-of-st.-john-according-to-the-earliest-coptic-manuscript" rel="noopener noreferrer" target="_blank">The Gospel of St. John according to the Earliest Coptic Manuscript</a></span>. London: British School of Archaeology in Egypt.</h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HT%20%3FGosp%20%3Fof%20%3FJo" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=HT%20%3FGosp%20%3Fof%20%3FJo" rel="noopener noreferrer" target="_blank">HT Gosp of Jo</a>)
+    </div>
   </section>
 
   <section id="Hauler" class="entry">
@@ -7240,22 +7286,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Hess%7CJ%20%3FJ%20%3FHess)(%20%3FSetne)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hess(%20%3FSetne)%3F" rel="noopener noreferrer" target="_blank">Hess</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=J%20%3FJ%20%3FHess(%20%3FSetne)%3F" rel="noopener noreferrer" target="_blank">J J Hess</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Hess%7CJ%20%3FJ%20%3FHess)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hess" rel="noopener noreferrer" target="_blank">Hess</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=J%20%3FJ%20%3FHess" rel="noopener noreferrer" target="_blank">J J Hess</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Hess-Setne" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Hess%7CJ%20%3FJ%20%3FHess)%20%3FSetne" rel="noopener noreferrer" target="_blank">Setne</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hess%20%3FSetne" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hess%20%3FSetne" rel="noopener noreferrer" target="_blank">Hess Setne</a>)
+    </div>
   </section>
 
   <section id="Hex" class="entry">
@@ -7337,28 +7378,25 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat(%20%3FAlb)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat(%20%3FAlb)%3F" rel="noopener noreferrer" target="_blank">Hyvernat</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat" rel="noopener noreferrer" target="_blank">Hyvernat</a>)
     </div>
 
     <div class="note">
-      NOTE: 'Alb' is probably H. Hyvernat, Album de paléographie copte, Paris,
-      <br>
-      1888. We found no scan. The bare name refers to remarks by Hyvernat himself.
+      NOTE: The bare name refers to remarks by Hyvernat himself.
+    </div>
+  </section>
+
+  <section id="Hyvernat-Alb" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat%20%3FAlb" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat%20%3FAlb" rel="noopener noreferrer" target="_blank">Hyvernat Alb</a>)
     </div>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Hyvernat%20%3FAlb" rel="noopener noreferrer" target="_blank">Alb</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="note">
+      NOTE: This is probably H. Hyvernat, Album de paléographie copte, Paris, 1888. We found no scan.
+    </div>
   </section>
 
   <section id="IF-Epiph-De-Gemm" class="entry">
@@ -7402,15 +7440,11 @@
   </section>
 
   <section id="Ibn-Giʿân" class="entry">
-    <h3>Ibn Giʿân, <span class="title">K. at-Tuḥfa as-Sanîya</span>, 1898</h3>
+    <h3>Ibn al-Jīʿān. (1898). <span class="title"><a href="https://archive.org/details/KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya" rel="noopener noreferrer" target="_blank">K. at-Tuḥfa as-Sanîya</a></span> [كتاب التحفة السنية بأسماء البلاد المصرية]. Cairo: al-Maṭbaʿa al-Ahlīya.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Ibn%20%3FGi%CA%BFa%CC%82n%7CIbn%20%3FGia%CC%82n%7CIbn%20%3FGi'a%CC%82n)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ibn%20%3FGi%CA%BFa%CC%82n" rel="noopener noreferrer" target="_blank">Ibn Giʿân</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ibn%20%3FGia%CC%82n" rel="noopener noreferrer" target="_blank">Ibn Giân</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ibn%20%3FGi'a%CC%82n" rel="noopener noreferrer" target="_blank">Ibn Gi'ân</a>)
     </div>
-
-    <ul class="description">
-      <li>Ibn al-Jīʿān. (1898). <span class="title"><a href="https://archive.org/details/KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya" rel="noopener noreferrer" target="_blank">كتاب التحفة السنية بأسماء البلاد المصرية</a></span>. Cairo: al-Maṭbaʿa al-Ahlīya.</li>
-    </ul>
   </section>
 
   <section id="J-G-Smyly" class="entry">
@@ -7488,7 +7522,7 @@
     </div>
 
     <ul class="description">
-      <li>The <span class="title">Journal of Egyptian Archaeology</span> has been published since 1914, and is available digitised on <a href="https://www.jstor.org/journal/jegyparch" rel="noopener noreferrer" target="_blank">JSTOR</a>.
+      <li>Published since 1914, and available digitised on <a href="https://www.jstor.org/journal/jegyparch" rel="noopener noreferrer" target="_blank">JSTOR</a>.
       </li>
     </ul>
   </section>
@@ -7503,7 +7537,7 @@
   </section>
 
   <section id="James-Apocr-Anecd" class="entry">
-    <h3>M. R. James, <span class="title">Apocrypha Anecdota</span>, 1893</h3>
+    <h3>James, M. R. (1893). <span class="title"><a href="https://archive.org/details/apocryphaanecdot00jame" rel="noopener noreferrer" target="_blank">Apocrypha Anecdota: A Collection of Thirteen Apocryphal Books and Fragments</a></span>. (Texts and Studies, Vol. II, No. 3). Cambridge: University Press.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(James%20%3FApocr%20%3FAnecd%7CApocr%20%3FAnecd)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=James%20%3FApocr%20%3FAnecd" rel="noopener noreferrer" target="_blank">James Apocr Anecd</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Apocr%20%3FAnecd" rel="noopener noreferrer" target="_blank">Apocr Anecd</a>)
@@ -7512,10 +7546,6 @@
     <div class="note">
       NOTE: James published a second series in 1897 (Texts and Studies, Vol. V, No. 1): <a href="https://archive.org/details/apocryphaanecdot05jame" rel="noopener noreferrer" target="_blank">https://archive.org/details/apocryphaanecdot05jame</a>. We omit it because both of Crum's citations (pp. 34 and 153) are of the first series.
     </div>
-
-    <ul class="description">
-      <li>James, M. R. (1893). <span class="title"><a href="https://archive.org/details/apocryphaanecdot00jame" rel="noopener noreferrer" target="_blank">Apocrypha Anecdota: A Collection of Thirteen Apocryphal Books and Fragments</a></span>. (Texts and Studies, Vol. II, No. 3). Cambridge: University Press.</li>
-    </ul>
   </section>
 
   <section id="Journ-Philol" class="entry">
@@ -7577,22 +7607,17 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Keimer%7CL%20%3FKeimer)(%20%3FGartenpfl)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Keimer(%20%3FGartenpfl)%3F" rel="noopener noreferrer" target="_blank">Keimer</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=L%20%3FKeimer(%20%3FGartenpfl)%3F" rel="noopener noreferrer" target="_blank">L Keimer</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Keimer%7CL%20%3FKeimer)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Keimer" rel="noopener noreferrer" target="_blank">Keimer</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=L%20%3FKeimer" rel="noopener noreferrer" target="_blank">L Keimer</a>)
     </div>
+  </section>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+  <section id="Keimer-Gartenpfl" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Keimer%7CL%20%3FKeimer)%20%3FGartenpfl" rel="noopener noreferrer" target="_blank">Gartenpfl</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Keimer%20%3FGartenpfl" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Keimer%20%3FGartenpfl" rel="noopener noreferrer" target="_blank">Keimer Gartenpfl</a>)
+    </div>
   </section>
 
   <section id="Kémi" class="entry">
@@ -7614,15 +7639,11 @@
   </section>
 
   <section id="Klunzinger-Bilder" class="entry">
-    <h3>C. B. Klunzinger, <span class="title">Bilder aus Oberägypten</span>, 1878</h3>
+    <h3>Klunzinger, C. B. (1878). <span class="title"><a href="https://archive.org/details/bilderausoberag00klun" rel="noopener noreferrer" target="_blank">Bilder aus Oberägypten, der Wüste und dem Rothen Meere</a></span>. 2nd ed. Stuttgart: Levy & Müller.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Klunzinger%20%3FBilder" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Klunzinger%20%3FBilder" rel="noopener noreferrer" target="_blank">Klunzinger Bilder</a>)
     </div>
-
-    <ul class="description">
-      <li>Klunzinger, C. B. (1878). <span class="title"><a href="https://archive.org/details/bilderausoberag00klun" rel="noopener noreferrer" target="_blank">Bilder aus Oberägypten, der Wüste und dem Rothen Meere</a></span>. 2nd ed. Stuttgart: Levy & Müller.</li>
-    </ul>
   </section>
 
   <section id="Krall" class="entry">
@@ -7665,24 +7686,19 @@
   </section>
 
   <section id="Lab-ⲡⲓϩⲟⲩⲓⲧ-ⲛⲧⲱⲧⲉⲣ" class="entry">
-    <h3><span class="missing">No title yet</span>
-    </h3>
+    <h3>Labib, C. Y., <span class="title">Ⲡⲓϩⲟⲩⲓⲧ ⲛ̀ⲧⲱⲧⲉⲣ ⲛ̀ⲛⲓϫⲱⲙ ⲛ̀ⲧⲉ Ⲡⲓⲁ̀ϧⲱⲙⲫⲁⲧ ⲉ̀ⲡ̀ϫⲓⲛϯⲥ̀ⲃⲱ ⲛ̀ϯⲁⲥⲡⲓ ⲛ̀ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ ⲛ̀ⲧⲉ Ⲕⲗⲁⲩⲇⲓⲟⲥ Ⲓ. Ⲗⲁⲃⲓⲃ ⲁ̀ⲱⲡⲓ ⲁ̅ⲭ̅ⲙ̅ⲃ̅ — تمهيد لكتب أخوم فات في تعليم اللغة القبطية</span></h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lab%20%3F%E2%B2%A1%E2%B2%93%CF%A9%E2%B2%9F%E2%B2%A9%E2%B2%93%E2%B2%A7%20%3F%E2%B2%9B%E2%B2%A7%E2%B2%B1%E2%B2%A7%E2%B2%89%E2%B2%A3" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lab%20%3F%E2%B2%A1%E2%B2%93%CF%A9%E2%B2%9F%E2%B2%A9%E2%B2%93%E2%B2%A7%20%3F%E2%B2%9B%E2%B2%A7%E2%B2%B1%E2%B2%A7%E2%B2%89%E2%B2%A3" rel="noopener noreferrer" target="_blank">Lab ⲡⲓϩⲟⲩⲓⲧ ⲛⲧⲱⲧⲉⲣ</a>)
     </div>
 
     <div class="note">
-      NOTE: This is the sole variant in our bibliography that uses non-Latin letters, and it may require special handling to be parsed.
-    </div>
-
-    <div class="note">
       <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Complete the citation.
     </div>
 
-    <ul class="description">
-      <li>Labib, C. Y., <span class="title">Ⲡⲓϩⲟⲩⲓⲧ ⲛ̀ⲧⲱⲧⲉⲣ ⲛ̀ⲛⲓϫⲱⲙ ⲛ̀ⲧⲉ Ⲡⲓⲁ̀ϧⲱⲙⲫⲁⲧ ⲉ̀ⲡ̀ϫⲓⲛϯⲥ̀ⲃⲱ ⲛ̀ϯⲁⲥⲡⲓ ⲛ̀ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ ⲛ̀ⲧⲉ Ⲕⲗⲁⲩⲇⲓⲟⲥ Ⲓ. Ⲗⲁⲃⲓⲃ ⲁ̀ⲱⲡⲓ ⲁ̅ⲭ̅ⲙ̅ⲃ̅ — تمهيد لكتب أخوم فات في تعليم اللغة القبطية</span></li>
-    </ul>
+    <div class="note">
+      NOTE: This is the sole variant in our bibliography that uses non-Latin letters, and it may require special handling to be parsed.
+    </div>
   </section>
 
   <section id="Ladeuze-Pachôme" class="entry">
@@ -7690,6 +7706,49 @@
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ladeuze%20%3FPacho%CC%82me" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ladeuze%20%3FPacho%CC%82me" rel="noopener noreferrer" target="_blank">Ladeuze Pachôme</a>)
+    </div>
+  </section>
+
+  <section id="Lag-Gesam-Abh" class="entry">
+    <h3>Lagarde, P. de. (1866). <span class="title"><a href="https://archive.org/details/gesammelteabhand00lagauoft" rel="noopener noreferrer" target="_blank">Gesammelte Abhandlungen</a></span>. Leipzig: F. A. Brockhaus.</h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%20%3FGesam%5C.%20%3FAbh%5C.%7CLagarde%20%3FGes%20%3FAbh%7CLagarde%20%3FGes%5C.%20%3FAbh%5C.)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lag%20%3FGesam%5C.%20%3FAbh%5C." rel="noopener noreferrer" target="_blank">Lag Gesam. Abh.</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde%20%3FGes%20%3FAbh" rel="noopener noreferrer" target="_blank">Lagarde Ges Abh</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde%20%3FGes%5C.%20%3FAbh%5C." rel="noopener noreferrer" target="_blank">Lagarde Ges. Abh.</a>)
+    </div>
+  </section>
+
+  <section id="Lag-Mitth" class="entry">
+    <h3>Lagarde, P. de. <span class="title">Mittheilungen</span>. Goettingen: Dieterich.</h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%20%3FMitth%7CLagarde%20%3FMitteil%5C.)(%20%3F2)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lag%20%3FMitth(%20%3F2)%3F" rel="noopener noreferrer" target="_blank">Lag Mitth</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde%20%3FMitteil%5C.(%20%3F2)%3F" rel="noopener noreferrer" target="_blank">Lagarde Mitteil.</a>)
+    </div>
+
+    <table class="fixes">
+      <caption>
+        Postfixes
+      </caption>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lag%20%3FMitth%7CLagarde%20%3FMitteil%5C.)%20%3F2" rel="noopener noreferrer" target="_blank">2</a>
+        </td>
+        <td>
+          <a href="https://archive.org/details/mittheilungen01lagagoog" rel="noopener noreferrer" target="_blank">Vol. 2</a> (1887).
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="Lagarde-Onom-Sacr" class="entry">
+    <h3>Lagarde, P. de. (1870). <span class="title"><a href="https://archive.org/details/onomasticasacra00onomgoog" rel="noopener noreferrer" target="_blank">Onomastica sacra</a></span>. Gottingae: Adalbertus Rente.</h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde%20%3FOnom%20%3FSacr" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lagarde%20%3FOnom%20%3FSacr" rel="noopener noreferrer" target="_blank">Lagarde Onom Sacr</a>)
+    </div>
+
+    <div class="note">
+      NOTE: Crum cites the pages of the 1st edition. The 2nd (1887) is paginated differently.
     </div>
   </section>
 
@@ -7795,15 +7854,11 @@
   </section>
 
   <section id="Langkavel" class="entry">
-    <h3>B. Langkavel, <span class="title">Botanik der spaeteren Griechen</span>, 1866</h3>
+    <h3>Langkavel, B. (1866). <span class="title"><a href="https://archive.org/details/botanikderspaet00langgoog" rel="noopener noreferrer" target="_blank">Botanik der spaeteren Griechen vom dritten bis dreizehnten Jahrhunderte</a></span>. Berlin: F. Berggold.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Langkavel" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Langkavel" rel="noopener noreferrer" target="_blank">Langkavel</a>)
     </div>
-
-    <ul class="description">
-      <li>Langkavel, B. (1866). <span class="title"><a href="https://archive.org/details/botanikderspaet00langgoog" rel="noopener noreferrer" target="_blank">Botanik der spaeteren Griechen vom dritten bis dreizehnten Jahrhunderte</a></span>. Berlin: F. Berggold.</li>
-    </ul>
   </section>
 
   <section id="Lauchert-Physiologus" class="entry">
@@ -7838,15 +7893,11 @@
   </section>
 
   <section id="Leipoldt-Schen" class="entry">
-    <h3>J. Leipoldt, <span class="title">Schenute von Atripe</span>, 1903</h3>
+    <h3>Leipoldt, J. (1903). <span class="title"><a href="https://archive.org/details/schenutevonatrip00leip" rel="noopener noreferrer" target="_blank">Schenute von Atripe und die Entstehung des national ägyptischen Christentums</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, Neue Folge, Band 10, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Leipoldt%20%3FSchen%7CLeipoldt)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Leipoldt%20%3FSchen" rel="noopener noreferrer" target="_blank">Leipoldt Schen</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Leipoldt" rel="noopener noreferrer" target="_blank">Leipoldt</a>)
     </div>
-
-    <ul class="description">
-      <li>Leipoldt, J. (1903). <span class="title"><a href="https://archive.org/details/schenutevonatrip00leip" rel="noopener noreferrer" target="_blank">Schenute von Atripe und die Entstehung des national ägyptischen Christentums</a></span>. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, Neue Folge, Band 10, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung.</li>
-    </ul>
   </section>
 
   <section id="Lemm" class="entry">
@@ -7854,7 +7905,16 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Lemm%7CLemm%20%3FPatriarchengesch)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lemm" rel="noopener noreferrer" target="_blank">Lemm</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lemm%20%3FPatriarchengesch" rel="noopener noreferrer" target="_blank">Lemm Patriarchengesch</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lemm" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lemm" rel="noopener noreferrer" target="_blank">Lemm</a>)
+    </div>
+  </section>
+
+  <section id="Lemm-Patriarchengesch" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lemm%20%3FPatriarchengesch" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Lemm%20%3FPatriarchengesch" rel="noopener noreferrer" target="_blank">Lemm Patriarchengesch</a>)
     </div>
   </section>
 
@@ -7908,8 +7968,7 @@
   </section>
 
   <section id="Loret" class="entry">
-    <h3><span class="missing">No title yet</span>
-    </h3>
+    <h3>Loret, V. (1900). <a href="https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up" rel="noopener noreferrer" target="_blank">Les livres III et IV (animaux et végétaux) de la Scala Magna de Schams-Ar-Riâsah</a>. <span class="title">Annales du Service des antiquités de l’Égypte</span>, 1, 48-63 (edition), 215-229 (indices).</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Loret" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Loret" rel="noopener noreferrer" target="_blank">Loret</a>)
@@ -7918,11 +7977,6 @@
     <div class="note">
       <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) Verify that the above work is correct for the two occurrences of <a href="#Loret"><code>Loret</code></a> in the text.
     </div>
-
-    <ul class="description">
-      <li>Loret, V. (1900). <a href="https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up" rel="noopener noreferrer" target="_blank">Les livres III et IV (animaux et végétaux) de la Scala Magna de Schams-Ar-Riâsah</a>. <span class="title">Annales du Service des antiquités de l’Égypte</span>, 1, 48-63 (edition), 215-229 (indices).
-      </li>
-    </ul>
   </section>
 
   <section id="Louvain" class="entry">
@@ -8229,15 +8283,11 @@
   </section>
 
   <section id="Murray-Engl-Nub-Dict" class="entry">
-    <h3>G. W. Murray, <span class="title">An English-Nubian Comparative Dictionary</span>, 1923</h3>
+    <h3>Murray, G. W. (1923). <span class="title"><a href="https://digi.ub.uni-heidelberg.de/diglit/murray1923" rel="noopener noreferrer" target="_blank">An English-Nubian Comparative Dictionary</a></span>. (Harvard African Studies, 4). London: Oxford University Press.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Murray%20%3FEngl%20%3FNub%20%3FDict%7CMurray%20%3FEngl%5C.%20%3FNub%5C.%20%3FDict%5C.)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Murray%20%3FEngl%20%3FNub%20%3FDict" rel="noopener noreferrer" target="_blank">Murray Engl Nub Dict</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Murray%20%3FEngl%5C.%20%3FNub%5C.%20%3FDict%5C." rel="noopener noreferrer" target="_blank">Murray Engl. Nub. Dict.</a>)
     </div>
-
-    <ul class="description">
-      <li>Murray, G. W. (1923). <span class="title"><a href="https://digi.ub.uni-heidelberg.de/diglit/murray1923" rel="noopener noreferrer" target="_blank">An English-Nubian Comparative Dictionary</a></span>. (Harvard African Studies, 4). London: Oxford University Press.</li>
-    </ul>
   </section>
 
   <section id="N-Peters-Ecclesiasticus-Hebraice" class="entry">
@@ -8861,39 +8911,17 @@
     </div>
   </section>
 
-  <section id="Pomialovski" class="entry">
+  <section id="Pomialovski-Paisia" class="entry">
     <h3><span class="missing">No title yet</span>
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pomialovski%7CPomialowski)(%20%3F(Paisia%7CZhitie%20%3FPrepod%20%3FPae%CC%82sie))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pomialovski(%20%3F(Paisia%7CZhitie%20%3FPrepod%20%3FPae%CC%82sie))%3F" rel="noopener noreferrer" target="_blank">Pomialovski</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pomialowski(%20%3F(Paisia%7CZhitie%20%3FPrepod%20%3FPae%CC%82sie))%3F" rel="noopener noreferrer" target="_blank">Pomialowski</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pomialovski%20%3FPaisia%7CPomialowski%20%3FZhitie%20%3FPrepod%20%3FPae%CC%82sie)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pomialovski%20%3FPaisia" rel="noopener noreferrer" target="_blank">Pomialovski Paisia</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Pomialowski%20%3FZhitie%20%3FPrepod%20%3FPae%CC%82sie" rel="noopener noreferrer" target="_blank">Pomialowski Zhitie Prepod Paêsie</a>)
     </div>
 
     <div class="note">
-      NOTE: Both postfixes probably refer to I. Pomialovskii's edition of the Life of St. Paisios the Great, St. Petersburg, 1900 (<a href="https://prlib.ru/en/item/825849" rel="noopener noreferrer" target="_blank">https://prlib.ru/en/item/825849</a>, restricted to reading rooms).
+      NOTE: Probably I. Pomialovskii's edition of the Life of St. Paisios the Great, St. Petersburg, 1900 (<a href="https://prlib.ru/en/item/825849" rel="noopener noreferrer" target="_blank">https://prlib.ru/en/item/825849</a>, restricted to reading rooms).
     </div>
-
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pomialovski%7CPomialowski)%20%3FPaisia" rel="noopener noreferrer" target="_blank">Paisia</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Pomialovski%7CPomialowski)%20%3FZhitie%20%3FPrepod%20%3FPae%CC%82sie" rel="noopener noreferrer" target="_blank">Zhitie Prepod Paêsie</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
   </section>
 
   <section id="Preisigke-Sammelb" class="entry">
@@ -8926,15 +8954,11 @@
   </section>
 
   <section id="Preuschen-Pallad-u-Rufin" class="entry">
-    <h3>E. Preuschen, <span class="title">Palladius und Rufinus</span>, 1897</h3>
+    <h3>Preuschen, E. (1897). <span class="title"><a href="https://archive.org/details/palladiusundrufi0000unse" rel="noopener noreferrer" target="_blank">Palladius und Rufinus: Ein Beitrag zur Quellenkunde des ältesten Mönchtums</a></span>. Giessen: J. Ricker’sche Buchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Preuschen%20%3FPallad%20%3Fu%20%3FRufin%7CPreuschen%20%3FPall%5C.%20%3Fu%5C.%20%3FRuf%5C.)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Preuschen%20%3FPallad%20%3Fu%20%3FRufin" rel="noopener noreferrer" target="_blank">Preuschen Pallad u Rufin</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Preuschen%20%3FPall%5C.%20%3Fu%5C.%20%3FRuf%5C." rel="noopener noreferrer" target="_blank">Preuschen Pall. u. Ruf.</a>)
     </div>
-
-    <ul class="description">
-      <li>Preuschen, E. (1897). <span class="title"><a href="https://archive.org/details/palladiusundrufi0000unse" rel="noopener noreferrer" target="_blank">Palladius und Rufinus: Ein Beitrag zur Quellenkunde des ältesten Mönchtums</a></span>. Giessen: J. Ricker’sche Buchhandlung.</li>
-    </ul>
   </section>
 
   <section id="Preuschen-Bauer" class="entry">
@@ -8946,15 +8970,26 @@
   </section>
 
   <section id="Qalqashandî" class="entry">
-    <h3>Qalqashandî, <span class="title">Ṣubḥ al-Aʿshâ</span>, 1913</h3>
+    <h3>al-Qalqashandī. (1913). <span class="title">Ṣubḥ al-Aʿshâ</span> [صبح الأعشى]. Cairo: al-Maṭbaʿa al-Amīrīya.</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Qalqashandi%CC%82" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Qalqashandi%CC%82" rel="noopener noreferrer" target="_blank">Qalqashandî</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Qalqashandi%CC%82(%20%3F1913%20%3F2)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Qalqashandi%CC%82(%20%3F1913%20%3F2)%3F" rel="noopener noreferrer" target="_blank">Qalqashandî</a>)
     </div>
 
-    <ul class="description">
-      <li><span class="clue">2</span>: al-Qalqashandī. (1913). <span class="title"><a href="https://archive.org/details/AAlexandrina-192955/page/n8/mode/2up" rel="noopener noreferrer" target="_blank">صبح الأعشى</a></span>, vol. 2. Cairo: al-Maṭbaʿa al-Amīrīya.</li>
-    </ul>
+    <table class="fixes">
+      <caption>
+        Postfixes
+      </caption>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Qalqashandi%CC%82%20%3F1913%20%3F2" rel="noopener noreferrer" target="_blank">1913 2</a>
+        </td>
+        <td>
+          <a href="https://archive.org/details/AAlexandrina-192955/page/n8/mode/2up" rel="noopener noreferrer" target="_blank">Vol. 2</a>.
+        </td>
+      </tr>
+    </table>
   </section>
 
   <section id="Quatr" class="entry">
@@ -9014,50 +9049,30 @@
     </h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs(%20%3F(Psalt%7CPsalter%7CSeptuag%20%3FStud%7CSept%20%3FStu))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs(%20%3F(Psalt%7CPsalter%7CSeptuag%20%3FStud%7CSept%20%3FStu))%3F" rel="noopener noreferrer" target="_blank">Rahlfs</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs" rel="noopener noreferrer" target="_blank">Rahlfs</a>)
+    </div>
+  </section>
+
+  <section id="Rahlfs-Psalt" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
+
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Rahlfs%20%3FPsalt%7CRahlfs%20%3FPsalter)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FPsalt" rel="noopener noreferrer" target="_blank">Rahlfs Psalt</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FPsalter" rel="noopener noreferrer" target="_blank">Rahlfs Psalter</a>)
     </div>
 
-    <table class="fixes">
-      <caption>
-        Postfixes
-      </caption>
+    <div class="note">
+      <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) is <code>Rahlfs Psalt(er)</code> the same as <a href="#Berl-Psalt"><code>Berl Psalt</code></a>?
+    </div>
+  </section>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FPsalt" rel="noopener noreferrer" target="_blank">Psalt</a>
-        </td>
-        <td>
-          <span class="missing">—</span>
-          <div class="note">
-            <span class="todo">TODO</span>: (<a href="https://github.com/pishoyg/coptic/issues/522" rel="noopener noreferrer" target="_blank">#522</a>) is <code>Rahlfs Psalt(er)</code> the same as <a href="#Berl-Psalt"><code>Berl Psalt</code></a>?
-          </div>
-        </td>
-      </tr>
+  <section id="Rahlfs-Septuag-Stud" class="entry">
+    <h3><span class="missing">No title yet</span>
+    </h3>
 
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FPsalter" rel="noopener noreferrer" target="_blank">Psalter</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FSeptuag%20%3FStud" rel="noopener noreferrer" target="_blank">Septuag Stud</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FSept%20%3FStu" rel="noopener noreferrer" target="_blank">Sept Stu</a>
-        </td>
-        <td><span class="missing">—</span>
-        </td>
-      </tr>
-    </table>
+    <div class="variants">
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Rahlfs%20%3FSeptuag%20%3FStud%7CRahlfs%20%3FSept%20%3FStu)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FSeptuag%20%3FStud" rel="noopener noreferrer" target="_blank">Rahlfs Septuag Stud</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Rahlfs%20%3FSept%20%3FStu" rel="noopener noreferrer" target="_blank">Rahlfs Sept Stu</a>)
+    </div>
   </section>
 
   <section id="Reg-Pach" class="entry">
@@ -9070,20 +9085,15 @@
   </section>
 
   <section id="Reil-Beitr" class="entry">
-    <h3>Th. Reil, <span class="title">Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten</span>, 1913</h3>
+    <h3>Reil, T. (1913). <span class="title"><a href="https://archive.org/details/beitragezurken00reil" rel="noopener noreferrer" target="_blank">Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten</a></span>. Phil. Diss., Leipzig. Borna-Leipzig: Buchdruckerei Robert Noske.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Reil%20%3FBeitr%7CReil%20%3FBeitra%CC%88ge%7CTh%20%3FReil%20%3FBeitra%CC%88ge)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Reil%20%3FBeitr" rel="noopener noreferrer" target="_blank">Reil Beitr</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Reil%20%3FBeitra%CC%88ge" rel="noopener noreferrer" target="_blank">Reil Beiträge</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Th%20%3FReil%20%3FBeitra%CC%88ge" rel="noopener noreferrer" target="_blank">Th Reil Beiträge</a>)
     </div>
-
-    <ul class="description">
-      <li>Reil, T. (1913). <span class="title"><a href="https://archive.org/details/beitragezurken00reil" rel="noopener noreferrer" target="_blank">Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten</a></span>. Phil. Diss., Leipzig. Borna-Leipzig: Buchdruckerei Robert Noske.</li>
-    </ul>
   </section>
 
   <section id="Ryl-Dem" class="entry">
-    <h3><span class="missing">No title yet</span>
-    </h3>
+    <h3>Griffith, F. Ll. (1909). <span class="title">Catalogue of the Demotic Papyri in the John Rylands Library, Manchester</span>. Manchester: University Press.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Ryl%20%3FDem%7CDem%20%3FRyl)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Ryl%20%3FDem" rel="noopener noreferrer" target="_blank">Ryl Dem</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Dem%20%3FRyl" rel="noopener noreferrer" target="_blank">Dem Ryl</a>)
@@ -9094,15 +9104,11 @@
     </div>
 
     <ul class="description">
-      <li>Griffith, F. Ll. (1909). <span class="title">Catalogue of the Demotic Papyri in the John Rylands Library, Manchester</span>. Manchester: University Press.
-        <ul>
-          <li>Vol. I: <span class="title"><a href="https://archive.org/details/0981732.0001.001.umich.edu" rel="noopener noreferrer" target="_blank">Atlas of Facsimiles</a></span> (nos. 1-45);</li>
+      <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/0981732.0001.001.umich.edu" rel="noopener noreferrer" target="_blank">Atlas of Facsimiles</a></span> (nos. 1-45).</li>
 
-          <li>Vol. II: <span class="title"><a href="https://archive.org/details/mdp.39015020864867" rel="noopener noreferrer" target="_blank">Hand-Copies of the Earlier Documents</a></span> (nos. I-IX);</li>
+      <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/mdp.39015020864867" rel="noopener noreferrer" target="_blank">Hand-Copies of the Earlier Documents</a></span> (nos. I-IX).</li>
 
-          <li>Vol. III: <span class="title"><a href="https://archive.org/details/mdp.39015020864875" rel="noopener noreferrer" target="_blank">Key-List, Translations, Commentaries and Indices</a></span>.</li>
-        </ul>
-      </li>
+      <li><span class="clue">3</span>: <span class="title"><a href="https://archive.org/details/mdp.39015020864875" rel="noopener noreferrer" target="_blank">Key-List, Translations, Commentaries and Indices</a></span>.</li>
     </ul>
   </section>
 
@@ -9215,15 +9221,11 @@
   </section>
 
   <section id="Riedel-Kirchenr" class="entry">
-    <h3>W. Riedel, <span class="title">Die Kirchenrechtsquellen des Patriarchats Alexandrien</span>, 1900</h3>
+    <h3>Riedel, W. (1900). <span class="title"><a href="https://archive.org/details/diekirchenrechts00ried" rel="noopener noreferrer" target="_blank">Die Kirchenrechtsquellen des Patriarchats Alexandrien</a></span>. Leipzig: A. Deichert’sche Verlagsbuchhandlung Nachf. (Georg Böhme).</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Riedel%20%3FKirchenr%7CRiedel%20%3FKirchenrechtsq)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Riedel%20%3FKirchenr" rel="noopener noreferrer" target="_blank">Riedel Kirchenr</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Riedel%20%3FKirchenrechtsq" rel="noopener noreferrer" target="_blank">Riedel Kirchenrechtsq</a>)
     </div>
-
-    <ul class="description">
-      <li>Riedel, W. (1900). <span class="title"><a href="https://archive.org/details/diekirchenrechts00ried" rel="noopener noreferrer" target="_blank">Die Kirchenrechtsquellen des Patriarchats Alexandrien</a></span>. Leipzig: A. Deichert’sche Verlagsbuchhandlung Nachf. (Georg Böhme).</li>
-    </ul>
   </section>
 
   <section id="Samannûdi-s-Scala" class="entry">
@@ -9244,30 +9246,23 @@
   </section>
 
   <section id="Schnebel" class="entry">
-    <h3>M. Schnebel, <span class="title">Die Landwirtschaft im hellenistischen Ägypten</span>, 1925</h3>
+    <h3>Schnebel, M. (1925). <span class="title"><a href="https://archive.org/details/die-landwirtschaft-im-hellenistischen-a" rel="noopener noreferrer" target="_blank">Die Landwirtschaft im hellenistischen Ägypten</a></span>. Vol. <span class="clue">1</span>: <span class="title">Der Betrieb der Landwirtschaft</span>. (Münchener Beiträge zur Papyrusforschung und antiken Rechtsgeschichte, 7). München: C. H. Beck’sche Verlagsbuchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Schnebel%7CSchnebel%20%3FLandw%7CSchnebel%20%3FLandwirtsch%7CSchnebel%20%3FLandwirtschaft)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schnebel" rel="noopener noreferrer" target="_blank">Schnebel</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schnebel%20%3FLandw" rel="noopener noreferrer" target="_blank">Schnebel Landw</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schnebel%20%3FLandwirtsch" rel="noopener noreferrer" target="_blank">Schnebel Landwirtsch</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schnebel%20%3FLandwirtschaft" rel="noopener noreferrer" target="_blank">Schnebel Landwirtschaft</a>)
     </div>
 
     <ul class="description">
-      <li>Schnebel, M. (1925). <span class="title"><a href="https://archive.org/details/die-landwirtschaft-im-hellenistischen-a" rel="noopener noreferrer" target="_blank">Die Landwirtschaft im hellenistischen Ägypten</a></span>. Vol. <span class="clue">1</span>: <span class="title">Der Betrieb der Landwirtschaft</span>. (Münchener Beiträge zur Papyrusforschung und antiken Rechtsgeschichte, 7). München: C. H. Beck’sche Verlagsbuchhandlung. [No further volumes were published.]</li>
+      <li>No further volumes were published.</li>
     </ul>
   </section>
 
   <section id="Schweinf-Ar-Pfl" class="entry">
-    <h3><span class="missing">No title yet</span>
-    </h3>
+    <h3>Schweinfurth, G. (1912). <span class="title"><a href="http://www.biodiversitylibrary.org/item/41971" rel="noopener noreferrer" target="_blank">Arabische Pflanzennamen aus Aegypten, Algerien und Jemen</a></span>. Berlin: Dietrich Reimer (Ernst Vohsen).</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Schweinf%20%3FAr%20%3FPfl%7CSchweinf%20%3FAr%20%3FPflanz%7CSchweinfurth%20%3FAr%20%3FPfl%7CSchweinfurth%20%3FAr%20%3FPflanz%7CSchweinfurth%20%3FArab%20%3FPflanz)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schweinf%20%3FAr%20%3FPfl" rel="noopener noreferrer" target="_blank">Schweinf Ar Pfl</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schweinf%20%3FAr%20%3FPflanz" rel="noopener noreferrer" target="_blank">Schweinf Ar Pflanz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schweinfurth%20%3FAr%20%3FPfl" rel="noopener noreferrer" target="_blank">Schweinfurth Ar Pfl</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schweinfurth%20%3FAr%20%3FPflanz" rel="noopener noreferrer" target="_blank">Schweinfurth Ar Pflanz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Schweinfurth%20%3FArab%20%3FPflanz" rel="noopener noreferrer" target="_blank">Schweinfurth Arab Pflanz</a>)
     </div>
-
-    <ul class="description">
-      <li>
-        <span class="title">Arabische Pflanzennamen aus Aegypten, Algerien und Jemen</span> Dietrich Reimer (Ernst Vohsen), Berlin 1912, <a href="http://www.biodiversitylibrary.org/item/41971" rel="noopener noreferrer" target="_blank">online bei Biodiversity Heritage Library</a>
-      </li>
-    </ul>
   </section>
 
   <section id="Assemani-Ac-Mar" class="entry">
@@ -9318,22 +9313,18 @@
   </section>
 
   <section id="Sethe-Verb" class="entry">
-    <h3>K. Sethe, <span class="title">Das aegyptische Verbum</span>, 1899-1902</h3>
+    <h3>Sethe, K. (1899–1902). <span class="title">Das aegyptische Verbum im Altaegyptischen, Neuaegyptischen und Koptischen</span>. 3 vols. Leipzig: J. C. Hinrichs’sche Buchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Sethe%20%3FVerb%7CSethe%20%3FVerbum)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Sethe%20%3FVerb" rel="noopener noreferrer" target="_blank">Sethe Verb</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Sethe%20%3FVerbum" rel="noopener noreferrer" target="_blank">Sethe Verbum</a>)
     </div>
 
     <ul class="description">
-      <li>Sethe, K. (1899–1902). <span class="title">Das aegyptische Verbum im Altaegyptischen, Neuaegyptischen und Koptischen</span>. 3 vols. Leipzig: J. C. Hinrichs’sche Buchhandlung.
-        <ul>
-          <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/dasaegyptischeve01sethuoft" rel="noopener noreferrer" target="_blank">Laut- und Stammeslehre</a></span> (1899);</li>
+      <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/dasaegyptischeve01sethuoft" rel="noopener noreferrer" target="_blank">Laut- und Stammeslehre</a></span> (1899).</li>
 
-          <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/dasaegyptischeve02sethuoft" rel="noopener noreferrer" target="_blank">Formenlehre und Syntax der Verbalformen</a></span> (1899);</li>
+      <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/dasaegyptischeve02sethuoft" rel="noopener noreferrer" target="_blank">Formenlehre und Syntax der Verbalformen</a></span> (1899).</li>
 
-          <li><span class="clue">3</span>: <span class="title"><a href="https://archive.org/details/dasaegyptischeve03sethuoft" rel="noopener noreferrer" target="_blank">Indices</a></span> (1902).</li>
-        </ul>
-      </li>
+      <li><span class="clue">3</span>: <span class="title"><a href="https://archive.org/details/dasaegyptischeve03sethuoft" rel="noopener noreferrer" target="_blank">Indices</a></span> (1902).</li>
     </ul>
   </section>
 
@@ -9388,20 +9379,15 @@
   </section>
 
   <section id="Spg-Aeg-u-Gr-Eigennamen" class="entry">
-    <h3><span class="missing">No title yet</span>
-    </h3>
+    <h3>Spiegelberg, W. (1901). <span class="title"><a href="https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up" rel="noopener noreferrer" target="_blank">Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen Kaiserzeit</a></span>, auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Spg%20%3FAeg%20%3Fu%20%3FGr%20%3FEigennamen%7CSpg%20%3FEigenn)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FAeg%20%3Fu%20%3FGr%20%3FEigennamen" rel="noopener noreferrer" target="_blank">Spg Aeg u Gr Eigennamen</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FEigenn" rel="noopener noreferrer" target="_blank">Spg Eigenn</a>)
     </div>
-
-    <ul class="description">
-      <li>Spiegelberg, W. (1901). <span class="title"><a href="https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up" rel="noopener noreferrer" target="_blank">Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen Kaiserzeit</a></span>, auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung.</li>
-    </ul>
   </section>
 
   <section id="Spg-Mythus" class="entry">
-    <h3>W. Spiegelberg, <span class="title">Der ägyptische Mythus vom Sonnenauge</span>, 1917</h3>
+    <h3>Spiegelberg, W. (1917). <span class="title">Der ägyptische Mythus vom Sonnenauge (der Papyrus der Tierfabeln – „Kufi“) nach dem Leidener demotischen Papyrus I 384</span>. Strassburg: Strassburger Druckerei und Verlagsanstalt, vorm. R. Schultz & Co.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FMythus(%20%3FGloss)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FMythus(%20%3FGloss)%3F" rel="noopener noreferrer" target="_blank">Spg Mythus</a>)
@@ -9412,7 +9398,7 @@
     </div>
 
     <ul class="description">
-      <li>Spiegelberg, W. (1917). <span class="title">Der ägyptische Mythus vom Sonnenauge (der Papyrus der Tierfabeln – „Kufi“) nach dem Leidener demotischen Papyrus I 384</span>. Strassburg: Strassburger Druckerei und Verlagsanstalt, vorm. R. Schultz & Co. Available in full on <a href="https://catalog.hathitrust.org/Record/001854586" rel="noopener noreferrer" target="_blank">HathiTrust</a> [via US access only], and as a <a href="https://archive.org/details/dergyptischemyth0000spie" rel="noopener noreferrer" target="_blank">1994 reprint</a> on the Internet Archive [borrowing required]. <a href="https://archive.org/details/dergyptischemy01leyduoft" rel="noopener noreferrer" target="_blank">Pages 1–189</a> are freely available.
+      <li>Available in full on <a href="https://catalog.hathitrust.org/Record/001854586" rel="noopener noreferrer" target="_blank">HathiTrust</a> [via US access only], and as a <a href="https://archive.org/details/dergyptischemyth0000spie" rel="noopener noreferrer" target="_blank">1994 reprint</a> on the Internet Archive [borrowing required]. <a href="https://archive.org/details/dergyptischemy01leyduoft" rel="noopener noreferrer" target="_blank">Pages 1–189</a> are freely available.
       </li>
     </ul>
 
@@ -9441,15 +9427,11 @@
   </section>
 
   <section id="Spg-Dem-Gr" class="entry">
-    <h3>W. Spiegelberg, <span class="title">Demotische Grammatik</span>, 1925</h3>
+    <h3>Spiegelberg, W. (1925). <span class="title"><a href="https://archive.org/details/demotischegramma00spie" rel="noopener noreferrer" target="_blank">Demotische Grammatik</a></span>. Heidelberg: Carl Winters Universitätsbuchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Spg%20%3FDem%20%3FGr%7CSpg%20%3FDem%20%3FGram)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FDem%20%3FGr" rel="noopener noreferrer" target="_blank">Spg Dem Gr</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FDem%20%3FGram" rel="noopener noreferrer" target="_blank">Spg Dem Gram</a>)
     </div>
-
-    <ul class="description">
-      <li>Spiegelberg, W. (1925). <span class="title"><a href="https://archive.org/details/demotischegramma00spie" rel="noopener noreferrer" target="_blank">Demotische Grammatik</a></span>. Heidelberg: Carl Winters Universitätsbuchhandlung.</li>
-    </ul>
   </section>
 
   <section id="Spg-Dem-Stud" class="entry">
@@ -9488,15 +9470,11 @@
   </section>
 
   <section id="Spg-Petub" class="entry">
-    <h3>W. Spiegelberg, <span class="title">Der Sagenkreis des Königs Petubastis</span>, 1910</h3>
+    <h3>Spiegelberg, W. (1910). <span class="title"><a href="https://archive.org/details/dersagenkreisdes00spie" rel="noopener noreferrer" target="_blank">Der Sagenkreis des Königs Petubastis nach dem Strassburger demotischen Papyrus sowie den Wiener und Pariser Bruchstücken</a></span>. (Demotische Studien, 3). Leipzig: J. C. Hinrichs’sche Buchhandlung.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Spg%20%3FPetub%7CSpg%20%3FPetubastis)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FPetub" rel="noopener noreferrer" target="_blank">Spg Petub</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Spg%20%3FPetubastis" rel="noopener noreferrer" target="_blank">Spg Petubastis</a>)
     </div>
-
-    <ul class="description">
-      <li>Spiegelberg, W. (1910). <span class="title"><a href="https://archive.org/details/dersagenkreisdes00spie" rel="noopener noreferrer" target="_blank">Der Sagenkreis des Königs Petubastis nach dem Strassburger demotischen Papyrus sowie den Wiener und Pariser Bruchstücken</a></span>. (Demotische Studien, 3). Leipzig: J. C. Hinrichs’sche Buchhandlung.</li>
-    </ul>
   </section>
 
   <section id="Spiegelberg-Orakelglossar" class="entry">
@@ -9529,15 +9507,11 @@
   </section>
 
   <section id="Cai-Kopt-Kunst" class="entry">
-    <h3>J. Strzygowski, <span class="title">Koptische Kunst</span>, 1904</h3>
+    <h3>Strzygowski, J. (1904). <span class="title"><a href="https://archive.org/details/koptischekunst00strz" rel="noopener noreferrer" target="_blank">Koptische Kunst</a></span>. (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 7001-7394 et 8742-9200). Vienne: Imprimerie Adolf Holzhausen.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Cai%20%3FKopt%20%3FKunst%7CStrzygowski%20%3FKopt%20%3FKunst%7CStrzygowski%20%3FKopt%5C.%20%3FKunst)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Cai%20%3FKopt%20%3FKunst" rel="noopener noreferrer" target="_blank">Cai Kopt Kunst</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Strzygowski%20%3FKopt%20%3FKunst" rel="noopener noreferrer" target="_blank">Strzygowski Kopt Kunst</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Strzygowski%20%3FKopt%5C.%20%3FKunst" rel="noopener noreferrer" target="_blank">Strzygowski Kopt. Kunst</a>)
     </div>
-
-    <ul class="description">
-      <li>Strzygowski, J. (1904). <span class="title"><a href="https://archive.org/details/koptischekunst00strz" rel="noopener noreferrer" target="_blank">Koptische Kunst</a></span>. (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 7001-7394 et 8742-9200). Vienne: Imprimerie Adolf Holzhausen.</li>
-    </ul>
   </section>
 
   <section id="Studi-A-Albertoni" class="entry">
@@ -9625,15 +9599,24 @@
   </section>
 
   <section id="Tell-Edfou" class="entry">
-    <h3><span class="title">Fouilles franco-polonaises: Tell Edfou</span>, 1937</h3>
+    <h3><span class="title">Fouilles franco-polonaises: Tell Edfou</span>. Le Caire: Imprimerie de l’Institut français d’archéologie orientale.</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Tell%20%3FEdfou" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Tell%20%3FEdfou" rel="noopener noreferrer" target="_blank">Tell Edfou</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Tell%20%3FEdfou(%20%3F1)%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Tell%20%3FEdfou(%20%3F1)%3F" rel="noopener noreferrer" target="_blank">Tell Edfou</a>)
     </div>
 
-    <ul class="description">
-      <li><span class="clue">1</span>: Bruyère, B., Manteuffel, J., Michałowski, K., & Sainte Fare Garnot, J. (1937). <span class="title"><a href="https://archive.org/details/TellEdfou-1937-1/page/n2/mode/1up" rel="noopener noreferrer" target="_blank">Tell Edfou 1937</a></span>. (Fouilles franco-polonaises, Rapports, I). Le Caire: Imprimerie de l’Institut français d’archéologie orientale.</li>
-    </ul>
+    <table class="fixes">
+      <caption>
+        Postfixes
+      </caption>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Tell%20%3FEdfou%20%3F1" rel="noopener noreferrer" target="_blank">1</a>
+        </td>
+        <td>Bruyère, B., Manteuffel, J., Michałowski, K., & Sainte Fare Garnot, J. (1937). <span class="title"><a href="https://archive.org/details/TellEdfou-1937-1/page/n2/mode/1up" rel="noopener noreferrer" target="_blank">Tell Edfou 1937</a></span>. (Fouilles franco-polonaises, Rapports, I).</td>
+      </tr>
+    </table>
   </section>
 
   <section id="Texts-Stud" class="entry">
@@ -9741,21 +9724,35 @@
   </section>
 
   <section id="Vi-Sitz" class="entry">
-    <h3><span class="missing">No title yet</span>
-    </h3>
+    <h3><span class="title">Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien, Philosophisch-Historische Klasse</span>. Wien.</h3>
 
     <div class="variants">
-      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3F(Vi%20%3FSitz%7CV%20%3FSitz%7CVi%20%3FSatz%7CSitz%20%3FVi)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FVi%20%3FSitz" rel="noopener noreferrer" target="_blank">Vi Sitz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FV%20%3FSitz" rel="noopener noreferrer" target="_blank">V Sitz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FVi%20%3FSatz" rel="noopener noreferrer" target="_blank">Vi Satz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FSitz%20%3FVi" rel="noopener noreferrer" target="_blank">Sitz Vi</a>)
+      <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3F(Vi%20%3FSitz%7CV%20%3FSitz%7CVi%20%3FSatz%7CSitz%20%3FVi)(%20%3F(155%7C172))%3F" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FVi%20%3FSitz(%20%3F(155%7C172))%3F" rel="noopener noreferrer" target="_blank">Vi Sitz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FV%20%3FSitz(%20%3F(155%7C172))%3F" rel="noopener noreferrer" target="_blank">V Sitz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FVi%20%3FSatz(%20%3F(155%7C172))%3F" rel="noopener noreferrer" target="_blank">Vi Satz</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3FSitz%20%3FVi(%20%3F(155%7C172))%3F" rel="noopener noreferrer" target="_blank">Sitz Vi</a>)
     </div>
 
     <div class="note">
       NOTE: <a href="#Vi"><code>Vi</code></a> is also a standalone reference variant.
     </div>
 
-    <ul class="description">
-      <li><span class="title"><a href="https://viewer.acdh.oeaw.ac.at/viewer/image/PH_172_1913/346/" rel="noopener noreferrer" target="_blank">Sitzungsberichte / Akademie der Wissenschaften in Wien, Philosophisch-Historische Klasse Sitzungsberichte der Philosophisch-Historischen Classe der Kaiserlichen Akademie der Wissenschaften, Wien, 172. Band, (Jahrgang 1913)</a></span>
-      </li>
-    </ul>
+    <table class="fixes">
+      <caption>
+        Postfixes
+      </caption>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3F(Vi%20%3FSitz%7CV%20%3FSitz%7CVi%20%3FSatz%7CSitz%20%3FVi)%20%3F155" rel="noopener noreferrer" target="_blank">155</a>
+        </td>
+        <td>Wessely, C. (1908). <span class="title"><a href="https://viewer.acdh.oeaw.ac.at/viewer/image/PH_155_1908/26/" rel="noopener noreferrer" target="_blank">Sahidisch-griechische Psalmenfragmente</a></span>. (Band 155, Abhandlung 1).</td>
+      </tr>
+
+      <tr>
+        <td class="abbreviation">
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Psalt%20%3F)%3F(Vi%20%3FSitz%7CV%20%3FSitz%7CVi%20%3FSatz%7CSitz%20%3FVi)%20%3F172" rel="noopener noreferrer" target="_blank">172</a>
+        </td>
+        <td>Wessely, C. (1913). <span class="title"><a href="https://viewer.acdh.oeaw.ac.at/viewer/image/PH_172_1913/346/" rel="noopener noreferrer" target="_blank">Neue Materialien zur Textkritik der Ignatius-Briefe</a></span>. (Band 172, Abhandlung 4).</td>
+      </tr>
+    </table>
 
     <table class="fixes">
       <caption>
@@ -9764,7 +9761,7 @@
 
       <tr>
         <td class="abbreviation">
-          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Psalt%20%3F(Vi%20%3FSitz%7CV%20%3FSitz%7CVi%20%3FSatz%7CSitz%20%3FVi)" rel="noopener noreferrer" target="_blank">Psalt</a>
+          <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Psalt%20%3F(Vi%20%3FSitz%7CV%20%3FSitz%7CVi%20%3FSatz%7CSitz%20%3FVi)(%20%3F(155%7C172))%3F" rel="noopener noreferrer" target="_blank">Psalt</a>
         </td>
         <td><span class="missing">—</span>
         </td>
@@ -9856,15 +9853,11 @@
   </section>
 
   <section id="Worrell-Copt-Sounds" class="entry">
-    <h3>W. H. Worrell, <span class="title">Coptic Sounds</span>, 1934</h3>
+    <h3>Worrell, W. H. (1934). <span class="title"><a href="https://archive.org/details/copticsounds0000worr" rel="noopener noreferrer" target="_blank">Coptic Sounds</a></span>. (University of Michigan Studies, Humanistic Series, 26). Ann Arbor: University of Michigan Press.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Worrell%20%3FCopt%20%3FSounds%7CWorrell%20%3FCoptic%20%3FSounds)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Worrell%20%3FCopt%20%3FSounds" rel="noopener noreferrer" target="_blank">Worrell Copt Sounds</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Worrell%20%3FCoptic%20%3FSounds" rel="noopener noreferrer" target="_blank">Worrell Coptic Sounds</a>)
     </div>
-
-    <ul class="description">
-      <li>Worrell, W. H. (1934). <span class="title"><a href="https://archive.org/details/copticsounds0000worr" rel="noopener noreferrer" target="_blank">Coptic Sounds</a></span>. (University of Michigan Studies, Humanistic Series, 26). Ann Arbor: University of Michigan Press.</li>
-    </ul>
   </section>
 
   <section id="Worrell-s-Prov" class="entry">
@@ -9942,20 +9935,16 @@
   </section>
 
   <section id="Wilcken-Ostr" class="entry">
-    <h3>U. Wilcken, <span class="title">Griechische Ostraka aus Aegypten und Nubien</span>, 1899</h3>
+    <h3>Wilcken, U. (1899). <span class="title">Griechische Ostraka aus Aegypten und Nubien: Ein Beitrag zur antiken Wirtschaftsgeschichte</span>. 2 vols. Leipzig und Berlin: Giesecke & Devrient.</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Wilcken%20%3FOstr" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Wilcken%20%3FOstr" rel="noopener noreferrer" target="_blank">Wilcken Ostr</a>)
     </div>
 
     <ul class="description">
-      <li>Wilcken, U. (1899). <span class="title">Griechische Ostraka aus Aegypten und Nubien: Ein Beitrag zur antiken Wirtschaftsgeschichte</span>. 2 vols. Leipzig und Berlin: Giesecke & Devrient.
-        <ul>
-          <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/griechischeostra01wilcuoft" rel="noopener noreferrer" target="_blank">Erstes Buch</a></span>;</li>
+      <li><span class="clue">1</span>: <span class="title"><a href="https://archive.org/details/griechischeostra01wilcuoft" rel="noopener noreferrer" target="_blank">Erstes Buch</a></span>.</li>
 
-          <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/griechischeostra02wilcuoft" rel="noopener noreferrer" target="_blank">Zweites Buch</a></span>.</li>
-        </ul>
-      </li>
+      <li><span class="clue">2</span>: <span class="title"><a href="https://archive.org/details/griechischeostra02wilcuoft" rel="noopener noreferrer" target="_blank">Zweites Buch</a></span>.</li>
     </ul>
   </section>
 
@@ -10017,7 +10006,7 @@
     </div>
 
     <ul class="description">
-      <li>The <span class="title">Zeitschrift der Deutschen Morgenländischen Gesellschaft</span> has been published since 1847, and is available digitised on <a href="https://www.jstor.org/journal/zeitdeutmorggese" rel="noopener noreferrer" target="_blank">JSTOR</a>.
+      <li>Published since 1847, and available digitised on <a href="https://www.jstor.org/journal/zeitdeutmorggese" rel="noopener noreferrer" target="_blank">JSTOR</a>.
       </li>
     </ul>
   </section>
@@ -10050,16 +10039,14 @@
   </section>
 
   <section id="Z-f-Assyr" class="entry">
-    <h3><span class="title">Zeitschrift für Assyriologie</span>
-    </h3>
+    <h3><span class="title">Zeitschrift für Assyriologie und verwandte Gebiete</span> (ZA)</h3>
 
     <div class="variants">
       <span class="label"><a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=(Z%20%3Ff%20%3FAssyr%7CZ%20%3FAssyr)" rel="noopener noreferrer" target="_blank">Citations</a></span>(<a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Z%20%3Ff%20%3FAssyr" rel="noopener noreferrer" target="_blank">Z f Assyr</a> · <a class="search" href="/crum?kellia=false&amp;andreas=false&amp;wiki=true&amp;regex=true&amp;case=true&amp;full=true&amp;query=Z%20%3FAssyr" rel="noopener noreferrer" target="_blank">Z Assyr</a>)
     </div>
 
     <ul class="description">
-      <li>
-        <span class="title">Zeitschrift für Assyriologie und verwandte Gebiete</span> (ZA) was founded by Carl Bezold in 1886, and issued by the Deutsche Morgenländische Gesellschaft. From volume 35 (1939) it was retitled <span class="title">Zeitschrift für Assyriologie und vorderasiatische Archäologie</span>. Volumes 1-23 (1886-1909) are <a href="https://archive.org/search?query=identifier%3Azeitschriftfuras%2A" rel="noopener noreferrer" target="_blank">available on Internet Archive</a>, among them <a href="https://archive.org/details/zeitschriftfuras1418deut" rel="noopener noreferrer" target="_blank">14 (1899)</a>. All volumes are available digitised on the <a href="https://www.degruyterbrill.com/journal/key/zava/html" rel="noopener noreferrer" target="_blank">De Gruyter Brill website</a> (with login credentials).
+      <li>Founded by Carl Bezold in 1886, and issued by the Deutsche Morgenländische Gesellschaft. From volume 35 (1939) it was retitled <span class="title">Zeitschrift für Assyriologie und vorderasiatische Archäologie</span>. Volumes 1-23 (1886-1909) are <a href="https://archive.org/search?query=identifier%3Azeitschriftfuras%2A" rel="noopener noreferrer" target="_blank">available on Internet Archive</a>, among them <a href="https://archive.org/details/zeitschriftfuras1418deut" rel="noopener noreferrer" target="_blank">14 (1899)</a>. All volumes are available digitised on the <a href="https://www.degruyterbrill.com/journal/key/zava/html" rel="noopener noreferrer" target="_blank">De Gruyter Brill website</a> (with login credentials).
       </li>
     </ul>
   </section>
