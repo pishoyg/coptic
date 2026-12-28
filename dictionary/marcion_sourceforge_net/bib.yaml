@@ -770,10 +770,26 @@
 # Cai".
 
 - title: "MSS. &c. in the Egyptian Museum, Cairo"
+  # NOTE: We have found no source for the ostraca (44674, 46304, 47400, 47401,
+  # and 47405).
   description:
+    - "**8001–8741**: Crum, W. E. (1902). *[Coptic Monuments](https://archive.org/details/copticmonuments00crum_0/page/n6/mode/2up)*
+      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 8001-8741).
+      Le Caire: Impr. de l’Institut français d’archéologie orientale."
   variants:
     - "Cai"
     - "Cairo"
+  postfixes:
+    # NOTE: This edition postdates Crum's dictionary, so the '1' and '2' of
+    # 'Cai 42573 1' and 'Cai 42573 2' aren't necessarily its page numbers.
+    42573: "Later published in Chassinat, É. (1955). *[Le manuscrit magique copte
+      N° 42573 du Musée égyptien du Caire](https://archive.org/details/lamanuscritmagiq0000chas)*
+      (Bibliothèque d’études coptes, 4). Le Caire: Impr. de l’Institut français d’archéologie
+      orientale."
+    67324: "A Coptic inventory on the _verso_ of a Greek will, described in Maspero,
+      J. (1916). *[Papyrus grecs d’époque byzantine, Tome III](https://archive.org/details/papyrusgrecsdp03masp/page/n158/mode/2up)*
+      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67279-67359),
+      p. 119. Le Caire: Impr. de l’Institut français d’archéologie orientale."
   prefixes:
     Ostr: !annotation
 
@@ -885,7 +901,13 @@
     Stras: "The Strassburg manuscript (published by Rösch)"
 
 - title: "Woide’s MSS. belonging to the Clarendon Press (Crum’s copies & photographs)"
+  # NOTE: We have found neither images of the fragments, nor a concordance
+  # between the numbers that Crum cites ('Cl Pr 54 43') and today's shelfmarks.
+  # A possible lead: Alin Suciu gives 'Clarendon Press b.4, f. 63' as 'olim 82':
+  # https://alinsuciu.com/2011/06/24/a-supplementary-leaf-from-the-ancoratus-of-epiphanius-in-coptic/
   description:
+    - "Now in the Bodleian Library, Oxford, under the shelfmarks _MS. Clar. Press
+      b._"
   variants:
     - "Cl Pr"
 
