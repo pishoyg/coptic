@@ -413,11 +413,17 @@ export const DATA = [
   },
   {
     "title": "MSS. &amp;c. in the Egyptian Museum, Cairo",
-    "description": null,
+    "description": [
+      "<span class=\"clue\">8001–8741</span>: Crum, W. E. (1902). <span class=\"title\"><a href=\"https://archive.org/details/copticmonuments00crum_0/page/n6/mode/2up\">Coptic Monuments</a></span> (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 8001-8741). Le Caire: Impr. de l’Institut français d’archéologie orientale."
+    ],
     "variants": [
       "Cai",
       "Cairo"
     ],
+    "postfixes": {
+      "42573": "Later published in Chassinat, É. (1955). <span class=\"title\"><a href=\"https://archive.org/details/lamanuscritmagiq0000chas\">Le manuscrit magique copte N° 42573 du Musée égyptien du Caire</a></span> (Bibliothèque d’études coptes, 4). Le Caire: Impr. de l’Institut français d’archéologie orientale.",
+      "67324": "A Coptic inventory on the <i>verso</i> of a Greek will, described in Maspero, J. (1916). <span class=\"title\"><a href=\"https://archive.org/details/papyrusgrecsdp03masp/page/n158/mode/2up\">Papyrus grecs d’époque byzantine, Tome III</a></span> (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67279-67359), p. 119. Le Caire: Impr. de l’Institut français d’archéologie orientale."
+    },
     "prefixes": {
       "Ostr": ANNOTATION
     }
@@ -524,7 +530,9 @@ export const DATA = [
   },
   {
     "title": "Woide’s MSS. belonging to the Clarendon Press (Crum’s copies &amp; photographs)",
-    "description": null,
+    "description": [
+      "Now in the Bodleian Library, Oxford, under the shelfmarks <i>MS. Clar. Press b.</i>"
+    ],
     "variants": [
       "Cl Pr"
     ]
