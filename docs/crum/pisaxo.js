@@ -2396,7 +2396,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Butler, A. J. (1914). <span class=\"title\"><a href=\"https://archive.org/details/babylonofegyptst00butluoft\">Babylon of Egypt: A Study in the History of Old Cairo</a></span>. Oxford: Clarendon Press.",
     "description": null,
     "variants": [
       "A J Butler Babylon of Egypt"
@@ -2451,8 +2451,10 @@ export const DATA = [
     }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Evetts, B. T. A. (Ed. &amp; Trans.). (1895). <span class=\"title\"><a href=\"https://archive.org/details/churchesmonaster00abusuoft\">The Churches and Monasteries of Egypt and Some Neighbouring Countries, attributed to Abû Ṣâliḥ, the Armenian</a></span>. With added notes by A. J. Butler. (Anecdota Oxoniensia). Oxford: Clarendon Press.",
+    "description": [
+      "Numbers followed by <span class=\"title\">a</span> or <span class=\"title\">b</span> are the folios of the manuscript, which are marked in the margins of the book. Other numbers are pages of the book."
+    ],
     "variants": [
       "Abû Ṣâliḥ",
       "Abû Ṣâlih"
@@ -2522,11 +2524,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">The American Journal of Theology</span>",
     "description": null,
     "variants": [
       "Amer Journ Theol"
-    ]
+    ],
+    "postfixes": {
+      "'05": "<span class=\"title\">The American Journal of Theology</span>, <a href=\"https://archive.org/details/sim_american-journal-of-theology_1905-10_9_4\">vol. 9, no. 4</a> (October 1905)."
+    }
   },
   {
     "title": null,
@@ -2537,16 +2542,30 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Amélineau, E. (1893). <span class=\"title\"><a href=\"https://archive.org/details/geographiedelegy00amel\">La géographie de l’Égypte à l’époque copte</a></span>. Paris: Imprimerie Nationale.",
     "description": null,
     "variants": [
-      "Amél",
-      "Amélineau"
+      "Amél Géog",
+      "Amélineau Géog",
+      "Amélineau Géogr"
+    ]
+  },
+  {
+    "title": "Amélineau, E. (1888). <span class=\"title\">Contes et romans de l’Égypte chrétienne</span>. 2 vols. Paris: Ernest Leroux.",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/contesetromansd02amgoog\">vol. 1</a>.",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/contesetromansd01amgoog\">vol. 2</a>."
     ],
-    "postfixes": {
-      "Géog": null,
-      "Contes": null
-    }
+    "variants": [
+      "Amélineau Contes"
+    ]
+  },
+  {
+    "title": "Émile Amélineau",
+    "description": null,
+    "variants": [
+      "Amélineau"
+    ]
   },
   {
     "title": null,
@@ -2650,8 +2669,18 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "<span class=\"title\">Aegyptische Urkunden aus den Koeniglichen</span> (later <span class=\"title\">Staatlichen</span>) <span class=\"title\">Museen zu Berlin: Griechische Urkunden</span>, Berlin: Weidmannsche Buchhandlung",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/aegyptischeurkun01koni_0\">vol. 1</a> (1895, nos. 1–361).",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/aegyptischeurkun02koni\">vol. 2</a> (1898, nos. 362–696).",
+      "<span class=\"clue\">3</span>: <a href=\"https://archive.org/details/aegyptischeurkun03koni\">vol. 3</a> (1903, nos. 697–1012).",
+      "<span class=\"clue\">4</span>: <a href=\"https://archive.org/details/aegyptischeurkun04koni_0\">vol. 4</a> (1912, nos. 1013–1209).",
+      "<span class=\"clue\">5</span>: <span class=\"title\">Der Gnomon des Idios Logos</span> (no. 1210), <a href=\"https://archive.org/details/dergnomondesidio00berl\">text</a> (1919) and <a href=\"https://archive.org/details/dergnomondesidio21unse\">commentary</a> (1934).",
+      "<span class=\"clue\">6</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyriundostraka00schu\">Papyri und Ostraka der Ptolemäerzeit</a></span> (1922, nos. 1211–1499; the scan is of a later reprint).",
+      "<span class=\"clue\">7</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu7_1926\">Papyri, Ostraka und Wachstafeln aus Philadelphia im Fayûm</a></span> (1926, nos. 1500–1729; the scan is of a later reprint).",
+      "<span class=\"clue\">8</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu8-1933\">Spätptolemäische Papyri aus amtlichen Büros des Herakleopolites</a></span> (1933, nos. 1730–1890; the scan is of a later reprint).",
+      "<span class=\"clue\">9</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu-9-1937\">Steuerlisten römischer Zeit aus Theadelphia</a></span> (1937, nos. 1891–1900; the scan is of a later reprint)."
+    ],
     "variants": [
       "BGU"
     ]
@@ -2671,22 +2700,24 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Bargès, J. J. L. (1877). <span class=\"title\"><a href=\"https://archive.org/details/homliesurstmarc00muqgoog\">Homélie sur St Marc, apôtre et évangéliste, par Anba Sévère, évêque de Nestéraweh</a></span>. Paris: Ernest Leroux.",
+    "description": [
+      "Crum cites the pages of the Arabic text, which are numbered separately."
+    ],
     "variants": [
       "Bargès Hom s St Marc",
       "Bargès St Marc"
     ]
   },
   {
-    "title": null,
+    "title": "Bartholomae, C. (1904). <span class=\"title\"><a href=\"https://archive.org/details/altiranischeswr00bartgoog\">Altiranisches Wörterbuch</a></span>. Strassburg: Karl J. Trübner.",
     "description": null,
     "variants": [
       "Bartholomä Altiran. Wbuch"
     ]
   },
   {
-    "title": null,
+    "title": "Baudissin, W. W. von. (1870). <span class=\"title\"><a href=\"https://archive.org/details/translationisant00baud\">Translationis antiquae Arabicae libri Iobi quae supersunt nunc primum edita</a></span>. Leipzig: Doerffling &amp; Franke.",
     "description": null,
     "variants": [
       "Baudissin"
@@ -2705,14 +2736,15 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Abhandlungen der Königlich Preussischen Akademie der Wissenschaften</span>, Berlin",
     "description": null,
     "variants": [
       "Berl Ak Abh",
       "Berl Akad Abh"
     ],
     "postfixes": {
-      "Erman": REFERENCE
+      "'97 (Erman)": "Erman, A. (1897). <span class=\"title\"><a href=\"https://archive.org/details/bruchstckekopt00ermauoft\">Bruchstücke koptischer Volkslitteratur</a></span>.",
+      "'14 5": "Grapow, H. (1914). <span class=\"title\"><a href=\"https://archive.org/details/AbhandDerPreussAkadDerWissen1914/page/n200/mode/2up\">Über die Wortbildungen mit einem Präfix m- im Ägyptischen</a></span>. Phil.-hist. Klasse, Nr. 5."
     }
   },
   {
@@ -2730,11 +2762,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "M. Berthelot, <span class=\"title\">La Chimie au moyen âge</span>, Paris: Imprimerie nationale, 1893",
     "description": null,
     "variants": [
       "Berthelot Chim du Moyen Âge"
-    ]
+    ],
+    "postfixes": {
+      "2": "<span class=\"title\"><a href=\"https://archive.org/details/b24877797_0002\">L’Alchimie syriaque</a></span>."
+    }
   },
   {
     "title": null,
@@ -2752,14 +2787,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "H. Blümner, <span class=\"title\">Technologie und Terminologie der Gewerbe und Künste bei Griechen und Römern</span>",
+    "description": [
+      "<span class=\"clue\">1<sup>1</sup></span>: <a href=\"https://archive.org/details/technologieundt04blgoog\">1st ed.</a>, vol. 1 (1875). Leipzig: B. G. Teubner.",
+      "<span class=\"clue\">1<sup>2</sup></span>: <a href=\"https://archive.org/details/technologieundte00blmn\">2nd ed.</a>, vol. 1 (1912). Leipzig: B. G. Teubner."
+    ],
     "variants": [
       "Blümner"
-    ],
-    "postfixes": {
-      "1": null
-    }
+    ]
   },
   {
     "title": null,
@@ -2786,7 +2821,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Brockelmann, C. (1895). <span class=\"title\"><a href=\"https://archive.org/details/lexiconsyriacum00broc\">Lexicon Syriacum</a></span>. 1st ed. Berlin: Reuther &amp; Reichard; Edinburgh: T. &amp; T. Clark.",
     "description": null,
     "variants": [
       "Brockelmann Lex1"
@@ -2800,8 +2835,11 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "E. W. Brooks (ed. &amp; trans.), <span class=\"title\">The Sixth Book of the Select Letters of Severus, Patriarch of Antioch, in the Syriac Version of Athanasius of Nisibis</span>, London: Williams &amp; Norgate, for the Text and Translation Society, 1902–1904",
+    "description": [
+      "<span class=\"clue\">1</span> (Text): <a href=\"https://archive.org/details/sixthbookofselec0000broo_f1w7\">Part I</a> (1902) and <a href=\"https://archive.org/details/sixthbookofselec0000broo\">Part II</a> (1904).",
+      "<span class=\"clue\">2</span> (Translation): <a href=\"https://archive.org/details/sixthbookofselec0000seve\">Part I</a> and <a href=\"https://archive.org/details/sixthbookofselec0000ewbr\">Part II</a> (1904)."
+    ],
     "variants": [
       "Brooks Sel Lett Severus",
       "Brooks Sel Let Severus",
@@ -2809,7 +2847,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Brugsch, H. (1891). <span class=\"title\"><a href=\"https://archive.org/details/aegyptologieabri00brug\">Die Aegyptologie: Abriss der Entzifferungen und Forschungen auf dem Gebiete der aegyptischen Schrift, Sprache und Alterthumskunde</a></span>. Leipzig: Wilhelm Friedrich.",
     "description": null,
     "variants": [
       "Brugsch Aegyptologie"
@@ -2918,15 +2956,11 @@ export const DATA = [
     }
   },
   {
-    "title": "Carl Heinrich Becker",
+    "title": "Becker, C. H. (1902–1903). <span class=\"title\"><a href=\"https://archive.org/details/beitrgezurgesc00beckuoft\">Beiträge zur Geschichte Ägyptens unter dem Islam</a></span>. 2 parts. Strassburg: Karl J. Trübner.",
     "description": null,
     "variants": [
-      "C H Becker"
-    ],
-    "postfixes": {
-      "Beiträge": null,
-      "P Schott-Reinh": REFERENCE
-    }
+      "C H Becker Beiträge"
+    ]
   },
   {
     "title": null,
@@ -2955,7 +2989,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Callinicus. (1895). <span class=\"title\"><a href=\"https://archive.org/details/devitashypatiili00calluoft\">De vita S. Hypatii liber</a></span>. Ediderunt Seminarii Philologorum Bonnensis sodales. Leipzig: B. G. Teubner.",
     "description": null,
     "variants": [
       "Callinicus Vita Hypat"
@@ -3074,8 +3108,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "<span class=\"title\">Commentationes Philologicae</span> in honour of I. V. Pomialovskii, 1897",
+    "description": [
+      "<span class=\"title\"><a href=\"https://archive.org/details/commentationesp00pomigoog\">Commentationes philologicae: Сборникъ статей въ честь Ивана Васильевича Помяловскаго</a></span>. (1897). St. Petersburg: Imperial Academy of Sciences."
+    ],
     "variants": [
       "Commentar Philol I Pomialovski"
     ]
@@ -3123,8 +3159,11 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "N. de G. Davies, <span class=\"title\">The Rock Tombs of Deir el Gebrâwi</span> (Archaeological Survey of Egypt, Memoirs 11 &amp; 12), London: Egypt Exploration Fund, 1902",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/in.gov.ignca.31957\">Tomb of Aba and Smaller Tombs of the Southern Group</a></span>.",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/rocktombsdeirel00boulgoog\">Tomb of Zau and Tombs of the Northern Group</a></span>."
+    ],
     "variants": [
       "Deir el-Gebrawi",
       "D. el-Gebrawi",
@@ -3157,13 +3196,6 @@ export const DATA = [
     "title": null,
     "description": null,
     "variants": [
-      "De Sacy"
-    ]
-  },
-  {
-    "title": null,
-    "description": null,
-    "variants": [
       "Descensus in Infern."
     ]
   },
@@ -3177,15 +3209,23 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "F. Cabrol &amp; H. Leclercq (eds.), <span class=\"title\">Dictionnaire d’archéologie chrétienne et de liturgie</span>, Paris: Letouzey et Ané",
     "description": null,
     "variants": [
       "Dict Arch Chrét"
-    ]
+    ],
+    "postfixes": {
+      "1": "Part 1: <span class=\"title\"><a href=\"https://archive.org/details/dictionnairedarcv1p1cabr\">A–Amende</a></span>."
+    }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Dioscorides, <span class=\"title\">De materia medica</span>",
+    "description": [
+      "Crum doesn’t name an edition. The following is that of M. Wellmann (Berlin: Weidmann):",
+      "<span class=\"clue\">1–2</span>: <a href=\"https://archive.org/details/b21459162_0001\">books 1–2</a> (1907).",
+      "<span class=\"clue\">3–4</span>: <a href=\"https://archive.org/details/b21459162_0002\">books 3–4</a> (1906).",
+      "<span class=\"clue\">5</span>: <a href=\"https://archive.org/details/b21459162_0003\">book 5</a> (1914)."
+    ],
     "variants": [
       "Dioscorides",
       "Diosc",
@@ -3200,7 +3240,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Du Cange, C. du Fresne. (1688). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_IFNLAAAAcAAJ\">Glossarium ad scriptores mediae &amp; infimae Graecitatis</a></span>. Lyon: Anisson, J. Posuel &amp; C. Rigaud.",
     "description": null,
     "variants": [
       "Du Cange"
@@ -3253,23 +3293,33 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Dozy, R., &amp; de Goeje, M. J. (Eds. &amp; Trans.). (1866). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_XQqWkwi7hWAC\">Description de l’Afrique et de l’Espagne par Edrîsî: Texte arabe publié pour la première fois d’après les man. de Paris et d’Oxford avec une traduction, des notes et un glossaire</a></span>. Leyde: E. J. Brill.",
     "description": null,
     "variants": [
       "Edrisi ed Dozy & De Goeje"
     ]
   },
   {
-    "title": null,
+    "title": "Egypt Exploration Fund, <span class=\"title\">Archaeological Report</span>, ed. F. Ll. Griffith",
     "description": null,
     "variants": [
       "EES An Report",
       "EES Report"
-    ]
+    ],
+    "postfixes": {
+      "1894–5": "<span class=\"title\"><a href=\"https://archive.org/details/dli.ministry.27738\">Archaeological Report 1894–1895</a></span>",
+      "'06–'07": "<span class=\"title\"><a href=\"https://archive.org/details/archaeologicalre0607egyp\">Archaeological Report 1906–1907</a></span>"
+    }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "T. K. Cheyne &amp; J. S. Black (eds.), <span class=\"title\">Encyclopædia Biblica</span>, 1899–1903",
+    "description": [
+      "<a href=\"https://archive.org/details/encyclopaediabib01cheyuoft\">A to D</a> (1899, cols. 1–1144).",
+      "<a href=\"https://archive.org/details/encyclopaediabib02cheyuoft\">E to K</a> (1901, cols. 1145–2688).",
+      "<a href=\"https://archive.org/details/encyclopaediabib03cheyuoft\">L to P</a> (1902, cols. 2689–3988).",
+      "<a href=\"https://archive.org/details/encyclopaediabib04cheyuoft\">Q to Z</a> (1903, cols. 3989–5444).",
+      "The columns are numbered continuously through the volumes."
+    ],
     "variants": [
       "Enc. Bibl.",
       "Encycl Bibl",
@@ -3302,7 +3352,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Erman, A., &amp; Lange, H. O. (1925). <span class=\"title\"><a href=\"https://archive.org/details/Erman_Lange_1925\">Papyrus Lansing: Eine ägyptische Schulhandschrift der 20. Dynastie</a></span>. (Det Kgl. Danske Videnskabernes Selskab, Historisk-filologiske Meddelelser, 10.3). København: Andr. Fred. Høst &amp; Søn.",
     "description": null,
     "variants": [
       "Erman-Lange Pap. Lansing"
@@ -3353,24 +3403,34 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Goldschmidt, L., &amp; Pereira, F. M. E. (1897). <span class=\"title\"><a href=\"https://archive.org/details/vidadoabbadanie00staagoog\">Vida do Abba Daniel do Mosteiro de Sceté: Versão ethiopica</a></span>. Lisboa: Imprensa Nacional.",
     "description": null,
     "variants": [
       "Pereira Abba Daniel"
     ]
   },
   {
-    "title": null,
+    "title": "William Matthew Flinders Petrie",
     "description": null,
     "variants": [
       "Petrie",
       "F Petrie",
       "Fl Petrie"
-    ],
-    "postfixes": {
-      "Gizeh & Rifeh": null,
-      "Hawara": null
-    }
+    ]
+  },
+  {
+    "title": "Petrie, W. M. F. (1907). <span class=\"title\"><a href=\"https://archive.org/details/gizeh-and-rifeh\">Gizeh and Rifeh</a></span>.",
+    "description": null,
+    "variants": [
+      "Petrie Gizeh & Rifeh"
+    ]
+  },
+  {
+    "title": "Petrie, W. M. F. (1889). <span class=\"title\"><a href=\"https://archive.org/details/hawarabiahmuarsi00petruoft\">Hawara, Biahmu, and Arsinoe</a></span>.",
+    "description": null,
+    "variants": [
+      "Petrie Hawara"
+    ]
   },
   {
     "title": null,
@@ -3391,14 +3451,15 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Grenfell, B. P., Hunt, A. S., &amp; Hogarth, D. G. (1900). <span class=\"title\"><a href=\"https://archive.org/details/faymtownstheir00gren\">Fayûm Towns and their Papyri</a></span>. With a chapter by J. Grafton Milne. London: Egypt Exploration Fund, Graeco-Roman Branch.",
     "description": null,
     "variants": [
-      "Fay Towns"
+      "Fay Towns",
+      "P Fay"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\"><a href=\"https://archive.org/details/bub_gb_wU_J_EZlCmcC\">Aegyptiaca: Festschrift für Georg Ebers zum 1. März 1897</a></span>. (1897). Leipzig: Wilhelm Engelmann.",
     "description": null,
     "variants": [
       "Festschr Ebers"
@@ -3412,8 +3473,11 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "F. Field, <span class=\"title\">Origenis Hexaplorum quae supersunt; sive veterum interpretum Graecorum in totum Vetus Testamentum fragmenta</span>, Oxford: Clarendon Press, 1875",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/origenishexaplor01origuoft\">Prolegomena, Genesis–Esther</a></span>.",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/origenishexaplor02origuoft\">Job–Malachi, Auctarium and indices</a></span>."
+    ],
     "variants": [
       "Field Hex"
     ]
@@ -3426,7 +3490,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Fleischer, H. O. (1836). <span class=\"title\"><a href=\"https://archive.org/details/10249806bsb\">De Glossis Habichtianis in quatuor priores tomos MI Noctium dissertatio critica</a></span>. Leipzig: F. C. G. Vogel.",
     "description": null,
     "variants": [
       "Fleischer De Glossis",
@@ -3443,7 +3507,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Fraenkel, S. (1886). <span class=\"title\"><a href=\"https://archive.org/details/diearamischenfr00fraegoog\">Die aramäischen Fremdwörter im Arabischen</a></span>. Leiden: E. J. Brill.",
     "description": null,
     "variants": [
       "Fraenkel"
@@ -3496,12 +3560,16 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "C. G. Kühn (ed.), <span class=\"title\">Claudii Galeni Opera omnia</span>, Leipzig: C. Cnobloch",
     "description": null,
     "variants": [
       "Galen-Kühn",
       "Galen-Kuhn"
-    ]
+    ],
+    "postfixes": {
+      "10": "<a href=\"https://archive.org/details/BIUSante_45674x10\">Vol. 10</a> (1825).",
+      "12": "<a href=\"https://archive.org/details/BIUSante_45674x12\">Vol. 12</a> (1826)."
+    }
   },
   {
     "title": null,
@@ -3532,7 +3600,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Giron, N. (1907). <span class=\"title\"><a href=\"https://archive.org/details/lgendescoptesfr00revigoog\">Légendes coptes: Fragments inédits</a></span>. Avec une lettre à l’auteur par E. Revillout. Paris: Paul Geuthner.",
     "description": null,
     "variants": [
       "Giron Légendes"
@@ -3720,7 +3788,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Hauler, E. (1900). <span class=\"title\"><a href=\"https://archive.org/details/didascaliaeapos00haulgoog\">Didascaliae apostolorum fragmenta Ueronensia Latina: Accedunt canonum qui dicuntur apostolorum et Aegyptiorum reliquiae</a></span>. Fasciculus prior. Leipzig: B. G. Teubner.",
     "description": null,
     "variants": [
       "Hauler"
@@ -3774,20 +3842,24 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Lewis, A. S. (1904). <span class=\"title\"><a href=\"https://archive.org/details/actamythologicaa00lewiuoft\">Acta Mythologica Apostolorum</a></span>. (Horae Semiticae, <span class=\"clue\">3</span>). London: C. J. Clay and Sons.",
+    "description": [
+      "Crum cites the pages of the Arabic text, which <a href=\"https://archive.org/details/actamythologicaa00lewiuoft/page/n253/mode/1up\">starts here</a> and runs backwards in the scan."
+    ],
     "variants": [
-      "Horae Semit",
-      "Horae Sem",
-      "Hor Semit",
-      "Hor Sem",
-      "Lewis Horae Sem",
-      "A S Lewis"
+      "A S Lewis",
+      "Horae Semit 3",
+      "Horae Sem 3",
+      "Hor Semit 3",
+      "Hor Sem 3",
+      "Lewis Horae Sem 3"
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Horapollo, <span class=\"title\">Hieroglyphica</span>",
+    "description": [
+      "Crum doesn’t name an edition. One is Leemans, C. (Ed.). (1835). <span class=\"title\"><a href=\"https://archive.org/details/horapollinisnilo00hora\">Horapollinis Niloi Hieroglyphica</a></span>. Amsterdam: J. Müller."
+    ],
     "variants": [
       "Horapollo"
     ]
@@ -3821,15 +3893,20 @@ export const DATA = [
     }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Ibn Duḳmâḳ, <span class=\"title\">Description de l’Égypte</span> (كتاب الانتصار لواسطة عقد الأمصار), Bibliothèque Khédiviale, Le Caire: Imprimerie Nationale, 1893",
+    "description": [
+      "<span class=\"clue\">4</span>: <a href=\"https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n0/mode/2up\">vol. 4</a>.",
+      "<span class=\"clue\">5</span>: <a href=\"https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n136/mode/2up\">vol. 5</a> (in the same scan)."
+    ],
     "variants": [
       "Ibn Duḳmâḳ"
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Ibn Giʿân, <span class=\"title\">K. at-Tuḥfa as-Sanîya</span>, 1898",
+    "description": [
+      "Ibn al-Jīʿān. (1898). <span class=\"title\"><a href=\"https://archive.org/details/KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya\">كتاب التحفة السنية بأسماء البلاد المصرية</a></span>. Cairo: al-Maṭbaʿa al-Ahlīya."
+    ],
     "variants": [
       "Ibn Giʿân",
       "Ibn Giân",
@@ -3856,12 +3933,15 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "J. de Morgan, U. Bouriant, G. Legrain, G. Jéquier &amp; A. Barsanti, <span class=\"title\">Catalogue des monuments et inscriptions de l’Égypte antique</span>, Vienne: Adolphe Holzhausen, 1894",
     "description": null,
     "variants": [
       "J de Morgan Catal",
       "J de Morgan Cat"
-    ]
+    ],
+    "postfixes": {
+      "1": "<span class=\"title\"><a href=\"https://www.digitale-sammlungen.de/en/view/bsb11470315?page=13\">De la frontière de Nubie à Kom Ombos</a></span> (première série: Haute Égypte, tome premier)."
+    }
   },
   {
     "title": null,
@@ -3981,8 +4061,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Kremer, A. von. (1883–1884). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_rbZBAAAAYAAJ\">Beiträge zur arabischen Lexikographie</a></span>. 2 parts. Wien: Carl Gerold’s Sohn.",
+    "description": [
+      "Crum cites the page numbers that are printed in square brackets."
+    ],
     "variants": [
       "Kremer Beitr",
       "Kremer"
@@ -4012,7 +4094,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Ladeuze, P. (1898). <span class=\"title\"><a href=\"https://archive.org/details/tudesurlecnobit00ladegoog\">Étude sur le cénobitisme pakhomien pendant le IV<sup>e</sup> siècle et la première moitié du V<sup>e</sup></a></span>. Louvain: J. Van Linthout; Paris: A. Fontemoing.",
     "description": null,
     "variants": [
       "Ladeuze Pachôme"
@@ -4030,16 +4112,34 @@ export const DATA = [
     }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "E. W. Lane, <span class=\"title\">An Arabic-English Lexicon</span>, London: Williams and Norgate",
+    "description": [
+      "<a href=\"https://archive.org/details/arabicenglishlex0001edwa\">Part 1</a> (1863, pp. 1–367).",
+      "<a href=\"https://archive.org/details/lane-e.-w.-an-arabic-english-lexicon-book-1-part-2-jim-kha-1865\">Part 2</a> (1865, pp. 369–837).",
+      "<a href=\"https://archive.org/details/arabicenglishlex0001edwa_f2p6\">Part 3</a> (1867, pp. 839–1280).",
+      "<a href=\"https://archive.org/details/lane-e.-w.-an-arabic-english-lexicon-book-1-part-4-sin-swa-1872\">Part 4</a> (1872, pp. 1281–1757).",
+      "<a href=\"https://archive.org/details/lane-e.-w.-an-arabic-english-lexicon-book-1-part-5-dwa-ain-1874\">Part 5</a> (1874, pp. 1759–2219).",
+      "<a href=\"https://archive.org/details/lane-e.-w.-an-arabic-english-lexicon-book-1-part-6-gain-fa-1877\">Part 6</a> (1877, pp. 2221–2475).",
+      "<a href=\"https://archive.org/details/arabicenglishlex0001edwa_x9t1\">Part 7</a> (1885, pp. 2477–2685).",
+      "<a href=\"https://archive.org/details/anarabicenglish02lanegoog\">Part 8 and Supplement</a> (1893, pp. 2687–3064)."
+    ],
     "variants": [
       "Lane"
     ],
     "postfixes": {
-      "Mod Eg": null,
-      "Mod Eg1": null,
       "Lexicon": null
     }
+  },
+  {
+    "title": "E. W. Lane, <span class=\"title\">An Account of the Manners and Customs of the Modern Egyptians</span>, London: Charles Knight and Co.",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/10446540bsb\">vol. 1</a> (1837).",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/anaccountmanner08lanegoog\">vol. 2</a> (1836)."
+    ],
+    "variants": [
+      "Lane Mod Eg",
+      "Lane Mod Eg1"
+    ]
   },
   {
     "title": "B. Langkavel, <span class=\"title\">Botanik der spaeteren Griechen</span>, 1866",
@@ -4092,20 +4192,23 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Gelzer, H. (Ed.). (1893). <span class=\"title\"><a href=\"https://archive.org/details/leontiosvonneap01gelzgoog\">Leontios’ von Neapolis Leben des heiligen Iohannes des Barmherzigen, Erzbischofs von Alexandrien</a></span>. (Sammlung ausgewählter kirchen- und dogmengeschichtlicher Quellenschriften, 5). Freiburg i. B. and Leipzig: J. C. B. Mohr (Paul Siebeck).",
     "description": null,
     "variants": [
       "Leont Neap Gelzer"
     ]
   },
   {
-    "title": null,
+    "title": "C. R. Lepsius, <span class=\"title\">Denkmaeler aus Aegypten und Aethiopien</span>, Berlin: Nicolaische Buchhandlung",
     "description": null,
     "variants": [
       "Lepsius",
       "Lepsius Denkm",
       "Lepsius Denk"
-    ]
+    ],
+    "postfixes": {
+      "6": "<span class=\"title\">Inschriften mit Ausschluss der Hieroglyphischen</span>, plates <a href=\"https://archive.org/details/dli.calcutta.09964\">1–69</a> and <a href=\"https://archive.org/details/dli.calcutta.09965\">70–127</a>."
+    }
   },
   {
     "title": null,
@@ -4164,17 +4267,23 @@ export const DATA = [
     }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Ludolf, H. (1699). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_29TgaaiSy24C\">Lexicon Aethiopico-Latinum</a></span>. 2nd ed. Frankfurt: J. D. Zunner.",
+    "description": [
+      "Crum doesn’t specify the edition."
+    ],
     "variants": [
       "Ludolf"
-    ],
-    "postfixes": {
-      "Comment.": null
-    }
+    ]
   },
   {
-    "title": null,
+    "title": "Ludolf, H. (1691). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_VOtTAAAAcAAJ\">Ad suam Historiam Aethiopicam antehac editam Commentarius</a></span>. Frankfurt: J. D. Zunner.",
+    "description": null,
+    "variants": [
+      "Ludolf Comment."
+    ]
+  },
+  {
+    "title": "James, M. R. (1920). <span class=\"title\"><a href=\"https://archive.org/details/lostapocryphaofo00jame\">The Lost Apocrypha of the Old Testament: Their Titles and Fragments</a></span>. London: Society for Promoting Christian Knowledge.",
     "description": null,
     "variants": [
       "M R James Lost Aproc"
@@ -4213,7 +4322,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Marucchi, O. (1899). <span class=\"title\"><a href=\"https://archive.org/details/ilmuseoegiziova00citygoog\">Il Museo Egizio Vaticano descritto ed illustrato</a></span>. Roma.",
     "description": null,
     "variants": [
       "Marucchi Mus Eg Vatican",
@@ -4229,11 +4338,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Maçoudi, <span class=\"title\">Les Prairies d’or: Texte et traduction</span>, ed. &amp; trans. C. Barbier de Meynard (Société Asiatique, Collection d’ouvrages orientaux), Paris: Imprimerie Nationale",
     "description": null,
     "variants": [
       "Masꜥûdi"
-    ]
+    ],
+    "postfixes": {
+      "6": "<a href=\"https://archive.org/details/lesprairiesdor06masuuoft\">Vol. 6</a> (1871)."
+    }
   },
   {
     "title": null,
@@ -4259,7 +4371,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\"><a href=\"https://archive.org/details/mlangescharlesd00goog\">Mélanges Charles de Harlez: Recueil de travaux d’érudition</a></span>. (1896). Leiden: E. J. Brill.",
     "description": null,
     "variants": [
       "Mélanges de Harlez"
@@ -4273,7 +4385,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Mitteis, L., &amp; Wilcken, U. (1912). <span class=\"title\">Grundzüge und Chrestomathie der Papyruskunde</span>. Zweiter Band: Juristischer Teil. Erste Hälfte: <span class=\"title\"><a href=\"https://archive.org/details/grundzgeundchr21wilc\">Grundzüge</a></span>, by L. Mitteis. Leipzig: B. G. Teubner. (The scan is of a later reprint.)",
     "description": null,
     "variants": [
       "Mitteis Grundz"
@@ -4304,7 +4416,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Peters, N. (1905). <span class=\"title\"><a href=\"https://archive.org/details/liberiesufiliisi0000vari\">Liber Iesu filii Sirach sive Ecclesiasticus Hebraice</a></span>. Freiburg im Breisgau: Herder.",
     "description": null,
     "variants": [
       "N Peters Ecclesiasticus Hebraice"
@@ -4333,7 +4445,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Wulff, O. (1909). <span class=\"title\"><a href=\"https://archive.org/details/oskar-wulff.-altchristliche-und-mittelalterliche-byzantinische-und-italienische-bildwerke-band-1\">Altchristliche und mittelalterliche byzantinische und italienische Bildwerke</a></span>. Teil I: Altchristliche Bildwerke. (Königliche Museen zu Berlin, Beschreibung der Bildwerke der christlichen Epochen, 2nd ed., <span class=\"clue\">3</span>). Berlin: Georg Reimer.",
     "description": null,
     "variants": [
       "O Wulff Altchr...Bildwerke",
@@ -4348,8 +4460,12 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "<span class=\"title\">Odes of Solomon</span>",
+    "description": [
+      "Crum once names the edition of R. Harris &amp; A. Mingana, <span class=\"title\">The Odes and Psalms of Solomon</span> (Manchester: University Press):",
+      "Vol. 1: <span class=\"title\"><a href=\"https://archive.org/details/odespsalmsofsolo01harruoft\">The Text</a></span> (1916).",
+      "Vol. 2: <span class=\"title\"><a href=\"https://archive.org/details/odespsalmsofsolo02harruoft\">The Translation</a></span> (1920)."
+    ],
     "variants": [
       "Od Solom",
       "Odes Solom",
@@ -4405,13 +4521,16 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Sottas, H. <span class=\"title\">Papyrus démotiques de Lille</span>. (Institut papyrologique de l’Université de Lille). Paris: Paul Geuthner.",
     "description": null,
     "variants": [
       "P Lille",
       "P Dém Lille",
       "P Lille (Sottas)"
-    ]
+    ],
+    "postfixes": {
+      "1": "<a href=\"https://archive.org/details/papyrusdmotiqu01sottuoft\">Vol. 1</a> (1921)."
+    }
   },
   {
     "title": null,
@@ -4429,22 +4548,19 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Rubensohn, O. (1907). <span class=\"title\"><a href=\"https://archive.org/details/elephantinepapyr00rube_0\">Elephantine-Papyri</a></span>. Berlin: Weidmannsche Buchhandlung.",
     "description": null,
     "variants": [
       "P Eleph"
     ]
   },
   {
-    "title": null,
-    "description": null,
-    "variants": [
-      "P Fay"
-    ]
-  },
-  {
-    "title": null,
-    "description": null,
+    "title": "D. Comparetti &amp; G. Vitelli, <span class=\"title\">Papiri greco-egizii pubblicati dalla R. Accademia dei Lincei: Papiri Fiorentini</span>, Milano: Ulrico Hoepli, 1906–1915",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/papirigrecoegizi01comp\">Documenti pubblici e privati dell’età romana e bizantina</a></span> (1906, nos. 1–105).",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/papirigrecoegizi23comp\">Papiri letterari ed epistolari</a></span> (1908–1911, nos. 106–278).",
+      "<span class=\"clue\">3</span>: <span class=\"title\"><a href=\"https://archive.org/details/papirigrecoegizi23comp/page/n328/mode/2up\">Documenti e testi letterarii dell’età romana e bizantina</a></span> (1915, nos. 279–391)."
+    ],
     "variants": [
       "P Fior",
       "P Fiorent"
@@ -4464,28 +4580,34 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Kornemann, E., &amp; Meyer, P. M. (Eds.). <span class=\"title\">Griechische Papyri im Museum des Oberhessischen Geschichtsvereins zu Giessen</span>. Leipzig and Berlin: B. G. Teubner.",
     "description": null,
     "variants": [
       "P Giss"
-    ]
+    ],
+    "postfixes": {
+      "1": "<a href=\"https://archive.org/details/griechischepapyr00ober\">Vol. 1</a> (1910–1912)."
+    }
   },
   {
-    "title": null,
+    "title": "Goodspeed, E. J. (1902). <span class=\"title\"><a href=\"https://archive.org/details/greekpapyrifromc00goodrich\">Greek Papyri from the Cairo Museum, together with Papyri of Roman Egypt from American Collections</a></span>. (The Decennial Publications, printed from Volume V). Chicago: The University of Chicago Press.",
     "description": null,
     "variants": [
       "P Goodspeed"
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "B. P. Grenfell &amp; A. S. Hunt, <span class=\"title\">Greek Papyri</span>, Oxford: Clarendon Press",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/alexandrianeroti00unse\">An Alexandrian Erotic Fragment and Other Greek Papyri, Chiefly Ptolemaic</a></span>, ed. B. P. Grenfell (1896).",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/newclassicalfra00gren\">New Classical Fragments and Other Greek and Latin Papyri</a></span> (1897)."
+    ],
     "variants": [
       "P Grenf"
     ]
   },
   {
-    "title": null,
+    "title": "Spiegelberg, W. (1913). <span class=\"title\"><a href=\"https://archive.org/details/diedemotischenpa00unse\">Die demotischen Papyri Hauswaldt: Verträge der ersten Hälfte der Ptolemäerzeit (Ptolemaios II–IV) aus Apollinopolis (Edfu)</a></span>. Mit einem rechtsgeschichtlichen Beitrag von J. Partsch. Leipzig: J. C. Hinrichs’sche Buchhandlung.",
     "description": null,
     "variants": [
       "P Hauswaldt"
@@ -4500,7 +4622,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Grenfell, B. P., &amp; Hunt, A. S. (Eds.). (1906). <span class=\"title\"><a href=\"https://archive.org/details/hibehpapyri01egypuoft\">The Hibeh Papyri, Part I</a></span>. London: Egypt Exploration Fund, Graeco-Roman Branch.",
     "description": null,
     "variants": [
       "P Hib",
@@ -4515,30 +4637,43 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Lagercrantz, O. (1913). <span class=\"title\"><a href=\"https://archive.org/details/papyrusgraecusho00lage\">Papyrus Graecus Holmiensis (P. Holm.): Recepte für Silber, Steine und Purpur</a></span>. (Arbeten utgifna med understöd af Vilhelm Ekmans Universitetsfond, Uppsala, 13). Uppsala: A.-B. Akademiska Bokhandeln; Leipzig: Otto Harrassowitz.",
     "description": null,
     "variants": [
       "P Holm"
     ]
   },
   {
-    "title": null,
+    "title": "Papadopoulos-Kerameus, A. <span class=\"title\">Ἀνάλεκτα Ἱεροσολυμιτικῆς Σταχυολογίας</span>. St. Petersburg: V. Kirschbaum.",
     "description": null,
     "variants": [
-      "P Kerameus",
-      "P. Kerameus"
+      "P. Kerameus Ἀνάλ. Ἱεροσ.",
+      "P Kerameus Ἀνάλ. Ἱερ."
+    ],
+    "postfixes": {
+      "5": "<a href=\"https://archive.org/details/analektahieroso05papagoog\">Vol. 5</a> (1898)."
+    }
+  },
+  {
+    "title": "Papadopoulos-Kerameus, A. (1907). <span class=\"title\">Συλλογὴ Παλαιστινῆς καὶ Συριακῆς ἁγιολογίας</span>. St. Petersburg.",
+    "description": null,
+    "variants": [
+      "P Kerameus Συλλογή"
     ]
   },
   {
-    "title": null,
+    "title": "Mitteis, L. (1906). <span class=\"title\"><a href=\"https://archive.org/details/ldpd_6873757_000\">Griechische Urkunden der Papyrussammlung zu Leipzig</a></span>. Erster Band. Leipzig: B. G. Teubner.",
     "description": null,
     "variants": [
       "P Leip"
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "C. Leemans, <span class=\"title\">Papyri Graeci Musei Antiquarii Publici Lugduni-Batavi</span>, Leiden, 1843–1885",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/ldpd_10972583_001\">vol. 1</a> (1843).",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/ldpd_10972583_002\">vol. 2</a> (1885)."
+    ],
     "variants": [
       "P Leyd"
     ]
@@ -4574,15 +4709,21 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Eitrem, S. (Ed.). (1925). <span class=\"title\"><a href=\"https://archive.org/details/papyriosloensesunse\">Papyri Osloenses, Fasc. I: Magical Papyri</a></span>. Oslo: Det Norske Videnskaps-Akademi i Oslo.",
     "description": null,
     "variants": [
       "P Oslo"
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "G. Zereteli (ed.), <span class=\"title\">Papyri russischer und georgischer Sammlungen (P. Ross.-Georg.)</span>, Tiflis, 1925–1935",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyrirussischer15unse/page/n6/mode/2up\">Literarische Texte</a></span> (1925).",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyrirussischer15unse/page/n198/mode/2up\">Ptolemäische und frührömische Texte</a></span> (1929).",
+      "<span class=\"clue\">3</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyrirussischer15unse/page/n478/mode/2up\">Spätrömische und byzantinische Texte</a></span> (1930).",
+      "<span class=\"clue\">4</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyrirussischer15unse/page/n790/mode/2up\">Die Kome-Aphrodito Papyri der Sammlung Lichačov</a></span> (1927).",
+      "<span class=\"clue\">5</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyrirussischer15unse/page/n936/mode/2up\">Varia</a></span> (1935)."
+    ],
     "variants": [
       "P Ross-Georg",
       "P Ross Geor",
@@ -4590,30 +4731,49 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Becker, C. H. <span class=\"title\">Papyri Schott-Reinhardt</span>. Heidelberg: Carl Winter.",
     "description": null,
     "variants": [
+      "C H Becker P Schott-Reinh",
       "P Schott-Reinhardt",
       "P Schott-Reinh"
-    ]
+    ],
+    "postfixes": {
+      "1": "<a href=\"https://archive.org/details/papyrischottrein00beck\">Vol. 1</a> (1906)."
+    }
   },
   {
-    "title": null,
+    "title": "A. Hauck (ed.), <span class=\"title\">Realencyklopädie für protestantische Theologie und Kirche</span>, 3rd ed., Leipzig: J. C. Hinrichs",
     "description": null,
     "variants": [
       "PRE3"
-    ]
+    ],
+    "postfixes": {
+      "17": "<span class=\"title\"><a href=\"https://archive.org/details/realencyklopdi17leipuoft\">Riesen–Schutzheilige</a></span> (1906)."
+    }
   },
   {
-    "title": null,
+    "title": "G. Wissowa (ed.), <span class=\"title\">Paulys Real-Encyclopädie der classischen Altertumswissenschaft</span>, Stuttgart: J. B. Metzler",
     "description": null,
     "variants": [
       "Pauly-Wissowa"
-    ]
+    ],
+    "postfixes": {
+      "3": "<span class=\"title\"><a href=\"https://archive.org/details/PaulysRealEncyclopdieDerClassischenAltertumswissenschaftV3Pt1\">Barbarus–Claudius</a></span> (1899; the scan has the first half of the volume)."
+    }
   },
   {
-    "title": null,
-    "description": null,
+    "title": "<span class=\"title\">Papiri greci e latini</span> (Pubblicazioni della Società Italiana per la ricerca dei Papiri greci e latini in Egitto), Firenze",
+    "description": [
+      "<a href=\"https://archive.org/details/papirigrecielati01sociuoft\">Vol. 1</a> (1912, nos. 1–112).",
+      "<a href=\"https://archive.org/details/papirigrecielati02soci\">Vol. 2</a> (1913, nos. 113–156).",
+      "<a href=\"https://archive.org/details/papirigrecielati03soci\">Vol. 3</a> (1914, nos. 157–279).",
+      "<a href=\"https://archive.org/details/papirigrecielati04sociuoft\">Vol. 4</a> (1917, nos. 280–445).",
+      "<a href=\"https://archive.org/details/papirigrecielati05sociuoft\">Vol. 5</a> (1917, nos. 446–550).",
+      "<a href=\"https://archive.org/details/papirigrecielati06soci\">Vol. 6</a> (1920, nos. 551–730).",
+      "<a href=\"https://archive.org/details/papirigrecielati07sociuoft\">Vol. 7</a> (1925, nos. 731–870).",
+      "We found no scans of the later volumes."
+    ],
     "variants": [
       "PSI"
     ]
@@ -4640,7 +4800,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Peyron, A. (1841). <span class=\"title\"><a href=\"https://archive.org/details/grammaticalingu00peyrgoog\">Grammatica linguae Copticae: Accedunt additamenta ad Lexicon Copticum</a></span>. Turin: Regio Typographeo.",
     "description": null,
     "variants": [
       "Pey Gr",
@@ -4648,8 +4808,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Pliny the Elder, <span class=\"title\">Natural History</span>",
+    "description": [
+      "Crum doesn’t name an edition. The passage that he cites (on <span class=\"title\">atramentum sutorium</span>) is in book 34, ch. 32, translated in Bostock, J., &amp; Riley, H. T. (1857). <span class=\"title\"><a href=\"https://archive.org/details/naturalhistoryof06plin\">The Natural History of Pliny</a></span>, vol. 6. London: Henry G. Bohn."
+    ],
     "variants": [
       "Pliny"
     ]
@@ -4681,11 +4843,14 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "F. Preisigke, <span class=\"title\">Sammelbuch Griechischer Urkunden aus Ägypten</span>, Straßburg: Karl J. Trübner",
     "description": null,
     "variants": [
       "Preisigke Sammelb"
-    ]
+    ],
+    "postfixes": {
+      "1": "<span class=\"title\"><a href=\"https://archive.org/details/sammelbuchgriech01unse\">Urkunden Nr. 1 bis 6000</a></span> (1915)."
+    }
   },
   {
     "title": "Preisigke, F. (1922). <span class=\"title\">Wörterbuch der griechischen Papyrusurkunden: mit Einschluss der griechischen Inschriften, Ausschriften, Ostraka, Mumienschilder usw. aus Ägypten</span>",
@@ -4708,30 +4873,38 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Bauer, W. (1928). <span class=\"title\"><a href=\"https://archive.org/details/griechischdeutsc0000walt\">Griechisch-Deutsches Wörterbuch zu den Schriften des Neuen Testaments und der übrigen urchristlichen Literatur</a></span>. 2nd ed. of E. Preuschen’s <span class=\"title\">Handwörterbuch</span>. Gießen: Alfred Töpelmann.",
     "description": null,
     "variants": [
       "Preuschen-Bauer"
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Qalqashandî, <span class=\"title\">Ṣubḥ al-Aʿshâ</span>, 1913",
+    "description": [
+      "<span class=\"clue\">2</span>: al-Qalqashandī. (1913). <span class=\"title\"><a href=\"https://archive.org/details/AAlexandrina-192955/page/n8/mode/2up\">صبح الأعشى</a></span>, vol. 2. Cairo: al-Maṭbaʿa al-Amīrīya."
+    ],
     "variants": [
       "Qalqashandî"
     ]
   },
   {
-    "title": null,
+    "title": "Quatremère, É. (1808). <span class=\"title\"><a href=\"https://archive.org/details/recherchescritiq00quat\">Recherches critiques et historiques sur la langue et la littérature de l’Égypte</a></span>. Paris: Imprimerie impériale.",
     "description": null,
     "variants": [
       "Quatr",
       "Quatrem.",
-      "Quatremère"
+      "Quatremère Rech"
+    ]
+  },
+  {
+    "title": "É. Quatremère, <span class=\"title\">Mémoires géographiques et historiques sur l’Égypte</span>, Paris: F. Schoell, 1811",
+    "description": null,
+    "variants": [
+      "Quatremère Mém"
     ],
     "postfixes": {
-      "Mém": null,
-      "Rech": null
+      "1": "<a href=\"https://archive.org/details/bub_gb_BkUlIQLLzLQC\">Vol. 1</a>."
     }
   },
   {
@@ -4742,7 +4915,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Raabe, R. (1895). <span class=\"title\"><a href=\"https://archive.org/details/petrusderiberer00raabgoog\">Petrus der Iberer: Ein Charakterbild zur Kirchen- und Sittengeschichte des fünften Jahrhunderts</a></span>. Leipzig: J. C. Hinrichs’sche Buchhandlung.",
     "description": null,
     "variants": [
       "Raabe Petrus d. Iberer"
@@ -4800,11 +4973,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Religionsgeschichtliche Versuche und Vorarbeiten</span>",
     "description": null,
     "variants": [
       "Religionsgesch. Vers. u. Vorarb."
-    ]
+    ],
+    "postfixes": {
+      "3": "Pradel, F. (1907). <span class=\"title\"><a href=\"https://archive.org/details/religionsgeschichtliche-versuche-und-vorarbeiten_1907_3_3\">Griechische und süditalienische Gebete, Beschwörungen und Rezepte des Mittelalters</a></span>. (Vol. 3, no. 3). Giessen: Alfred Töpelmann."
+    }
   },
   {
     "title": null,
@@ -4879,7 +5055,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Schermann, T. (1907). <span class=\"title\"><a href=\"https://archive.org/details/prophetarumvita00schegoog\">Prophetarum vitae fabulosae, indices apostolorum discipulorumque Domini Dorotheo, Epiphanio, Hippolyto aliisque vindicata</a></span>. Leipzig: B. G. Teubner.",
     "description": null,
     "variants": [
       "Schermann Prophet Vitae"
@@ -4936,11 +5112,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Untersuchungen zur Geschichte und Altertumskunde Aegyptens</span>, ed. K. Sethe",
     "description": null,
     "variants": [
       "Sethe Untersuch."
-    ]
+    ],
+    "postfixes": {
+      "3": "Sethe, K. (1905). <span class=\"title\"><a href=\"https://archive.org/details/untersuchungenzu01seth/page/n278/mode/2up\">Beiträge zur ältesten Geschichte Ägyptens</a></span>. Leipzig: J. C. Hinrichs’sche Buchhandlung."
+    }
   },
   {
     "title": "K. Sethe, <span class=\"title\">Das aegyptische Verbum</span>, 1899-1902",
@@ -4975,7 +5154,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Sophocles, E. A. (1870). <span class=\"title\"><a href=\"https://archive.org/details/greeklexiconofro00soph_0\">Greek Lexicon of the Roman and Byzantine Periods (from B.C. 146 to A.D. 1100)</a></span>. Boston: Little, Brown, and Company.",
     "description": null,
     "variants": [
       "Sophocles"
@@ -5051,7 +5230,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Spiegelberg, W. (1912). <span class=\"title\"><a href=\"https://archive.org/details/njp.32101076408655\">Demotische Texte auf Krügen</a></span>. (Demotische Studien, 5). Leipzig: J. C. Hinrichs’sche Buchhandlung.",
     "description": null,
     "variants": [
       "Spg Krugtexte"
@@ -5068,8 +5247,10 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "description": null,
+    "title": "Spiegelberg, W. (1914). <span class=\"title\"><a href=\"https://archive.org/details/diesogenanntedem00spieuoft\">Die sogenannte Demotische Chronik des Pap. 215 der Bibliothèque Nationale zu Paris, nebst den auf der Rückseite des Papyrus stehenden Texten</a></span>. Leipzig: J. C. Hinrichs’sche Buchhandlung.",
+    "description": [
+      "The <span class=\"clue\">Orakelglossar</span> is the book’s glossary."
+    ],
     "variants": [
       "Spiegelberg Orakelglossar"
     ]
@@ -5114,18 +5295,21 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Delehaye, H. (1902). <span class=\"title\"><a href=\"https://archive.org/details/DelehayeSynaxariumConstantinopolitanum\">Synaxarium ecclesiae Constantinopolitanae e codice Sirmondiano nunc Berolinensi</a></span>. (Propylaeum ad Acta Sanctorum Novembris). Brussels: Socii Bollandiani.",
     "description": null,
     "variants": [
       "Synax Cpolit"
     ]
   },
   {
-    "title": null,
+    "title": "Tait, J. G. (Ed.). <span class=\"title\">Greek Ostraca in the Bodleian Library at Oxford and Various Other Collections</span>. London: Egypt Exploration Society.",
     "description": null,
     "variants": [
       "Tait"
-    ]
+    ],
+    "postfixes": {
+      "1": "<a href=\"https://archive.org/details/greekostracainbo0000unse_u8g0\">Vol. 1</a> (1930)."
+    }
   },
   {
     "title": null,
@@ -5256,7 +5440,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Vassiliev, A. (1893). <span class=\"title\"><a href=\"https://archive.org/details/anecdotagraecoby00vass\">Anecdota Graeco-Byzantina</a></span>. Pars prior. Moscow: Universitas Caesarea.",
     "description": null,
     "variants": [
       "Vassiliev Anecd Gr Byz"
@@ -5307,7 +5491,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Worrell, W. H. (1931). <span class=\"title\"><a href=\"https://archive.org/details/oip12\">The Proverbs of Solomon in Sahidic Coptic according to the Chicago Manuscript</a></span>. (Oriental Institute Publications, 12). Chicago: The University of Chicago Press.",
     "description": null,
     "variants": [
       "Worrell's Prov"
@@ -5329,7 +5513,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Vollers, K. (1906). <span class=\"title\"><a href=\"https://archive.org/details/katalogderislam00leipgoog\">Katalog der islamischen, christlich-orientalischen, jüdischen und samaritanischen Handschriften der Universitäts-Bibliothek zu Leipzig</a></span>. Mit einem Beitrag von J. Leipoldt. Leipzig: Otto Harrassowitz.",
     "description": null,
     "variants": [
       "Vollers Katal",
@@ -5468,10 +5652,11 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Silvestre de Sacy (Trans.). (1810). <span class=\"title\"><a href=\"https://archive.org/details/b28739619\">Relation de l’Égypte, par Abd-Allatif, médecin arabe de Bagdad</a></span>. Paris: Treuttel et Würtz.",
     "description": null,
     "variants": [
-      "ꜤAbd al-Latîf"
+      "ꜤAbd al-Latîf",
+      "De Sacy"
     ]
   }
 ];
