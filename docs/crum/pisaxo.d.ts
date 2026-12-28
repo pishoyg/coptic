@@ -25,17 +25,18 @@ export const DATA: Source[];
  * prefixes used to cite it.
  */
 export interface Source {
-  // TODO: (#522) Tighten `title` / `description` / `variants` once every
-  // entry has real data — drop `?` and `| null`.
+  // TODO: (#522) Tighten `title` once every entry has real data — drop `?`
+  // and `| null`.
 
   /** title is the full title of the source. This could be HTML or plain text.
    */
   readonly title?: string | null;
   /**
    * description contains the full HTML description of the source, including
-   * bibliographical details and hyperlinks.
+   * bibliographical details and hyperlinks. It's absent if the title says it
+   * all, or if the source is yet to be described. It's never null or empty.
    */
-  readonly description?: string[] | null;
+  readonly description?: string[];
 
   /** variants is a list of abbreviation forms used to cite this source in
    * Crum's text. Sources were often cited inconsistently, which is why we

@@ -618,11 +618,11 @@ class Entry {
 
   /**
    * @param source
-   * @returns The description, rendered as HTML.
+   * @returns The description, rendered as HTML, empty if the source has none.
    */
   private description(source: sax.Source): string {
-    if (!source.description?.length) {
-      return '<p class="missing">No description yet.</p>';
+    if (!source.description) {
+      return '';
     }
     const items: string = source.description
       .map(

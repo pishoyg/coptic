@@ -80,7 +80,7 @@ const FIXES = z.record(z.string(), z.string().nullable()).optional();
 const SCHEMA: zod.ZodArray = z.array(
   z.strictObject({
     title: z.string().nullable(),
-    description: z.array(z.string()).nullable(),
+    description: z.array(z.string()).nonempty().optional(),
     variants: z.array(z.string()).nonempty(),
     postfixes: FIXES,
     prefixes: FIXES,

@@ -52,13 +52,12 @@
 #   In Section 1, this is Crum's own wording.
 #   In Section 2, there is no wording of Crum's to reproduce. If the title and
 #   the description would largely overlap, put everything in the title, including
-#   the hyperlink, and leave the description empty. Use the description only for
-#   what the title doesn't say, such as a list of volumes, or a note.
-#   TODO: (#522) Given the above convention, you should make the `description`
-#   field optional, and get rid of empty `description` placeholders.
+#   the hyperlink, and omit the description. Use the description only for what
+#   the title doesn't say, such as a list of volumes, or a note.
 #   TODO: (#522) The above convention was not applied uniformly. Apply
 #   everywhere below.
-# - `description`: A list of lines, shown as a bulleted list under the title.
+# - `description` (optional): A list of lines, shown as a bulleted list under
+#   the title.
 #   In Section 1, this is typically a full bibliographic reference, with a link
 #   to a scan where one is available. It may also contain notes for the reader,
 #   such as where a manuscript is kept today.
@@ -66,8 +65,9 @@
 #   below).
 # - `postfixes` and `prefixes` (optional): See below.
 #
-# `title`, `description`, and `variants` are required. `title` and
-# `description` may be left empty, but `variants` must have at least one item.
+# `title` and `variants` are required. `title` may be left empty, but `variants`
+# must have at least one item. If there is no description, omit the field
+# altogether, rather than leave it empty.
 # An entry with neither a title nor a description gets no tooltip at all.
 
 # 2. VARIANTS
@@ -351,7 +351,6 @@
     - "AJSL"
 
 - title: "MSS. &c. in Graeco-Roman Museum, Alexandria"
-  description:
   variants:
     - "Alex"
   postfixes:
@@ -532,7 +531,6 @@
     - "B Ap"
 
 - title: "MSS. in the Staats(_olim_ Kgl.)bibliothek, Berlin (Crum’s copies)"
-  description:
   # NOTE: Beside a 'Cl' citation, a bare 'Berl' is the Berlin manuscript of
   # Clement ('Cl Berl'), e.g. under ϩⲛ- (683a). Label such citations by hand:
   # `{Berl}{Cl Berl}`.
@@ -649,7 +647,6 @@
 
 - title: "British Museum, Dept. of Egyptian & Assyr. Antiquities (papyri, ostraca,
     inscriptions)"
-  description:
   variants:
     - "BMEA"
   postfixes:
@@ -671,7 +668,6 @@
   # Bodl. Or. 325, a Coptic-Arabic lexicon. Its catalogue record shows no images
   # yet:
   # https://archives.bodleian.ox.ac.uk/repositories/2/archival_objects/202135
-  description:
   variants:
     - "Bodl"
     - "Bod"
@@ -698,7 +694,6 @@
   # digitised. Alin Suciu's notes on Buzi's catalogue of them match some of
   # Zoega's numbers to their Naples shelfmarks:
   # https://alinsuciu.com/wp-content/uploads/2011/04/suciu-borgia-mss-in-naples.pdf
-  description:
   variants:
     - "Bor"
   postfixes:
@@ -794,7 +789,6 @@
     Ostr: !annotation
 
 - title: "MSS. &c. in Coptic Museum, Cairo"
-  description:
   variants:
     - "Cai Copt Mus"
     - "Copt Mus Cai"
@@ -812,7 +806,6 @@
 
 - title: "M. Simaika, [Dalīl al-Matḥaf al-Qibṭī, vol. 1](https://coptic-treasures.com/book/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81-%D8%A7%D9%84%D9%82%D8%A8%D8%B7%D9%8A-%D9%88-%D8%A3%D9%87%D9%85-%D8%A7%D9%84%D9%83%D9%86%D8%A7%D8%A6%D8%B3-%D9%88-%D8%A7%D9%84%D8%A3%D8%AF/),
     1930"
-  description:
   variants:
     - "Catal 1"
     - "Guide 1"
@@ -1002,7 +995,6 @@
 
 - title: "Egypt Exploration Soc. (_olim_ Fund), MSS. &c. in their possession (Crum’s
     copies)"
-  description:
   variants:
     - "EES"
   prefixes:
@@ -1019,7 +1011,6 @@
 
 - title: "phot. of vellum leaves lent by Enoch P. (Univ. of Michigan). Originals not
     now traceable"
-  description:
   variants:
     - "En Peterson"
 
@@ -1262,7 +1253,6 @@
 
 - title: "Sir Herbert Thompson’s Sa’îdic MSS. (now in Cambridge Univ. Library), acc.
     to letters (**B-Z**) which distinguish them; or other references to him"
-  description:
   variants:
     - "HT"
   postfixes:
@@ -1306,7 +1296,6 @@
   # scan: A. Boud'hors, Le Canon 8 de Chénouté, 2013 (Bibliothèque d'études
   # coptes, 21), https://www.ifao.egnet.net/publications/catalogue/9782724706178/
   # For example, 'ShIF 91' should mention soft bandages (φασκία).
-  description:
   variants:
     - "IF"
 
@@ -1503,7 +1492,6 @@
 
 - title: "fragments of Jo & Ap __F__, copied by P. Lacau (_v_ *Bull. Corr. Hellén.*
     xxv 400)"
-  description:
   variants:
     - "Lacau"
 
@@ -1515,7 +1503,6 @@
     - "Lacr"
 
 - title: "P. de Lagarde, his editions of Coptic texts"
-  description:
   variants:
     - "Lag"
     - "Lagarde"
@@ -1605,7 +1592,6 @@
     - "L Di"
 
 - title: "Leipzig University, Tischendorf’s Bohairic MSS. (Crum’s copies)"
-  description:
   variants:
     - "Leip"
 
@@ -1794,13 +1780,11 @@
     - "Miss"
 
 - title: "MSS. & ostraca in the Metropolitan Museum of Art, New York"
-  description:
   variants:
     - "MMA"
 
 - title: "Bohairic *Scala* in library of Faculté de Médecine, Montpellier (H. Munier’s
     copy)"
-  description:
   variants:
     - "Montp"
 
@@ -1938,7 +1922,6 @@
     - "Osir"
 
 - title: "Till’s copies of ostraca from Chicago Expedition, 1931"
-  description:
   variants:
     - "Ostr.Chicago"
     - "Ostr Chicago"
@@ -2103,7 +2086,6 @@
     - "Pas Lec"
 
 - title: "Papyri in collection of Mr. Chester Beatty, London (Crum’s copies)"
-  description:
   variants:
     - "P. Beatty"
     - "P Beatty"
@@ -2112,7 +2094,6 @@
 
 - title: "Coptic legal papyrus _olim penes_ Sir E. A. W. Budge (Crum’s copy), now
     at Columbia University"
-  description:
   variants:
     - "P Bu"
 
@@ -2135,7 +2116,6 @@
     - "P Cai"
 
 - title: "Two medical papyri _penes_ E. Chassinat"
-  description:
   variants:
     - "P Chass"
     - "P Chas"
@@ -2155,13 +2135,11 @@
     - "PCod"
 
 - title: "Mr. Pierpont Morgan’s papyrus volume of Psalms &c. (H. Thompson’s copy)"
-  description:
   variants:
     - "Pcod Mor"
     - "PCod Mor"
 
 - title: "Papyri at Columbia University, New York (A. Schiller’s copies)"
-  description:
   variants:
     - "P Col"
 
@@ -2181,7 +2159,6 @@
     - "PG"
 
 - title: "magical papyrus in University Library, Geneva (photograph)"
-  description:
   variants:
     - "P Gen"
 
@@ -2197,22 +2174,18 @@
 
 - title: "Papyri formerly in W. Golenischeff’s collection, from photographs sent by
     O. von Lemm"
-  description:
   variants:
     - "P Gol"
 
 - title: "Papyri (6th c.) thence, Cairo Mus. (Lacau’s copies)"
-  description:
   variants:
     - "P Jkôw"
 
 - title: "*Patrologia Latina*"
-  description:
   variants:
     - "PL"
 
 - title: "Papyri belonging to N. P. Lichatschev (P. Jernstedt’s copies)"
-  description:
   variants:
     - "P Lich"
     - "P Lichatschov (Jern)"
@@ -2285,7 +2258,6 @@
     - "P Mon"
 
 - title: "rest of papyrus ed. V. Loret, **Rec** 16 103 (Kuentz’s copy)"
-  description:
   variants:
     - "P Nolot"
 
@@ -2311,7 +2283,6 @@
 
 - title: "Papyri in the Rainer Collection (Staatsbibl.), Vienna (Till’s copies), more
     often as **Vi**"
-  description:
   variants:
     - "P Rain"
 
@@ -2345,12 +2316,10 @@
     - "PSBA"
 
 - title: "Papyri in University Library, Strassburg (Crum’s copies, 1912)"
-  description:
   variants:
     - "P Stras"
 
 - title: "Papyri in Staatsbibliothek, Vienna (Till’s copies)"
-  description:
   variants:
     - "P Vi"
 
@@ -2411,7 +2380,6 @@
     - "Rec"
 
 - title: "MSS. & copies belonging to Seymour de Ricci (Crum’s copies)"
-  description:
   variants:
     - "Ricci"
   postfixes:
@@ -2498,7 +2466,6 @@
 
 - title: "works of Shenoute (& of his disciple Besa). Prefixed to all quotations from
     their writings (doubtfully to Mor 54)"
-  description:
   # NOTE: Besa occurs as a standalone abbreviation in Crum, and it's used
   # to belong in the list of variants of 'Sh'. But it's never
   # cited as such. We do not include it because it's merely a source
@@ -2565,7 +2532,6 @@
     - "S Hel"
 
 - title: "information supplied by Dr. G. P. G. Sobhy, Cairo"
-  description:
   variants:
     - "Sobhy"
 
@@ -2813,14 +2779,12 @@
 # `Turin`.
 
 - title: "Museo Archeol., Turin"
-  description:
   variants:
     - "Turin"
   prefixes:
     P: !annotation
 
 - title: "ostraca in Museo Archeol., Turin (Crum’s copies)"
-  description:
   variants:
     - "Turin ostr"
     - "Tur ostr"
@@ -2829,7 +2793,6 @@
     (Farina 651):
 
 - title: "*Atti della Reale Accademia delle Scienze di Torino*"
-  description:
   variants:
     - "Turin Atti"
 
@@ -2872,12 +2835,10 @@
     - "Wess"
 
 - title: "a __B__ MS _penes_ the Rev. W. Hatch, Cambridge, Mass"
-  description:
   variants:
     - "W Hatch"
 
 - title: "ostraca from Winlock’s excavations 1927-8, in Cairo Museum"
-  description:
   variants:
     - "Win"
 
@@ -2947,37 +2908,31 @@
 # variant.
 
 - title:
-  description:
   variants:
     - "A Delatte Textes grecs"
 
 - title: "Butler, A. J. (1914). *[Babylon of Egypt: A Study in the History of Old
     Cairo](https://archive.org/details/babylonofegyptst00butluoft)*. Oxford: Clarendon
     Press."
-  description:
   variants:
     - "A J Butler Babylon of Egypt"
 
 - title:
-  description:
   variants:
     - "A Möhle"
     - "Möhle"
 
 - title:
-  description:
   variants:
     - "A S Hunt"
 
 - title:
-  description:
   variants:
     - "A Schiller"
   postfixes:
     Krit Viertelj f Gesetzg:
 
 - title:
-  description:
   variants:
     - "Acta SS"
     - "ASS"
@@ -2986,7 +2941,6 @@
     Sept:
 
 - title:
-  description:
   variants:
     - "Aberdeen Univ Libr"
     - "Aberdeen Univ"
@@ -3008,17 +2962,14 @@
 - title: "Shams al-Riʾāsa Abû'l-Barakât ibn Kabar"
   # This is only cited once, under ⲃⲗϩⲙⲟⲩ (38 b), as a postfix to P 203 (BnF)
   # clarifying the author's name.
-  description:
   variants:
     - "Abû'l-Barakât"
 
 - title:
-  description:
   variants:
     - "Acta Andr"
 
 - title:
-  description:
   variants:
     - "Acta Or"
   prefixes:
@@ -3026,14 +2977,12 @@
     L Keimer:
 
 - title:
-  description:
   variants:
     - "Actes 5e Cong. Papyrol."
 
 - title:
   # NOTE: Probably Severus ibn al-Muqaffaʿ, Alexandrinische
   # Patriarchengeschichte, ed. C. F. Seybold, Hamburg, 1912. We found no scan.
-  description:
   variants:
     - "Alexandr. Patriarchengesch. (Hamburg)"
 
@@ -3042,22 +2991,18 @@
   # (https://archive.org/details/historiapatriarc01swru), where we didn't find
   # the Arabic that Crum cites from p. 62. It could be `Alexandr.
   # Patriarchengesch. (Hamburg)`.
-  description:
   variants:
     - "Patr History ed Seybold"
 
 - title:
-  description:
   variants:
     - "Allberry"
 
 - title:
-  description:
   variants:
     - "Amer J Philol"
 
 - title: "*The American Journal of Theology*"
-  description:
   variants:
     - "Amer Journ Theol"
   postfixes:
@@ -3065,14 +3010,12 @@
       (October 1905)."
 
 - title:
-  description:
   variants:
     - "Amer School Or Research"
     - "Amer School Or Res"
 
 - title: "Amélineau, E. (1893). *[La géographie de l’Égypte à l’époque copte](https://archive.org/details/geographiedelegy00amel)*.
     Paris: Imprimerie Nationale."
-  description:
   variants:
     - "Amél Géog"
     - "Amélineau Géog"
@@ -3092,80 +3035,65 @@
   # É. Amélineau, Un document copte du XIIIe siècle: Martyre de Jean de
   # Phanidjôit, Journal Asiatique, 8th series, vol. 9, 1887, p. 113 ff. We have
   # not looked for a scan.
-  description:
   variants:
     - "Amélineau"
 
 - title:
-  description:
   variants:
     - "Anal Boll"
 
 - title:
-  description:
   variants:
     - "Anaph Basil"
 
 - title:
-  description:
   variants:
     - "Ancient Eg."
 
 - title:
-  description:
   variants:
     - "Apophthegmata"
 
 - title:
-  description:
   variants:
     - "Arch Religwiss"
 
 - title:
-  description:
   variants:
     - "Arch du Mus d'Hist Nat Lyon"
 
 - title:
-  description:
   variants:
     - "Arch. f. Pap"
 
 - title:
-  description:
   variants:
     - "Archaiol Ephem"
 
 - title:
-  description:
   variants:
     - "Archiv Or"
     - "Archiv Orient"
 
 - title:
-  description:
   variants:
     - "Ashmolean Mus"
 
 - title:
-  description:
   variants:
     - "Athanas Apol. c. Ar."
 
 - title:
-  description:
   variants:
     - "B Groterjahn"
     - "B. Groterjahn"
 
 - title:
-  description:
   variants:
     - "B H Stricker"
     - "Stricker"
 
 - title:
-  description:
   variants:
     - "B P Grenfell"
 
@@ -3195,12 +3123,10 @@
     - "BGU"
 
 - title:
-  description:
   variants:
     - "BM Quarterly"
 
 - title:
-  description:
   variants:
     - "Bardelli"
 
@@ -3215,19 +3141,16 @@
 
 - title: "Bartholomae, C. (1904). *[Altiranisches Wörterbuch](https://archive.org/details/altiranischeswr00bartgoog)*.
     Strassburg: Karl J. Trübner."
-  description:
   variants:
     - "Bartholomä Altiran. Wbuch"
 
 - title: "Baudissin, W. W. von. (1870). *[Translationis antiquae Arabicae libri Iobi
     quae supersunt nunc primum edita](https://archive.org/details/translationisant00baud)*.
     Leipzig: Doerffling & Franke."
-  description:
   variants:
     - "Baudissin"
 
 - title:
-  description:
   variants:
     - "Beatty's Isaiah"
     - "CBeatty gloss on Gk"
@@ -3237,7 +3160,6 @@
     - "Chester Beatty Bibl. Pap."
 
 - title: "*Abhandlungen der Königlich Preussischen Akademie der Wissenschaften*, Berlin"
-  description:
   variants:
     - "Berl Ak Abh"
     - "Berl Akad Abh"
@@ -3247,31 +3169,26 @@
       Phil.-hist. Klasse, Nr. 5."
 
 - title:
-  description:
   variants:
     - "Berl P"
 
 - title:
-  description:
   variants:
     # TODO: (#522) Same as `Rahlfs Psalt`?
     - "Berl Psalt"
 
 - title: "M. Berthelot, *La Chimie au moyen âge*, Paris: Imprimerie nationale, 1893"
-  description:
   variants:
     - "Berthelot Chim du Moyen Âge"
   postfixes:
     2: "*[L’Alchimie syriaque](https://archive.org/details/b24877797_0002)*."
 
 - title:
-  description:
   variants:
     - "Bibl Marciana Or"
     - "Marciana Or"
 
 - title:
-  description:
   variants:
     - "Biblica"
 
@@ -3286,12 +3203,10 @@
     - "Blümner"
 
 - title:
-  description:
   variants:
     - "Bonjour Monum"
 
 - title:
-  description:
   variants:
     - "Bristol Mus H"
     - "Bristol Mus ostr H"
@@ -3299,18 +3214,15 @@
     - "Ostr Bristol Mus H"
 
 - title:
-  description:
   variants:
     - "Brit Acad Proc"
 
 - title: "Brockelmann, C. (1895). *[Lexicon Syriacum](https://archive.org/details/lexiconsyriacum00broc)*.
     1st ed. Berlin: Reuther & Reichard; Edinburgh: T. & T. Clark."
-  description:
   variants:
     - "Brockelmann Lex1"
 
 - title:
-  description:
   variants:
     - "Brooke"
 
@@ -3330,27 +3242,22 @@
 - title: "Brugsch, H. (1891). *[Die Aegyptologie: Abriss der Entzifferungen und Forschungen
     auf dem Gebiete der aegyptischen Schrift, Sprache und Alterthumskunde](https://archive.org/details/aegyptologieabri00brug)*.
     Leipzig: Wilhelm Friedrich."
-  description:
   variants:
     - "Brugsch Aegyptologie"
 
 - title:
-  description:
   variants:
     - "Bsciai"
 
 - title:
-  description:
   variants:
     - "Bucheum"
 
 - title:
-  description:
   variants:
     - "Bull Soc Ling"
 
 - title:
-  description:
   variants:
     - "Burmester"
 
@@ -3361,18 +3268,15 @@
   # The Blessing of the Waters, 1901
   # (https://archive.org/details/blessingwaterso00churgoog/page/n158), so the
   # abbreviation could be a slip.
-  description:
   variants:
     - "Bute MornServ"
 
 - title:
-  description:
   variants:
     - "Byz Z"
     - "Byzant Z"
 
 - title:
-  description:
   variants:
     - "C Baynes"
     - "C A Baynes"
@@ -3380,23 +3284,19 @@
     Gnostic Treatise:
 
 - title:
-  description:
   variants:
     - "Bell"
 
 - title:
-  description:
   variants:
     - "Berl Sitz"
     - "Berl Sitzb"
 
 - title:
-  description:
   variants:
     - "Bevan"
 
 - title:
-  description:
   variants:
     - "Brussels"
     - "Brussels Mus Cinq"
@@ -3406,7 +3306,6 @@
     E:
 
 - title:
-  description:
   variants:
     - "Budge"
   postfixes:
@@ -3418,19 +3317,16 @@
 - title: "Becker, C. H. (1902–1903). *[Beiträge zur Geschichte Ägyptens unter dem
     Islam](https://archive.org/details/beitrgezurgesc00beckuoft)*. 2 parts. Strassburg:
     Karl J. Trübner."
-  description:
   variants:
     - "C H Becker Beiträge"
 
 - title:
-  description:
   variants:
     - "C Schmidt"
     - "C Schm"
     - "Schmidt"
 
 - title:
-  description:
   variants:
     - "CR Acad Leningrad"
     - "CR Russian Acad"
@@ -3438,18 +3334,15 @@
     - "Russian Acad Nauk"
 
 - title:
-  description:
   variants:
     - "Calice"
 
 - title: "Callinicus. (1895). *[De vita S. Hypatii liber](https://archive.org/details/devitashypatiili00calluoft)*.
     Ediderunt Seminarii Philologorum Bonnensis sodales. Leipzig: B. G. Teubner."
-  description:
   variants:
     - "Callinicus Vita Hypat"
 
 - title:
-  description:
   variants:
     - "Cambr Univ Libr"
     - "Cambr Univ Libr Add"
@@ -3459,12 +3352,10 @@
     (Taylor-Schechter):
 
 - title:
-  description:
   variants:
     - "Rev C Campbell"
 
 - title:
-  description:
   variants:
     - "Can Ancyr"
 
@@ -3474,7 +3365,6 @@
   # the Martyrdom of John of Phanidjoit (C 86 157–182). Crum cites it with
   # `Amélineau` under ⲗⲁϩⲙⲓ (xviiib). We have not found where it discusses the
   # word.
-  description:
   variants:
     - "Casanova"
 
@@ -3483,61 +3373,50 @@
   # water-wheel that Crum cites on p. 350 of vol. 5 in the printing of 1913
   # (https://archive.org/details/catholicencyclop0005unse). It may be in that of
   # 1909.
-  description:
   variants:
     - "Cathol Encycl"
 
 - title:
-  description:
   variants:
     - "Chassinat"
 
 - title:
-  description:
   variants:
     - "Christian. Vostok"
 
 - title:
-  description:
   variants:
     - "Chron Pasch"
 
 - title:
-  description:
   variants:
     - "Ciasca"
 
 - title:
-  description:
   variants:
     - "Class Philol"
 
 - title:
-  description:
   variants:
     # TODO: (#522) Verify that the following refer to the same item.
     - "Cod Leningrad"
     - "Cod Tischendorf"
 
 - title:
-  description:
   variants:
     # NOTE: Editio Octava Critica Maior?
     - "Tischendorf"
 
 - title:
-  description:
   variants:
     # NOTE: Evangelia Apocrypha?
     - "Gk Tischend."
 
 - title:
-  description:
   variants:
     - "Coisl"
 
 - title:
-  description:
   variants:
     - "Columb Univ"
 
@@ -3549,32 +3428,26 @@
     - "Commentar Philol I Pomialovski"
 
 - title:
-  description:
   variants:
     - "Confessio Cypr"
 
 - title: "*Apostolic Constitutions*"
-  description:
   variants:
     - "Const Ap"
 
 - title:
-  description:
   variants:
     - "Corpus Cambridge"
 
 - title:
-  description:
   variants:
     - "Crum"
 
 - title:
-  description:
   variants:
     - "Černý"
 
 - title:
-  description:
   variants:
     - "D'Arcy Thompson"
 
@@ -3593,12 +3466,10 @@
   # edition. His only citation (2 10) fits the one of 1275 AH
   # (https://archive.org/details/AAlexandrina-140512/page/n25), but other
   # printings may share the page number.
-  description:
   variants:
     - "Damîrî"
 
 - title:
-  description:
   variants:
     - "N de G Davies"
     - "N. de G. Davies"
@@ -3606,12 +3477,10 @@
 - title:
   # NOTE: Probably W. de Bock, Matériaux pour servir à l'archéologie de l'Égypte
   # chrétienne, St. Petersburg, 1901. We found no scan.
-  description:
   variants:
     - "De Bock Matér"
 
 - title:
-  description:
   variants:
     - "Descensus in Infern."
 
@@ -3624,7 +3493,6 @@
 
 - title: "F. Cabrol & H. Leclercq (eds.), *Dictionnaire d’archéologie chrétienne et
     de liturgie*, Paris: Letouzey et Ané"
-  description:
   variants:
     - "Dict Arch Chrét"
   postfixes:
@@ -3643,34 +3511,28 @@
     - "Dioscor"
 
 - title:
-  description:
   variants:
     - "Drioton"
 
 - title: "Du Cange, C. du Fresne. (1688). *[Glossarium ad scriptores mediae & infimae
     Graecitatis](https://archive.org/details/bub_gb_IFNLAAAAcAAJ)*. Lyon: Anisson,
     J. Posuel & C. Rigaud."
-  description:
   variants:
     - "Du Cange"
 
 - title:
-  description:
   variants:
     - "Dulaurier"
 
 - title: "Edwyn Clement Hoskyns"
-  description:
   variants:
     - "E C Hoskyns"
 
 - title: "Presumably *Edward Charles Everard Owen* (1860-1949)"
-  description:
   variants:
     - "E C Owen"
 
 - title:
-  description:
   variants:
     - "Dévaud"
   postfixes:
@@ -3678,12 +3540,10 @@
     Études:
 
 - title:
-  description:
   variants:
     - "E R Ayrton"
 
 - title:
-  description:
   variants:
     - "Edgerton"
 
@@ -3691,12 +3551,10 @@
     et de l’Espagne par Edrîsî: Texte arabe publié pour la première fois d’après les
     man. de Paris et d’Oxford avec une traduction, des notes et un glossaire](https://archive.org/details/bub_gb_XQqWkwi7hWAC)*.
     Leyde: E. J. Brill."
-  description:
   variants:
     - "Edrisi ed Dozy & De Goeje"
 
 - title: "Egypt Exploration Fund, *Archaeological Report*, ed. F. Ll. Griffith"
-  description:
   variants:
     - "EES An Report"
     - "EES Report"
@@ -3721,17 +3579,14 @@
     - "Encycl. Bibl."
 
 - title:
-  description:
   variants:
     - "Epiph Ancorat."
 
 - title:
-  description:
   variants:
     - "Epist Ammon"
 
 - title:
-  description:
   variants:
     - "Erman"
   postfixes:
@@ -3742,18 +3597,15 @@
     der 20. Dynastie](https://archive.org/details/Erman_Lange_1925)*. (Det Kgl. Danske
     Videnskabernes Selskab, Historisk-filologiske Meddelelser, 10.3). København: Andr.
     Fred. Høst & Søn."
-  description:
   variants:
     - "Erman-Lange Pap. Lansing"
 
 - title:
-  description:
   variants:
     - "Esaias Scet"
     - "Esaias Abbas"
 
 - title:
-  description:
   variants:
     - "Euseb"
     - "Eusebius"
@@ -3765,7 +3617,6 @@
   # Part II: The History of the Monasteries of Nitria and of Scetis, 1932. The
   # scan (https://archive.org/details/monasteriesofwad0000unse) is only
   # available for borrowing, so we couldn't check Crum's citations.
-  description:
   variants:
     # TODO: (#522) This is Part II of the same work by Evelyn White. Consider
     # merging them using postfixes. See `EW`.
@@ -3777,7 +3628,6 @@
 - title:
   # NOTE: Probably H. G. Evelyn White, The Monasteries of the Wâdi 'n Natrûn,
   # Part III: The Architecture and Archaeology, 1933. We found no scan.
-  description:
   variants:
     # TODO: (#522) This is Part III of the same work by Evelyn White. Consider
     # merging them using postfixes. See `EW`.
@@ -3786,7 +3636,6 @@
 - title:
   # NOTE: Probably F. M. Esteves Pereira, Vida do Abba Samuel do Mosteiro do
   # Kalamon, Lisbon, 1894. We found no scan.
-  description:
   variants:
     - "Pereira Abba Samuel"
     - "F M E Pereira Vida do Abba Samuel"
@@ -3794,29 +3643,24 @@
 - title: "Goldschmidt, L., & Pereira, F. M. E. (1897). *[Vida do Abba Daniel do Mosteiro
     de Sceté: Versão ethiopica](https://archive.org/details/vidadoabbadanie00staagoog)*.
     Lisboa: Imprensa Nacional."
-  description:
   variants:
     - "Pereira Abba Daniel"
 
 - title: "William Matthew Flinders Petrie"
-  description:
   variants:
     - "Petrie"
     - "F Petrie"
     - "Fl Petrie"
 
 - title: "Petrie, W. M. F. (1907). *[Gizeh and Rifeh](https://archive.org/details/gizeh-and-rifeh)*."
-  description:
   variants:
     - "Petrie Gizeh & Rifeh"
 
 - title: "Petrie, W. M. F. (1889). *[Hawara, Biahmu, and Arsinoe](https://archive.org/details/hawarabiahmuarsi00petruoft)*."
-  description:
   variants:
     - "Petrie Hawara"
 
 - title:
-  description:
   variants:
     - "F Petrie frag Athribis"
     - "F Petrie fragm Athribis"
@@ -3835,19 +3679,16 @@
 - title: "Grenfell, B. P., Hunt, A. S., & Hogarth, D. G. (1900). *[Fayûm Towns and
     their Papyri](https://archive.org/details/faymtownstheir00gren)*. With a chapter
     by J. Grafton Milne. London: Egypt Exploration Fund, Graeco-Roman Branch."
-  description:
   variants:
     - "Fay Towns"
     - "P Fay"
 
 - title: "*[Aegyptiaca: Festschrift für Georg Ebers zum 1. März 1897](https://archive.org/details/bub_gb_wU_J_EZlCmcC)*.
     (1897). Leipzig: Wilhelm Engelmann."
-  description:
   variants:
     - "Festschr Ebers"
 
 - title:
-  description:
   variants:
     - "Festschr F C Andreas"
 
@@ -3861,39 +3702,33 @@
     - "Field Hex"
 
 - title:
-  description:
   variants:
     - "Fitzwilliam Cambr stele"
 
 - title: "Fleischer, H. O. (1836). *[De Glossis Habichtianis in quatuor priores tomos
     MI Noctium dissertatio critica](https://archive.org/details/10249806bsb)*. Leipzig:
     F. C. G. Vogel."
-  description:
   variants:
     - "Fleischer De Glossis"
     - "Fleischer De Gloss"
     - "Fleischer De Glos"
 
 - title:
-  description:
   variants:
     - "Fotheringham"
     - "J K Fotheringham"
 
 - title: "Fraenkel, S. (1886). *[Die aramäischen Fremdwörter im Arabischen](https://archive.org/details/diearamischenfr00fraegoog)*.
     Leiden: E. J. Brill."
-  description:
   variants:
     - "Fraenkel"
 
 - title:
-  description:
   variants:
     - "G Horner"
     - "Horner"
 
 - title:
-  description:
   variants:
     - "G Jéquier"
     - "G. Jéquier"
@@ -3902,7 +3737,6 @@
     Ostr: !annotation
 
 - title:
-  description:
   variants:
     - "Raccolta Lombroso"
     - "Raccolta ...Lumbroso"
@@ -3911,18 +3745,15 @@
     - "Racc Lombroso"
 
 - title:
-  description:
   variants:
     - "G Maspero Musée Eg."
     - "G Maspero Musée Ég."
 
 - title:
-  description:
   variants:
     - "G R Driver"
 
 - title: "C. G. Kühn (ed.), *Claudii Galeni Opera omnia*, Leipzig: C. Cnobloch"
-  description:
   variants:
     - "Galen-Kühn"
     - "Galen-Kuhn"
@@ -3931,14 +3762,12 @@
     12: "[Vol. 12](https://archive.org/details/BIUSante_45674x12) (1826)."
 
 - title:
-  description:
   variants:
     - "Gardiner"
   postfixes:
     Gram:
 
 - title:
-  description:
   variants:
     - "R G Gayer Anderson"
     - "R G Gayer-Anderson"
@@ -3946,23 +3775,19 @@
     Pap: !annotation
 
 - title:
-  description:
   variants:
     - "St Paul Girard"
 
 - title: "Giron, N. (1907). *[Légendes coptes: Fragments inédits](https://archive.org/details/lgendescoptesfr00revigoog)*.
     Avec une lettre à l’auteur par E. Revillout. Paris: Paul Geuthner."
-  description:
   variants:
     - "Giron Légendes"
 
 - title:
-  description:
   variants:
     - "Gnomon"
 
 - title:
-  description:
   variants:
     - "Golenischef"
     - "Golenischeff"
@@ -3970,12 +3795,10 @@
     MS: !annotation
 
 - title:
-  description:
   variants:
     - "Göteborg Stadsbibl"
 
 - title:
-  description:
   variants:
     - "Gött"
     - "Götting"
@@ -3985,7 +3808,6 @@
     Copt: !annotation
 
 - title:
-  description:
   variants:
     - "Grohmann"
     - "A Grohmann"
@@ -3994,24 +3816,20 @@
     Ar Papyri:
 
 - title:
-  description:
   variants:
     - "Gött Anz"
     - "Gött G A"
     - "Gött G Anz"
 
 - title:
-  description:
   variants:
     - "Graz Univ Libr"
 
 - title:
-  description:
   variants:
     - "Greg Naz"
 
 - title:
-  description:
   variants:
     - "Griffith"
     - "Griff"
@@ -4019,12 +3837,10 @@
     Stories:
 
 - title:
-  description:
   variants:
     - "Grossouw"
 
 - title:
-  description:
   variants:
     - "Guest"
 
@@ -4037,22 +3853,18 @@
     - "Berggren Guide Fr-Ar"
 
 - title:
-  description:
   variants:
     - "Gunn"
 
 - title:
-  description:
   variants:
     - "Gwynn"
 
 - title:
-  description:
   variants:
     - "W C Hall"
 
 - title:
-  description:
   variants:
     - "Winkler"
     - "H A Winkler"
@@ -4062,7 +3874,6 @@
     Volksk.:
 
 - title:
-  description:
   variants:
     - "Lange"
     - "H O Lange"
@@ -4071,7 +3882,6 @@
     Amenope:
 
 - title:
-  description:
   variants:
     - "H Ranke"
     - "Ranke"
@@ -4079,7 +3889,6 @@
     Karâra:
 
 - title:
-  description:
   variants:
     - "H Schäfer"
 
@@ -4099,17 +3908,14 @@
 - title: "Hauler, E. (1900). *[Didascaliae apostolorum fragmenta Ueronensia Latina:
     Accedunt canonum qui dicuntur apostolorum et Aegyptiorum reliquiae](https://archive.org/details/didascaliaeapos00haulgoog)*.
     Fasciculus prior. Leipzig: B. G. Teubner."
-  description:
   variants:
     - "Hauler"
 
 - title:
-  description:
   variants:
     - "Hermas Sim"
 
 - title:
-  description:
   variants:
     - "Hess"
     - "J J Hess"
@@ -4117,24 +3923,20 @@
     Setne:
 
 - title:
-  description:
   variants:
     # TODO: (#522) Same as `Field Hex`?
     - "Hex"
     - "Hexap"
 
 - title:
-  description:
   variants:
     - "Syro-Hexap"
 
 - title:
-  description:
   variants:
     - "Hippolytus Philos"
 
 - title:
-  description:
   variants:
     - "Holmyard"
 
@@ -4160,21 +3962,18 @@
     - "Horapollo"
 
 - title:
-  description:
   variants:
     - "Hunain b. Ishaq"
 
 - title:
   # NOTE: 'Alb' is probably H. Hyvernat, Album de paléographie copte, Paris,
   # 1888. We found no scan. The bare name refers to remarks by Hyvernat himself.
-  description:
   variants:
     - "Hyvernat"
   postfixes:
     Alb:
 
 - title:
-  description:
   variants:
     - "IF Epiph De Gemm"
     - "Inst franç Epiph De Gemm"
@@ -4200,13 +3999,11 @@
     - "Ibn Gi'ân"
 
 - title:
-  description:
   variants:
     - "J G Smyly"
     - "Smyly"
 
 - title:
-  description:
   variants:
     - "J G Wilkinson"
     - "Wilkins"
@@ -4217,7 +4014,6 @@
 - title: "J. de Morgan, U. Bouriant, G. Legrain, G. Jéquier & A. Barsanti, *Catalogue
     des monuments et inscriptions de l’Égypte antique*, Vienne: Adolphe Holzhausen,
     1894"
-  description:
   variants:
     - "J de Morgan Catal"
     - "J de Morgan Cat"
@@ -4226,7 +4022,6 @@
       (première série: Haute Égypte, tome premier)."
 
 - title:
-  description:
   variants:
     - "Jernstedt"
 
@@ -4238,7 +4033,6 @@
     - "JEA"
 
 - title:
-  description:
   variants:
     - "Jablonski"
 
@@ -4255,38 +4049,31 @@
     - "Apocr Anecd"
 
 - title:
-  description:
   variants:
     - "Journ Philol"
 
 - title:
-  description:
   variants:
     - "Journ Soc Or Res"
     - "Journ Soc Or Research"
 
 - title:
-  description:
   variants:
     - "K. al-Taʿâza al-Rûḥîyah"
 
 - title:
-  description:
   variants:
     - "Kabis"
 
 - title:
-  description:
   variants:
     - "K. al-Tagnîz"
 
 - title:
-  description:
   variants:
     - "Kazimirski"
 
 - title:
-  description:
   variants:
     - "Keimer"
     - "L Keimer"
@@ -4294,12 +4081,10 @@
     Gartenpfl:
 
 - title:
-  description:
   variants:
     - "Kémi"
 
 - title:
-  description:
   variants:
     - "Klio"
 
@@ -4312,7 +4097,6 @@
     - "Klunzinger Bilder"
 
 - title:
-  description:
   variants:
     - "Krall"
 
@@ -4325,12 +4109,10 @@
     - "Kremer"
 
 - title:
-  description:
   variants:
     - "Kuentz"
 
 - title:
-  description:
   variants:
     - "LAA"
 
@@ -4348,12 +4130,10 @@
 - title: "Ladeuze, P. (1898). *[Étude sur le cénobitisme pakhomien pendant le IV^e
     siècle et la première moitié du V^e](https://archive.org/details/tudesurlecnobit00ladegoog)*.
     Louvain: J. Van Linthout; Paris: A. Fontemoing."
-  description:
   variants:
     - "Ladeuze Pachôme"
 
 - title:
-  description:
   variants:
     - "Munich Landesbibl"
     - "Landesbibl Munich"
@@ -4406,19 +4186,16 @@
   # NOTE: Probably F. Lauchert, Geschichte des Physiologus, Strassburg, 1889
   # (https://archive.org/details/bub_gb_wvlfAAAAMAAJ). Crum doesn't name the
   # page, and we couldn't find his citation (insects sent to the young ravens).
-  description:
   variants:
     - "Lauchert Physiologus"
 
 - title:
-  description:
   variants:
     - "Lect Instit Cath Paris"
     - "Lect Inst Cath Paris"
     - "Paris Inst Cath"
 
 - title:
-  description:
   variants:
     - "Lefort"
 
@@ -4433,7 +4210,6 @@
     - "Leipoldt"
 
 - title:
-  description:
   variants:
     - "Lemm"
     - "Lemm Patriarchengesch"
@@ -4442,13 +4218,11 @@
     des Barmherzigen, Erzbischofs von Alexandrien](https://archive.org/details/leontiosvonneap01gelzgoog)*.
     (Sammlung ausgewählter kirchen- und dogmengeschichtlicher Quellenschriften, 5).
     Freiburg i. B. and Leipzig: J. C. B. Mohr (Paul Siebeck)."
-  description:
   variants:
     - "Leont Neap Gelzer"
 
 - title: "C. R. Lepsius, *Denkmaeler aus Aegypten und Aethiopien*, Berlin: Nicolaische
     Buchhandlung"
-  description:
   variants:
     - "Lepsius"
     - "Lepsius Denkm"
@@ -4458,12 +4232,10 @@
       and [70–127](https://archive.org/details/dli.calcutta.09965)."
 
 - title:
-  description:
   variants:
     - "Liddell & Scott9"
 
 - title:
-  description:
   variants:
     - "Lipsius"
 
@@ -4479,7 +4251,6 @@
     - "Loret"
 
 - title:
-  description:
   variants:
     - "Louvain"
   postfixes:
@@ -4491,7 +4262,6 @@
     MS: !annotation
 
 - title:
-  description:
   variants:
     - "Louvre"
   postfixes:
@@ -4512,24 +4282,20 @@
 
 - title: "Ludolf, H. (1691). *[Ad suam Historiam Aethiopicam antehac editam Commentarius](https://archive.org/details/bub_gb_VOtTAAAAcAAJ)*.
     Frankfurt: J. D. Zunner."
-  description:
   variants:
     - "Ludolf Comment."
 
 - title: "James, M. R. (1920). *[The Lost Apocrypha of the Old Testament: Their Titles
     and Fragments](https://archive.org/details/lostapocryphaofo00jame)*. London: Society
     for Promoting Christian Knowledge."
-  description:
   variants:
     - "M R James Lost Aproc"
 
 - title:
-  description:
   variants:
     - "Mingana"
 
 - title:
-  description:
   variants:
     - "Moskow ostr"
     - "Ostr Moskow"
@@ -4537,25 +4303,21 @@
     - "MS Moscow Mus"
 
 - title:
-  description:
   variants:
     - "Maggs Bros"
 
 - title:
-  description:
   variants:
     - "Mart Viktor"
     - "Mart. d. heil. Viktor"
 
 - title: "Marucchi, O. (1899). *[Il Museo Egizio Vaticano descritto ed illustrato](https://archive.org/details/ilmuseoegiziova00citygoog)*.
     Roma."
-  description:
   variants:
     - "Marucchi Mus Eg Vatican"
     - "Marucchi Mus Eg Vat"
 
 - title:
-  description:
   variants:
     - "Masp"
     - "Maspero"
@@ -4563,37 +4325,31 @@
 - title: "Maçoudi, *Les Prairies d’or: Texte et traduction*, ed. & trans. C. Barbier
     de Meynard (Société Asiatique, Collection d’ouvrages orientaux), Paris: Imprimerie
     Nationale"
-  description:
   variants:
     - "Masꜥûdi"
   postfixes:
     6: "[Vol. 6](https://archive.org/details/lesprairiesdor06masuuoft) (1871)."
 
 - title:
-  description:
   variants:
     - "Meyerhof"
 
 - title:
-  description:
   variants:
     - "Mél Ch Moeller"
     - "Mél Charles Mœller"
     - "Mélanges Ch. Moeller"
 
 - title:
-  description:
   variants:
     - "Mém Soc Ling Paris"
 
 - title: "*[Mélanges Charles de Harlez: Recueil de travaux d’érudition](https://archive.org/details/mlangescharlesd00goog)*.
     (1896). Leiden: E. J. Brill."
-  description:
   variants:
     - "Mélanges de Harlez"
 
 - title:
-  description:
   variants:
     - "Miscel Vatic"
 
@@ -4605,17 +4361,14 @@
   # slip for this volume (Band 2, Hälfte 1): p. 202 is in the chapter on
   # marriage law, which fits what he cites it for (a year of alimony, under
   # ⲟⲩⲱⲙ).
-  description:
   variants:
     - "Mitteis Grundz"
 
 - title:
-  description:
   variants:
     - "Möller"
 
 - title:
-  description:
   variants:
     - "Munier"
 
@@ -4629,22 +4382,18 @@
 
 - title: "Peters, N. (1905). *[Liber Iesu filii Sirach sive Ecclesiasticus Hebraice](https://archive.org/details/liberiesufiliisi0000vari)*.
     Freiburg im Breisgau: Herder."
-  description:
   variants:
     - "N Peters Ecclesiasticus Hebraice"
 
 - title:
-  description:
   variants:
     - "N Reich"
 
 - title:
-  description:
   variants:
     - "New York Hist Soc"
 
 - title:
-  description:
   variants:
     - "Ny Carlsberg"
     - "Ny Karlsberg"
@@ -4653,13 +4402,11 @@
     italienische Bildwerke](https://archive.org/details/oskar-wulff.-altchristliche-und-mittelalterliche-byzantinische-und-italienische-bildwerke-band-1)*.
     Teil I: Altchristliche Bildwerke. (Königliche Museen zu Berlin, Beschreibung der
     Bildwerke der christlichen Epochen, 2nd ed., **3**). Berlin: Georg Reimer."
-  description:
   variants:
     - "O Wulff Altchr...Bildwerke"
     - "O Wulf Altchr...Bildw."
 
 - title:
-  description:
   variants:
     - "OL"
 
@@ -4678,28 +4425,23 @@
     - "Harris & Mingana Odes Solom"
 
 - title:
-  description:
   variants:
     - "Or Chr Period"
     - "Ora Chr Period"
 
 - title:
-  description:
   variants:
     - "Orat Manas"
 
 - title:
-  description:
   variants:
     - "Oribasius"
 
 - title:
-  description:
   variants:
     - "Ostr Nicholson"
 
 - title:
-  description:
   variants:
     # TODO: (#522) The variants below likely refer to different items.
     # TODO: (#522) This should ideally be combined with the entry for `EES`
@@ -4710,7 +4452,6 @@
     - "ostr EES Antinoe"
 
 - title:
-  description:
   variants:
     # TODO: (#522) `HT` is `Herbert Thompson`.
     - "Pap HT (Antinoe)"
@@ -4718,7 +4459,6 @@
 
 - title: "Sottas, H. *Papyrus démotiques de Lille*. (Institut papyrologique de l’Université
     de Lille). Paris: Paul Geuthner."
-  description:
   variants:
     - "P Lille"
     - "P Dém Lille"
@@ -4727,19 +4467,16 @@
     1: "[Vol. 1](https://archive.org/details/papyrusdmotiqu01sottuoft) (1921)."
 
 - title:
-  description:
   variants:
     - "P Dundee Mus"
     - "Pap Dundee Mus"
 
 - title:
-  description:
   variants:
     - "P Ebers"
 
 - title: "Rubensohn, O. (1907). *[Elephantine-Papyri](https://archive.org/details/elephantinepapyr00rube_0)*.
     Berlin: Weidmannsche Buchhandlung."
-  description:
   variants:
     - "P Eleph"
 
@@ -4757,7 +4494,6 @@
     - "P Fiorent"
 
 - title:
-  description:
   variants:
     - "PFrankfurt 43"
     - "PFrankfurt"
@@ -4768,7 +4504,6 @@
 
 - title: "Kornemann, E., & Meyer, P. M. (Eds.). *Griechische Papyri im Museum des
     Oberhessischen Geschichtsvereins zu Giessen*. Leipzig and Berlin: B. G. Teubner."
-  description:
   variants:
     - "P Giss"
   postfixes:
@@ -4778,7 +4513,6 @@
     with Papyri of Roman Egypt from American Collections](https://archive.org/details/greekpapyrifromc00goodrich)*.
     (The Decennial Publications, printed from Volume V). Chicago: The University of
     Chicago Press."
-  description:
   variants:
     - "P Goodspeed"
 
@@ -4795,12 +4529,10 @@
     ersten Hälfte der Ptolemäerzeit (Ptolemaios II–IV) aus Apollinopolis (Edfu)](https://archive.org/details/diedemotischenpa00unse)*.
     Mit einem rechtsgeschichtlichen Beitrag von J. Partsch. Leipzig: J. C. Hinrichs’sche
     Buchhandlung."
-  description:
   variants:
     - "P Hauswaldt"
 
 - title:
-  description:
   variants:
     - "P Heidelb"
     - "P mag Heidelb"
@@ -4808,13 +4540,11 @@
 - title: "Grenfell, B. P., & Hunt, A. S. (Eds.). (1906). *[The Hibeh Papyri, Part
     I](https://archive.org/details/hibehpapyri01egypuoft)*. London: Egypt Exploration
     Fund, Graeco-Roman Branch."
-  description:
   variants:
     - "P Hib"
     - "P Hibeh"
 
 - title:
-  description:
   variants:
     - "P Holkham"
 
@@ -4822,13 +4552,11 @@
     für Silber, Steine und Purpur](https://archive.org/details/papyrusgraecusho00lage)*.
     (Arbeten utgifna med understöd af Vilhelm Ekmans Universitetsfond, Uppsala, 13).
     Uppsala: A.-B. Akademiska Bokhandeln; Leipzig: Otto Harrassowitz."
-  description:
   variants:
     - "P Holm"
 
 - title: "Papadopoulos-Kerameus, A. *Ἀνάλεκτα Ἱεροσολυμιτικῆς Σταχυολογίας*. St. Petersburg:
     V. Kirschbaum."
-  description:
   variants:
     - "P. Kerameus Ἀνάλ. Ἱεροσ."
     - "P Kerameus Ἀνάλ. Ἱερ."
@@ -4837,13 +4565,11 @@
 
 - title: "Papadopoulos-Kerameus, A. (1907). *Συλλογὴ Παλαιστινῆς καὶ Συριακῆς ἁγιολογίας*.
     St. Petersburg."
-  description:
   variants:
     - "P Kerameus Συλλογή"
 
 - title: "Mitteis, L. (1906). *[Griechische Urkunden der Papyrussammlung zu Leipzig](https://archive.org/details/ldpd_6873757_000)*.
     Erster Band. Leipzig: B. G. Teubner."
-  description:
   variants:
     - "P Leip"
 
@@ -4856,30 +4582,25 @@
     - "P Leyd"
 
 - title:
-  description:
   variants:
     - "P Liverpool Mus"
     - "Pap Liverpool Mus"
     - "Pap. Liverpool Mus"
 
 - title:
-  description:
   variants:
     - "P Merton"
 
 - title:
-  description:
   variants:
     - "P Mimaut"
 
 - title:
-  description:
   variants:
     - "P Mus Guimet"
 
 - title: "Eitrem, S. (Ed.). (1925). *[Papyri Osloenses, Fasc. I: Magical Papyri](https://archive.org/details/papyriosloensesunse)*.
     Oslo: Det Norske Videnskaps-Akademi i Oslo."
-  description:
   variants:
     - "P Oslo"
 
@@ -4902,7 +4623,6 @@
     - "P Russ Georg"
 
 - title: "Becker, C. H. *Papyri Schott-Reinhardt*. Heidelberg: Carl Winter."
-  description:
   variants:
     - "C H Becker P Schott-Reinh"
     - "P Schott-Reinhardt"
@@ -4912,7 +4632,6 @@
 
 - title: "A. Hauck (ed.), *Realencyklopädie für protestantische Theologie und Kirche*,
     3rd ed., Leipzig: J. C. Hinrichs"
-  description:
   variants:
     - "PRE3"
   postfixes:
@@ -4921,7 +4640,6 @@
 
 - title: "G. Wissowa (ed.), *Paulys Real-Encyclopädie der classischen Altertumswissenschaft*,
     Stuttgart: J. B. Metzler"
-  description:
   variants:
     - "Pauly-Wissowa"
   postfixes:
@@ -4949,12 +4667,10 @@
     - "PSI"
 
 - title:
-  description:
   variants:
     - "Pachomiana Latina"
 
 - title:
-  description:
   variants:
     - "Paris Cabinet d. Méd."
 
@@ -4962,14 +4678,12 @@
   # NOTE: Possibly T. E. Peet & W. L. S. Loat, The Cemeteries of Abydos, Part
   # III, 1913 (https://archive.org/details/cemeteriesofabyd35egyp). Plate XIII
   # has Coptic stelae, but we couldn't find Crum's ⲡⲥⲉⲣⲙⲏ on them.
-  description:
   variants:
     - "Peet Abydos"
 
 - title: "Peyron, A. (1841). *[Grammatica linguae Copticae: Accedunt additamenta ad
     Lexicon Copticum](https://archive.org/details/grammaticalingu00peyrgoog)*. Turin:
     Regio Typographeo."
-  description:
   variants:
     - "Pey Gr"
     - "Pey Gram"
@@ -4984,12 +4698,10 @@
     - "Pliny"
 
 - title:
-  description:
   variants:
     - "Plutarch"
 
 - title:
-  description:
   variants:
     - "Polotsky"
 
@@ -4997,7 +4709,6 @@
   # NOTE: Both postfixes probably refer to I. Pomialovskii's edition of the Life
   # of St. Paisios the Great, St. Petersburg, 1900
   # (https://prlib.ru/en/item/825849, restricted to reading rooms).
-  description:
   variants:
     - "Pomialovski"
     - "Pomialowski"
@@ -5007,7 +4718,6 @@
 
 - title: "F. Preisigke, *Sammelbuch Griechischer Urkunden aus Ägypten*, Straßburg:
     Karl J. Trübner"
-  description:
   variants:
     - "Preisigke Sammelb"
   postfixes:
@@ -5017,7 +4727,6 @@
 - title: "Preisigke, F. (1922). *Wörterbuch der griechischen Papyrusurkunden: mit
     Einschluss der griechischen Inschriften, Ausschriften, Ostraka, Mumienschilder
     usw. aus Ägypten*"
-  description:
   variants:
     - "Preisigke W. buch"
     - "Preisigke W buch"
@@ -5036,7 +4745,6 @@
 - title: "Bauer, W. (1928). *[Griechisch-Deutsches Wörterbuch zu den Schriften des
     Neuen Testaments und der übrigen urchristlichen Literatur](https://archive.org/details/griechischdeutsc0000walt)*.
     2nd ed. of E. Preuschen’s *Handwörterbuch*. Gießen: Alfred Töpelmann."
-  description:
   variants:
     - "Preuschen-Bauer"
 
@@ -5052,7 +4760,6 @@
     Paris: Imprimerie impériale."
   # NOTE: Crum uses 'Quatr' and 'Quatrem.', without a title, for the text of
   # Lamentations in this book.
-  description:
   variants:
     - "Quatr"
     - "Quatrem."
@@ -5060,26 +4767,22 @@
 
 - title: "É. Quatremère, *Mémoires géographiques et historiques sur l’Égypte*, Paris:
     F. Schoell, 1811"
-  description:
   variants:
     - "Quatremère Mém"
   postfixes:
     1: "[Vol. 1](https://archive.org/details/bub_gb_BkUlIQLLzLQC)."
 
 - title:
-  description:
   variants:
     - "R McKenzie"
 
 - title: "Raabe, R. (1895). *[Petrus der Iberer: Ein Charakterbild zur Kirchen- und
     Sittengeschichte des fünften Jahrhunderts](https://archive.org/details/petrusderiberer00raabgoog)*.
     Leipzig: J. C. Hinrichs’sche Buchhandlung."
-  description:
   variants:
     - "Raabe Petrus d. Iberer"
 
 - title:
-  description:
   variants:
     - "Rahlfs"
   postfixes:
@@ -5090,7 +4793,6 @@
     Sept Stu:
 
 - title:
-  description:
   variants:
     - "Reg Pach"
     - "Reg. Pachom."
@@ -5122,13 +4824,11 @@
     - "Dem Ryl"
 
 - title:
-  description:
   variants:
     - "Ryl Bull"
     - "Ryl Bulletin"
 
 - title: "*Religionsgeschichtliche Versuche und Vorarbeiten*"
-  description:
   variants:
     - "Religionsgesch. Vers. u. Vorarb."
   postfixes:
@@ -5137,7 +4837,6 @@
       (Vol. 3, no. 3). Giessen: Alfred Töpelmann."
 
 - title:
-  description:
   variants:
     - "Renaudot Lit"
     - "Renau. Lit"
@@ -5146,33 +4845,27 @@
     2:
 
 - title:
-  description:
   variants:
     - "Rev Bibl"
 
 - title:
-  description:
   variants:
     - "Rev Épigr"
     - "Rev Epigr"
 
 - title:
-  description:
   variants:
     - "Rev Ég Anc"
 
 - title:
-  description:
   variants:
     - "Rev Sémit"
 
 - title:
-  description:
   variants:
     - "Rev. d'Ég"
 
 - title:
-  description:
   variants:
     - "Revillout"
 
@@ -5185,14 +4878,12 @@
     - "Riedel Kirchenrechtsq"
 
 - title:
-  description:
   variants:
     - "Samannûdi's Scala"
 
 - title: "Schermann, T. (1907). *[Prophetarum vitae fabulosae, indices apostolorum
     discipulorumque Domini Dorotheo, Epiphanio, Hippolyto aliisque vindicata](https://archive.org/details/prophetarumvita00schegoog)*.
     Leipzig: B. G. Teubner."
-  description:
   variants:
     - "Schermann Prophet Vitae"
 
@@ -5221,7 +4912,6 @@
 
 - title: "*Acta Sanctorum Martyrum Orientalium et Occidentalium*, by Stefano Evodio
     Assemani"
-  description:
   variants:
     - "Assemani Ac Mar"
     - "Assemani Ac Mart Or"
@@ -5230,17 +4920,14 @@
     - "SE Assemani Acta Mart"
 
 - title:
-  description:
   variants:
     - "Sethe"
 
 - title:
-  description:
   variants:
     - "Sethe, _Amun u. die 8 Götter"
 
 - title: "*Untersuchungen zur Geschichte und Altertumskunde Aegyptens*, ed. K. Sethe"
-  description:
   variants:
     - "Sethe Untersuch."
   postfixes:
@@ -5261,25 +4948,21 @@
 
 - title: "*Demotische Urkunden zum ägyptischen Bürgschaftsrechte vorzüglich der
     Ptolemäerzeit*"
-  description:
   variants:
     - "Sethe Dem Urk"
     - "Sethe Dem Bürgsch"
 
 - title:
-  description:
   variants:
     - "Sethe Von Zahlen"
 
 - title:
-  description:
   variants:
     - "Sitz Bayr Ak"
 
 - title: "Sophocles, E. A. (1870). *[Greek Lexicon of the Roman and Byzantine Periods
     (from B.C. 146 to A.D. 1100)](https://archive.org/details/greeklexiconofro00soph_0)*.
     Boston: Little, Brown, and Company."
-  description:
   variants:
     - "Sophocles"
 
@@ -5287,7 +4970,6 @@
   # NOTE: Probably F. Preisigke & W. Spiegelberg, Ägyptische und griechische
   # Inschriften und Graffiti aus den Steinbrüchen des Gebel Silsile, Strassburg,
   # 1915. We found no scan.
-  description:
   variants:
     - "Spg & Preisigke Inschr... Gebel Silsile"
 
@@ -5321,7 +5003,6 @@
     Gloss:
 
 - title:
-  description:
   variants:
     - "Spg Aeg Mitteil"
 
@@ -5334,17 +5015,14 @@
     - "Spg Dem Gram"
 
 - title:
-  description:
   variants:
     - "Spg Dem Stud"
 
 - title:
-  description:
   variants:
     - "Spg Demotica"
 
 - title:
-  description:
   variants:
     - "Spg Etym"
     - "Spg Kopt Etym"
@@ -5352,7 +5030,6 @@
 
 - title: "Spiegelberg, W. (1912). *[Demotische Texte auf Krügen](https://archive.org/details/njp.32101076408655)*.
     (Demotische Studien, 5). Leipzig: J. C. Hinrichs’sche Buchhandlung."
-  description:
   variants:
     - "Spg Krugtexte"
 
@@ -5376,12 +5053,10 @@
 
 - title: "Socrates Spiro, *An Arabic-English vocabulary of the colloquial Arabic of
     Egypt*"
-  description:
   variants:
     - "Spiro"
 
 - title:
-  description:
   variants:
     - "Steinwenter"
 
@@ -5396,32 +5071,27 @@
     - "Strzygowski Kopt. Kunst"
 
 - title:
-  description:
   variants:
     - "Studi ... A Albertoni"
 
 - title:
-  description:
   variants:
     - "Suidas"
 
 - title: "Delehaye, H. (1902). *[Synaxarium ecclesiae Constantinopolitanae e codice
     Sirmondiano nunc Berolinensi](https://archive.org/details/DelehayeSynaxariumConstantinopolitanum)*.
     (Propylaeum ad Acta Sanctorum Novembris). Brussels: Socii Bollandiani."
-  description:
   variants:
     - "Synax Cpolit"
 
 - title: "Tait, J. G. (Ed.). *Greek Ostraca in the Bodleian Library at Oxford and
     Various Other Collections*. London: Egypt Exploration Society."
-  description:
   variants:
     - "Tait"
   postfixes:
     1: "[Vol. 1](https://archive.org/details/greekostracainbo0000unse_u8g0) (1930)."
 
 - title:
-  description:
   # TODO: (#522) Crum cites Tattam's editions of the Prophets ('Tatt Proph Maj'
   # and 'Tatt Proph Min') almost always as a bare "Tatt", which resolves to his
   # Lexicon ('Tatt'), so every such citation needs a manual label. Consider
@@ -5430,13 +5100,11 @@
     - "Tatt Proph Maj"
 
 - title:
-  description:
   variants:
     # NOTE: Only in manual labels.
     - "Tatt Proph Min"
 
 - title:
-  description:
   variants:
     - "Tebtunis"
     - "Tebtunis church fresco of hell"
@@ -5451,39 +5119,32 @@
     - "Tell Edfou"
 
 - title:
-  description:
   variants:
     - "Texts & Stud"
 
 - title: "Mina, Togo - *Le Martyre d'Apa Epima*"
-  description:
   variants:
     - "T Mina Epima"
     - "T Mena Epima"
     - "Mina"
 
 - title:
-  description:
   variants:
     - "Th Whittemore"
 
 - title:
-  description:
   variants:
     - "Theophrastus"
 
 - title:
-  description:
   variants:
     - "Till Dialektgram"
 
 - title:
-  description:
   variants:
     - "Till Schutzbriefe"
 
 - title:
-  description:
   variants:
     - "Univ Col Lond"
     - "Univ Coll Lond"
@@ -5497,12 +5158,10 @@
 - title:
   # NOTE: Probably H. Usener, Der heilige Theodosios: Schriften des Theodoros
   # und Kyrillos, Leipzig, 1890. We found no scan.
-  description:
   variants:
     - "Usener Theodos"
 
 - title:
-  description:
   variants:
     - "Vi Denkschr"
 
@@ -5521,7 +5180,6 @@
     Psalt:
 
 - title:
-  description:
   variants:
     - "Vita Pach"
     - "Vita Pachom"
@@ -5529,12 +5187,10 @@
 
 - title: "Vassiliev, A. (1893). *[Anecdota Graeco-Byzantina](https://archive.org/details/anecdotagraecoby00vass)*.
     Pars prior. Moscow: Universitas Caesarea."
-  description:
   variants:
     - "Vassiliev Anecd Gr Byz"
 
 - title:
-  description:
   variants:
     - "Vict & Alb Mus"
     - "Vict & Albert Mus"
@@ -5543,19 +5199,16 @@
     stele:
 
 - title:
-  description:
   variants:
     - "Ostr Stras Viereck"
 
 - title:
-  description:
   variants:
     # NOTE: Only after `BM`, but hard to treat as a postfix due to intervening
     # dialects!
     - "Vita Anton"
 
 - title:
-  description:
   variants:
     # NOTE: Only after `Bor` or `Va`, but hard to treat as a postfix due to
     # intervening dialects!
@@ -5574,17 +5227,14 @@
 - title: "Worrell, W. H. (1931). *[The Proverbs of Solomon in Sahidic Coptic according
     to the Chicago Manuscript](https://archive.org/details/oip12)*. (Oriental Institute
     Publications, 12). Chicago: The University of Chicago Press."
-  description:
   variants:
     - "Worrell's Prov"
 
 - title:
-  description:
   variants:
     - "Worrell"
 
 - title:
-  description:
   variants:
     - "Vizant Vrem"
     - "Vizant Vremen"
@@ -5592,30 +5242,25 @@
 - title: "Vollers, K. (1906). *[Katalog der islamischen, christlich-orientalischen,
     jüdischen und samaritanischen Handschriften der Universitäts-Bibliothek zu Leipzig](https://archive.org/details/katalogderislam00leipgoog)*.
     Mit einem Beitrag von J. Leipoldt. Leipzig: Otto Harrassowitz."
-  description:
   variants:
     - "Vollers Katal"
     - "Vollers"
 
 - title:
-  description:
   variants:
     - "Vulg"
 
 - title:
-  description:
   variants:
     - "W. Erichsen"
 
 - title:
   # NOTE: Probably S. Waszyński, Die Bodenpacht: Agrargeschichtliche
   # Papyrusstudien, vol. 1, Leipzig, 1905. We found no scan.
-  description:
   variants:
     - "Waszinski Bodenpacht"
 
 - title:
-  description:
   variants:
     - "Wessely"
 
@@ -5630,23 +5275,19 @@
     - "Wilcken Ostr"
 
 - title:
-  description:
   variants:
     # TODO: (#522) Same as `Cl Pr`?
     - "Woide"
 
 - title:
-  description:
   variants:
     - "Yassa Abd al-Masîh"
 
 - title:
-  description:
   variants:
     - "Z Deut Paläst Ver"
 
 - title:
-  description:
   variants:
     - "Z f Semit"
     - "Z. f. Semit"
@@ -5654,7 +5295,6 @@
     - "Z f Semitistik"
 
 - title:
-  description:
   variants:
     - "Zeits f Kircheng"
     - "Z. f. Kirchengesch."
@@ -5667,17 +5307,14 @@
     - "ZDMG"
 
 - title:
-  description:
   variants:
     - "Gk Zahn"
 
 - title:
-  description:
   variants:
     - "Zoega"
 
 - title:
-  description:
   variants:
     - "MRJames Catal MSS Corpus Chr Coll"
     - "MRJames Cat MSS Corp Chr Coll"
@@ -5699,21 +5336,18 @@
 # 1907 publication by Turaief.
 
 - title:
-  description:
   variants:
     - "Zap Imp Russ Arkheol Obš"
 
 - title:
   # NOTE: Probably Ibn al-Bayṭār, al-Jāmiʿ li-Mufradāt al-Adwiya wa-l-Aghdhiya.
   # Crum doesn't name the edition or the page.
-  description:
   variants:
     - "b. Baitâr"
 
 - title: "Silvestre de Sacy (Trans.). (1810). *[Relation de l’Égypte, par Abd-Allatif,
     médecin arabe de Bagdad](https://archive.org/details/b28739619)*. Paris: Treuttel
     et Würtz."
-  description:
   variants:
     - "ꜤAbd al-Latîf"
     - "De Sacy"

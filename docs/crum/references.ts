@@ -24,7 +24,7 @@ export class Source {
    */
   public constructor(
     public readonly titleHTML?: string | null,
-    public readonly descriptionHTML?: string[] | null
+    public readonly descriptionHTML?: string[]
   ) {}
 
   /**
@@ -46,7 +46,7 @@ export class Source {
    *   has no description.
    */
   public description(): HTMLElement[] {
-    if (!this.descriptionHTML?.length) {
+    if (!this.descriptionHTML) {
       return [];
     }
     if (!this.descriptionMemo) {
@@ -405,7 +405,7 @@ function fixes(record: Record<string, sax.Fix> | undefined | null): Fix[] {
 // Add all the variants to the map.
 sax.DATA.forEach((raw: sax.Source): void => {
   const source: Source | undefined =
-    raw.title || raw.description?.length
+    raw.title || raw.description
       ? new Source(raw.title, raw.description)
       : undefined;
 
