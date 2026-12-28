@@ -366,7 +366,7 @@ _CRUM_STATS: list[Stat] = [
                 for basename in os.listdir(paths.CRUM_EXPLANATORY_DIR)
             },
         ),
-        700,
+        None,
         const.MAX_NUM_ROOTS,
         Dash.CRUM_APPENDICES,
     ),
