@@ -38,8 +38,11 @@
 #
 #   - title: "E. Amélineau, *Œuvres de Schenoudi*, 1907 ff"
 #     description:
-#       - "Amélineau, E. (1907). *[Œuvres de Schenoudi …](https://…)*.
-#         Tome 1. Paris: E. Leroux."
+#       - |-
+#         Amélineau, E. (1907–1914). *Œuvres de Schenoudi …*. Paris: E. Leroux.
+#
+#         - **1**: [Tome 1](https://…) (1907).
+#         - **2**: [Tome 2](https://…) (1914).
 #     variants:
 #       - "A"
 #     postfixes:
@@ -54,8 +57,6 @@
 #   the description would largely overlap, put everything in the title, including
 #   the hyperlink, and omit the description. Use the description only for what
 #   the title doesn't say, such as a list of volumes, or a note.
-#   TODO: (#522) The above convention was not applied uniformly. Apply
-#   everywhere below.
 # - `description` (optional): A list of lines, shown as a bulleted list under
 #   the title.
 #   In Section 1, this is typically a full bibliographic reference, with a link
@@ -118,8 +119,8 @@
 #
 # An edition, unlike a volume, IS part of the abbreviation. Crum marks it with a
 # superscript, as in the fourth edition of 'Erman Gr', which the Wiki writes
-# 'Erman _Gr_^4'. Write it in plain digits, as in the postfix 'Gr4' of 'Erman',
-# or the variant 'Brockelmann Lex1'.
+# 'Erman _Gr_^4'. Write it in plain digits, as in the variants 'Erman Gr4' and
+# 'Brockelmann Lex1'.
 #
 # Each postfix or prefix is written as `key: value`, where the value says what
 # the tooltip shows for it. The value can be one of the following:
@@ -218,7 +219,6 @@
 #
 # A reader who hovers over a citation should see the work that is cited, and
 # nothing that leaves them wondering why it's there.
-# TODO: (#522) Some entries predate these conventions. Apply them everywhere.
 
 # NOTE: ONE ENTRY PER WORK. Give each work its own entry, even if Crum cites
 # several works by the same author. If the author's name alone stands for one of
@@ -227,7 +227,9 @@
 # as in '{Amél. _l c_ 557}{8}'.
 
 # NOTE: VOLUMES. The title is the full title of the whole work, and each volume
-# adds only what is specific to it.
+# adds only what is specific to it. In Section 1, the title is Crum's own, so the
+# full title opens the description instead, with the volumes nested under it. See
+# `Dozy`.
 # 1. If Crum cites MOST VOLUMES, or a reader of one would be interested in the
 #    others, list them all in the description, one item per volume. See `BGU`.
 # 2. If he cites A FEW OF MANY, or just one, make the number of each volume that
@@ -292,10 +294,11 @@
   # However, we refrain from adding 'Am' as a variant to prevent conflict
   # with Actes des Martyrs.
   description:
-    - "Amélineau, E. (1907). *[Œuvres de Schenoudi: texte copte et traduction française](https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up)*.
-      Tome 1. Paris: E. Leroux."
-    - "Amélineau, E. (1914). *[Œuvres de Schenoudi: texte copte et traduction française](https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up)*.
-      Tome 2. Paris: E. Leroux."
+    - |-
+      Amélineau, E. (1907–1914). *Œuvres de Schenoudi: texte copte et traduction française*. Paris: E. Leroux.
+
+      - **1**: [Tome 1](https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up) (1907).
+      - **2**: [Tome 2](https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up) (1914).
   variants:
     - "A"
 
@@ -596,7 +599,7 @@
   description:
     - "Erman, A. (1904). *[Aegyptische Urkunden aus den Königlichen Museen zu Berlin:
       Koptische Urkunden (BKU)](https://archive.org/details/mdp.39015020865393/page/n9/mode/2up)*.
-      Vol. 1. Berlin: Weidmannsche Buchhandlung. [Several of the BKU I texts (along
+      Vol. **1**. Berlin: Weidmannsche Buchhandlung. [Several of the BKU I texts (along
       with other collections) have been digitised at the [Berliner Papyrusdatenbank](https://berlpap.smb.museum/bku-i/).]"
     - "Some of the texts are catalogued as the *bku* series on [papyri.info](https://papyri.info/search?SERIES=bku)."
     - "**Kam**: Kambysesroman in BKU I, no. 31, acc. to pp. in lower margins & line"
@@ -938,44 +941,35 @@
 - title: "H. De Vis, *Homélies Coptes* (= *Coptica* I, V), 1922, 1929 (**DeV** alone
     = vol. I)"
   description:
-    - "De Vis, H. (1922). *[Homélies coptes de la Vaticane](https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up)*.
-      (Coptica, vol. I). Hauniae [Copenhagen]: Gyldendal."
-    - "De Vis, H. (1929). *[Homélies coptes de la Vaticane](https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up)*.
-      (Coptica, vol. V). Hauniae [Copenhagen]: Gyldendal."
+    - |-
+      De Vis, H. (1922–1929). *Homélies coptes de la Vaticane*. Hauniae [Copenhagen]: Gyldendal.
+
+      - **1**: [Vol. I](https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up) (Coptica, vol. I, 1922).
+      - **2**: [Vol. II](https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up) (Coptica, vol. V, 1929).
   variants:
     - "De V"
     - "De Vis"
 
 - title: "*The Difnar*, ed. O’Leary, I, II, III, 1926-30"
+  # NOTE: Part II is also available at https://www.copticplace.org/files/Difnar2.pdf.
   description:
-    - "O’Leary, De L. (1926). *[The Difnar (Antiphonarium) of the Coptic Church (first
-      four months) from the Manuscript in the John Rylands Library, Manchester, with
-      fragments of a Difnar recently recovered at the Der Abu Makar in the Wadi n-Natrun](https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=5)*.
-      London: Luzac & Co."
-    # TODO: (#522) The two links below are confusing!
-    - "O’Leary, De L. (1928). *[The Difnar (Antiphonarium) of the Coptic Church](https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=137)[:
-      Part II (second four months, Tubeh, Amshir, Barmahat and Barmuda) from the Vatican
-      Codex Copt. Borgia 59](https://www.copticplace.org/files/Difnar2.pdf)*. London:
-      Luzac & Co."
-    - "O’Leary, De L. (1930). *[The Difnar (Antiphonarium) of the Coptic Church: Part
-      III (Months Bashons, Baounah, Abib, Mesre and the intercalary days of Nasi)
-      from the Vatican Codex Copt. Borgia 53 (2). With an Appendix containing Hymn
-      fragments preserved in Bristol Museum and Art Gallery](https://nrs.lib.harvard.edu/URN-3:FHCL:103552226:VIEW?n=1)*.
-      London: Luzac & Co."
+    - |-
+      O’Leary, De L. (1926–1930). *The Difnar (Antiphonarium) of the Coptic Church*. London: Luzac & Co.
+
+      - **1**: *[First four months, from the Manuscript in the John Rylands Library, Manchester, with fragments of a Difnar recently recovered at the Der Abu Makar in the Wadi n-Natrun](https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=5)* (1926).
+      - **2**: *[Part II (second four months, Tubeh, Amshir, Barmahat and Barmuda) from the Vatican Codex Copt. Borgia 59](https://nrs.lib.harvard.edu/URN-3:FHCL:103551689:VIEW?n=137)* (1928).
+      - **3**: *[Part III (Months Bashons, Baounah, Abib, Mesre and the intercalary days of Nasi) from the Vatican Codex Copt. Borgia 53 (2). With an Appendix containing Hymn fragments preserved in Bristol Museum and Art Gallery](https://nrs.lib.harvard.edu/URN-3:FHCL:103552226:VIEW?n=1)* (1930).
   variants:
     - "Dif"
 
 - title: "*Demotic Magical Papyrus*, ed. Griffith & Thompson, 1904 ff"
   description:
-    - "Griffith, F. Ll., & Thompson, H. (1904). *[The Demotic Magical Papyrus of London
-      and Leiden](https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-1/page/n3/mode/2up)*.
-      London: H. Grevel & Co."
-    - "Griffith, F. Ll., & Thompson, H. (1905). *[The Demotic Magical Papyrus of London
-      and Leiden](https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-2/page/n1/mode/2up)*,
-      Vol. II: hand copy of the text. London: H. Grevel & Co."
-    - "Griffith, F. Ll., & Thompson, H. (1909). *[The Demotic Magical Papyrus of London
-      and Leiden](https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-3/page/n1/mode/2up)*,
-      Vol. III: Indices. London: H. Grevel & Co."
+    - |-
+      Griffith, F. Ll., & Thompson, H. (1904–1909). *The Demotic Magical Papyrus of London and Leiden*. London: H. Grevel & Co.
+
+      - [Vol. I](https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-1/page/n3/mode/2up) (1904).
+      - [Vol. II](https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-2/page/n1/mode/2up): hand copy of the text (1905).
+      - [Vol. III](https://archive.org/details/the-demotic-magical-papyrus-of-london-and-leiden-v.-3/page/n1/mode/2up): Indices (1909).
   variants:
     - "DM"
   postfixes:
@@ -986,10 +980,11 @@
 
 - title: "R. Dozy, *Supplém. aux diet. arabes*, 1881"
   description:
-    - "Dozy, R. (1881). *[Supplément aux dictionnaires arabes](https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage)*.
-      Tome I. Leyde: E. J. Brill."
-    - "Dozy, R. (1881). *[Supplément aux dictionnaires arabes](https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage)*.
-      Tome II. Leyde: E. J. Brill."
+    - |-
+      Dozy, R. (1881). *Supplément aux dictionnaires arabes*. Leyde: E. J. Brill.
+
+      - **1**: [Tome I](https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage).
+      - **2**: [Tome II](https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage).
   variants:
     - "Dozy"
 
@@ -1017,12 +1012,12 @@
 - title: "*Monastery of Epiphanius*, ed. Winlock, Crum & Evelyn White, 1926, acc.
     to numbers"
   description:
-    - "Winlock, H. E, & Crum, W. E. (1926). *[The Monastery of Epiphanius at Thebes.
-      Part I: The archaeological material by H. E. Winlock, and the literary material
-      by W. E. Crum](https://archive.org/details/monasteryofepiph01winl/page/n7/mode/2up)*.
+    - "**1**: Winlock, H. E, & Crum, W. E. (1926). *[The Monastery of Epiphanius at
+      Thebes. Part I: The archaeological material by H. E. Winlock, and the literary
+      material by W. E. Crum](https://archive.org/details/monasteryofepiph01winl/page/n7/mode/2up)*.
       New York: The Metropolitan Museum of Art."
-    - "Crum, W. E., & Evelyn White, H. G. (1926). *[The Monastery of Epiphanius at
-      Thebes. Part II: Coptic ostraca and papyri edited with translations and commentaries
+    - "**2**: Crum, W. E., & Evelyn White, H. G. (1926). *[The Monastery of Epiphanius
+      at Thebes. Part II: Coptic ostraca and papyri edited with translations and commentaries
       by W. E. Crum, and Greek ostraca and papyri edited with translations and commentaries
       by H. G. Evelyn White](https://archive.org/details/monasteryofepiph02winl/page/n7/mode/2up)*.
       New York: The Metropolitan Museum of Art."
@@ -1064,11 +1059,11 @@
 - title: "Griffith, *Oxford Excavations in Nubia*, in *Liverpool Annals of Archaeol.
     & Anthropol.* (1) xiii 17, (2) _ib._ 49, (3) xiv 57"
   description:
-    - "Griffith, F. Ll. (1926). [Oxford Excavations in Nubia](https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_1-2/page/n37/mode/2up).
+    - "**1**: Griffith, F. Ll. (1926). [Oxford Excavations in Nubia](https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_1-2/page/n37/mode/2up).
       *Annals of Archaeology and Anthropology*, XIII(1-2), 17-37, plus plates."
-    - "Griffith, F. Ll. (1926). [Oxford Excavations in Nubia](https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_3-4/page/48/mode/2up).
+    - "**2**: Griffith, F. Ll. (1926). [Oxford Excavations in Nubia](https://archive.org/details/annals-of-archaeology-and-anthropology_1926_13_3-4/page/48/mode/2up).
       *Annals of Archaeology and Anthropology*, XIII(3-4), 49-93, plus plates."
-    - "Griffith, F. Ll. (1927). [Oxford Excavations in Nubia](https://archive.org/details/annals-of-archaeology-and-anthropology_1927_14_3-4/page/56/mode/2up).
+    - "**3**: Griffith, F. Ll. (1927). [Oxford Excavations in Nubia](https://archive.org/details/annals-of-archaeology-and-anthropology_1927_14_3-4/page/56/mode/2up).
       *Annals of Archaeology and Anthropology*, XIV(3-4), 57-116, plus plates."
   variants:
     - "Faras"
@@ -1222,24 +1217,24 @@
   variants:
     - "Heng B"
 
-# TODO: (#522) Split the following. It's confusing!
-
-- title: "E. Amélineau, *De Historia Lausiaca*, 1887; but **Hist Laus** = E. C. Butler’s
-    edition of Greek text (= *Texts & Studies* vi)"
+- title: "E. Amélineau, *De Historia Lausiaca*, 1887"
+  # NOTE: Crum lists this and the following under one item, but they are
+  # distinct works.
   description:
     - "Amélineau, E. (1887). *[De Historia Lausiaca: Quænam sit hujus ad monachorum
       Aegyptiorum historiam scribendam utilitas](https://archive.org/details/dehistorialausia00am/page/n1/mode/2up)*.
       Paris: E. Leroux."
-    - "Butler, D. C. (1898). *[The Lausiac History of Palladius. Vol. I: A Critical
-      Discussion Together with Notes on Early Egyptian Monachism](https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up)*.
-      (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol.
-      6, No. 1). Cambridge: University Press."
-    - "Butler, D. C. (1904). *[The Lausiac History of Palladius. Vol. II: The Greek
-      Text edited with Introduction and Notes](https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up)*.
-      (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol.
-      6, No. 2). Cambridge: University Press."
   variants:
     - "HL"
+
+- title: "E. C. Butler’s edition of Greek text (= *Texts & Studies* vi)"
+  description:
+    - |-
+      Butler, D. C. (1898–1904). *The Lausiac History of Palladius*. 2 vols. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6). Cambridge: University Press.
+
+      - **1**: *[A Critical Discussion Together with Notes on Early Egyptian Monachism](https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up)* (No. 1, 1898).
+      - **2**: *[The Greek Text edited with Introduction and Notes](https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up)* (No. 2, 1904).
+  variants:
     - "Hist Laus"
     - "Hist. Laus."
     - "HL Butler"
@@ -1256,8 +1251,6 @@
   variants:
     - "HT"
   postfixes:
-    Copt Palimp:
-    Gosp of Jo:
     # Prevent 'L' from being interpreted as a suffix annotation.
     # Other single-letter manuscript numbers are treated as suffixes rather than
     # postfixes.
@@ -1456,14 +1449,12 @@
 - title: "A. Kropp, *Ausgewählte Kopt. Zaubertexte*, 1930-31, numbered by letters
     A, B &c"
   description:
-    - "Kropp, A. M. (1931). *[Ausgewählte koptische Zaubertexte. Band I: Textpublikation](https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up)*.
-      Bruxelles: Fondation Égyptologique Reine Élisabeth."
-    - "Kropp, A. M. (1931). *[Ausgewählte koptische Zaubertexte. Band II: Übersetzungen
-      und Anmerkungen](https://archive.org/details/ausgewhltekoptis0012krop/page/n163)*.
-      Bruxelles: Fondation Égyptologique Reine Élisabeth."
-    - "Kropp, A. M. (1930). *[Ausgewählte koptische Zaubertexte. Band III: Einleitung
-      in koptische Zaubertexte](https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up)*.
-      Bruxelles: Fondation Égyptologique Reine Élisabeth."
+    - |-
+      Kropp, A. M. (1930–1931). *Ausgewählte koptische Zaubertexte*. Bruxelles: Fondation Égyptologique Reine Élisabeth.
+
+      - **1**: *[Textpublikation](https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up)* (1931).
+      - **2**: *[Übersetzungen und Anmerkungen](https://archive.org/details/ausgewhltekoptis0012krop/page/n163)* (1931).
+      - **3**: *[Einleitung in koptische Zaubertexte](https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up)* (1930).
   variants:
     - "Kropp"
   postfixes:
@@ -1506,13 +1497,6 @@
   variants:
     - "Lag"
     - "Lagarde"
-  postfixes:
-    Ges Abh:
-    Ges. Abh.:
-    Gesam. Abh.:
-    Onom Sacr:
-    Mitteil.:
-    Mitth:
 
 - title: "*Kitâb al-Lakân*, Cairo, 1921"
   description:
@@ -1561,11 +1545,11 @@
 
 - title: "Lemm, *Sahidische Bibelfragmente* I, II, III"
   description:
-    - "Lemm, O. von. (1890). [Sahidische Bibelfragmente. I](https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_02_lemm.pdf).
+    - "**1**: Lemm, O. von. (1890). [Sahidische Bibelfragmente. I](https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_02_lemm.pdf).
       *Bulletin de l’Académie impériale des sciences de St.-Pétersbourg*, X, 5-16."
-    - "Lemm, O. von. (1890). [Sahidische Bibelfragmente. II](https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_04_lemm.pdf).
+    - "**2**: Lemm, O. von. (1890). [Sahidische Bibelfragmente. II](https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_10_1890_04_lemm.pdf).
       *Bulletin de l’Académie impériale des sciences de St.-Pétersbourg*, X, 79-97."
-    - "Lemm, O. von. (1906). [Sahidische Bibelfragmente. III](https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_12_1902-1906_08_lemm.pdf).
+    - "**3**: Lemm, O. von. (1906). [Sahidische Bibelfragmente. III](https://www.orientalstudies.ru/rus/images/pdf/journals/Melanges_Asiatiques_12_1902-1906_08_lemm.pdf).
       *Bulletin de l’Académie impériale des sciences de St.-Pétersbourg*, XII, 79-97."
   variants:
     - "L Bib"
@@ -1888,9 +1872,6 @@
 
 - title: "*Oratio Cypriani* in *Veröffentl. a. d. badischen Papyrussamml.*, Heft 5,
     1934, p. 305 ff"
-  # NOTE: PBad occurs as a standalone abbreviation in Crum, but we treat it
-  # as a variant to simplify the pipeline.
-  # TODO: (#522) Merging `PBad` and `Orat Cyp` was a mistake, they're distinct.
   description:
     - "Bilabel, F., & Grohmann, A. (1934). *Griechische, koptische und arabische Texte
       zur Religion und religiösen Literatur in Ägyptens Spätzeit*. (Veröffentlichungen
@@ -1900,8 +1881,6 @@
   variants:
     - "Orat Cyp"
     - "Or Cyp"
-    - "P Bad"
-    - "P Baden"
 
 - title: "*Oriens Christianus* (periodical)"
   description:
@@ -2085,6 +2064,22 @@
     - "Pasc Lect"
     - "Pas Lec"
 
+- title: "*Veröffentl. a. d. badischen Papyrussamml.*, Heft 5"
+  description:
+    - "Bilabel, F., & Grohmann, A. (1934). *Griechische, koptische und arabische Texte
+      zur Religion und religiösen Literatur in Ägyptens Spätzeit*. (Veröffentlichungen
+      aus den badischen Papyrus-Sammlungen, Heft **5**). Heidelberg: Verlag der Universitätsbibliothek.
+      [If you know of a digital copy, please [contact me](https://www.coptist.com/contact-%e2%b2%a7%e2%b2%81%e2%b2%99%e2%b2%9f%e2%b2%93/)]"
+    - "The texts of Heft 5 are catalogued as volume 5 of the *p.bad* series on [papyri.info](https://papyri.info/search?SERIES=p.bad&VOLUME=5)."
+  variants:
+    - "P Bad"
+    - "P Baden"
+  postfixes:
+    # NOTE: Crum's list only names Heft 5, but No. 93, which he cites twice, is in
+    # Heft 4 (https://beehive.zaw.uni-heidelberg.de/dev/info/6384).
+    93: "No. 93 is in Heft 4: Bilabel, F. (1924). *Griechische Papyri*. (Veröffentlichungen
+      aus den badischen Papyrus-Sammlungen, Heft 4). Heidelberg."
+
 - title: "Papyri in collection of Mr. Chester Beatty, London (Crum’s copies)"
   variants:
     - "P. Beatty"
@@ -2100,15 +2095,12 @@
 - title: "*Papyrus grecs d’ époque byzantine*, ed. J. Maspero (Catal. Gén. Musée du
     Caire, 1911 ff.)"
   description:
-    - "Maspero, J. (1911). *[Papyrus grecs d’époque byzantine, Tome I](https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up)*
-      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67001-67124).
-      Le Caire: Impr. de l’Institut français d’archéologie orientale."
-    - "Maspero, J. (1913). *[Papyrus grecs d’époque byzantine, Tome II](https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up)*
-      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67125-67278).
-      Le Caire: Impr. de l’Institut français d’archéologie orientale."
-    - "Maspero, J. (1916). *[Papyrus grecs d’époque byzantine, Tome III](https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up)*
-      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 67279-67359).
-      Le Caire: Impr. de l’Institut français d’archéologie orientale."
+    - |-
+      Maspero, J. (1911–1916). *Papyrus grecs d’époque byzantine*. (Catalogue général des antiquités égyptiennes du Musée du Caire). Le Caire: Impr. de l’Institut français d’archéologie orientale.
+
+      - **1**: [Tome I](https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up) (1911, N. 67001-67124).
+      - **2**: [Tome II](https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up) (1913, N. 67125-67278).
+      - **3**: [Tome III](https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up) (1916, N. 67279-67359).
     - "The texts are catalogued as the *p.cair.masp* series on [papyri.info](https://papyri.info/search?SERIES=p.cair.masp),
       where images are available for nearly all of the texts, and transcriptions for
       most of them."
@@ -2164,10 +2156,11 @@
 
 - title: "*Papyri Graecae Magicae*, ed. K. Preisendanz I, II, 1928, 1931"
   description:
-    - "Preisendanz, K. (1928). *[Papyri Graecae Magicae: Die griechischen Zauberpapyri](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1)*,
-      Band I. Leipzig: B. G. Teubner."
-    - "Preisendanz, K. (1931). *[Papyri Graecae Magicae: Die griechischen Zauberpapyri](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2)*,
-      Band II. Leipzig: B. G. Teubner."
+    - |-
+      Preisendanz, K. (1928–1931). *Papyri Graecae Magicae: Die griechischen Zauberpapyri*. Leipzig: B. G. Teubner.
+
+      - **1**: [Band I](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1) (1928).
+      - **2**: [Band II](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2) (1931).
   variants:
     - "PGM"
     - "PMG"
@@ -2193,20 +2186,14 @@
 
 - title: "*Greek Papyri in British Museum*, ed. Kenyon & Bell, acc. to pp"
   description:
-    - "Kenyon, F. G. (1893). *[Greek Papyri in the British Museum: Catalogue with
-      Texts](https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up)*,
-      Vol. I. London: British Museum."
-    - "Kenyon, F. G. (1898). *[Greek Papyri in the British Museum: Catalogue with
-      Texts](https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up)*.
-      Vol. II. London: British Museum."
-    - "Kenyon, F. G., & Bell, H. I. (1907). *[Greek Papyri in the British Museum:
-      Catalogue with Texts](https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up)*.
-      Vol. III. London: British Museum."
-    - "Bell, H. I., (1910). *[Greek Papyri in the British Museum: Catalogue with Texts](https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up)*,
-      Vol. IV: *The Aphrodito Papyri* (with an appendix of Coptic Papyri edited by
-      W. E. Crum). London: British Museum."
-    - "Bell, H. I. (1917). *[Greek Papyri in the British Museum: Catalogue with Texts](https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up)*.
-      Vol. V. London: British Museum."
+    - |-
+      *Greek Papyri in the British Museum: Catalogue with Texts*. London: British Museum.
+
+      - **1**: [Vol. I](https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up), ed. F. G. Kenyon (1893).
+      - **2**: [Vol. II](https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up), ed. F. G. Kenyon (1898).
+      - **3**: [Vol. III](https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up), ed. F. G. Kenyon & H. I. Bell (1907).
+      - **4**: [Vol. IV](https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up): *The Aphrodito Papyri* (with an appendix of Coptic Papyri edited by W. E. Crum), ed. H. I. Bell (1910).
+      - **5**: [Vol. V](https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up), ed. H. I. Bell (1917).
     - "The texts are catalogued as the *p.lond* series on [papyri.info](https://papyri.info/search?SERIES=p.lond),
       where transcriptions are available for most of them."
   variants:
@@ -2325,11 +2312,11 @@
 
 - title: "*I Papiri Copti… di Torino*, ed. F. Rossi, acc. to volume, fascicule & page"
   description:
-    - "Rossi, F. (1887). *I Papiri Copti del Museo Egizio di Torino*, Vol. I (five
-      fascicles). Torino: Ermanno Loescher. The five fascicles of this volume available
-      on [Alin Suciu’s blog](https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/)."
-    - "Rossi, F. (1892). *[I Papiri Copti del Museo Egizio di Torino](https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&gbpv=1&pg=PP9&printsec=frontcover)*.
-      Vol. II (four fascicles). Torino: Ermanno Loescher."
+    - |-
+      Rossi, F. (1887–1892). *I Papiri Copti del Museo Egizio di Torino*. Torino: Ermanno Loescher.
+
+      - **1**: Vol. I (1887). Its five fascicles are available on [Alin Suciu’s blog](https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/).
+      - **2**: [Vol. II](https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&gbpv=1&pg=PP9&printsec=frontcover) (1892, four fascicles).
   variants:
     - "R"
 
@@ -2579,14 +2566,11 @@
 
 - title: "*Synaxarium Alexandrinum*, ed. J. Forget (CSCO.), 1905, 1912"
   description:
-    - "Forget, I. (1905). *[Synaxarium Alexandrinum, I, 1](https://archive.org/details/synaxariumalexan0047copt)*.
-      (Corpus Scriptorum Christianorum Orientalium, Vol. 47. Scriptores Arabici, Tomus
-      3). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie
-      Orientaliste L. Durbecq."
-    - "Forget, I. (1912). *[Synaxarium Alexandrinum, II](https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up)*.
-      (Corpus Scriptorum Christianorum Orientalium, Vol. 67. Scriptores Arabici, Tomus
-      11). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie
-      Orientaliste L. Durbecq."
+    - |-
+      Forget, I. (1905–1912). *Synaxarium Alexandrinum*. (Corpus Scriptorum Christianorum Orientalium. Scriptores Arabici). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq.
+
+      - **1**: [I, 1](https://archive.org/details/synaxariumalexan0047copt) (CSCO Vol. 47, Tomus 3, 1905).
+      - **2**: [II](https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up) (CSCO Vol. 67, Tomus 11, 1912).
   variants:
     - "Synax"
   postfixes:
@@ -2729,8 +2713,33 @@
 
 - title: "Gebhardt, Harnack & C. Schmidt, *Texte u. Untersuchungen* (Bd. 43 *Gespräche
     Jesu*)"
-  description:
-    - "Schmidt, C. (1919). *[Gespräche Jesu mit seinen Jüngern nach der Auferstehung:
+  variants:
+    - "TU"
+  postfixes:
+    # NOTE: This is cited once, as 'TU 9 1 6', by its number in the new series. The
+    # quote is on p. 6 of the work that Crum otherwise cites as 'TU 24'.
+    9: "Schmidt, C. (1903). *[Die alten Petrusakten im Zusammenhang der apokryphen
+      Apostellitteratur nebst einem neuentdeckten Fragment](https://archive.org/details/texteunduntersuc23akad/page/n616/mode/1up)*.
+      (Neue Folge, Band 9, Heft 1 = Der ganzen Reihe Band 24, Heft 1). Leipzig: J.
+      C. Hinrichs’sche Buchhandlung."
+    # NOTE: This also covers 'TU 20 5 6', which is likely a slip for 'TU 20 4 b 6':
+    # the quote is on p. 6 of this work.
+    20: "Schmidt, C. (1901). *[Fragmente einer Schrift des Märtyrerbischofs Petrus
+      von Alexandrien](https://archive.org/details/texteunduntersuc20akad/page/n754/mode/1up)*.
+      (Neue Folge, Band 5, Heft 4b = Der ganzen Reihe Band 20, Heft 4b). Leipzig:
+      J. C. Hinrichs’sche Buchhandlung."
+    24: "Schmidt, C. (1903). *[Die alten Petrusakten im Zusammenhang der apokryphen
+      Apostellitteratur nebst einem neuentdeckten Fragment](https://archive.org/details/texteunduntersuc23akad/page/n616/mode/1up)*.
+      (Neue Folge, Band 9, Heft 1 = Der ganzen Reihe Band 24, Heft 1). Leipzig: J.
+      C. Hinrichs’sche Buchhandlung."
+    26: "Leipoldt, J. (1904). *[Saïdische Auszüge aus dem 8. Buche der Apostolischen
+      Konstitutionen](https://archive.org/details/texteunduntersuc26akad/page/n126/mode/1up)*.
+      (Neue Folge, Band 11, Heft 1b = Der ganzen Reihe Band 26, Heft 1b). Leipzig:
+      J. C. Hinrichs’sche Buchhandlung."
+    32: "Lietzmann, H. (1908). *[Das Leben des heiligen Symeon Stylites](https://archive.org/details/texteunduntersuc32akad/page/n612/mode/1up)*.
+      (3. Reihe, Band 2, Heft 4 = Der ganzen Reihe Band 32, Heft 4). Leipzig: J. C.
+      Hinrichs’sche Buchhandlung."
+    43: "Schmidt, C. (1919). *[Gespräche Jesu mit seinen Jüngern nach der Auferstehung:
       Ein katholisch-apostolisches Sendschreiben des 2. Jahrhunderts. Nach einem koptischen
       Papyrus des Institut de la Mission Archéologique Française au Caire unter Mitarbeit
       von Herrn Pierre Lacau derzeitigem Generaldirektor der Ägypt. Museen. Herausgegeben,
@@ -2738,8 +2747,6 @@
       von Isaak Wajnberg](https://archive.org/details/texteunduntersuc43akad/page/n5/mode/2up)*.
       (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 3. Reihe,
       Band 13 = Der ganzen Reihe Band 43). Leipzig: J. C. Hinrichs’sche Buchhandlung."
-  variants:
-    - "TU"
 
 - title: "Tuki, *Rudimenta Linguae Coptae*, 1778"
   description:
@@ -2929,8 +2936,10 @@
 - title:
   variants:
     - "A Schiller"
-  postfixes:
-    Krit Viertelj f Gesetzg:
+
+- title:
+  variants:
+    - "A Schiller Krit Viertelj f Gesetzg"
 
 - title:
   variants:
@@ -3280,8 +3289,10 @@
   variants:
     - "C Baynes"
     - "C A Baynes"
-  postfixes:
-    Gnostic Treatise:
+
+- title:
+  variants:
+    - "C A Baynes Gnostic Treatise"
 
 - title:
   variants:
@@ -3308,11 +3319,19 @@
 - title:
   variants:
     - "Budge"
-  postfixes:
-    Bibl Texts:
-    George of Lydda:
-    Paradise:
-    St George of Lydda:
+
+- title:
+  variants:
+    - "Budge Bibl Texts"
+
+- title:
+  variants:
+    - "Budge George of Lydda"
+    - "Budge St George of Lydda"
+
+- title:
+  variants:
+    - "Budge Paradise"
 
 - title: "Becker, C. H. (1902–1903). *[Beiträge zur Geschichte Ägyptens unter dem
     Islam](https://archive.org/details/beitrgezurgesc00beckuoft)*. 2 parts. Strassburg:
@@ -3420,10 +3439,10 @@
   variants:
     - "Columb Univ"
 
-- title: "*Commentationes Philologicae* in honour of I. V. Pomialovskii, 1897"
-  description:
-    - "*[Commentationes philologicae: Сборникъ статей въ честь Ивана Васильевича Помяловскаго](https://archive.org/details/commentationesp00pomigoog)*.
-      (1897). St. Petersburg: Imperial Academy of Sciences."
+- title: "*[Commentationes philologicae: Сборникъ статей въ честь Ивана Васильевича
+    Помяловскаго](https://archive.org/details/commentationesp00pomigoog)* [collected
+    articles in honour of I. V. Pomialovskii]. (1897). St. Petersburg: Imperial Academy
+    of Sciences."
   variants:
     - "Commentar Philol I Pomialovski"
 
@@ -3484,10 +3503,8 @@
   variants:
     - "Descensus in Infern."
 
-- title: "L. Deubner, *Kosmas und Damian*, 1907"
-  description:
-    - "Deubner, L. (1907). *[Kosmas und Damian: Texte und Einleitung](https://archive.org/details/kosmasunddamian00deubgoog)*.
-      Leipzig und Berlin: B. G. Teubner."
+- title: "Deubner, L. (1907). *[Kosmas und Damian: Texte und Einleitung](https://archive.org/details/kosmasunddamian00deubgoog)*.
+    Leipzig und Berlin: B. G. Teubner."
   variants:
     - "Deubner Kosm. u. Dam."
 
@@ -3535,9 +3552,11 @@
 - title:
   variants:
     - "Dévaud"
-  postfixes:
-    Ét:
-    Études:
+
+- title:
+  variants:
+    - "Dévaud Ét"
+    - "Dévaud Études"
 
 - title:
   variants:
@@ -3589,9 +3608,14 @@
 - title:
   variants:
     - "Erman"
-  postfixes:
-    Gr4:
-    Aegypt. Relig.2:
+
+- title:
+  variants:
+    - "Erman Aegypt. Relig.2"
+
+- title:
+  variants:
+    - "Erman Gr4"
 
 - title: "Erman, A., & Lange, H. O. (1925). *[Papyrus Lansing: Eine ägyptische Schulhandschrift
     der 20. Dynastie](https://archive.org/details/Erman_Lange_1925)*. (Det Kgl. Danske
@@ -3606,11 +3630,12 @@
     - "Esaias Abbas"
 
 - title:
+  # NOTE: All of Crum's citations are to the *Historia Ecclesiastica*, even those
+  # that only name Eusebius.
   variants:
     - "Euseb"
     - "Eusebius"
-  postfixes:
-    HE:
+    - "Euseb HE"
 
 - title:
   # NOTE: Probably H. G. Evelyn White, The Monasteries of the Wâdi 'n Natrûn,
@@ -3666,13 +3691,11 @@
     - "F Petrie fragm Athribis"
     - "F Petrie MS Athribis"
 
-- title: "F. X. Kraus, *Real-Encyklopädie der christlichen Alterthümer*, 1882-86"
+- title: "Kraus, F. X. (ed.) (1882–1886). *Real-Encyklopädie der christlichen Alterthümer*.
+    2 vols. Freiburg im Breisgau: Herder’sche Verlagshandlung."
   description:
-    - |-
-      Kraus, F. X. (ed.) (1882–1886). *Real-Encyklopädie der christlichen Alterthümer*. 2 vols. Freiburg im Breisgau: Herder’sche Verlagshandlung.
-
-      - **1**: *[A–H](https://archive.org/details/realencyklopadie01krauiala)* (1882);
-      - **2**: *[I–Z](https://archive.org/details/realencyklopadie02krauiala)* (1886).
+    - "**1**: *[A–H](https://archive.org/details/realencyklopadie01krauiala)* (1882)."
+    - "**2**: *[I–Z](https://archive.org/details/realencyklopadie02krauiala)* (1886)."
   variants:
     - "F X Kraus Realencycl"
 
@@ -3764,8 +3787,10 @@
 - title:
   variants:
     - "Gardiner"
-  postfixes:
-    Gram:
+
+- title:
+  variants:
+    - "Gardiner Gram"
 
 - title:
   variants:
@@ -3811,9 +3836,14 @@
   variants:
     - "Grohmann"
     - "A Grohmann"
-  postfixes:
-    Aperçu:
-    Ar Papyri:
+
+- title:
+  variants:
+    - "A Grohmann Aperçu"
+
+- title:
+  variants:
+    - "Grohmann Ar Papyri"
 
 - title:
   variants:
@@ -3833,8 +3863,11 @@
   variants:
     - "Griffith"
     - "Griff"
-  postfixes:
-    Stories:
+
+- title:
+  variants:
+    - "Griffith Stories"
+    - "Griff Stories"
 
 - title:
   variants:
@@ -3844,11 +3877,11 @@
   variants:
     - "Guest"
 
-- title: "J. Berggren, *Guide français-arabe vulgaire*, 1844"
+- title: "Berggren, J. (1844). *[Guide français-arabe vulgaire des voyageurs et des
+    Francs en Syrie et en Égypte](https://archive.org/details/bub_gb_5XQPAAAAQAAJ/page/n2/mode/1up)*.
+    Upsal: Leffler et Sebell."
   description:
-    - "Berggren, J. (1844). *[Guide français-arabe vulgaire des voyageurs et des Francs
-      en Syrie et en Égypte](https://archive.org/details/bub_gb_5XQPAAAAQAAJ/page/n2/mode/1up)*.
-      Upsal: Leffler et Sebell. Also available in color on the [Münchener DigitalisierungsZentrum](https://www.digitale-sammlungen.de/en/view/bsb10521865?page=5)."
+    - "Also available in color on the [Münchener DigitalisierungsZentrum](https://www.digitale-sammlungen.de/en/view/bsb10521865?page=5)."
   variants:
     - "Berggren Guide Fr-Ar"
 
@@ -3868,42 +3901,63 @@
   variants:
     - "Winkler"
     - "H A Winkler"
-  postfixes:
-    Bauern:
-    Volkskunde:
-    Volksk.:
+
+- title:
+  variants:
+    - "H A Winkler Bauern"
+
+- title:
+  variants:
+    - "H A Winkler Volkskunde"
+    - "H A Winkler Volksk."
 
 - title:
   variants:
     - "Lange"
     - "H O Lange"
-  postfixes:
-    Amenemope:
-    Amenope:
+
+- title:
+  variants:
+    - "Lange Amenemope"
+    - "Lange Amenope"
+    - "H O Lange Amenemope"
+    - "H O Lange Amenope"
 
 - title:
   variants:
     - "H Ranke"
     - "Ranke"
-  postfixes:
-    Karâra:
+
+- title:
+  variants:
+    - "H Ranke Karâra"
 
 - title:
   variants:
     - "H Schäfer"
 
-- title: "W. Till, *Koptische Heiligen- und Märtyrerlegenden*, 1935-36"
+- title: "Till, W. (1935–1936). *Koptische Heiligen- und Märtyrerlegenden: Texte,
+    Übersetzungen und Indices*. (Orientalia Christiana Analecta, 102 & 108). Roma:
+    Pont. Institutum Orientalium Studiorum."
   description:
-    - "Till, W. (1935). *[Koptische Heiligen- und Märtyrerlegenden: Texte, Übersetzungen
-      und Indices](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf)*.
-      Teil I. (Orientalia Christiana Analecta, 102). Roma: Pont. Institutum Orientalium
-      Studiorum."
-    - "Till, W. (1936). *[Koptische Heiligen- und Märtyrerlegenden: Texte, Übersetzungen
-      und Indices](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf)*.
-      Teil II. (Orientalia Christiana Analecta, 108). Roma: Pont. Institutum Orientalium
-      Studiorum. [Also available on [archive.org](https://archive.org/details/koptischeheilige0000till).]"
+    - "**1**: [Teil I](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf)
+      (1935)."
+    - "**2**: [Teil II](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf)
+      (1936). Also available on [archive.org](https://archive.org/details/koptischeheilige0000till)."
   variants:
     - "HM"
+
+- title: "Thompson, H. (1911). *[A Coptic Palimpsest containing Joshua, Judges, Ruth,
+    Judith and Esther in the Sahidic Dialect](https://archive.org/details/copticpalimpsest00thom)*.
+    London: Oxford University Press."
+  variants:
+    - "HT Copt Palimp"
+
+- title: "Thompson, H. (1924). *[The Gospel of St. John according to the Earliest
+    Coptic Manuscript](https://archive.org/details/the-gospel-of-st.-john-according-to-the-earliest-coptic-manuscript)*.
+    London: British School of Archaeology in Egypt."
+  variants:
+    - "HT Gosp of Jo"
 
 - title: "Hauler, E. (1900). *[Didascaliae apostolorum fragmenta Ueronensia Latina:
     Accedunt canonum qui dicuntur apostolorum et Aegyptiorum reliquiae](https://archive.org/details/didascaliaeapos00haulgoog)*.
@@ -3919,8 +3973,10 @@
   variants:
     - "Hess"
     - "J J Hess"
-  postfixes:
-    Setne:
+
+- title:
+  variants:
+    - "Hess Setne"
 
 - title:
   variants:
@@ -3966,12 +4022,15 @@
     - "Hunain b. Ishaq"
 
 - title:
-  # NOTE: 'Alb' is probably H. Hyvernat, Album de paléographie copte, Paris,
-  # 1888. We found no scan. The bare name refers to remarks by Hyvernat himself.
+  # NOTE: The bare name refers to remarks by Hyvernat himself.
   variants:
     - "Hyvernat"
-  postfixes:
-    Alb:
+
+- title:
+  # NOTE: This is probably H. Hyvernat, Album de paléographie copte, Paris, 1888.
+  # We found no scan.
+  variants:
+    - "Hyvernat Alb"
 
 - title:
   variants:
@@ -3989,10 +4048,8 @@
   variants:
     - "Ibn Duḳmâḳ"
 
-- title: "Ibn Giʿân, *K. at-Tuḥfa as-Sanîya*, 1898"
-  description:
-    - "Ibn al-Jīʿān. (1898). *[كتاب التحفة السنية بأسماء البلاد المصرية](https://archive.org/details/KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya)*.
-      Cairo: al-Maṭbaʿa al-Ahlīya."
+- title: "Ibn al-Jīʿān. (1898). *[K. at-Tuḥfa as-Sanîya](https://archive.org/details/KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya)*
+    [كتاب التحفة السنية بأسماء البلاد المصرية]. Cairo: al-Maṭbaʿa al-Ahlīya."
   variants:
     - "Ibn Giʿân"
     - "Ibn Giân"
@@ -4027,8 +4084,7 @@
 
 - title: "*Journal of Egyptian Archaeology*"
   description:
-    - "The *Journal of Egyptian Archaeology* has been published since 1914, and is
-      available digitised on [JSTOR](https://www.jstor.org/journal/jegyparch)."
+    - "Published since 1914, and available digitised on [JSTOR](https://www.jstor.org/journal/jegyparch)."
   variants:
     - "JEA"
 
@@ -4036,14 +4092,12 @@
   variants:
     - "Jablonski"
 
-- title: "M. R. James, *Apocrypha Anecdota*, 1893"
+- title: "James, M. R. (1893). *[Apocrypha Anecdota: A Collection of Thirteen Apocryphal
+    Books and Fragments](https://archive.org/details/apocryphaanecdot00jame)*. (Texts
+    and Studies, Vol. II, No. 3). Cambridge: University Press."
   # NOTE: James published a second series in 1897 (Texts and Studies, Vol. V,
   # No. 1): https://archive.org/details/apocryphaanecdot05jame. We omit it because
   # both of Crum's citations (pp. 34 and 153) are of the first series.
-  description:
-    - "James, M. R. (1893). *[Apocrypha Anecdota: A Collection of Thirteen Apocryphal
-      Books and Fragments](https://archive.org/details/apocryphaanecdot00jame)*. (Texts
-      and Studies, Vol. II, No. 3). Cambridge: University Press."
   variants:
     - "James Apocr Anecd"
     - "Apocr Anecd"
@@ -4077,8 +4131,10 @@
   variants:
     - "Keimer"
     - "L Keimer"
-  postfixes:
-    Gartenpfl:
+
+- title:
+  variants:
+    - "Keimer Gartenpfl"
 
 - title:
   variants:
@@ -4088,11 +4144,9 @@
   variants:
     - "Klio"
 
-- title: "C. B. Klunzinger, *Bilder aus Oberägypten*, 1878"
-  description:
-    - "Klunzinger, C. B. (1878). *[Bilder aus Oberägypten, der Wüste und dem Rothen
-      Meere](https://archive.org/details/bilderausoberag00klun)*. 2nd ed. Stuttgart:
-      Levy & Müller."
+- title: "Klunzinger, C. B. (1878). *[Bilder aus Oberägypten, der Wüste und dem Rothen
+    Meere](https://archive.org/details/bilderausoberag00klun)*. 2nd ed. Stuttgart:
+    Levy & Müller."
   variants:
     - "Klunzinger Bilder"
 
@@ -4116,12 +4170,10 @@
   variants:
     - "LAA"
 
-- title:
-  description:
-    # TODO: (#522) Complete the citation.
-    - "Labib, C. Y., *Ⲡⲓϩⲟⲩⲓⲧ ⲛ̀ⲧⲱⲧⲉⲣ ⲛ̀ⲛⲓϫⲱⲙ ⲛ̀ⲧⲉ Ⲡⲓⲁ̀ϧⲱⲙⲫⲁⲧ ⲉ̀ⲡ̀ϫⲓⲛϯⲥ̀ⲃⲱ ⲛ̀ϯⲁⲥⲡⲓ
-      ⲛ̀ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ ⲛ̀ⲧⲉ Ⲕⲗⲁⲩⲇⲓⲟⲥ Ⲓ. Ⲗⲁⲃⲓⲃ ⲁ̀ⲱⲡⲓ ⲁ̅ⲭ̅ⲙ̅ⲃ̅ — تمهيد لكتب أخوم فات في تعليم
-      اللغة القبطية*"
+- title: "Labib, C. Y., *Ⲡⲓϩⲟⲩⲓⲧ ⲛ̀ⲧⲱⲧⲉⲣ ⲛ̀ⲛⲓϫⲱⲙ ⲛ̀ⲧⲉ Ⲡⲓⲁ̀ϧⲱⲙⲫⲁⲧ ⲉ̀ⲡ̀ϫⲓⲛϯⲥ̀ⲃⲱ ⲛ̀ϯⲁⲥⲡⲓ
+    ⲛ̀ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ ⲛ̀ⲧⲉ Ⲕⲗⲁⲩⲇⲓⲟⲥ Ⲓ. Ⲗⲁⲃⲓⲃ ⲁ̀ⲱⲡⲓ ⲁ̅ⲭ̅ⲙ̅ⲃ̅ — تمهيد لكتب أخوم فات في تعليم
+    اللغة القبطية*"
+  # TODO: (#522) Complete the citation.
   variants:
     # NOTE: This is the sole variant in our bibliography that uses non-Latin
     # letters, and it may require special handling to be parsed.
@@ -4132,6 +4184,27 @@
     Louvain: J. Van Linthout; Paris: A. Fontemoing."
   variants:
     - "Ladeuze Pachôme"
+
+- title: "Lagarde, P. de. (1866). *[Gesammelte Abhandlungen](https://archive.org/details/gesammelteabhand00lagauoft)*.
+    Leipzig: F. A. Brockhaus."
+  variants:
+    - "Lag Gesam. Abh."
+    - "Lagarde Ges Abh"
+    - "Lagarde Ges. Abh."
+
+- title: "Lagarde, P. de. *Mittheilungen*. Goettingen: Dieterich."
+  variants:
+    - "Lag Mitth"
+    - "Lagarde Mitteil."
+  postfixes:
+    2: "[Vol. 2](https://archive.org/details/mittheilungen01lagagoog) (1887)."
+
+- title: "Lagarde, P. de. (1870). *[Onomastica sacra](https://archive.org/details/onomasticasacra00onomgoog)*.
+    Gottingae: Adalbertus Rente."
+  # NOTE: Crum cites the pages of the 1st edition. The 2nd (1887) is paginated
+  # differently.
+  variants:
+    - "Lagarde Onom Sacr"
 
 - title:
   variants:
@@ -4174,11 +4247,9 @@
     - "Lane Mod Eg"
     - "Lane Mod Eg1"
 
-- title: "B. Langkavel, *Botanik der spaeteren Griechen*, 1866"
-  description:
-    - "Langkavel, B. (1866). *[Botanik der spaeteren Griechen vom dritten bis dreizehnten
-      Jahrhunderte](https://archive.org/details/botanikderspaet00langgoog)*. Berlin:
-      F. Berggold."
+- title: "Langkavel, B. (1866). *[Botanik der spaeteren Griechen vom dritten bis dreizehnten
+    Jahrhunderte](https://archive.org/details/botanikderspaet00langgoog)*. Berlin:
+    F. Berggold."
   variants:
     - "Langkavel"
 
@@ -4199,12 +4270,10 @@
   variants:
     - "Lefort"
 
-- title: "J. Leipoldt, *Schenute von Atripe*, 1903"
-  description:
-    - "Leipoldt, J. (1903). *[Schenute von Atripe und die Entstehung des national
-      ägyptischen Christentums](https://archive.org/details/schenutevonatrip00leip)*.
-      (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, Neue
-      Folge, Band 10, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung."
+- title: "Leipoldt, J. (1903). *[Schenute von Atripe und die Entstehung des national
+    ägyptischen Christentums](https://archive.org/details/schenutevonatrip00leip)*.
+    (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, Neue Folge,
+    Band 10, Heft 1). Leipzig: J. C. Hinrichs’sche Buchhandlung."
   variants:
     - "Leipoldt Schen"
     - "Leipoldt"
@@ -4212,6 +4281,9 @@
 - title:
   variants:
     - "Lemm"
+
+- title:
+  variants:
     - "Lemm Patriarchengesch"
 
 - title: "Gelzer, H. (Ed.). (1893). *[Leontios’ von Neapolis Leben des heiligen Iohannes
@@ -4239,12 +4311,9 @@
   variants:
     - "Lipsius"
 
-- title:
-  description:
-    - "Loret, V. (1900). [Les livres III et IV (animaux et végétaux) de la Scala Magna
-      de Schams-Ar-Riâsah](https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up).
-      *Annales du Service des antiquités de l’Égypte*, 1, 48-63 (edition), 215-229
-      (indices)."
+- title: "Loret, V. (1900). [Les livres III et IV (animaux et végétaux) de la Scala
+    Magna de Schams-Ar-Riâsah](https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up).
+    *Annales du Service des antiquités de l’Égypte*, 1, 48-63 (edition), 215-229 (indices)."
   variants:
     # TODO: (#522) Verify that the above work is correct for the two occurrences
     # of `Loret` in the text.
@@ -4372,10 +4441,8 @@
   variants:
     - "Munier"
 
-- title: "G. W. Murray, *An English-Nubian Comparative Dictionary*, 1923"
-  description:
-    - "Murray, G. W. (1923). *[An English-Nubian Comparative Dictionary](https://digi.ub.uni-heidelberg.de/diglit/murray1923)*.
-      (Harvard African Studies, 4). London: Oxford University Press."
+- title: "Murray, G. W. (1923). *[An English-Nubian Comparative Dictionary](https://digi.ub.uni-heidelberg.de/diglit/murray1923)*.
+    (Harvard African Studies, 4). London: Oxford University Press."
   variants:
     - "Murray Engl Nub Dict"
     - "Murray Engl. Nub. Dict."
@@ -4706,15 +4773,12 @@
     - "Polotsky"
 
 - title:
-  # NOTE: Both postfixes probably refer to I. Pomialovskii's edition of the Life
-  # of St. Paisios the Great, St. Petersburg, 1900
-  # (https://prlib.ru/en/item/825849, restricted to reading rooms).
+  # NOTE: Probably I. Pomialovskii's edition of the Life of St. Paisios the
+  # Great, St. Petersburg, 1900 (https://prlib.ru/en/item/825849, restricted to
+  # reading rooms).
   variants:
-    - "Pomialovski"
-    - "Pomialowski"
-  postfixes:
-    Paisia:
-    Zhitie Prepod Paêsie:
+    - "Pomialovski Paisia"
+    - "Pomialowski Zhitie Prepod Paêsie"
 
 - title: "F. Preisigke, *Sammelbuch Griechischer Urkunden aus Ägypten*, Straßburg:
     Karl J. Trübner"
@@ -4733,11 +4797,9 @@
     - "Preisigke Wb"
     - "Preisigke Wörterb"
 
-- title: "E. Preuschen, *Palladius und Rufinus*, 1897"
-  description:
-    - "Preuschen, E. (1897). *[Palladius und Rufinus: Ein Beitrag zur Quellenkunde
-      des ältesten Mönchtums](https://archive.org/details/palladiusundrufi0000unse)*.
-      Giessen: J. Ricker’sche Buchhandlung."
+- title: "Preuschen, E. (1897). *[Palladius und Rufinus: Ein Beitrag zur Quellenkunde
+    des ältesten Mönchtums](https://archive.org/details/palladiusundrufi0000unse)*.
+    Giessen: J. Ricker’sche Buchhandlung."
   variants:
     - "Preuschen Pallad u Rufin"
     - "Preuschen Pall. u. Ruf."
@@ -4748,12 +4810,12 @@
   variants:
     - "Preuschen-Bauer"
 
-- title: "Qalqashandî, *Ṣubḥ al-Aʿshâ*, 1913"
-  description:
-    - "**2**: al-Qalqashandī. (1913). *[صبح الأعشى](https://archive.org/details/AAlexandrina-192955/page/n8/mode/2up)*,
-      vol. 2. Cairo: al-Maṭbaʿa al-Amīrīya."
+- title: "al-Qalqashandī. (1913). *Ṣubḥ al-Aʿshâ* [صبح الأعشى]. Cairo: al-Maṭbaʿa
+    al-Amīrīya."
   variants:
     - "Qalqashandî"
+  postfixes:
+    1913 2: "[Vol. 2](https://archive.org/details/AAlexandrina-192955/page/n8/mode/2up)."
 
 - title: "Quatremère, É. (1808). *[Recherches critiques et historiques sur la langue
     et la littérature de l’Égypte](https://archive.org/details/recherchescritiq00quat)*.
@@ -4785,12 +4847,17 @@
 - title:
   variants:
     - "Rahlfs"
-  postfixes:
-    # TODO: (#522) is `Rahlfs Psalt(er)` the same as `Berl Psalt`?
-    Psalt:
-    Psalter:
-    Septuag Stud:
-    Sept Stu:
+
+- title:
+  # TODO: (#522) is `Rahlfs Psalt(er)` the same as `Berl Psalt`?
+  variants:
+    - "Rahlfs Psalt"
+    - "Rahlfs Psalter"
+
+- title:
+  variants:
+    - "Rahlfs Septuag Stud"
+    - "Rahlfs Sept Stu"
 
 - title:
   variants:
@@ -4798,27 +4865,25 @@
     - "Reg. Pachom."
     - "Reg Pachom"
 
-- title: "Th. Reil, *Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten*,
-    1913"
-  description:
-    - "Reil, T. (1913). *[Beiträge zur Kenntnis des Gewerbes im hellenistischen Ägypten](https://archive.org/details/beitragezurken00reil)*.
-      Phil. Diss., Leipzig. Borna-Leipzig: Buchdruckerei Robert Noske."
+- title: "Reil, T. (1913). *[Beiträge zur Kenntnis des Gewerbes im hellenistischen
+    Ägypten](https://archive.org/details/beitragezurken00reil)*. Phil. Diss., Leipzig.
+    Borna-Leipzig: Buchdruckerei Robert Noske."
   variants:
     - "Reil Beitr"
     - "Reil Beiträge"
     - "Th Reil Beiträge"
 
-- title:
+- title: "Griffith, F. Ll. (1909). *Catalogue of the Demotic Papyri in the John Rylands
+    Library, Manchester*. Manchester: University Press."
+  # NOTE: `Ryl` is also a standalone reference variant.
+  # NOTE: Crum only cites volume III, but we include all three volumes in the
+  # description.
   description:
-    # NOTE: `Ryl` is also a standalone reference variant.
-    # NOTE: Crum only cites volume III, but we include all three volumes in the
-    # description.
-    - |-
-      Griffith, F. Ll. (1909). *Catalogue of the Demotic Papyri in the John Rylands Library, Manchester*. Manchester: University Press.
-
-      - Vol. I: *[Atlas of Facsimiles](https://archive.org/details/0981732.0001.001.umich.edu)* (nos. 1-45);
-      - Vol. II: *[Hand-Copies of the Earlier Documents](https://archive.org/details/mdp.39015020864867)* (nos. I-IX);
-      - Vol. III: *[Key-List, Translations, Commentaries and Indices](https://archive.org/details/mdp.39015020864875)*.
+    - "**1**: *[Atlas of Facsimiles](https://archive.org/details/0981732.0001.001.umich.edu)*
+      (nos. 1-45)."
+    - "**2**: *[Hand-Copies of the Earlier Documents](https://archive.org/details/mdp.39015020864867)*
+      (nos. I-IX)."
+    - "**3**: *[Key-List, Translations, Commentaries and Indices](https://archive.org/details/mdp.39015020864875)*."
   variants:
     - "Ryl Dem"
     - "Dem Ryl"
@@ -4869,10 +4934,8 @@
   variants:
     - "Revillout"
 
-- title: "W. Riedel, *Die Kirchenrechtsquellen des Patriarchats Alexandrien*, 1900"
-  description:
-    - "Riedel, W. (1900). *[Die Kirchenrechtsquellen des Patriarchats Alexandrien](https://archive.org/details/diekirchenrechts00ried)*.
-      Leipzig: A. Deichert’sche Verlagsbuchhandlung Nachf. (Georg Böhme)."
+- title: "Riedel, W. (1900). *[Die Kirchenrechtsquellen des Patriarchats Alexandrien](https://archive.org/details/diekirchenrechts00ried)*.
+    Leipzig: A. Deichert’sche Verlagsbuchhandlung Nachf. (Georg Böhme)."
   variants:
     - "Riedel Kirchenr"
     - "Riedel Kirchenrechtsq"
@@ -4887,22 +4950,20 @@
   variants:
     - "Schermann Prophet Vitae"
 
-- title: "M. Schnebel, *Die Landwirtschaft im hellenistischen Ägypten*, 1925"
+- title: "Schnebel, M. (1925). *[Die Landwirtschaft im hellenistischen Ägypten](https://archive.org/details/die-landwirtschaft-im-hellenistischen-a)*.
+    Vol. **1**: *Der Betrieb der Landwirtschaft*. (Münchener Beiträge zur Papyrusforschung
+    und antiken Rechtsgeschichte, 7). München: C. H. Beck’sche Verlagsbuchhandlung."
   description:
-    - "Schnebel, M. (1925). *[Die Landwirtschaft im hellenistischen Ägypten](https://archive.org/details/die-landwirtschaft-im-hellenistischen-a)*.
-      Vol. **1**: *Der Betrieb der Landwirtschaft*. (Münchener Beiträge zur Papyrusforschung
-      und antiken Rechtsgeschichte, 7). München: C. H. Beck’sche Verlagsbuchhandlung.
-      [No further volumes were published.]"
+    - "No further volumes were published."
   variants:
     - "Schnebel"
     - "Schnebel Landw"
     - "Schnebel Landwirtsch"
     - "Schnebel Landwirtschaft"
 
-- title:
-  description:
-    - "*Arabische Pflanzennamen aus Aegypten, Algerien und Jemen* Dietrich Reimer
-      (Ernst Vohsen), Berlin 1912, [online bei Biodiversity Heritage Library](http://www.biodiversitylibrary.org/item/41971)"
+- title: "Schweinfurth, G. (1912). *[Arabische Pflanzennamen aus Aegypten, Algerien
+    und Jemen](http://www.biodiversitylibrary.org/item/41971)*. Berlin: Dietrich Reimer
+    (Ernst Vohsen)."
   variants:
     - "Schweinf Ar Pfl"
     - "Schweinf Ar Pflanz"
@@ -4934,14 +4995,15 @@
     3: "Sethe, K. (1905). *[Beiträge zur ältesten Geschichte Ägyptens](https://archive.org/details/untersuchungenzu01seth/page/n278/mode/2up)*.
       Leipzig: J. C. Hinrichs’sche Buchhandlung."
 
-- title: "K. Sethe, *Das aegyptische Verbum*, 1899-1902"
+- title: "Sethe, K. (1899–1902). *Das aegyptische Verbum im Altaegyptischen, Neuaegyptischen
+    und Koptischen*. 3 vols. Leipzig: J. C. Hinrichs’sche Buchhandlung."
   description:
-    - |-
-      Sethe, K. (1899–1902). *Das aegyptische Verbum im Altaegyptischen, Neuaegyptischen und Koptischen*. 3 vols. Leipzig: J. C. Hinrichs’sche Buchhandlung.
-
-      - **1**: *[Laut- und Stammeslehre](https://archive.org/details/dasaegyptischeve01sethuoft)* (1899);
-      - **2**: *[Formenlehre und Syntax der Verbalformen](https://archive.org/details/dasaegyptischeve02sethuoft)* (1899);
-      - **3**: *[Indices](https://archive.org/details/dasaegyptischeve03sethuoft)* (1902).
+    - "**1**: *[Laut- und Stammeslehre](https://archive.org/details/dasaegyptischeve01sethuoft)*
+      (1899)."
+    - "**2**: *[Formenlehre und Syntax der Verbalformen](https://archive.org/details/dasaegyptischeve02sethuoft)*
+      (1899)."
+    - "**3**: *[Indices](https://archive.org/details/dasaegyptischeve03sethuoft)*
+      (1902)."
   variants:
     - "Sethe Verb"
     - "Sethe Verbum"
@@ -4973,28 +5035,25 @@
   variants:
     - "Spg & Preisigke Inschr... Gebel Silsile"
 
-- title:
-  description:
-    - "Spiegelberg, W. (1901). *[Aegyptische und griechische Eigennamen aus Mumienetiketten
-      der römischen Kaiserzeit](https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up)*,
-      auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert
-      von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung."
+- title: "Spiegelberg, W. (1901). *[Aegyptische und griechische Eigennamen aus Mumienetiketten
+    der römischen Kaiserzeit](https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up)*,
+    auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert
+    von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung."
   variants:
     - "Spg Aeg u Gr Eigennamen"
     - "Spg Eigenn"
 
-- title: "W. Spiegelberg, *Der ägyptische Mythus vom Sonnenauge*, 1917"
+- title: "Spiegelberg, W. (1917). *Der ägyptische Mythus vom Sonnenauge (der Papyrus
+    der Tierfabeln – „Kufi“) nach dem Leidener demotischen Papyrus I 384*. Strassburg:
+    Strassburger Druckerei und Verlagsanstalt, vorm. R. Schultz & Co."
   # NOTE: Toronto's copy, bound in two volumes, was scanned in two parts, but
   # the second (`dergyptischemy02leyduoft`) has been taken down from the Internet
   # Archive. The other scan of the first part (`dergyptischemy01rijk`) is just as
   # incomplete. Crum cites p. 190 and no. 670 of the glossary, which are both in
   # the second part.
   description:
-    - "Spiegelberg, W. (1917). *Der ägyptische Mythus vom Sonnenauge (der Papyrus
-      der Tierfabeln – „Kufi“) nach dem Leidener demotischen Papyrus I 384*. Strassburg:
-      Strassburger Druckerei und Verlagsanstalt, vorm. R. Schultz & Co. Available
-      in full on [HathiTrust](https://catalog.hathitrust.org/Record/001854586) [via
-      US access only], and as a [1994 reprint](https://archive.org/details/dergyptischemyth0000spie)
+    - "Available in full on [HathiTrust](https://catalog.hathitrust.org/Record/001854586)
+      [via US access only], and as a [1994 reprint](https://archive.org/details/dergyptischemyth0000spie)
       on the Internet Archive [borrowing required]. [Pages 1–189](https://archive.org/details/dergyptischemy01leyduoft)
       are freely available."
   variants:
@@ -5006,10 +5065,8 @@
   variants:
     - "Spg Aeg Mitteil"
 
-- title: "W. Spiegelberg, *Demotische Grammatik*, 1925"
-  description:
-    - "Spiegelberg, W. (1925). *[Demotische Grammatik](https://archive.org/details/demotischegramma00spie)*.
-      Heidelberg: Carl Winters Universitätsbuchhandlung."
+- title: "Spiegelberg, W. (1925). *[Demotische Grammatik](https://archive.org/details/demotischegramma00spie)*.
+    Heidelberg: Carl Winters Universitätsbuchhandlung."
   variants:
     - "Spg Dem Gr"
     - "Spg Dem Gram"
@@ -5033,11 +5090,9 @@
   variants:
     - "Spg Krugtexte"
 
-- title: "W. Spiegelberg, *Der Sagenkreis des Königs Petubastis*, 1910"
-  description:
-    - "Spiegelberg, W. (1910). *[Der Sagenkreis des Königs Petubastis nach dem Strassburger
-      demotischen Papyrus sowie den Wiener und Pariser Bruchstücken](https://archive.org/details/dersagenkreisdes00spie)*.
-      (Demotische Studien, 3). Leipzig: J. C. Hinrichs’sche Buchhandlung."
+- title: "Spiegelberg, W. (1910). *[Der Sagenkreis des Königs Petubastis nach dem
+    Strassburger demotischen Papyrus sowie den Wiener und Pariser Bruchstücken](https://archive.org/details/dersagenkreisdes00spie)*.
+    (Demotische Studien, 3). Leipzig: J. C. Hinrichs’sche Buchhandlung."
   variants:
     - "Spg Petub"
     - "Spg Petubastis"
@@ -5060,11 +5115,9 @@
   variants:
     - "Steinwenter"
 
-- title: "J. Strzygowski, *Koptische Kunst*, 1904"
-  description:
-    - "Strzygowski, J. (1904). *[Koptische Kunst](https://archive.org/details/koptischekunst00strz)*.
-      (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 7001-7394
-      et 8742-9200). Vienne: Imprimerie Adolf Holzhausen."
+- title: "Strzygowski, J. (1904). *[Koptische Kunst](https://archive.org/details/koptischekunst00strz)*.
+    (Catalogue général des antiquités égyptiennes du Musée du Caire, N. 7001-7394
+    et 8742-9200). Vienne: Imprimerie Adolf Holzhausen."
   variants:
     - "Cai Kopt Kunst"
     - "Strzygowski Kopt Kunst"
@@ -5109,14 +5162,14 @@
     - "Tebtunis"
     - "Tebtunis church fresco of hell"
 
-- title: "*Fouilles franco-polonaises: Tell Edfou*, 1937"
-  description:
-    - "**1**: Bruyère, B., Manteuffel, J., Michałowski, K., & Sainte Fare Garnot,
-      J. (1937). *[Tell Edfou 1937](https://archive.org/details/TellEdfou-1937-1/page/n2/mode/1up)*.
-      (Fouilles franco-polonaises, Rapports, I). Le Caire: Imprimerie de l’Institut
-      français d’archéologie orientale."
+- title: "*Fouilles franco-polonaises: Tell Edfou*. Le Caire: Imprimerie de l’Institut
+    français d’archéologie orientale."
   variants:
     - "Tell Edfou"
+  postfixes:
+    1: "Bruyère, B., Manteuffel, J., Michałowski, K., & Sainte Fare Garnot, J. (1937).
+      *[Tell Edfou 1937](https://archive.org/details/TellEdfou-1937-1/page/n2/mode/1up)*.
+      (Fouilles franco-polonaises, Rapports, I)."
 
 - title:
   variants:
@@ -5165,17 +5218,19 @@
   variants:
     - "Vi Denkschr"
 
-- title:
-  description:
-    # NOTE: `Vi` is also a standalone reference variant.
-    - "*[Sitzungsberichte / Akademie der Wissenschaften in Wien, Philosophisch-Historische
-      Klasse Sitzungsberichte der Philosophisch-Historischen Classe der Kaiserlichen
-      Akademie der Wissenschaften, Wien, 172. Band, (Jahrgang 1913)](https://viewer.acdh.oeaw.ac.at/viewer/image/PH_172_1913/346/)*"
+- title: "*Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien,
+    Philosophisch-Historische Klasse*. Wien."
+  # NOTE: `Vi` is also a standalone reference variant.
   variants:
     - "Vi Sitz"
     - "V Sitz"
     - "Vi Satz"
     - "Sitz Vi"
+  postfixes:
+    155: "Wessely, C. (1908). *[Sahidisch-griechische Psalmenfragmente](https://viewer.acdh.oeaw.ac.at/viewer/image/PH_155_1908/26/)*.
+      (Band 155, Abhandlung 1)."
+    172: "Wessely, C. (1913). *[Neue Materialien zur Textkritik der Ignatius-Briefe](https://viewer.acdh.oeaw.ac.at/viewer/image/PH_172_1913/346/)*.
+      (Band 172, Abhandlung 4)."
   prefixes:
     Psalt:
 
@@ -5215,11 +5270,9 @@
     - "Vita Sinuth"
     - "Vita Sin"
 
-- title: "W. H. Worrell, *Coptic Sounds*, 1934"
-  description:
-    - "Worrell, W. H. (1934). *[Coptic Sounds](https://archive.org/details/copticsounds0000worr)*.
-      (University of Michigan Studies, Humanistic Series, 26). Ann Arbor: University
-      of Michigan Press."
+- title: "Worrell, W. H. (1934). *[Coptic Sounds](https://archive.org/details/copticsounds0000worr)*.
+    (University of Michigan Studies, Humanistic Series, 26). Ann Arbor: University
+    of Michigan Press."
   variants:
     - "Worrell Copt Sounds"
     - "Worrell Coptic Sounds"
@@ -5264,13 +5317,11 @@
   variants:
     - "Wessely"
 
-- title: "U. Wilcken, *Griechische Ostraka aus Aegypten und Nubien*, 1899"
+- title: "Wilcken, U. (1899). *Griechische Ostraka aus Aegypten und Nubien: Ein Beitrag
+    zur antiken Wirtschaftsgeschichte*. 2 vols. Leipzig und Berlin: Giesecke & Devrient."
   description:
-    - |-
-      Wilcken, U. (1899). *Griechische Ostraka aus Aegypten und Nubien: Ein Beitrag zur antiken Wirtschaftsgeschichte*. 2 vols. Leipzig und Berlin: Giesecke & Devrient.
-
-      - **1**: *[Erstes Buch](https://archive.org/details/griechischeostra01wilcuoft)*;
-      - **2**: *[Zweites Buch](https://archive.org/details/griechischeostra02wilcuoft)*.
+    - "**1**: *[Erstes Buch](https://archive.org/details/griechischeostra01wilcuoft)*."
+    - "**2**: *[Zweites Buch](https://archive.org/details/griechischeostra02wilcuoft)*."
   variants:
     - "Wilcken Ostr"
 
@@ -5301,8 +5352,7 @@
 
 - title: "*Zeitschrift der Deutschen Morgenländischen Gesellschaft*"
   description:
-    - "The *Zeitschrift der Deutschen Morgenländischen Gesellschaft* has been published
-      since 1847, and is available digitised on [JSTOR](https://www.jstor.org/journal/zeitdeutmorggese)."
+    - "Published since 1847, and available digitised on [JSTOR](https://www.jstor.org/journal/zeitdeutmorggese)."
   variants:
     - "ZDMG"
 
@@ -5319,12 +5369,12 @@
     - "MRJames Catal MSS Corpus Chr Coll"
     - "MRJames Cat MSS Corp Chr Coll"
 
-- title: "*Zeitschrift für Assyriologie*"
+- title: "*Zeitschrift für Assyriologie und verwandte Gebiete* (ZA)"
   description:
-    - "*Zeitschrift für Assyriologie und verwandte Gebiete* (ZA) was founded by Carl
-      Bezold in 1886, and issued by the Deutsche Morgenländische Gesellschaft. From
-      volume 35 (1939) it was retitled *Zeitschrift für Assyriologie und vorderasiatische
-      Archäologie*. Volumes 1-23 (1886-1909) are [available on Internet Archive](https://archive.org/search?query=identifier%3Azeitschriftfuras%2A),
+    - "Founded by Carl Bezold in 1886, and issued by the Deutsche Morgenländische
+      Gesellschaft. From volume 35 (1939) it was retitled *Zeitschrift für Assyriologie
+      und vorderasiatische Archäologie*. Volumes 1-23 (1886-1909) are [available on
+      Internet Archive](https://archive.org/search?query=identifier%3Azeitschriftfuras%2A),
       among them [14 (1899)](https://archive.org/details/zeitschriftfuras1418deut).
       All volumes are available digitised on the [De Gruyter Brill website](https://www.degruyterbrill.com/journal/key/zava/html)
       (with login credentials)."
