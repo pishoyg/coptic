@@ -1111,7 +1111,8 @@ export const DATA = [
       "Lemm, O. von. (1890). <span class=\"title\"><a href=\"https://www.google.co.uk/books/edition/Koptische_Apokryphe_Apostelacten/7hJik4M60hoC?hl=en&amp;gbpv=1\">Koptische Apokryphe Apostelacten</a></span>. St. Petersburg: Académie Impériale des Sciences."
     ],
     "variants": [
-      "L Ap"
+      "L Ap",
+      "LAA"
     ]
   },
   {
@@ -2353,7 +2354,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Delatte, A. (1927). <span class=\"title\">Anecdota Atheniensia</span>, vol. 1: <span class=\"title\">Textes grecs inédits relatifs à l’histoire des religions</span>. Liége; Paris.",
     "variants": [
       "A Delatte Textes grecs"
     ]
@@ -2365,32 +2366,32 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "August Möhle",
     "variants": [
       "A Möhle",
       "Möhle"
     ]
   },
   {
-    "title": null,
+    "title": "Arthur Surridge Hunt",
     "variants": [
       "A S Hunt"
     ]
   },
   {
-    "title": null,
+    "title": "A. Arthur Schiller",
     "variants": [
       "A Schiller"
     ]
   },
   {
-    "title": null,
+    "title": "A. Arthur Schiller, in <span class=\"title\">Kritische Vierteljahresschrift für Gesetzgebung und Rechtswissenschaft</span>",
     "variants": [
       "A Schiller Krit Viertelj f Gesetzg"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Acta Sanctorum</span>, ed. the Bollandists",
     "variants": [
       "Acta SS",
       "ASS"
@@ -2401,7 +2402,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Aberdeen University Library",
     "variants": [
       "Aberdeen Univ Libr",
       "Aberdeen Univ"
@@ -2432,45 +2433,45 @@ export const DATA = [
   {
     "title": null,
     "variants": [
-      "Acta Andr"
+      "Acta Andr."
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Acta Orientalia</span>",
     "variants": [
       "Acta Or"
     ],
     "prefixes": {
-      "Stricker": null,
-      "L Keimer": null
+      "Stricker": REFERENCE,
+      "L Keimer": REFERENCE
     }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Actes du V<sup>e</sup> Congrès international de papyrologie, Oxford, 30 août–3 septembre 1937</span>. (1938). Bruxelles: Fondation égyptologique Reine Élisabeth.",
     "variants": [
       "Actes 5e Cong. Papyrol."
     ]
   },
   {
-    "title": null,
+    "title": "Severus ibn al-Muqaffaʿ. (1912). <span class=\"title\">Alexandrinische Patriarchengeschichte von S. Marcus bis Michael I (61–767), nach der ältesten 1266 geschriebenen Hamburger Handschrift</span>, ed. C. F. Seybold. Hamburg: Lucas Gräfe.",
     "variants": [
       "Alexandr. Patriarchengesch. (Hamburg)"
     ]
   },
   {
-    "title": null,
+    "title": "Severus ibn al-Muqaffaʿ, <span class=\"title\">History of the Patriarchs of Alexandria</span>, ed. C. F. Seybold",
     "variants": [
       "Patr History ed Seybold"
     ]
   },
   {
-    "title": null,
+    "title": "Charles R. C. Allberry",
     "variants": [
       "Allberry"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">American Journal of Philology</span>",
     "variants": [
       "Amer J Philol"
     ]
@@ -2485,7 +2486,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Annual of the American Schools of Oriental Research</span>",
     "variants": [
       "Amer School Or Research",
       "Amer School Or Res"
@@ -2516,49 +2517,49 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Analecta Bollandiana</span>, Brussels: Société des Bollandistes",
     "variants": [
       "Anal Boll"
     ]
   },
   {
-    "title": null,
+    "title": "Anaphora of St. Basil",
     "variants": [
       "Anaph Basil"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Ancient Egypt</span>, ed. W. M. Flinders Petrie, London",
     "variants": [
       "Ancient Eg."
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Apophthegmata Patrum</span>",
     "variants": [
       "Apophthegmata"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Archiv für Religionswissenschaft</span>",
     "variants": [
       "Arch Religwiss"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Archives du Muséum d’histoire naturelle de Lyon</span>",
     "variants": [
       "Arch du Mus d'Hist Nat Lyon"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Archiv für Papyrusforschung und verwandte Gebiete</span>",
     "variants": [
       "Arch. f. Pap"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Ἀρχαιολογικὴ Ἐφημερίς</span> (<span class=\"title\">Archaiologike Ephemeris</span>), Athens",
     "variants": [
       "Archaiol Ephem"
     ]
@@ -2566,18 +2567,23 @@ export const DATA = [
   {
     "title": null,
     "variants": [
-      "Archiv Or",
+      "Archiv Or"
+    ]
+  },
+  {
+    "title": "<span class=\"title\">Archiv Orientální</span>, Prague",
+    "variants": [
       "Archiv Orient"
     ]
   },
   {
-    "title": null,
+    "title": "Ashmolean Museum, Oxford",
     "variants": [
       "Ashmolean Mus"
     ]
   },
   {
-    "title": null,
+    "title": "Athanasius, <span class=\"title\">Apologia contra Arianos</span>",
     "variants": [
       "Athanas Apol. c. Ar."
     ]
@@ -2590,14 +2596,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Bruno Hugo Stricker",
     "variants": [
       "B H Stricker",
       "Stricker"
     ]
   },
   {
-    "title": null,
+    "title": "Bernard Pyne Grenfell",
     "variants": [
       "B P Grenfell"
     ]
@@ -2620,13 +2626,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">The British Museum Quarterly</span>",
     "variants": [
       "BM Quarterly"
     ]
   },
   {
-    "title": null,
+    "title": "Bardelli, G. (Ed.). (1849). <span class=\"title\">Daniel Copto-Memphitice</span>. Pisa: Pieraccini.",
     "variants": [
       "Bardelli"
     ]
@@ -2654,7 +2660,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Kenyon, F. G. (1937). <span class=\"title\">The Chester Beatty Biblical Papyri, Fasciculus VI: Isaiah, Jeremiah, Ecclesiasticus</span>. London: Emery Walker.",
     "variants": [
       "Beatty's Isaiah",
       "CBeatty gloss on Gk",
@@ -2676,15 +2682,18 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Papyri in the Staatliche Museen, Berlin",
     "variants": [
       "Berl P"
     ]
   },
   {
-    "title": null,
+    "title": "Rahlfs, A. (1901). <span class=\"title\">Die Berliner Handschrift des sahidischen Psalters</span>. Berlin: Weidmannsche Buchhandlung.",
     "variants": [
-      "Berl Psalt"
+      "Berl Psalt",
+      "Rahlfs",
+      "Rahlfs Psalt",
+      "Rahlfs Psalter"
     ]
   },
   {
@@ -2697,14 +2706,14 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Oriental manuscripts in the Biblioteca Nazionale Marciana, Venice",
     "variants": [
       "Bibl Marciana Or",
       "Marciana Or"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Biblica</span>, Rome: Pontifical Biblical Institute",
     "variants": [
       "Biblica"
     ]
@@ -2720,13 +2729,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Bonjour, G. (1699). <span class=\"title\">In monumenta Coptica seu Aegyptiaca Bibliothecae Vaticanae brevis exercitatio</span>. Rome.",
     "variants": [
       "Bonjour Monum"
     ]
   },
   {
-    "title": null,
+    "title": "Bristol Museum",
     "variants": [
       "Bristol Mus H",
       "Bristol Mus ostr H",
@@ -2735,7 +2744,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Proceedings of the British Academy</span>",
     "variants": [
       "Brit Acad Proc"
     ]
@@ -2747,7 +2756,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Alan England Brooke",
     "variants": [
       "Brooke"
     ]
@@ -2771,25 +2780,30 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Agapios Bsciai",
     "variants": [
       "Bsciai"
     ]
   },
   {
-    "title": null,
+    "title": "Mond, R., &amp; Myers, O. H. (1934). <span class=\"title\">The Bucheum</span>. London: Egypt Exploration Society.",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/EXCMEM41_1\">The History and Archæology of the Site</a></span>.",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/EXCMEM41_2\">The Inscriptions</a></span>.",
+      "<span class=\"clue\">3</span>: <span class=\"title\"><a href=\"https://archive.org/details/EXCMEM41\">The Plates</a></span>."
+    ],
     "variants": [
       "Bucheum"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Bulletin de la Société de linguistique de Paris</span>",
     "variants": [
       "Bull Soc Ling"
     ]
   },
   {
-    "title": null,
+    "title": "Oswald Hugh Edward Burmester",
     "variants": [
       "Burmester"
     ]
@@ -2801,46 +2815,46 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Byzantinische Zeitschrift</span>",
     "variants": [
       "Byz Z",
       "Byzant Z"
     ]
   },
   {
-    "title": null,
+    "title": "Charlotte A. Baynes",
     "variants": [
       "C Baynes",
       "C A Baynes"
     ]
   },
   {
-    "title": null,
+    "title": "Baynes, C. A. (1933). <span class=\"title\">A Coptic Gnostic Treatise contained in the Codex Brucianus (Bruce MS. 96, Bod. Lib. Oxford)</span>. Cambridge: University Press.",
     "variants": [
       "C A Baynes Gnostic Treatise"
     ]
   },
   {
-    "title": null,
+    "title": "Harold Idris Bell",
     "variants": [
       "Bell"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Sitzungsberichte der (Königlich) Preussischen Akademie der Wissenschaften</span>, Berlin",
     "variants": [
       "Berl Sitz",
       "Berl Sitzb"
     ]
   },
   {
-    "title": null,
+    "title": "Anthony Ashley Bevan",
     "variants": [
       "Bevan"
     ]
   },
   {
-    "title": null,
+    "title": "Musées royaux du Cinquantenaire (now Musées royaux d’Art et d’Histoire), Brussels",
     "variants": [
       "Brussels",
       "Brussels Mus Cinq",
@@ -2852,26 +2866,30 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Ernest A. Wallis Budge",
     "variants": [
       "Budge"
     ]
   },
   {
-    "title": null,
+    "title": "Budge, E. A. W. (1912). <span class=\"title\">Coptic Biblical Texts in the Dialect of Upper Egypt</span>. London: British Museum.",
     "variants": [
       "Budge Bibl Texts"
     ]
   },
   {
-    "title": null,
+    "title": "Budge, E. A. W. (1930). <span class=\"title\">George of Lydda, the Patron Saint of England: A Study of the Cultus of St. George in Ethiopia</span>. London: Luzac.",
     "variants": [
       "Budge George of Lydda",
       "Budge St George of Lydda"
     ]
   },
   {
-    "title": null,
+    "title": "Budge, E. A. W. (1904). <span class=\"title\">The Book of Paradise, being the Histories and Sayings of the Monks and Ascetics of the Egyptian Desert</span>. London.",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/bookofparadisebe01budguoft\">vol. 1</a>.",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/bookofparadisebe02budguoft\">vol. 2</a>."
+    ],
     "variants": [
       "Budge Paradise"
     ]
@@ -2883,7 +2901,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Carl Schmidt",
     "variants": [
       "C Schmidt",
       "C Schm",
@@ -2891,7 +2909,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Доклады Академии наук</span> (<span class=\"title\">Comptes rendus de l’Académie des Sciences</span>), Series B, Leningrad",
     "variants": [
       "CR Acad Leningrad",
       "CR Russian Acad",
@@ -2900,7 +2918,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Franz von Calice",
     "variants": [
       "Calice"
     ]
@@ -2912,7 +2930,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Cambridge University Library",
     "variants": [
       "Cambr Univ Libr",
       "Cambr Univ Libr Add",
@@ -2920,59 +2938,63 @@ export const DATA = [
       "Cambridge Univ Libr"
     ],
     "postfixes": {
-      "(Taylor-Schechter)": null
+      "(Taylor-Schechter)": "The Taylor–Schechter Collection"
     }
   },
   {
-    "title": null,
+    "title": "Rev. Colin Campbell",
     "variants": [
       "Rev C Campbell"
     ]
   },
   {
-    "title": null,
+    "title": "Canons of the Council of Ancyra (314)",
     "variants": [
       "Can Ancyr"
     ]
   },
   {
-    "title": null,
+    "title": "Paul Casanova",
     "variants": [
       "Casanova"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">The Catholic Encyclopedia</span>. New York: Robert Appleton Company.",
     "variants": [
       "Cathol Encycl"
     ]
   },
   {
-    "title": null,
+    "title": "Émile Chassinat",
     "variants": [
       "Chassinat"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Христіанскій Востокъ</span> (<span class=\"title\">Khristianskii Vostok</span>), St. Petersburg",
     "variants": [
       "Christian. Vostok"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Chronicon Paschale</span>",
     "variants": [
       "Chron Pasch"
     ]
   },
   {
-    "title": null,
+    "title": "A. Ciasca, <span class=\"title\">Sacrorum Bibliorum fragmenta copto-sahidica Musei Borgiani</span>, Rome, 1885–1889",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/sacrorumbiblior00balegoog\">vol. 1</a> (1885).",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/sacrorumbiblioru02unse\">vol. 2</a> (1889)."
+    ],
     "variants": [
       "Ciasca"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Classical Philology</span>, Chicago",
     "variants": [
       "Class Philol"
     ]
@@ -2985,13 +3007,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Constantin von Tischendorf",
     "variants": [
       "Tischendorf"
     ]
   },
   {
-    "title": null,
+    "title": "Tischendorf, C. von. (1866). <span class=\"title\"><a href=\"https://archive.org/details/apocalypsesapoc00perkgoog\">Apocalypses apocryphae Mosis, Esdrae, Pauli, Iohannis, item Mariae dormitio</a></span>. Leipzig: H. Mendelssohn.",
     "variants": [
       "Gk Tischend."
     ]
@@ -3003,7 +3025,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Columbia University, New York",
     "variants": [
       "Columb Univ"
     ]
@@ -3015,7 +3037,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Confessio Cypriani</span> (Confession of Cyprian of Antioch)",
     "variants": [
       "Confessio Cypr"
     ]
@@ -3027,25 +3049,25 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Corpus Christi College, Cambridge",
     "variants": [
       "Corpus Cambridge"
     ]
   },
   {
-    "title": null,
+    "title": "Walter Ewing Crum",
     "variants": [
       "Crum"
     ]
   },
   {
-    "title": null,
+    "title": "Jaroslav Černý",
     "variants": [
       "Černý"
     ]
   },
   {
-    "title": null,
+    "title": "D’Arcy Wentworth Thompson",
     "variants": [
       "D'Arcy Thompson"
     ]
@@ -3063,26 +3085,26 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "al-Damīrī, <span class=\"title\">Ḥayāt al-Ḥayawān</span>",
     "variants": [
       "Damîrî"
     ]
   },
   {
-    "title": null,
+    "title": "Norman de Garis Davies",
     "variants": [
       "N de G Davies",
       "N. de G. Davies"
     ]
   },
   {
-    "title": null,
+    "title": "Bock, W. de. (1901). <span class=\"title\">Matériaux pour servir à l’archéologie de l’Égypte chrétienne</span>. St. Petersburg.",
     "variants": [
       "De Bock Matér"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Descensus Christi ad inferos</span> (part of the Gospel of Nicodemus)",
     "variants": [
       "Descensus in Infern."
     ]
@@ -3117,7 +3139,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Étienne Drioton",
     "variants": [
       "Drioton"
     ]
@@ -3129,7 +3151,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Édouard Dulaurier",
     "variants": [
       "Dulaurier"
     ]
@@ -3147,26 +3169,26 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Eugène Dévaud",
     "variants": [
       "Dévaud"
     ]
   },
   {
-    "title": null,
+    "title": "Dévaud, E. (1922). <span class=\"title\"><a href=\"https://libra.unine.ch/entities/publication/48111747-f3e5-4bae-a77e-27f60db0e3f9\">Études d’étymologie copte</a></span>. Fribourg.",
     "variants": [
       "Dévaud Ét",
       "Dévaud Études"
     ]
   },
   {
-    "title": null,
+    "title": "Edward Russell Ayrton",
     "variants": [
       "E R Ayrton"
     ]
   },
   {
-    "title": null,
+    "title": "William F. Edgerton",
     "variants": [
       "Edgerton"
     ]
@@ -3204,31 +3226,31 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Epiphanius, <span class=\"title\">Ancoratus</span>",
     "variants": [
       "Epiph Ancorat."
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Epistula Ammonis</span> (Letter of Bishop Ammon, on Pachomius and Theodore)",
     "variants": [
       "Epist Ammon"
     ]
   },
   {
-    "title": null,
+    "title": "Adolf Erman",
     "variants": [
       "Erman"
     ]
   },
   {
-    "title": null,
+    "title": "Erman, A. (1909). <span class=\"title\">Die ägyptische Religion</span>. 2nd ed. Berlin: Georg Reimer.",
     "variants": [
       "Erman Aegypt. Relig.2"
     ]
   },
   {
-    "title": null,
+    "title": "Erman, A. (1928). <span class=\"title\">Ägyptische Grammatik</span>. 4th ed. Berlin: Reuther &amp; Reichard.",
     "variants": [
       "Erman Gr4"
     ]
@@ -3240,14 +3262,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Abba Isaiah of Scetis, <span class=\"title\">Τοῦ ὁσίου πατρὸς ἡμῶν ἀββᾶ Ἡσαΐου λόγοι κθʹ</span>, ed. Augoustinos Iordanites, Jerusalem, 1911",
     "variants": [
       "Esaias Scet",
       "Esaias Abbas"
     ]
   },
   {
-    "title": null,
+    "title": "Eusebius of Caesarea, <span class=\"title\">Historia Ecclesiastica</span>",
     "variants": [
       "Euseb",
       "Eusebius",
@@ -3255,7 +3277,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Evelyn White, H. G. (1932). <span class=\"title\">The Monasteries of the Wâdi ’n Natrûn, Part II: The History of the Monasteries of Nitria and of Scetis</span>. New York: The Metropolitan Museum of Art.",
     "variants": [
       "EW Hist",
       "EW Hist Mon",
@@ -3264,13 +3286,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Evelyn White, H. G. (1933). <span class=\"title\">The Monasteries of the Wâdi ’n Natrûn, Part III: The Architecture and Archaeology</span>. New York: The Metropolitan Museum of Art.",
     "variants": [
       "EW The Monasteries: Architecture"
     ]
   },
   {
-    "title": null,
+    "title": "Pereira, F. M. E. (1894). <span class=\"title\">Vida do Abba Samuel do Mosteiro do Kalamon</span>. Lisbon.",
     "variants": [
       "Pereira Abba Samuel",
       "F M E Pereira Vida do Abba Samuel"
@@ -3334,7 +3356,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Festschrift Friedrich Carl Andreas</span>. (1916). Leipzig.",
     "variants": [
       "Festschr F C Andreas"
     ]
@@ -3350,7 +3372,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Stele in the Fitzwilliam Museum, Cambridge",
     "variants": [
       "Fitzwilliam Cambr stele"
     ]
@@ -3364,7 +3386,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "John Knight Fotheringham",
     "variants": [
       "Fotheringham",
       "J K Fotheringham"
@@ -3377,14 +3399,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "George Horner",
     "variants": [
       "G Horner",
       "Horner"
     ]
   },
   {
-    "title": null,
+    "title": "Gustave Jéquier",
     "variants": [
       "G Jéquier",
       "G. Jéquier",
@@ -3395,7 +3417,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Raccolta di scritti in onore di Giacomo Lumbroso (1844–1925)</span>. (1925). Milan: Aegyptus.",
     "variants": [
       "Raccolta Lombroso",
       "Raccolta ...Lumbroso",
@@ -3405,14 +3427,14 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "G. Maspero (ed.), <span class=\"title\">Le Musée égyptien: Recueil de monuments et de notices sur les fouilles d’Égypte</span>, Cairo",
     "variants": [
       "G Maspero Musée Eg.",
       "G Maspero Musée Ég."
     ]
   },
   {
-    "title": null,
+    "title": "Godfrey Rolles Driver",
     "variants": [
       "G R Driver"
     ]
@@ -3429,19 +3451,19 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Alan H. Gardiner",
     "variants": [
       "Gardiner"
     ]
   },
   {
-    "title": null,
+    "title": "Gardiner, A. H. (1927). <span class=\"title\">Egyptian Grammar: Being an Introduction to the Study of Hieroglyphs</span>. Oxford: Clarendon Press.",
     "variants": [
       "Gardiner Gram"
     ]
   },
   {
-    "title": null,
+    "title": "Robert Grenville Gayer-Anderson",
     "variants": [
       "R G Gayer Anderson",
       "R G Gayer-Anderson"
@@ -3451,7 +3473,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "L. Saint-Paul Girard",
     "variants": [
       "St Paul Girard"
     ]
@@ -3463,13 +3485,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Gnomon: Kritische Zeitschrift für die gesamte klassische Altertumswissenschaft</span>",
     "variants": [
       "Gnomon"
     ]
   },
   {
-    "title": null,
+    "title": "Vladimir Golenishchev (W. Golénischeff)",
     "variants": [
       "Golenischef",
       "Golenischeff"
@@ -3479,13 +3501,13 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Stadsbibliotek (City Library), Gothenburg",
     "variants": [
       "Göteborg Stadsbibl"
     ]
   },
   {
-    "title": null,
+    "title": "Manuscripts in the University Library, Göttingen",
     "variants": [
       "Gött",
       "Götting"
@@ -3497,26 +3519,29 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Adolf Grohmann",
     "variants": [
       "Grohmann",
       "A Grohmann"
     ]
   },
   {
-    "title": null,
+    "title": "Grohmann, A. (1932). Aperçu de papyrologie arabe. <span class=\"title\">Études de papyrologie</span>, 1, 23–95.",
     "variants": [
       "A Grohmann Aperçu"
     ]
   },
   {
-    "title": null,
+    "title": "A. Grohmann, <span class=\"title\">Arabic Papyri in the Egyptian Library</span>, Cairo: Egyptian Library Press, 1934 ff.",
     "variants": [
       "Grohmann Ar Papyri"
-    ]
+    ],
+    "postfixes": {
+      "1": "<span class=\"title\"><a href=\"https://archive.org/details/grohmann-arabic-papyri-in-the-egyptian-library-vol.-1.-protocols-and-legal-texts\">Protocols and Legal Texts</a></span> (1934)."
+    }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Göttingische Gelehrte Anzeigen</span>",
     "variants": [
       "Gött Anz",
       "Gött G A",
@@ -3524,39 +3549,39 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "University Library, Graz",
     "variants": [
       "Graz Univ Libr"
     ]
   },
   {
-    "title": null,
+    "title": "Gregory of Nazianzus",
     "variants": [
       "Greg Naz"
     ]
   },
   {
-    "title": null,
+    "title": "Francis Llewellyn Griffith",
     "variants": [
       "Griffith",
       "Griff"
     ]
   },
   {
-    "title": null,
+    "title": "Griffith, F. Ll. (1900). <span class=\"title\">Stories of the High Priests of Memphis: The Sethon of Herodotus and the Demotic Tales of Khamuas</span>. Oxford: Clarendon Press.",
     "variants": [
       "Griffith Stories",
       "Griff Stories"
     ]
   },
   {
-    "title": null,
+    "title": "Willem Grossouw",
     "variants": [
       "Grossouw"
     ]
   },
   {
-    "title": null,
+    "title": "Rhuvon Guest",
     "variants": [
       "Guest"
     ]
@@ -3571,13 +3596,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Battiscombe Gunn",
     "variants": [
       "Gunn"
     ]
   },
   {
-    "title": null,
+    "title": "Gwynn, J. (1897). <span class=\"title\">The Apocalypse of St. John, in a Syriac Version Hitherto Unknown</span>. Dublin; London.",
     "variants": [
       "Gwynn"
     ]
@@ -3589,34 +3614,34 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Hans Alexander Winkler",
     "variants": [
       "Winkler",
       "H A Winkler"
     ]
   },
   {
-    "title": null,
+    "title": "Winkler, H. A. (1934). <span class=\"title\">Bauern zwischen Wasser und Wüste: Volkskundliches aus dem Dorfe Kiman in Oberägypten</span>. Stuttgart: W. Kohlhammer.",
     "variants": [
       "H A Winkler Bauern"
     ]
   },
   {
-    "title": null,
+    "title": "Winkler, H. A. (1936). <span class=\"title\">Ägyptische Volkskunde</span>. Stuttgart: W. Kohlhammer.",
     "variants": [
       "H A Winkler Volkskunde",
       "H A Winkler Volksk."
     ]
   },
   {
-    "title": null,
+    "title": "Hans Ostenfeldt Lange",
     "variants": [
       "Lange",
       "H O Lange"
     ]
   },
   {
-    "title": null,
+    "title": "Lange, H. O. (1925). <span class=\"title\">Das Weisheitsbuch des Amenemope aus dem Papyrus 10,474 des British Museum</span>. København: Høst.",
     "variants": [
       "Lange Amenemope",
       "Lange Amenope",
@@ -3625,20 +3650,20 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Hermann Ranke",
     "variants": [
       "H Ranke",
       "Ranke"
     ]
   },
   {
-    "title": null,
+    "title": "Ranke, H. (1926). <span class=\"title\">Koptische Friedhöfe bei Karâra und der Amontempel Scheschonks I bei el Hibe</span>. Berlin: Walter de Gruyter.",
     "variants": [
       "H Ranke Karâra"
     ]
   },
   {
-    "title": null,
+    "title": "Heinrich Schäfer",
     "variants": [
       "H Schäfer"
     ]
@@ -3672,45 +3697,45 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">The Shepherd of Hermas</span>, Similitudes",
     "variants": [
       "Hermas Sim"
     ]
   },
   {
-    "title": null,
+    "title": "Jean-Jacques Hess",
     "variants": [
       "Hess",
       "J J Hess"
     ]
   },
   {
-    "title": null,
+    "title": "Hess, J. J. (1888). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_j6o5AQAAMAAJ\">Der demotische Roman von Stne Ha-m-us: Text, Uebersetzung, Commentar und Glossar</a></span>. Leipzig: J. C. Hinrichs’sche Buchhandlung.",
     "variants": [
       "Hess Setne"
     ]
   },
   {
-    "title": null,
+    "title": "Origen, <span class=\"title\">Hexapla</span>",
     "variants": [
       "Hex",
       "Hexap"
     ]
   },
   {
-    "title": null,
+    "title": "The Syro-Hexapla (the Syriac translation of the Septuagint text of Origen’s <span class=\"title\">Hexapla</span>)",
     "variants": [
       "Syro-Hexap"
     ]
   },
   {
-    "title": null,
+    "title": "Hippolytus, <span class=\"title\">Philosophumena</span> (<span class=\"title\">Refutatio omnium haeresium</span>)",
     "variants": [
       "Hippolytus Philos"
     ]
   },
   {
-    "title": null,
+    "title": "Eric John Holmyard",
     "variants": [
       "Holmyard"
     ]
@@ -3739,25 +3764,25 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Meyerhof, M. (1928). <span class=\"title\">The Book of the Ten Treatises on the Eye ascribed to Hunain ibn Is-hâq (809–877 A.D.)</span>. Cairo: Government Press.",
     "variants": [
       "Hunain b. Ishaq"
     ]
   },
   {
-    "title": null,
+    "title": "Henri Hyvernat",
     "variants": [
       "Hyvernat"
     ]
   },
   {
-    "title": null,
+    "title": "Hyvernat, H. (1888). <span class=\"title\">Album de paléographie copte pour servir à l’introduction paléographique des Actes des martyrs de l’Égypte</span>. Paris: Ernest Leroux.",
     "variants": [
       "Hyvernat Alb"
     ]
   },
   {
-    "title": null,
+    "title": "Epiphanius, <span class=\"title\">De XII gemmis</span>, in a manuscript of the Institut français d’archéologie orientale, Cairo",
     "variants": [
       "IF Epiph De Gemm",
       "Inst franç Epiph De Gemm"
@@ -3785,17 +3810,16 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Josiah Gilbart Smyly",
     "variants": [
       "J G Smyly",
       "Smyly"
     ]
   },
   {
-    "title": null,
+    "title": "John Gardner Wilkinson",
     "variants": [
-      "J G Wilkinson",
-      "Wilkins"
+      "J G Wilkinson"
     ],
     "postfixes": {
       "Bodl": REFERENCE
@@ -3812,7 +3836,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Peter Jernstedt (П. В. Ернштедт)",
     "variants": [
       "Jernstedt"
     ]
@@ -3827,7 +3851,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Paul Ernst Jablonski",
     "variants": [
       "Jablonski"
     ]
@@ -3840,13 +3864,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">The Journal of Philology</span>",
     "variants": [
       "Journ Philol"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Journal of the Society of Oriental Research</span>",
     "variants": [
       "Journ Soc Or Res",
       "Journ Soc Or Research"
@@ -3859,44 +3883,48 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Marc Kabis",
     "variants": [
       "Kabis"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Kitāb al-Tajnīz</span> [كتاب التجنيز], the burial service of the Coptic Church",
     "variants": [
       "K. al-Tagnîz"
     ]
   },
   {
-    "title": null,
+    "title": "Kazimirski, A. de B. (1860). <span class=\"title\">Dictionnaire arabe-français</span>. Paris: Maisonneuve.",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/dictionnairearab01bibe\">vol. 1</a>.",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/dictionnairearab02bibe\">vol. 2</a>."
+    ],
     "variants": [
       "Kazimirski"
     ]
   },
   {
-    "title": null,
+    "title": "Ludwig Keimer",
     "variants": [
       "Keimer",
       "L Keimer"
     ]
   },
   {
-    "title": null,
+    "title": "Keimer, L. (1924). <span class=\"title\">Die Gartenpflanzen im alten Ägypten: Ägyptologische Studien</span>, vol. <span class=\"clue\">1</span>. Hamburg: Hoffmann und Campe.",
     "variants": [
       "Keimer Gartenpfl"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Kêmi: Revue de philologie et d’archéologie égyptiennes et coptes</span>, Paris",
     "variants": [
       "Kémi"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Klio: Beiträge zur alten Geschichte</span>",
     "variants": [
       "Klio"
     ]
@@ -3908,7 +3936,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Jakob Krall",
     "variants": [
       "Krall"
     ]
@@ -3924,15 +3952,9 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Charles Kuentz",
     "variants": [
       "Kuentz"
-    ]
-  },
-  {
-    "title": null,
-    "variants": [
-      "LAA"
     ]
   },
   {
@@ -3972,7 +3994,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Bayerische Staatsbibliothek, Munich",
     "variants": [
       "Munich Landesbibl",
       "Landesbibl Munich"
@@ -4018,13 +4040,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Lauchert, F. (1889). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_wvlfAAAAMAAJ\">Geschichte des Physiologus</a></span>. Strassburg: Karl J. Trübner.",
     "variants": [
       "Lauchert Physiologus"
     ]
   },
   {
-    "title": null,
+    "title": "Lectionary in the Institut catholique, Paris",
     "variants": [
       "Lect Instit Cath Paris",
       "Lect Inst Cath Paris",
@@ -4032,7 +4054,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Louis Théophile Lefort",
     "variants": [
       "Lefort"
     ]
@@ -4045,13 +4067,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Oscar von Lemm",
     "variants": [
       "Lemm"
     ]
   },
   {
-    "title": null,
+    "title": "Lemm, O. von. (1888). <span class=\"title\">Koptische Fragmente zur Patriarchengeschichte Alexandriens</span>. St. Petersburg.",
     "variants": [
       "Lemm Patriarchengesch"
     ]
@@ -4074,13 +4096,13 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Liddell, H. G., &amp; Scott, R. <span class=\"title\">A Greek–English Lexicon</span>. 9th ed., revised by H. S. Jones and R. McKenzie. Oxford: Clarendon Press.",
     "variants": [
       "Liddell & Scott9"
     ]
   },
   {
-    "title": null,
+    "title": "Richard Adelbert Lipsius",
     "variants": [
       "Lipsius"
     ]
@@ -4092,7 +4114,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "University Library, Louvain",
     "variants": [
       "Louvain"
     ],
@@ -4107,7 +4129,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Musée du Louvre, Paris",
     "variants": [
       "Louvre"
     ],
@@ -4144,13 +4166,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Alphonse Mingana",
     "variants": [
       "Mingana"
     ]
   },
   {
-    "title": null,
+    "title": "State Museum of Fine Arts (now the Pushkin Museum), Moscow",
     "variants": [
       "Moskow ostr",
       "Ostr Moskow",
@@ -4159,13 +4181,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Maggs Bros., booksellers, London",
     "variants": [
       "Maggs Bros"
     ]
   },
   {
-    "title": null,
+    "title": "The Martyrdom of St. Victor (<span class=\"title\">Martyrium des heiligen Viktor</span>), in an unpublished edition by O. von Lemm",
     "variants": [
       "Mart Viktor",
       "Mart. d. heil. Viktor"
@@ -4179,7 +4201,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Maspero, G. (1892). <span class=\"title\"><a href=\"https://archive.org/details/MMAF6.1\">Fragments de la version thébaine de l’Ancien Testament</a></span>. (Mémoires publiés par les membres de la Mission archéologique française au Caire, 6). Paris: Ernest Leroux.",
     "variants": [
       "Masp",
       "Maspero"
@@ -4195,13 +4217,13 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Max Meyerhof",
     "variants": [
       "Meyerhof"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\"><a href=\"https://archive.org/details/melangesdhistoi00moel\">Mélanges d’histoire offerts à Charles Moeller</a></span>. (1914). 2 vols. Louvain; Paris.",
     "variants": [
       "Mél Ch Moeller",
       "Mél Charles Mœller",
@@ -4209,7 +4231,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Mémoires de la Société de linguistique de Paris</span>",
     "variants": [
       "Mém Soc Ling Paris"
     ]
@@ -4233,13 +4255,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Georg Möller",
     "variants": [
       "Möller"
     ]
   },
   {
-    "title": null,
+    "title": "Henri Munier",
     "variants": [
       "Munier"
     ]
@@ -4258,19 +4280,19 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Nathaniel Julius Reich",
     "variants": [
       "N Reich"
     ]
   },
   {
-    "title": null,
+    "title": "New-York Historical Society",
     "variants": [
       "New York Hist Soc"
     ]
   },
   {
-    "title": null,
+    "title": "Ny Carlsberg Glyptotek, Copenhagen",
     "variants": [
       "Ny Carlsberg",
       "Ny Karlsberg"
@@ -4284,7 +4306,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Old Latin version of the Bible",
     "variants": [
       "OL"
     ]
@@ -4304,20 +4326,20 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Orientalia Christiana Periodica</span>, Rome",
     "variants": [
       "Or Chr Period",
       "Ora Chr Period"
     ]
   },
   {
-    "title": null,
+    "title": "Prayer of Manasseh (<span class=\"title\">Oratio Manassis</span>)",
     "variants": [
       "Orat Manas"
     ]
   },
   {
-    "title": null,
+    "title": "Oribasius",
     "variants": [
       "Oribasius"
     ]
@@ -4329,7 +4351,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Papyri, manuscripts, and ostraca from Antinoë, in the possession of the Egypt Exploration Society",
     "variants": [
       "MS Antinoe penes EES",
       "P Antinoe EES",
@@ -4338,7 +4360,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Papyri from Antinoë, in the possession of Sir Herbert Thompson",
     "variants": [
       "Pap HT (Antinoe)",
       "Pap Antinoe penes HT"
@@ -4356,14 +4378,14 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Papyrus in the Dundee Museum, formerly in the possession of Rev. Colin Campbell",
     "variants": [
       "P Dundee Mus",
       "Pap Dundee Mus"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Papyrus Ebers</span>, a medical papyrus in the University Library, Leipzig",
     "variants": [
       "P Ebers"
     ]
@@ -4430,7 +4452,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Papyri at Heidelberg University",
     "variants": [
       "P Heidelb",
       "P mag Heidelb"
@@ -4488,7 +4510,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Papyrus in the Liverpool Museum",
     "variants": [
       "P Liverpool Mus",
       "Pap Liverpool Mus",
@@ -4496,19 +4518,19 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Papyrus in the collection of Wilfred Merton",
     "variants": [
       "P Merton"
     ]
   },
   {
-    "title": null,
+    "title": "Papyrus Mimaut, a Greek magical papyrus in the Louvre",
     "variants": [
       "P Mimaut"
     ]
   },
   {
-    "title": null,
+    "title": "Papyrus in the Musée Guimet, Paris",
     "variants": [
       "P Mus Guimet"
     ]
@@ -4580,19 +4602,19 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Boon, A. (Ed.). (1932). <span class=\"title\">Pachomiana Latina: Règle et épîtres de S. Pachôme, épître de S. Théodore et « Liber » de S. Orsiesius</span>. Louvain.",
     "variants": [
       "Pachomiana Latina"
     ]
   },
   {
-    "title": null,
+    "title": "Cabinet des Médailles, Bibliothèque nationale de France, Paris",
     "variants": [
       "Paris Cabinet d. Méd."
     ]
   },
   {
-    "title": null,
+    "title": "Peet, T. E., &amp; Loat, W. L. S. (1913). <span class=\"title\"><a href=\"https://archive.org/details/cemeteriesofabyd35egyp\">The Cemeteries of Abydos, Part III: 1912–1913</a></span>. London: Egypt Exploration Fund.",
     "variants": [
       "Peet Abydos"
     ]
@@ -4614,19 +4636,19 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Plutarch, <span class=\"title\">De Iside et Osiride</span>",
     "variants": [
       "Plutarch"
     ]
   },
   {
-    "title": null,
+    "title": "Hans Jakob Polotsky",
     "variants": [
       "Polotsky"
     ]
   },
   {
-    "title": null,
+    "title": "Pomyalovsky, I. V. (Ed.). (1900). <span class=\"title\">Житіе преподобнаго Паисія Великаго и Тимоѳея патріарха Александрійскаго повѣствованіе о чудесахъ св. великомученика Мины</span>. St. Petersburg.",
     "variants": [
       "Pomialovski Paisia",
       "Pomialowski Zhitie Prepod Paêsie"
@@ -4690,7 +4712,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Roderick McKenzie",
     "variants": [
       "R McKenzie"
     ]
@@ -4702,27 +4724,19 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "variants": [
-      "Rahlfs"
-    ]
-  },
-  {
-    "title": null,
-    "variants": [
-      "Rahlfs Psalt",
-      "Rahlfs Psalter"
-    ]
-  },
-  {
-    "title": null,
+    "title": "A. Rahlfs, <span class=\"title\">Septuaginta-Studien</span>, Göttingen: Vandenhoeck &amp; Ruprecht",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/septuagintastudi01rahl\">Studien zu den Königsbüchern</a></span> (1904).",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/dertextdesseptu00rahlgoog\">Der Text des Septuaginta-Psalters</a></span> (1907).",
+      "<span class=\"clue\">3</span>: <span class=\"title\"><a href=\"https://archive.org/details/septuagintastudi03rahl\">Lucians Rezension der Königsbücher</a></span> (1911)."
+    ],
     "variants": [
       "Rahlfs Septuag Stud",
       "Rahlfs Sept Stu"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Regula Pachomii</span> (Rule of St. Pachomius)",
     "variants": [
       "Reg Pach",
       "Reg. Pachom.",
@@ -4750,7 +4764,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Bulletin of the John Rylands Library</span>, Manchester",
     "variants": [
       "Ryl Bull",
       "Ryl Bulletin"
@@ -4766,49 +4780,53 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "E. Renaudot, <span class=\"title\">Liturgiarum Orientalium Collectio</span>",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/liturgiarumorie03renagoog\">vol. 1</a> (2nd ed.).",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/liturgiarumorie04renagoog\">vol. 2</a> (2nd ed.)."
+    ],
     "variants": [
       "Renaudot Lit",
       "Renau. Lit",
       "Renaudot"
     ],
     "postfixes": {
-      "2": null
+      "2": "2nd ed., Frankfurt am Main, 1847"
     }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Revue biblique</span>",
     "variants": [
       "Rev Bibl"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Revue épigraphique</span>",
     "variants": [
       "Rev Épigr",
       "Rev Epigr"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Revue de l’Égypte ancienne</span>, Paris",
     "variants": [
       "Rev Ég Anc"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Revue sémitique d’épigraphie et d’histoire ancienne</span>, Paris",
     "variants": [
       "Rev Sémit"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Revue d’égyptologie</span>",
     "variants": [
       "Rev. d'Ég"
     ]
   },
   {
-    "title": null,
+    "title": "Eugène Revillout",
     "variants": [
       "Revillout"
     ]
@@ -4821,7 +4839,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "The <span class=\"title\">scala</span> (Coptic–Arabic vocabulary) of Yūḥannā al-Samannūdī",
     "variants": [
       "Samannûdi's Scala"
     ]
@@ -4865,13 +4883,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Kurt Sethe",
     "variants": [
       "Sethe"
     ]
   },
   {
-    "title": null,
+    "title": "Sethe, K. (1929). <span class=\"title\">Amun und die acht Urgötter von Hermopolis</span>. Berlin: Akademie der Wissenschaften.",
     "variants": [
       "Sethe, _Amun u. die 8 Götter"
     ]
@@ -4905,13 +4923,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Sethe, K. (1916). <span class=\"title\">Von Zahlen und Zahlworten bei den alten Ägyptern</span>. Strassburg: Karl J. Trübner.",
     "variants": [
       "Sethe Von Zahlen"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Sitzungsberichte der Bayerischen Akademie der Wissenschaften, Philosophisch-philologische und historische Klasse</span>, Munich",
     "variants": [
       "Sitz Bayr Ak"
     ]
@@ -4923,15 +4941,16 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Preisigke, F., &amp; Spiegelberg, W. (1915). <span class=\"title\">Ägyptische und griechische Inschriften und Graffiti aus den Steinbrüchen des Gebel Silsile (Oberägypten)</span>. Strassburg: Karl J. Trübner.",
     "variants": [
       "Spg & Preisigke Inschr... Gebel Silsile"
     ]
   },
   {
-    "title": "Spiegelberg, W. (1901). <span class=\"title\"><a href=\"https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up\">Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen Kaiserzeit</a></span>, auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert von Wilhelm Spiegelberg. Leipzig: J. C. Hinrichs’sche Buchhandlung.",
+    "title": "Spiegelberg, W. (1901). <span class=\"title\"><a href=\"https://archive.org/details/aegyptischeundgr00spieuoft/page/n8/mode/1up\">Aegyptische und griechische Eigennamen aus Mumienetiketten der römischen Kaiserzeit</a></span>, auf Grund von grossenteils unveröffentlichtem Material, gesammelt und erläutert von Wilhelm Spiegelberg. (Demotische Studien, 1). Leipzig: J. C. Hinrichs’sche Buchhandlung.",
     "variants": [
       "Spg Aeg u Gr Eigennamen",
+      "Spg Dem Stud",
       "Spg Eigenn"
     ]
   },
@@ -4948,7 +4967,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Spiegelberg, W. (1925). <span class=\"title\"><a href=\"https://publikationen.badw.de/en/008048626\">Ägyptologische Mitteilungen</a></span>. (Sitzungsberichte der Bayerischen Akademie der Wissenschaften, Philosophisch-philologische und historische Klasse, 1925, 2). München.",
     "variants": [
       "Spg Aeg Mitteil"
     ]
@@ -4961,19 +4980,17 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
-    "variants": [
-      "Spg Dem Stud"
-    ]
-  },
-  {
-    "title": null,
+    "title": "Spiegelberg, W. <span class=\"title\">Demotica</span>. (Sitzungsberichte der Bayerischen Akademie der Wissenschaften, Philosophisch-philologische und historische Klasse). München.",
+    "description": [
+      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://publikationen.badw.de/en/009325407\">Demotica I</a></span> (1925, 6).",
+      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://publikationen.badw.de/en/009325408\">Demotica II</a></span> (1928, 2)."
+    ],
     "variants": [
       "Spg Demotica"
     ]
   },
   {
-    "title": null,
+    "title": "Spiegelberg, W. (1920). <span class=\"title\">Koptische Etymologien: Beiträge zu einem koptischen Wörterbuch</span>. Heidelberg: Carl Winter.",
     "variants": [
       "Spg Etym",
       "Spg Kopt Etym",
@@ -5009,7 +5026,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Artur Steinwenter",
     "variants": [
       "Steinwenter"
     ]
@@ -5023,13 +5040,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Studi in memoria di Aldo Albertoni</span>. Padova: CEDAM, 1933 ff.",
     "variants": [
       "Studi ... A Albertoni"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Suda</span> (Suidas), a Byzantine Greek lexicon",
     "variants": [
       "Suidas"
     ]
@@ -5050,19 +5067,23 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Tattam, H. (1852). <span class=\"title\">Prophetae majores, in dialecto linguae Aegyptiacae Memphitica seu Coptica</span>. Oxford.",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/prophetaemajores01tatt\">vol. 1</a>.",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/prophetaemajores02tatt\">vol. 2</a>."
+    ],
     "variants": [
       "Tatt Proph Maj"
     ]
   },
   {
-    "title": null,
+    "title": "Tattam, H. (1836). <span class=\"title\"><a href=\"https://archive.org/details/duodecimpropheta00tatt\">Duodecim prophetarum minorum libros in lingua Aegyptiaca vulgo Coptica seu Memphitica</a></span>. Oxford.",
     "variants": [
       "Tatt Proph Min"
     ]
   },
   {
-    "title": null,
+    "title": "Fresco of hell in a church at Tebtunis, in the Fayyûm",
     "variants": [
       "Tebtunis",
       "Tebtunis church fresco of hell"
@@ -5078,10 +5099,13 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Texts and Studies: Contributions to Biblical and Patristic Literature</span>, ed. J. Armitage Robinson, Cambridge: University Press",
     "variants": [
       "Texts & Stud"
-    ]
+    ],
+    "postfixes": {
+      "2 (2)": "James, M. R. (1892). <span class=\"title\"><a href=\"https://archive.org/details/bub_gb_G1xNAQAAMAAJ\">The Testament of Abraham</a></span>."
+    }
   },
   {
     "title": "Mina, Togo - <span class=\"title\">Le Martyre d&#39;Apa Epima</span>",
@@ -5092,31 +5116,31 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Thomas Whittemore",
     "variants": [
       "Th Whittemore"
     ]
   },
   {
-    "title": null,
+    "title": "Theophrastus, <span class=\"title\">Historia plantarum</span>",
     "variants": [
       "Theophrastus"
     ]
   },
   {
-    "title": null,
+    "title": "Till, W. (1931). <span class=\"title\">Koptische Dialektgrammatik</span>. München: C. H. Beck’sche Verlagsbuchhandlung.",
     "variants": [
       "Till Dialektgram"
     ]
   },
   {
-    "title": null,
+    "title": "Till, W. (1938). Koptische Schutzbriefe. <span class=\"title\">Mitteilungen des Deutschen Instituts für ägyptische Altertumskunde in Kairo</span>, 8, 71–146.",
     "variants": [
       "Till Schutzbriefe"
     ]
   },
   {
-    "title": null,
+    "title": "University College, London",
     "variants": [
       "Univ Col Lond",
       "Univ Coll Lond",
@@ -5130,13 +5154,13 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Usener, H. (1890). <span class=\"title\">Der heilige Theodosios: Schriften des Theodoros und Kyrillos</span>. Leipzig: B. G. Teubner.",
     "variants": [
       "Usener Theodos"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Denkschriften der Kaiserlichen Akademie der Wissenschaften in Wien, Philosophisch-historische Klasse</span>",
     "variants": [
       "Vi Denkschr"
     ]
@@ -5158,7 +5182,7 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Vita Pachomii</span> (the Greek Lives of St. Pachomius)",
     "variants": [
       "Vita Pach",
       "Vita Pachom",
@@ -5172,7 +5196,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Victoria and Albert Museum, London",
     "variants": [
       "Vict & Alb Mus",
       "Vict & Albert Mus"
@@ -5183,19 +5207,19 @@ export const DATA = [
     }
   },
   {
-    "title": null,
+    "title": "Viereck, P. (1923). <span class=\"title\">Griechische und griechisch-demotische Ostraka der Universitäts- und Landesbibliothek zu Strassburg im Elsass</span>. Berlin: Weidmannsche Buchhandlung.",
     "variants": [
       "Ostr Stras Viereck"
     ]
   },
   {
-    "title": null,
+    "title": "Athanasius, <span class=\"title\">Vita Antonii</span> (Life of St. Antony)",
     "variants": [
       "Vita Anton"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Vita Sinuthii</span> (Life of Shenoute)",
     "variants": [
       "Vita Sinuth",
       "Vita Sin"
@@ -5215,13 +5239,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "William H. Worrell",
     "variants": [
       "Worrell"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Византийский временник</span> (<span class=\"title\">Vizantiiskii Vremennik</span>)",
     "variants": [
       "Vizant Vrem",
       "Vizant Vremen"
@@ -5235,25 +5259,25 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "The Vulgate, the Latin version of the Bible",
     "variants": [
       "Vulg"
     ]
   },
   {
-    "title": null,
+    "title": "Wolja Erichsen",
     "variants": [
       "W. Erichsen"
     ]
   },
   {
-    "title": null,
+    "title": "Waszyński, S. (1905). <span class=\"title\">Die Bodenpacht: Agrargeschichtliche Papyrusstudien</span>, vol. 1: <span class=\"title\">Die Privatpacht</span>. Leipzig: B. G. Teubner.",
     "variants": [
       "Waszinski Bodenpacht"
     ]
   },
   {
-    "title": null,
+    "title": "Carl Wessely",
     "variants": [
       "Wessely"
     ]
@@ -5269,25 +5293,31 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Wilkins, D. (1731). <span class=\"title\">Quinque libri Moysis prophetae in lingua Aegyptia</span>. London.",
+    "variants": [
+      "Wilkins"
+    ]
+  },
+  {
+    "title": "Carl Gottfried Woide",
     "variants": [
       "Woide"
     ]
   },
   {
-    "title": null,
+    "title": "Yassa ʿAbd al-Masīḥ",
     "variants": [
       "Yassa Abd al-Masîh"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Zeitschrift des Deutschen Palästina-Vereins</span>",
     "variants": [
       "Z Deut Paläst Ver"
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Zeitschrift für Semitistik und verwandte Gebiete</span>, Leipzig",
     "variants": [
       "Z f Semit",
       "Z. f. Semit",
@@ -5296,7 +5326,7 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "<span class=\"title\">Zeitschrift für Kirchengeschichte</span>",
     "variants": [
       "Zeits f Kircheng",
       "Z. f. Kirchengesch."
@@ -5312,19 +5342,23 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Zahn, T. (1880). <span class=\"title\"><a href=\"https://archive.org/details/actajoannisunter00tisc\">Acta Joannis</a></span>. Erlangen: A. Deichert.",
     "variants": [
       "Gk Zahn"
     ]
   },
   {
-    "title": null,
+    "title": "Georg Zoëga",
     "variants": [
       "Zoega"
     ]
   },
   {
-    "title": null,
+    "title": "James, M. R. (1912). <span class=\"title\">A Descriptive Catalogue of the Manuscripts in the Library of Corpus Christi College, Cambridge</span>. Cambridge: University Press.",
+    "description": [
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/descriptivecatal01corprich\">Nos. 1–250</a>.",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/descriptivecatal02corprich\">Nos. 251–538</a>."
+    ],
     "variants": [
       "MRJames Catal MSS Corpus Chr Coll",
       "MRJames Cat MSS Corp Chr Coll"
@@ -5341,13 +5375,13 @@ export const DATA = [
     ]
   },
   {
-    "title": null,
+    "title": "Turayev, B. A. (1903). <a href=\"https://archive.org/details/Notes-Imperial-Russian-Archaeological-Society/ZVORAO_15_1904/page/n30/mode/2up\">Копто-эѳіопское сказаніе о преподобномъ Кирѣ [A Copto-Ethiopic Tale of the Venerable Cyrus]</a>. <span class=\"title\">Записки Восточнаго Отдѣленія Императорскаго Русскаго Археологическаго Общества</span> [Transactions of the Eastern Branch of the Imperial Russian Archaeological Society], 15, 01–020.",
     "variants": [
       "Zap Imp Russ Arkheol Obš"
     ]
   },
   {
-    "title": null,
+    "title": "Ibn al-Bayṭār, <span class=\"title\">al-Jāmiʿ li-Mufradāt al-Adwiya wa-l-Aghdhiya</span>",
     "variants": [
       "b. Baitâr"
     ]
