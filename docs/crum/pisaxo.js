@@ -826,7 +826,7 @@ export const DATA = [
   {
     "title": "E. C. Butler’s edition of Greek text (= <span class=\"title\">Texts &amp; Studies</span> vi)",
     "description": [
-      "Butler, D. C. (1898–1904). <span class=\"title\">The Lausiac History of Palladius</span>. 2 vols. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6). Cambridge: University Press. <ul> <li><span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up\">A Critical Discussion Together with Notes on Early Egyptian Monachism</a></span> (No. 1, 1898).</li> <li><span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up\">The Greek Text edited with Introduction and Notes</a></span> (No. 2, 1904).</li> </ul>"
+      "Butler, D. C. (1898–1904). <span class=\"title\">The Lausiac History of Palladius</span>. 2 vols. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6). Cambridge: University Press. <ul> <li>Vol. 1: <span class=\"title\"><a href=\"https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up\">A Critical Discussion Together with Notes on Early Egyptian Monachism</a></span> (No. 1, 1898).</li> <li>Vol. 2: <span class=\"title\"><a href=\"https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up\">The Greek Text edited with Introduction and Notes</a></span> (No. 2, 1904).</li> </ul>"
     ],
     "variants": [
       "Hist Laus",
@@ -1015,7 +1015,7 @@ export const DATA = [
   {
     "title": "A. Kropp, <span class=\"title\">Ausgewählte Kopt. Zaubertexte</span>, 1930-31, numbered by letters A, B &amp;c",
     "description": [
-      "Kropp, A. M. (1930–1931). <span class=\"title\">Ausgewählte koptische Zaubertexte</span>. Bruxelles: Fondation Égyptologique Reine Élisabeth. <ul> <li><span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up\">Textpublikation</a></span> (1931).</li> <li><span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/ausgewhltekoptis0012krop/page/n163\">Übersetzungen und Anmerkungen</a></span> (1931).</li> <li><span class=\"clue\">3</span>: <span class=\"title\"><a href=\"https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up\">Einleitung in koptische Zaubertexte</a></span> (1930).</li> </ul>"
+      "Kropp, A. M. (1930–1931). <span class=\"title\">Ausgewählte koptische Zaubertexte</span>. Bruxelles: Fondation Égyptologique Reine Élisabeth. <ul> <li>Vol. 1: <span class=\"title\"><a href=\"https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up\">Textpublikation</a></span> (1931).</li> <li>Vol. 2: <span class=\"title\"><a href=\"https://archive.org/details/ausgewhltekoptis0012krop/page/n163\">Übersetzungen und Anmerkungen</a></span> (1931).</li> <li>Vol. 3: <span class=\"title\"><a href=\"https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up\">Einleitung in koptische Zaubertexte</a></span> (1930).</li> </ul>"
     ],
     "variants": [
       "Kropp"
@@ -2611,15 +2611,15 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Aegyptische Urkunden aus den Koeniglichen</span> (later <span class=\"title\">Staatlichen</span>) <span class=\"title\">Museen zu Berlin: Griechische Urkunden</span>, Berlin: Weidmannsche Buchhandlung",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/aegyptischeurkun01koni_0\">Nos. 1–361</a> (1895).",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/aegyptischeurkun02koni\">Nos. 362–696</a> (1898).",
-      "<span class=\"clue\">3</span>: <a href=\"https://archive.org/details/aegyptischeurkun03koni\">Nos. 697–1012</a> (1903).",
-      "<span class=\"clue\">4</span>: <a href=\"https://archive.org/details/aegyptischeurkun04koni_0\">Nos. 1013–1209</a> (1912).",
-      "<span class=\"clue\">5</span>: <span class=\"title\">Der Gnomon des Idios Logos</span> (no. 1210), <a href=\"https://archive.org/details/dergnomondesidio00berl\">text</a> (1919) and <a href=\"https://archive.org/details/dergnomondesidio21unse\">commentary</a> (1934).",
-      "<span class=\"clue\">6</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyriundostraka00schu\">Papyri und Ostraka der Ptolemäerzeit</a></span> (1922, nos. 1211–1499; the scan is of a later reprint).",
-      "<span class=\"clue\">7</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu7_1926\">Papyri, Ostraka und Wachstafeln aus Philadelphia im Fayûm</a></span> (1926, nos. 1500–1729; the scan is of a later reprint).",
-      "<span class=\"clue\">8</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu8-1933\">Spätptolemäische Papyri aus amtlichen Büros des Herakleopolites</a></span> (1933, nos. 1730–1890; the scan is of a later reprint).",
-      "<span class=\"clue\">9</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu-9-1937\">Steuerlisten römischer Zeit aus Theadelphia</a></span> (1937, nos. 1891–1900; the scan is of a later reprint)."
+      "<a href=\"https://archive.org/details/aegyptischeurkun01koni_0\">Vol. 1</a> (1895, nos. 1–361).",
+      "<a href=\"https://archive.org/details/aegyptischeurkun02koni\">Vol. 2</a> (1898, nos. 362–696).",
+      "<a href=\"https://archive.org/details/aegyptischeurkun03koni\">Vol. 3</a> (1903, nos. 697–1012).",
+      "<a href=\"https://archive.org/details/aegyptischeurkun04koni_0\">Vol. 4</a> (1912, nos. 1013–1209).",
+      "Vol. 5: <span class=\"title\">Der Gnomon des Idios Logos</span> (no. 1210), <a href=\"https://archive.org/details/dergnomondesidio00berl\">text</a> (1919) and <a href=\"https://archive.org/details/dergnomondesidio21unse\">commentary</a> (1934).",
+      "Vol. 6: <span class=\"title\"><a href=\"https://archive.org/details/papyriundostraka00schu\">Papyri und Ostraka der Ptolemäerzeit</a></span> (1922, nos. 1211–1499; the scan is of a later reprint).",
+      "Vol. 7: <span class=\"title\"><a href=\"https://archive.org/details/bgu7_1926\">Papyri, Ostraka und Wachstafeln aus Philadelphia im Fayûm</a></span> (1926, nos. 1500–1729; the scan is of a later reprint).",
+      "Vol. 8: <span class=\"title\"><a href=\"https://archive.org/details/bgu8-1933\">Spätptolemäische Papyri aus amtlichen Büros des Herakleopolites</a></span> (1933, nos. 1730–1890; the scan is of a later reprint).",
+      "Vol. 9: <span class=\"title\"><a href=\"https://archive.org/details/bgu-9-1937\">Steuerlisten römischer Zeit aus Theadelphia</a></span> (1937, nos. 1891–1900; the scan is of a later reprint)."
     ],
     "variants": [
       "BGU"
@@ -3364,8 +3364,8 @@ export const DATA = [
   {
     "title": "F. Field, <span class=\"title\">Origenis Hexaplorum quae supersunt; sive veterum interpretum Graecorum in totum Vetus Testamentum fragmenta</span>, Oxford: Clarendon Press, 1875",
     "description": [
-      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://archive.org/details/origenishexaplor01origuoft\">Prolegomena, Genesis–Esther</a></span>.",
-      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://archive.org/details/origenishexaplor02origuoft\">Job–Malachi, Auctarium and indices</a></span>."
+      "Vol. 1: <span class=\"title\"><a href=\"https://archive.org/details/origenishexaplor01origuoft\">Prolegomena, Genesis–Esther</a></span>.",
+      "Vol. 2: <span class=\"title\"><a href=\"https://archive.org/details/origenishexaplor02origuoft\">Job–Malachi, Auctarium and indices</a></span>."
     ],
     "variants": [
       "Field Hex"
