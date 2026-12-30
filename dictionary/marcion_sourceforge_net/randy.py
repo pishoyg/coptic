@@ -191,7 +191,8 @@ def _validate(entry: object, html: str, subs: list[Substitution]) -> None:
 class Column:
     """A column of a two-column book, written as its page then `a` or `b`.
 
-    A subclass bounds the pages of its book.
+    A subclass bounds the pages of its book, and lists the ones that have no
+    columns, which are written as the page alone.
     """
 
     FIRST: typing.ClassVar[int]
@@ -199,16 +200,23 @@ class Column:
     # Whether the book has Roman pages, which fall outside the order of its
     # body. See `ordered`.
     ROMAN: typing.ClassVar[bool] = False
+    # The pages that have no columns, which also fall outside the order of the
+    # book's body. See `ordered`.
+    UNDIVIDED: typing.ClassVar[frozenset[str]] = frozenset()
 
     def __init__(self, raw: str) -> None:
+        if raw in self.UNDIVIDED:
+            self._num: str = raw
+            self._col: str = ""
+            return
         match: regex.Match[str] | None = regex.fullmatch(
             r"([1-9][0-9]*|[ivx]+)([ab])",
             raw,
         )
         ensure.ensure(match, "invalid column:", repr(raw))
         assert match
-        self._num: str = match[1]
-        self._col: str = match[2]
+        self._num = match[1]
+        self._col = match[2]
         if self.ordered():
             ensure.ensure(
                 self.FIRST <= self.num() <= self.LAST,
@@ -225,13 +233,13 @@ class Column:
             )
 
     def ordered(self) -> bool:
-        # Only a column whose page is a number can be ordered. Crum's Roman
-        # pages, the Additions and Corrections, are not, as an addendum is
-        # placed beside the entry that it amends.
-        return self._num.isdigit()
+        # The pages of the addenda can't be ordered, as an addendum is placed
+        # where it belongs in the body. These are Crum's Roman pages, the
+        # Additions and Corrections, and Kasser's undivided ones.
+        return self._num.isdigit() and bool(self._col)
 
     def roman(self) -> bool:
-        return not self.ordered()
+        return not self._num.isdigit()
 
     def num(self) -> int:
         return int(self._num)

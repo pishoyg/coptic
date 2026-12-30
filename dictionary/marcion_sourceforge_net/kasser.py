@@ -546,8 +546,17 @@ ensure.equal_sets(Book, ID.keys(), "Kasser element ids")
 
 
 class _ComplementsColumn(randy.Column):
+    """A column of the Compléments.
+
+    The addenda start below the columns of page 115, and end on page 116. They
+    span the page. Most amend an entry, and are transcribed within it, but some
+    are entries that Kasser adds between two others. Those have rows of their
+    own, placed where he adds them, under the page of the addenda.
+    """
+
     FIRST = 1
     LAST = 115
+    UNDIVIDED = frozenset({"115", "116"})
 
 
 class _MorphologiquesColumn(randy.Column):
@@ -589,10 +598,12 @@ class Entry(randy.Entry[randy.Column]):
         """
         self.book: Book = book
         text: str = record[Col.ENTRY]
-        # TODO: (#0) Kasser sometimes omits a page where it does change, so the
-        # inherited one is wrong. For example, he prints none beside ϩⲏⲧ
-        # «nord», which inherits 717a, while Crum has it on 717b. Consider
-        # correcting such pages, or marking the inherited ones as inferred.
+        # TODO: (#0) Many of the inherited pages are inaccurate, because Kasser
+        # often omits a page where it does change. For example, he prints none
+        # beside ϩⲏⲧ «nord», which inherits 717a, while Crum has it on 717b.
+        # Nor does he print any in the addenda, so ⲥⲏⲛⲉ «grenier» inherits
+        # 342b, while Crum has it on 343b. Consider correcting such pages,
+        # which has to be done by hand, by adding them to the sheet.
         if last_crum_page and not regex.match(_CRUM_PAGE_SUB_RE, text):
             text = f"\\{last_crum_page} {text}"
         super().__init__(
@@ -672,6 +683,11 @@ class Entry(randy.Entry[randy.Column]):
             "has an addendum, but the",
             self.book,
             "has no addenda",
+        )
+        ensure.ensure(
+            self.page.ordered(),
+            self,
+            "is an addendum, so it can't have one",
         )
         num: int = self.page.num()
         if num <= 35:
