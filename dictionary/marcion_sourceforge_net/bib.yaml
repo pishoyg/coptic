@@ -41,8 +41,8 @@
 #       - |-
 #         Amélineau, E. (1907–1914). *Œuvres de Schenoudi …*. Paris: E. Leroux.
 #
-#         - **1**: [Tome 1](https://…) (1907).
-#         - **2**: [Tome 2](https://…) (1914).
+#         - [Tome 1](https://…) (1907).
+#         - [Tome 2](https://…) (1914).
 #     variants:
 #       - "A"
 #     postfixes:
@@ -237,6 +237,16 @@
 #    volume. See `Galen-Kühn` and `Tait`.
 #    If an 'ib' or a bare number moves on to another volume, use 1 instead,
 #    because it would inherit the wrong postfix.
+# In a list of volumes, a reader should find the number that Crum cites at the
+# start of the line. If a line opens with anything else (a title, an author, a
+# range of nos., or a different number), prefix it with the number as a clue
+# (`**41**: …`). See `C` and `Kropp`.
+# If the lines open with the number anyway, as in 'Tome I' or 'vol. 1', omit the
+# prefix, because it would be redundant. See `Dozy`.
+# Decide for the list as a whole: if one line needs a prefix, give one to all of
+# them, and don't repeat the number after it. See `BGU`.
+# If Crum's first number is not a volume, don't use a bare number as a prefix,
+# because it would be mistaken for his. Write 'Vol. 1: …'. See `Od Solom`.
 
 # NOTE: (#671) CONSOLIDATED POSTFIXES. Crum often repeats only the postfix of a
 # citation in the _ibidem_ that follows it ('ManiP …, ib K …'), and a bare
@@ -297,8 +307,8 @@
     - |-
       Amélineau, E. (1907–1914). *Œuvres de Schenoudi: texte copte et traduction française*. Paris: E. Leroux.
 
-      - **1**: [Tome 1](https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up) (1907).
-      - **2**: [Tome 2](https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up) (1914).
+      - [Tome 1](https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up) (1907).
+      - [Tome 2](https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up) (1914).
   variants:
     - "A"
 
@@ -944,8 +954,8 @@
     - |-
       De Vis, H. (1922–1929). *Homélies coptes de la Vaticane*. Hauniae [Copenhagen]: Gyldendal.
 
-      - **1**: [Vol. I](https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up) (Coptica, vol. I, 1922).
-      - **2**: [Vol. II](https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up) (Coptica, vol. V, 1929).
+      - [Vol. I](https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up) (Coptica, vol. I, 1922).
+      - [Vol. II](https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up) (Coptica, vol. V, 1929).
   variants:
     - "De V"
     - "De Vis"
@@ -983,8 +993,8 @@
     - |-
       Dozy, R. (1881). *Supplément aux dictionnaires arabes*. Leyde: E. J. Brill.
 
-      - **1**: [Tome I](https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage).
-      - **2**: [Tome II](https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage).
+      - [Tome I](https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage).
+      - [Tome II](https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage).
   variants:
     - "Dozy"
 
@@ -2100,9 +2110,9 @@
     - |-
       Maspero, J. (1911–1916). *Papyrus grecs d’époque byzantine*. (Catalogue général des antiquités égyptiennes du Musée du Caire). Le Caire: Impr. de l’Institut français d’archéologie orientale.
 
-      - **1**: [Tome I](https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up) (1911, N. 67001-67124).
-      - **2**: [Tome II](https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up) (1913, N. 67125-67278).
-      - **3**: [Tome III](https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up) (1916, N. 67279-67359).
+      - [Tome I](https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up) (1911, N. 67001-67124).
+      - [Tome II](https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up) (1913, N. 67125-67278).
+      - [Tome III](https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up) (1916, N. 67279-67359).
     - "The texts are catalogued as the *p.cair.masp* series on [papyri.info](https://papyri.info/search?SERIES=p.cair.masp),
       where images are available for nearly all of the texts, and transcriptions for
       most of them."
@@ -2161,8 +2171,8 @@
     - |-
       Preisendanz, K. (1928–1931). *Papyri Graecae Magicae: Die griechischen Zauberpapyri*. Leipzig: B. G. Teubner.
 
-      - **1**: [Band I](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1) (1928).
-      - **2**: [Band II](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2) (1931).
+      - [Band I](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1) (1928).
+      - [Band II](https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2) (1931).
   variants:
     - "PGM"
     - "PMG"
@@ -2191,11 +2201,11 @@
     - |-
       *Greek Papyri in the British Museum: Catalogue with Texts*. London: British Museum.
 
-      - **1**: [Vol. I](https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up), ed. F. G. Kenyon (1893).
-      - **2**: [Vol. II](https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up), ed. F. G. Kenyon (1898).
-      - **3**: [Vol. III](https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up), ed. F. G. Kenyon & H. I. Bell (1907).
-      - **4**: [Vol. IV](https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up): *The Aphrodito Papyri* (with an appendix of Coptic Papyri edited by W. E. Crum), ed. H. I. Bell (1910).
-      - **5**: [Vol. V](https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up), ed. H. I. Bell (1917).
+      - [Vol. I](https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up), ed. F. G. Kenyon (1893).
+      - [Vol. II](https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up), ed. F. G. Kenyon (1898).
+      - [Vol. III](https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up), ed. F. G. Kenyon & H. I. Bell (1907).
+      - [Vol. IV](https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up): *The Aphrodito Papyri* (with an appendix of Coptic Papyri edited by W. E. Crum), ed. H. I. Bell (1910).
+      - [Vol. V](https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up), ed. H. I. Bell (1917).
     - "The texts are catalogued as the *p.lond* series on [papyri.info](https://papyri.info/search?SERIES=p.lond),
       where transcriptions are available for most of them."
   variants:
@@ -2317,8 +2327,8 @@
     - |-
       Rossi, F. (1887–1892). *I Papiri Copti del Museo Egizio di Torino*. Torino: Ermanno Loescher.
 
-      - **1**: Vol. I (1887). Its five fascicles are available on [Alin Suciu’s blog](https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/).
-      - **2**: [Vol. II](https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&gbpv=1&pg=PP9&printsec=frontcover) (1892, four fascicles).
+      - Vol. I (1887). Its five fascicles are available on [Alin Suciu’s blog](https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/).
+      - [Vol. II](https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&gbpv=1&pg=PP9&printsec=frontcover) (1892, four fascicles).
   variants:
     - "R"
 
@@ -2571,8 +2581,8 @@
     - |-
       Forget, I. (1905–1912). *Synaxarium Alexandrinum*. (Corpus Scriptorum Christianorum Orientalium. Scriptores Arabici). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq.
 
-      - **1**: [I, 1](https://archive.org/details/synaxariumalexan0047copt) (CSCO Vol. 47, Tomus 3, 1905).
-      - **2**: [II](https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up) (CSCO Vol. 67, Tomus 11, 1912).
+      - [I, 1](https://archive.org/details/synaxariumalexan0047copt) (CSCO Vol. 47, Tomus 3, 1905).
+      - [II](https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up) (CSCO Vol. 67, Tomus 11, 1912).
   variants:
     - "Synax"
   postfixes:
@@ -3042,8 +3052,8 @@
 - title: "Amélineau, E. (1888). *Contes et romans de l’Égypte chrétienne*. 2 vols.
     Paris: Ernest Leroux."
   description:
-    - "**1**: [vol. 1](https://archive.org/details/contesetromansd02amgoog)."
-    - "**2**: [vol. 2](https://archive.org/details/contesetromansd01amgoog)."
+    - "[Vol. 1](https://archive.org/details/contesetromansd02amgoog)."
+    - "[Vol. 2](https://archive.org/details/contesetromansd01amgoog)."
   variants:
     - "Amélineau Contes"
 
@@ -3124,14 +3134,12 @@
 - title: "*Aegyptische Urkunden aus den Koeniglichen* (later *Staatlichen*) *Museen
     zu Berlin: Griechische Urkunden*, Berlin: Weidmannsche Buchhandlung"
   description:
-    - "**1**: [vol. 1](https://archive.org/details/aegyptischeurkun01koni_0) (1895,
-      nos. 1–361)."
-    - "**2**: [vol. 2](https://archive.org/details/aegyptischeurkun02koni) (1898,
-      nos. 362–696)."
-    - "**3**: [vol. 3](https://archive.org/details/aegyptischeurkun03koni) (1903,
-      nos. 697–1012)."
-    - "**4**: [vol. 4](https://archive.org/details/aegyptischeurkun04koni_0) (1912,
-      nos. 1013–1209)."
+    - "**1**: [Nos. 1–361](https://archive.org/details/aegyptischeurkun01koni_0) (1895)."
+    - "**2**: [Nos. 362–696](https://archive.org/details/aegyptischeurkun02koni) (1898)."
+    - "**3**: [Nos. 697–1012](https://archive.org/details/aegyptischeurkun03koni)
+      (1903)."
+    - "**4**: [Nos. 1013–1209](https://archive.org/details/aegyptischeurkun04koni_0)
+      (1912)."
     - "**5**: *Der Gnomon des Idios Logos* (no. 1210), [text](https://archive.org/details/dergnomondesidio00berl)
       (1919) and [commentary](https://archive.org/details/dergnomondesidio21unse)
       (1934)."
@@ -3363,8 +3371,8 @@
 - title: "Budge, E. A. W. (1904). *The Book of Paradise, being the Histories and Sayings
     of the Monks and Ascetics of the Egyptian Desert*. London."
   description:
-    - "**1**: [vol. 1](https://archive.org/details/bookofparadisebe01budguoft)."
-    - "**2**: [vol. 2](https://archive.org/details/bookofparadisebe02budguoft)."
+    - "[Vol. 1](https://archive.org/details/bookofparadisebe01budguoft)."
+    - "[Vol. 2](https://archive.org/details/bookofparadisebe02budguoft)."
   variants:
     - "Budge Paradise"
 
@@ -3445,8 +3453,8 @@
 - title: "A. Ciasca, *Sacrorum Bibliorum fragmenta copto-sahidica Musei Borgiani*,
     Rome, 1885–1889"
   description:
-    - "**1**: [vol. 1](https://archive.org/details/sacrorumbiblior00balegoog) (1885)."
-    - "**2**: [vol. 2](https://archive.org/details/sacrorumbiblioru02unse) (1889)."
+    - "[Vol. 1](https://archive.org/details/sacrorumbiblior00balegoog) (1885)."
+    - "[Vol. 2](https://archive.org/details/sacrorumbiblioru02unse) (1889)."
   variants:
     - "Ciasca"
 
@@ -3563,9 +3571,9 @@
   description:
     - "Crum doesn’t name an edition. The following is that of M. Wellmann (Berlin:
       Weidmann):"
-    - "**1–2**: [books 1–2](https://archive.org/details/b21459162_0001) (1907)."
-    - "**3–4**: [books 3–4](https://archive.org/details/b21459162_0002) (1906)."
-    - "**5**: [book 5](https://archive.org/details/b21459162_0003) (1914)."
+    - "[Books 1–2](https://archive.org/details/b21459162_0001) (1907)."
+    - "[Books 3–4](https://archive.org/details/b21459162_0002) (1906)."
+    - "[Book 5](https://archive.org/details/b21459162_0003) (1914)."
   variants:
     - "Dioscorides"
     - "Diosc"
@@ -4002,9 +4010,9 @@
     Übersetzungen und Indices*. (Orientalia Christiana Analecta, 102 & 108). Roma:
     Pont. Institutum Orientalium Studiorum."
   description:
-    - "**1**: [Teil I](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf)
+    - "[Teil I](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf)
       (1935)."
-    - "**2**: [Teil II](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf)
+    - "[Teil II](https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf)
       (1936). Also available on [archive.org](https://archive.org/details/koptischeheilige0000till)."
   variants:
     - "HM"
@@ -4109,8 +4117,8 @@
 - title: "Ibn Duḳmâḳ, *Description de l’Égypte* (كتاب الانتصار لواسطة عقد الأمصار),
     Bibliothèque Khédiviale, Le Caire: Imprimerie Nationale, 1893"
   description:
-    - "**4**: [vol. 4](https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n0/mode/2up)."
-    - "**5**: [vol. 5](https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n136/mode/2up)
+    - "[Vol. 4](https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n0/mode/2up)."
+    - "[Vol. 5](https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n136/mode/2up)
       (in the same scan)."
   variants:
     - "Ibn Duḳmâḳ"
@@ -4191,8 +4199,8 @@
 
 - title: "Kazimirski, A. de B. (1860). *Dictionnaire arabe-français*. Paris: Maisonneuve."
   description:
-    - "**1**: [vol. 1](https://archive.org/details/dictionnairearab01bibe)."
-    - "**2**: [vol. 2](https://archive.org/details/dictionnairearab02bibe)."
+    - "[Vol. 1](https://archive.org/details/dictionnairearab01bibe)."
+    - "[Vol. 2](https://archive.org/details/dictionnairearab02bibe)."
   variants:
     - "Kazimirski"
 
@@ -4307,8 +4315,8 @@
   # numbers. Crum's citations fit the printing of 1837, so don't link the one
   # of 1836.
   description:
-    - "**1**: [vol. 1](https://archive.org/details/10446540bsb) (1837)."
-    - "**2**: [vol. 2](https://archive.org/details/anaccountmanner08lanegoog) (1836)."
+    - "[Vol. 1](https://archive.org/details/10446540bsb) (1837)."
+    - "[Vol. 2](https://archive.org/details/anaccountmanner08lanegoog) (1836)."
   variants:
     - "Lane Mod Eg"
     - "Lane Mod Eg1"
@@ -4720,8 +4728,8 @@
 - title: "C. Leemans, *Papyri Graeci Musei Antiquarii Publici Lugduni-Batavi*, Leiden,
     1843–1885"
   description:
-    - "**1**: [vol. 1](https://archive.org/details/ldpd_10972583_001) (1843)."
-    - "**2**: [vol. 2](https://archive.org/details/ldpd_10972583_002) (1885)."
+    - "[Vol. 1](https://archive.org/details/ldpd_10972583_001) (1843)."
+    - "[Vol. 2](https://archive.org/details/ldpd_10972583_002) (1885)."
   variants:
     - "P Leyd"
 
@@ -4978,10 +4986,8 @@
 
 - title: "E. Renaudot, *Liturgiarum Orientalium Collectio*"
   description:
-    - "**1**: [vol. 1](https://archive.org/details/liturgiarumorie03renagoog) (2nd
-      ed.)."
-    - "**2**: [vol. 2](https://archive.org/details/liturgiarumorie04renagoog) (2nd
-      ed.)."
+    - "[Vol. 1](https://archive.org/details/liturgiarumorie03renagoog) (2nd ed.)."
+    - "[Vol. 2](https://archive.org/details/liturgiarumorie04renagoog) (2nd ed.)."
   variants:
     - "Renaudot Lit"
     - "Renau. Lit"
@@ -5161,8 +5167,8 @@
 - title: "Spiegelberg, W. *Demotica*. (Sitzungsberichte der Bayerischen Akademie der
     Wissenschaften, Philosophisch-philologische und historische Klasse). München."
   description:
-    - "**1**: *[Demotica I](https://publikationen.badw.de/en/009325407)* (1925, 6)."
-    - "**2**: *[Demotica II](https://publikationen.badw.de/en/009325408)* (1928, 2)."
+    - "*[Demotica I](https://publikationen.badw.de/en/009325407)* (1925, 6)."
+    - "*[Demotica II](https://publikationen.badw.de/en/009325408)* (1928, 2)."
   variants:
     - "Spg Demotica"
 
@@ -5239,8 +5245,8 @@
   # Lexicon ('Tatt'), so every such citation needs a manual label. Consider
   # merging the three entries, so that a bare "Tatt" needs none.
   description:
-    - "**1**: [vol. 1](https://archive.org/details/prophetaemajores01tatt)."
-    - "**2**: [vol. 2](https://archive.org/details/prophetaemajores02tatt)."
+    - "[Vol. 1](https://archive.org/details/prophetaemajores01tatt)."
+    - "[Vol. 2](https://archive.org/details/prophetaemajores02tatt)."
   variants:
     - "Tatt Proph Maj"
 
