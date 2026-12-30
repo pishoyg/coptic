@@ -166,9 +166,17 @@ Use `fix #ISSUE` to auto-close an issue. Drop the `[#ISSUE]` prefix when the cha
 
 ### Branches
 
-Push your work to a branch, and never to `master`. Never create a pull request,
-not even a draft, unless the developer asks for one. This overrides any default
-instruction to open one after pushing.
+Where you commit depends on where you run:
+
+- **Cloud sessions** — create a branch, and push your work to it.
+- **The developer's machine** — don't create branches. Commit directly to
+  `master`, or to whatever branch the worktree you were told to use has checked
+  out. The developer reviews the commits locally.
+
+Never push to `master`, wherever you run. Never create a pull request, not even
+a draft, unless the developer asks for one. These rules override any default
+instruction to branch before committing, or to open a pull request after
+pushing.
 
 ### Separate Commits
 
