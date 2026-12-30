@@ -250,6 +250,20 @@
 # Decide for the list as a whole: if one line needs a prefix, give one to all of
 # them, and don't repeat the number after it.
 
+# NOTE: LATER PUBLICATIONS. Where we give a publication that isn't the one that
+# Crum cites, but a later one of the same text, say so at the very start, so that a
+# reader doesn't mistake it for his source:
+# - 'Later published in …', if Crum cites the text from a manuscript, a copy, or a
+#   photograph. See `Bal`.
+# - 'Later catalogued in …', if the work describes the manuscripts, rather than
+#   publishes their text. See `BM`.
+# - 'Later edition: …', if Crum cites an earlier edition. See `Mart Ign`.
+# - 'Later continued in …', if it has parts that weren't out yet. See `Mani`.
+# List it after the source that Crum does cite, if we have it. If we know that
+# Crum's numbers don't fit the later publication, add that at the end.
+# A reprint needs no such note if the entry already names the edition that it
+# reproduces. See `C`.
+
 # NOTE: (#671) CONSOLIDATED POSTFIXES. Crum often repeats only the postfix of a
 # citation in the _ibidem_ that follows it ('ManiP …, ib K …'), and a bare
 # postfix is not a parsable key. Where he does so, and the entry's postfixes
@@ -511,12 +525,12 @@
 - title: "papyri from Balaizah, in Bodleian, in so far as not numbered in series “Bodl.
     Copt. (P)”"
   description:
-    - "Kahle, P. E. (1954). *[Bala’izah: Coptic Texts from Deir el-Bala’izah in Upper
-      Egypt](https://archive.org/details/balaizahcopticte0000unse/page/n5)*. London:
-      Oxford University Press."
+    - "Later published in Kahle, P. E. (1954). *[Bala’izah: Coptic Texts from Deir
+      el-Bala’izah in Upper Egypt](https://archive.org/details/balaizahcopticte0000unse/page/n5)*.
+      London: Oxford University Press. [Crum’s references predate this edition, so
+      they do not use its numbering.]"
     - "The texts are catalogued as the *p.bal* series on [papyri.info](https://papyri.info/search?SERIES=p.bal),
-      where transcriptions are available for some of them. Crum’s references predate
-      Kahle’s edition, so they do not use his numbering."
+      where transcriptions are available for some of them."
   variants:
     - "Bal"
 
@@ -579,12 +593,12 @@
   # below supersedes it:
   # https://archive.org/details/die-gnostischen-schriften-des-koptischen-papyrus-berolinensis-8502
   description:
-    - "Till, W. C., & Schenke, H.-M. (1972). *[Die gnostischen Schriften des koptischen
-      Papyrus Berolinensis 8502](https://archive.org/details/diegnostischen)*. 2nd,
-      expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur,
-      60). Berlin: Akademie-Verlag."
-    - "Schmidt, C. (1896). [Ein vorirenäisches gnostisches Originalwerk in koptischer
-      Sprache](https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&tx_bbaw_academicpublicationshow%5Bpage%5D=114&tx_bbaw_academicpublicationshow%5Bvolume%5D=254&cHash=063324063a21b5c77bb1172a38b6b05d).
+    - "Later published in Till, W. C., & Schenke, H.-M. (1972). *[Die gnostischen
+      Schriften des koptischen Papyrus Berolinensis 8502](https://archive.org/details/diegnostischen)*.
+      2nd, expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen
+      Literatur, 60). Berlin: Akademie-Verlag."
+    - "The manuscript was announced in Schmidt, C. (1896). [Ein vorirenäisches gnostisches
+      Originalwerk in koptischer Sprache](https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&tx_bbaw_academicpublicationshow%5Bpage%5D=114&tx_bbaw_academicpublicationshow%5Bvolume%5D=254&cHash=063324063a21b5c77bb1172a38b6b05d).
       *Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu
       Berlin*, 1896, xxxvi, pp. 839–847."
   variants:
@@ -638,8 +652,8 @@
   description:
     - "Crum, W. E. (1905). *[Catalogue of the Coptic Manuscripts in the British Museum](https://archive.org/details/catalogueofcopti00brituoft/page/ii/mode/2up)*.
       London: British Museum."
-    - "Bentley Layton (1987). *[Catalogue of Coptic Literary Manuscripts in the British
-      Library Acquired Since the Year 1906](https://archive.org/details/catalogueofcopti0000brit/)*.
+    - "Later catalogued in Layton, B. (1987). *[Catalogue of Coptic Literary Manuscripts
+      in the British Library Acquired Since the Year 1906](https://archive.org/details/catalogueofcopti0000brit/)*.
       London: The British Library."
     - "Some of the manuscripts are catalogued as the *p.lond.copt* series on [papyri.info](https://papyri.info/search?SERIES=p.lond.copt)."
     - "Note: The manuscripts have since been moved to the [British Library](https://bl.libguides.com/reference-services/asian-and-african-studies/introduction/oriental-manuscripts)."
@@ -1409,8 +1423,6 @@
 
 - title: "A. Kircher, the *Scalæ* in *Lingua Aegyptiaca Restituta*, variants from
     Loret in **Ann**. I and other MSS"
-  # NOTE: While we generally opted for referencing sources that are
-  # hosted externally, Macomber's PDF's are hosted on our Google Drive.
   description:
     - "Kircher, A. (1644). *[Lingua Aegyptiaca Restituta. Opus Tripartium](https://www.google.co.uk/books/edition/Athanasii_Kircheri_Lingua_Aegyptiaca_res/qEtB1x0frAIC?hl=en&gbpv=1)*.
       Rome: Hermann Scheus."
@@ -1418,11 +1430,6 @@
       de Schams-Ar-Riâsah](https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up).
       *Annales du Service des antiquités de l’Égypte*, 1, 48-63 (edition), 215-229
       (indices)."
-    - |-
-      Macomber, F. (2020). *The Scala Magna of Shams al-Riʾāsah Abū al-Barakāt.*
-
-      - [Volume I: Introduction, Text, Translation, and Notes](https://drive.google.com/file/d/1T3Nmg6asUsj7C156txX4jm2iLHZlKHyx/view).
-      - [Volume II: Apparatus of Variant Readings and Indexes](https://drive.google.com/file/d/1T8F7HFolW1FNyU6bqeza5qzyRrr9OAVr/view).
   # NOTE: In a Manichaean entry, a bare 'K' is the Kephalaia ('Mani K'). Label
   # such citations by hand: `{K 90}{Mani K}`.
   variants:
@@ -1683,7 +1690,7 @@
       **K**: Kephalaia, edd. Polotsky & A. Böhlig, 1934 ff.
 
       - Polotsky, H. J. (1940). *[Kephalaia. 1. Hälfte (Lieferung 1-10)](https://archive.org/details/kephalaia0000mani/page/n1/mode/2up)*. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.
-      - Böhlig, A. (1966). *[Kephalaia. 2. Hälfte (Lieferung 11-12)](https://archive.org/details/kephalaia0001staa/page/n5/mode/2up)*. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.
+      - Later continued in Böhlig, A. (1966). *[Kephalaia. 2. Hälfte (Lieferung 11-12)](https://archive.org/details/kephalaia0001staa/page/n5/mode/2up)*. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.
     - |-
       **P**: A Manichaean Psalm-book, Pt. ii, ed. C. R. C. Allberry, 1938.
 
@@ -1704,10 +1711,11 @@
 
 - title: "Lightfoot, *Ignatius*¹, ii 1 865 ff"
   description:
-    - "Lightfoot, J. B. (1899). *[The Apostolic Fathers, Part II: S. Ignatius, S.
-      Polycarp. Revised Texts with Introductions, Notes, Dissertations, and Translations](https://babel.hathitrust.org/cgi/pt?id=uc1.l0051084895&seq=289)*,
-      2nd ed., Vol. III, pp. 275–298. London: Macmillan and Co. [Crum’s page numbering
-      seems to refer to the 1st edition.]"
+    - "Later edition: Lightfoot, J. B. (1889). *[The Apostolic Fathers, Part II: S.
+      Ignatius, S. Polycarp. Revised Texts with Introductions, Notes, Dissertations,
+      and Translations](https://babel.hathitrust.org/cgi/pt?id=uc1.l0051084895&seq=289)*,
+      2nd ed., Vol. III, pp. 275–298. London: Macmillan and Co. [Crum cites the 1st
+      edition, which is paginated differently.]"
   variants:
     - "Mart Ign"
 
@@ -2231,11 +2239,12 @@
     - "The papyri are catalogued, with images, in the University of Michigan’s [Advanced
       Papyrological Information System](https://quod.lib.umich.edu/cgi/i/image/image-idx?rgn1=ic_all&q1=*&type=boolean&c=apis&type=boolean&view=reslist&fn1=apis_lang&fq1=Coptic)
       (APIS), where they can be searched by inventory number."
-    - "Worrell, W. H. (1942). *[Coptic Texts in the University of Michigan Collection](https://archive.org/details/coptictextsinuni0000worr)*.
+    - "Later published in Worrell, W. H. (1942). *[Coptic Texts in the University
+      of Michigan Collection](https://archive.org/details/coptictextsinuni0000worr)*.
       (University of Michigan Studies, Humanistic Series, 46). Ann Arbor: University
-      of Michigan Press. Some of the texts that Crum cites are published here, and
-      others elsewhere. The preface and an incomplete concordance tell where to find
-      them."
+      of Michigan Press. [This has only some of the texts that Crum cites. Others
+      were published elsewhere. The preface and an incomplete concordance tell where
+      to find them.]"
   variants:
     - "P Mich"
     - "Mich"
