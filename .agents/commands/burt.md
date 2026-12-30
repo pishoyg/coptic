@@ -24,15 +24,13 @@ his that the transcription corrected is a finding. Don't recommend a footnote,
 a `(sic)`, or a note on what he meant, and don't question his text. If the cell
 matches the page, there is no finding, however wrong the page looks to you.
 
+Spacing is the one exception: there we follow Kasser's standard uniformly, even
+where a line of his strays from it. See Spacing.
+
 ## Scope
 
 Compare the text against the scan, and nothing else. **Out of scope**:
 
-- **Spacing.** The transcription doesn't follow the book's: it has
-  `HornerS: Mt. 5,36` and `(ici ?)` where the page prints `HornerS:Mt.5,36`
-  and `(ici?)`. Never report a space that is extra, missing, or wider, with one
-  exception: a space that splits a word in two, or a missing one that runs two
-  words together. Line breaks (`\n`) aren't spacing: see Line structure.
 - **The addenda** of the Compléments (pages 115–116). Ignore them, on the page
   and in the cell (`//removed//added//`).
 - The `Marcion`, `_v_` and `Notes` columns.
@@ -187,7 +185,7 @@ three at a time, on your own model.
 
 Go strip by strip, line by line, and keep your place in the cell as you go.
 For each printed line, find its counterpart in the cell and compare them
-**token by token**: every letter, digit, and punctuation mark. Don't skim. A
+**token by token**: every letter, digit, punctuation mark, and space. Don't skim. A
 line that reads fine at a glance is exactly where an error hides.
 
 Read the whole line, every line. Transcribers drop text: a form, a siglum, a
@@ -204,11 +202,111 @@ lead.
   every printed one is there. An entry with none printed beside it has none in
   the cell: the pipeline supplies the inherited one. Kasser's own omissions
   stay.
-- **`\n`** is a line that starts afresh within an entry, with no page beside
-  it: the line before ends short, usually after a semicolon. `\\n` is one that
-  isn't indented. An ordinary wrapped line is neither.
+- **`\n`** is a line that starts afresh within an entry, a new subparagraph, with
+  no page beside it. `\\n` is one that isn't indented. An ordinary wrapped line
+  is neither. See Hidden breaks.
 - A hyphen at the end of a printed line may break a word, or may belong to a
   Coptic form (`ⲕⲁⲡ-`). Judge which from the form, not the line.
+
+### Hidden breaks
+
+A subparagraph shows only by the short line before it: its own first line is
+indented like any wrapped one. So when the line before happens to fill the
+column, the break is hidden. The cell may lack its `\n`, or have one where the
+line merely wrapped. Look wherever a printed line starts in mid-entry, the line
+before ends in `;` or `.` and reaches the right margin, and no Crum page stands
+beside it. Then judge whether the line continues the one before, or opens a new
+subparagraph, whichever the cell has.
+
+Presume that it continues. Kasser starts a fresh line where he moves on to
+another page of Crum, and prints that page beside it: only 3 of the 269 breaks
+that show in the Compléments have none, and the Morphologiques have no breaks
+at all. `;` ends a full line about as often as chance would have it. So most of
+the `\n` that the cells have after a full line are probably wraps. These speak
+for a new subparagraph:
+
+- The line opens a new item, as subparagraphs do: another lemma, a derivative
+  or a compound, or another sense with its own gloss. A further form or witness
+  of the same item, or a `cf.` or `voir`, continues.
+- The entry doesn't run on elsewhere, in mid-line after a `;`, into items of the
+  same kind. If it does, this one probably runs on too.
+- The word spaces of the line before are natural, about 20 pixels or tighter.
+  The last line of a paragraph isn't stretched to the margin, and a wrapped
+  one is: clearly wider spaces speak for a continuation.
+
+Report the cell where it disagrees with your judgment, as **suspected**, and say
+in `why` what speaks for it:
+
+- A likely subparagraph without a `\n`: put one in place of the space.
+  `(ManiP); [[ⲣ ⲛⲉⲡ]]` → `(ManiP);\n[[ⲣ ⲛⲉⲡ]]`.
+- A `\n` that looks like an ordinary wrap: put a space in its place.
+  `(Bal.75);\n«rameau»` → `(Bal.75); «rameau»`. Never drop it without the space,
+  which would run two words together.
+
+A `\n` after a line that ends short is a break that shows. Never remove it.
+
+### Spacing
+
+Follow the standard below everywhere. It's Kasser's own, from his list of
+abbreviations (Compléments, pp. 117–130; p. 124 spells out `ManiK:160,6 P`) and
+from the gaps measured across both books. Where a line of his strays from it,
+the standard wins. Where it's silent, follow the scan.
+
+The clear-cut rules have already been applied to both sheets in bulk, so most
+cells follow the standard. What's left is mostly what needs the scan to decide,
+and slips in cells that were edited since. Report any departure you find.
+
+The page has three gaps, and the cell only two: a space or none. A thin space
+(French _espace fine_) is **none** in the cell. In pixels of the scan:
+
+- **None**: up to about 10. Letters of a word are 1–5 apart in Latin and 4–9 in
+  Coptic, and a comma, period or colon in a reference is 6–10 from what
+  follows.
+- **Thin**: about 9–17, before `;` and `!` and inside `« »`.
+- **Space**: 17–38 between words, as the lines are justified. A fixed one,
+  inside a reference, is only 12–17 (`C 107`, `Till Os.`, `23 b`, `I Jn.`).
+
+The widths overlap, so go by the context first, then compare the gap with the
+others **on its own line**. The end of a line is no evidence either way.
+
+| Context | Cell |
+|---|---|
+| Colon in a reference | none on either side: `HornerS:Mt.5,36`, `ManiK:160,6 P`, `II,2:86,12`, `PM 573:I Jn.3,12` |
+| Colon in prose | a space on either side: `ou : cendre?`, `[[ⲙⲫⲣⲏϯ]] : lire [[ⲉ-]]` |
+| Abbreviated title or book, with its period, before a number | none: `Mt.5,36`, `Bal.762`, `Mus.59,479`, `Ch.Ap.56`, `Till Os.1` |
+| Inside an abbreviation | none: `Ch.Ap.`, `J.C.Eg.`, `St.Crum`, `C.Ham.H` |
+| Title or siglum without a period, before a number | a space: `C 107`, `PM 573`, `BSAC 12,43`, `Mina 34`, `St.Crum 330`, `Jn 21,4` |
+| Lowercase abbreviation, before anything | a space: `p. 145`, `l. 31`, `cf. Bal.58`, `etc. Mina 9`, `n. [[A^2~o]]` |
+| Ordinal of a book | a space: `I Jn.3,12`, `II Rois 11,25` |
+| Column, or `P` for ManiP, after a number | a space: `23 b`, `205,32 P` |
+| Comma or hyphen within one reference (chapter, verse, volume, page) | none: `5,36`, `2,21,22`, `II,2`, `Mus.51,77`, `479–489` |
+| Comma between the numbers of separate texts | `Bal.`: a space, `Bal.55, 134`. `Till Os.`, `Till Urk.`: none, `Till Urk.23,105`. Others (`Jern.P.`, `Mina`): as on the page |
+| Between two references | a space: `Bal.142 BIFAO 8,76` |
+| Before `,` `;` `.` `!` `?` | none: `(ici?)`, `109 b?`, `[[ⲉ-]]?)`, `allons!»` |
+| After `,` `;` and a sentence's period | a space |
+| Inside `« »`, `( )`, `⟨ ⟩` | none |
+| Outside them | a space, but none before a closing mark, after an opening one or an apostrophe (`l'«esprit»`), or inside a word (`[[ⲁⲓⲏ(ⲏ)ⲓⲧⲉ]]`) |
+| `...` between words | a space on either side, but none next to a bracket or inside `« »` |
+| `...` or dots next to Coptic | as on the page: attached, they're lost letters of that word |
+| Consecutive sigla | a space: `[[S]] [[A^2]] [[B]]`, however tight they're printed |
+| Lone subscript, or a manuscript number | none: `[[ⲁⳋ]][[~(h)]]`, `M~8`, `G~4` |
+
+**A spacing fix must never break the text.** A wrong space inside a word or a
+number is far worse than a missed fix, so when a rule and the text seem to
+conflict, report it as suspected.
+
+- Never split a word or a number, or join two. A page break of a word at the
+  end of a line (`Mani`/`P`) isn't a space. A cell that does split a word, or
+  runs two together, is a finding by the scan, not by the standard.
+- **Coptic word division** is Kasser's. Follow the scan, never your own idea of
+  where a word ends, and never the standard.
+- Before touching a comma between two numbers, decide whether it's one
+  reference or two texts: `Bal.72, 73` is two texts, `Mus.51,77` a volume and
+  its page. If you can't tell, follow the scan.
+- Some spaces are notation, not text. Keep the one after `\110a `, the ones
+  that part Kasser's brackets from ours (`[ [[ⲣⲟⲩⲣ]] voir [[ⲧⲣⲟⲩⲣ]] ]`), and
+  every one inside a siglum (`[[S~o(vl ?)]]`): the pipeline knows them so.
+- Never leave a double space, or one at either end of the cell.
 
 ### Punctuation and brackets
 
@@ -300,6 +398,7 @@ Don't report these:
 - An en dash for a hyphen in a range of numbers (`33–34`).
 - Separate spans for separate items: `[[ⲁ]], [[ⲃ]]`.
 - A word that the page breaks at the end of a line, joined in the cell.
+- No space in the cell for a thin space of the page.
 
 ## How a finding is fixed
 
@@ -311,8 +410,12 @@ A Find must occur exactly once in its cell: grow it until it does. Start and
 end it on whole tokens, never partway through one. Quote the raw markup, not
 the rendered text. Copy snippets from the cell rather than retyping them:
 combining marks and Greek accents have look-alike code points, and a Find that
-differs by one matches nothing. Leave the spacing in a Replace as the cell has
-it, and write inserted text with the cell's spacing (`(HornerS: Mt. 5,36)`).
+differs by one matches nothing. Write inserted text with the standard's spacing
+(`(HornerS:Mt.5,36)`).
+
+A spacing fix changes spaces, and nothing else. Give one for a whole reference,
+or parenthesis, and keep it apart from other fixes to the same words, after
+them.
 
 ## Output
 
