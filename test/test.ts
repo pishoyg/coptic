@@ -26,6 +26,8 @@ const PAGES_TO_TEST: string[] = [
   }),
   // A Crum note (sample).
   paths.crum('1'),
+  // A Crum note for a word that only Kasser has (sample).
+  paths.crum('3506'),
   // Bible
   paths.BIBLE,
   // A Bible chapter (sample)

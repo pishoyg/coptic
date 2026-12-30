@@ -7,6 +7,7 @@ Kasser published two supplements to Crum's dictionary:
 
 import enum
 import functools
+import itertools
 import pathlib
 import typing
 from collections import abc
@@ -14,7 +15,13 @@ from collections import abc
 import regex
 
 from dictionary import cls as dict_cls
-from dictionary.marcion_sourceforge_net import cls, ids, randy, wiki
+from dictionary.marcion_sourceforge_net import (
+    cls,
+    constants,
+    ids,
+    randy,
+    wiki,
+)
 from utils import ensure, file, log, page, paths
 
 # RAW_RE should match a raw entry.
@@ -699,6 +706,18 @@ class Entry(randy.Entry[randy.Column]):
         )
         return "116"
 
+    @property
+    def headword(self) -> str:
+        """The entry's raw headword.
+
+        Returns:
+            The first bracketed text in the entry, as transcribed.
+        """
+        match: regex.Match[str] | None = _BRACKETED_RE.search(self.entry)
+        ensure.ensure(match, self, "has no headword")
+        assert match
+        return match[0].removeprefix("[[").removesuffix("]]")
+
     @typing.override
     def __str__(self) -> str:
         return f"{self.book} {self.page} {self.entry}"
@@ -708,20 +727,15 @@ class Entry(randy.Entry[randy.Column]):
 def entries(book: Book) -> list[Entry]:
     """Read the entries of a book's sheet snapshot.
 
-    Only rows with both an entry and a Kasser page are read. A row that lacks
-    either is not yet transcribed, and has nothing to render.
-
     Args:
         book: The book whose snapshot to read.
 
     Returns:
-        The entries that have text and a page.
+        The entries, in the order of the sheet.
     """
     records: list[dict[typing.Hashable, typing.Any]] = file.read_tsv(
         TSV[book],
     ).to_dict(orient="records")
-    # TODO: (#808) Remove this filter once all the data is populated.
-    records = [r for r in records if r[Col.ENTRY] and r[Col.KASSER]]
     result: list[Entry] = []
     last_crum_page: wiki.Column | None = None
     for r in records:
@@ -735,11 +749,45 @@ def by_marcion_key(book: Book) -> dict[str, list[Entry]]:
     return randy.by_marcion_key(entries(book))
 
 
-def root_html(key: str) -> abc.Generator[str]:
-    """Render the Kasser entries of a Marcion root.
+def is_reserved(key: int) -> bool:
+    """Check whether a Marcion key is reserved for a word that Kasser adds.
 
     Args:
-        key: The root's Marcion key.
+        key: The Marcion key.
+
+    Returns:
+        Whether the key is in the reserved range.
+    """
+    return constants.KASSER_MIN_KEY <= key <= constants.KASSER_MAX_KEY
+
+
+@functools.cache
+def new_words() -> dict[int, str]:
+    """Find the words that Kasser adds to Crum.
+
+    Returns:
+        A map from the key of each word to its headword, sorted by key.
+    """
+    words: dict[int, str] = {}
+    keys: set[int] = set()
+    for entry in itertools.chain.from_iterable(map(entries, Book)):
+        for key in filter(is_reserved, entry.keys):
+            keys.add(key)
+            if not entry.vide:
+                _ = words.setdefault(key, entry.headword)
+    ensure.equal_sets(
+        keys,
+        words.keys(),
+        "Kasser words consisting entirely of vide entries",
+    )
+    return dict(sorted(words.items()))
+
+
+def root_html(key: str) -> abc.Generator[str]:
+    """Render the Kasser entries of a Marcion root, or of a new word.
+
+    Args:
+        key: The Marcion key.
 
     Yields:
         An element for each book that has entries for the root, structured like

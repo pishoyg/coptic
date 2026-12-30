@@ -26,6 +26,13 @@ DIALECTS: list[str] = [
 MIN_KEY: int = 1
 MAX_KEY: int = 3418
 
+# The Marcion keys reserved for the words that Kasser adds to Crum. They have no
+# entries in Marcion, whose summary remains true to Crum's text.
+# NOTE: Like all keys, they are used in URLs, so they shouldn't be reassigned.
+KASSER_MIN_KEY: int = 3501
+KASSER_MAX_KEY: int = 3700
+assert MAX_KEY < KASSER_MIN_KEY
+
 # Total number of entries in Crum.
 # NOTE: As of Dec. 6th, 2025, we have 3414 entries. Add an expansion margin. We
 # add a margin to avoid errors.

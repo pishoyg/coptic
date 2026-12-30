@@ -256,7 +256,7 @@ def _write_html() -> None:
             img.validate_credit()
     with concur.thread_pool_executor() as executor:
         _ = [
-            *executor.map(_write_one, crum.notes_aux()),
+            *executor.map(_write_one, crum.site_notes_aux()),
             *executor.map(_write_one, crum.indexer().generate_indexes()),
         ]
     log.wrote(paths.LEXICON_DIR)

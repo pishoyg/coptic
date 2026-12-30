@@ -299,13 +299,12 @@ class Entry[Col: Column](abc.ABC):
         # etc.) without the need for \p{Mark}.
         self.entry: str = unicodedata.normalize("NFC", entry)
 
-        # TODO: (#786) Force `keys` and `entry` to be nonempty, once Kasser's
-        # data is fully populated.
+        ensure.ensure(self.entry, page, "has an empty entry")
         ensure.ensure(
-            not marcion or regex.fullmatch(r"\d+( \d+)*", marcion),
+            regex.fullmatch(r"\d+( \d+)*", marcion),
             self,
             "has an invalid Marcion entry:",
-            marcion,
+            repr(marcion),
         )
         self.keys: list[int] = list(map(int, marcion.split()))
 
@@ -346,7 +345,6 @@ class Entry[Col: Column](abc.ABC):
         Returns:
             The entry's HTML.
         """
-        ensure.ensure(self.entry, self, "has no entry to render")
         # The substitutions are traversed twice, once to apply them and once to
         # validate the output.
         subs: list[Substitution] = list(self.subs())

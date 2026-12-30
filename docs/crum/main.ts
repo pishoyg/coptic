@@ -65,6 +65,11 @@ function mountNote(): void {
     head.reset(),
     search
   );
+  if (!rowNum) {
+    // Kasser-only entries are short, and the footer would be obtrusive.
+    // TODO: (#0) Reconsider.
+    return;
+  }
   head.mount('footer', head.help(), head.dev());
 }
 

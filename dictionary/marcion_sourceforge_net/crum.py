@@ -11,6 +11,7 @@
 
 # TODO: (#0) Use CSS to enforce a `block` display, instead of line breaks.
 
+import bisect
 import collections
 import dataclasses
 import functools
@@ -618,8 +619,8 @@ class Root(Row):
             front=self._front,
             back=self._back,
             title=self.title(),
-            nxt=f"{Crum.next_key(self)}.html",
-            prv=f"{Crum.prev_key(self)}.html",
+            nxt=Crum.neighbor(self.num, 1),
+            prv=Crum.neighbor(self.num, -1),
             search=SEARCH,
             js_start=javascript.dialects_js(dialects or set()),
             js_path=JS,
@@ -869,38 +870,27 @@ class Crum:
         )
         return roots
 
+    @cache.StaticProperty
     @staticmethod
-    def _assert_valid_key(key: int) -> None:
-        assert constants.MIN_KEY <= key <= constants.MAX_KEY
-        assert key in Crum.nums
+    def _page_nums() -> list[int]:
+        # The words that Kasser adds have pages, but they aren't roots.
+        return sorted([*Crum.nums, *kasser.new_words()])
 
     @staticmethod
-    def next_num(root: Root) -> int | None:
-        if root.num == constants.MAX_KEY:
-            return None
-        nxt: int = root.num + 1
-        while nxt not in Crum.nums:
-            nxt += 1
-        Crum._assert_valid_key(nxt)
-        return nxt
+    def neighbor(num: int, offset: int) -> str:
+        """Find the page at a given offset from another. The pages form a loop.
 
-    @staticmethod
-    def prev_num(root: Root) -> int | None:
-        if root.num == constants.MIN_KEY:
-            return None
-        prv: int = root.num - 1
-        while prv not in Crum.nums:
-            prv -= 1
-        Crum._assert_valid_key(prv)
-        return prv
+        Args:
+            num: The page's key.
+            offset: The offset, which is negative for the preceding pages.
 
-    @staticmethod
-    def next_key(root: Root) -> str:
-        return str(Crum.next_num(root) or constants.MIN_KEY)
-
-    @staticmethod
-    def prev_key(root: Root) -> str:
-        return str(Crum.prev_num(root) or constants.MAX_KEY)
+        Returns:
+            The base name of the neighboring page.
+        """
+        nums: list[int] = Crum._page_nums
+        idx: int = bisect.bisect_left(nums, num)
+        assert nums[idx] == num
+        return f"{nums[(idx + offset) % len(nums)]}.html"
 
 
 @cache.run_once
@@ -930,7 +920,8 @@ def _verify_keys() -> None:
     for e in entries:
         for key in e.keys:
             ensure.ensure(
-                str(key) in Crum.roots,
+                str(key) in Crum.roots
+                or (isinstance(e, kasser.Entry) and kasser.is_reserved(key)),
                 "Unknown Marcion key:",
                 key,
                 "for entry:",
@@ -1276,6 +1267,37 @@ def notes_aux(dialects: set[str] | None = None) -> abc.Generator[deck.Note]:
         yield root.note(dialects)
 
 
+def _kasser_note(num: int, headword: str) -> deck.Note:
+    key: str = str(num)
+    return deck.Note(
+        key=key,
+        front=page.HEADER + page.key_meta(key),
+        back="".join([*kasser.root_html(key), page.FOOTER]),
+        # TODO: (#0) The title is Kasser's raw headword, whereas that of a word
+        # in Marcion is parsed, and lists all of its forms. Consider resolving
+        # the discrepancy.
+        title=headword,
+        nxt=Crum.neighbor(num, 1),
+        prv=Crum.neighbor(num, -1),
+        search=SEARCH,
+        js_path=JS,
+        css=CSS,
+    )
+
+
+def site_notes_aux() -> abc.Generator[deck.Note]:
+    """Generate the notes that have pages on the site.
+
+    Yields:
+        The notes of the roots, then those of the words that Kasser adds to
+        Crum. The latter have no summary, and Kasser doesn't know the meaning of
+        many of them, so they are excluded from Anki.
+    """
+    yield from notes_aux()
+    _verify_keys()
+    yield from itertools.starmap(_kasser_note, kasser.new_words().items())
+
+
 # Xooxle search will work fine even if we don't retain any HTML tags, because it
 # relies entirely on searching the text payloads of the HTML. However, we retain
 # the subset of the classes that are needed for highlighting, in order to make
@@ -1294,7 +1316,7 @@ _CRUM_RETAIN_CLASSES: set[str] = {
 _CRUM_RETAIN_ELEMENTS_FOR_CLASSES = {cls.COMMA}
 
 XOOXLE: xooxle.Xooxle = xooxle.Xooxle(
-    source=((note.key, note.html) for note in notes_aux()),
+    source=((note.key, note.html) for note in site_notes_aux()),
     extract=[
         xooxle.Selector({"name": "title"}, force=False),
         xooxle.Selector({"class_": cls.DICTIONARY}, force=False),
@@ -1383,7 +1405,8 @@ XOOXLE: xooxle.Xooxle = xooxle.Xooxle(
         ),
         xooxle.Capture(
             "MARCION",
-            xooxle.Selector({"id": ids.PRETTY}),
+            # The words that Kasser adds to Crum aren't in Marcion.
+            xooxle.Selector({"id": ids.PRETTY}, force=False),
             # This is the list of classes needed for highlighting. If the
             # highlighting rules change, you might have to add new classes!
             retain_classes=_CRUM_RETAIN_CLASSES,
