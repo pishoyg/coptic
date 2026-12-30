@@ -288,9 +288,11 @@ class Entry[Col: Column](abc.ABC):
         html: str = "".join(
             [
                 f'<div class="{" ".join(classes)}">',
-                OPEN_PARAGRAPH,
-                raw,
-                CLOSE_PARAGRAPH,
+                # A substitution that breaks the paragraph at the very start of
+                # the entry leaves an empty paragraph behind. Drop it.
+                (OPEN_PARAGRAPH + raw + CLOSE_PARAGRAPH).removeprefix(
+                    OPEN_PARAGRAPH + CLOSE_PARAGRAPH,
+                ),
                 "</div>",
             ],
         )

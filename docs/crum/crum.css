@@ -237,12 +237,7 @@ figcaption {
 /* Kasser's entries hang: the first line of the first paragraph protrudes to
  * the left, and every other line, in every paragraph, is indented. The
  * paragraphs are also set closer together. A `.hanging` paragraph is a line
- * break: it hangs like the first, without a gap.
- *
- * Crum's pages stand in a margin to the left of the text, as they do in print.
- * They are floated out of the way, rather than positioned, because a positioned
- * paragraph would become the containing block of the tooltips inside it (see
- * the note on `.entry + .entry` above). */
+ * break: it hangs like the first, without a gap. */
 body:not(.lexicon) :is(.complements, .morphologiques) p {
   --crum-margin: 3.5em;
   --indent: calc(var(--crum-margin) + 1em);
@@ -250,20 +245,24 @@ body:not(.lexicon) :is(.complements, .morphologiques) p {
   padding-left: var(--indent);
   margin-bottom: 0.3em;
 
-  & .crum-page {
-    float: left;
-    margin-left: calc(-1 * var(--indent));
-    text-indent: 0;
-    white-space: nowrap;
-  }
-
-  &:is(:first-child, .hanging) {
+  &:is(:first-of-type, .hanging) {
     text-indent: -1em;
   }
 
   &:has(+ .hanging) {
     margin-bottom: 0;
   }
+}
+
+/* Crum's pages stand in a margin to the left of the text, as they do in print.
+ * Each floats over the padding of the paragraph that follows it, and matches
+ * its line height, so the two line up. They float, rather than being
+ * positioned, because `.entry` must stay static (see the note on
+ * `.entry + .entry` above). */
+body:not(.lexicon) :is(.complements, .morphologiques) .entry > .crum-page {
+  float: left;
+  line-height: 1.7;
+  white-space: nowrap;
 }
 
 .bible {

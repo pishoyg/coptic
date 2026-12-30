@@ -408,24 +408,25 @@ def replace_crum_page(match: regex.Match[str]) -> str:
     """Render the Crum page that Kasser prints in the margin.
 
     A page opens the line that it's printed beside. In the middle of an entry,
-    that line is a new paragraph, so the marker doubles as a `\\n`.
+    that line is a new paragraph, so the marker doubles as a `\\n`. At the start
+    of an entry, it leaves an empty paragraph behind, which `randy.Entry.html`
+    drops.
 
     Args:
         match: The marker match. Its first group is the page and column.
 
     Returns:
-        The page's HTML, preceded by a paragraph break unless the marker opens
-        the entry.
+        A paragraph break, with the page's HTML between the two paragraphs.
     """
     # Constructing the column validates it.
     column: wiki.Column = wiki.Column(match.group(1))
-    # NOTE: The space that ends the marker is dropped. The search index extracts
-    # the page, so a space would be left leading the indexed line, and would
-    # break the text fragments that link to it.
+    # NOTE: The page precedes the paragraph, rather than opening it, or browsers
+    # would take the page and the first word for a single word. A space wouldn't
+    # separate them, because the page floats, so the space would collapse. It
+    # would also be left leading the line in the search index, which extracts
+    # the page, and would break the text fragments that link to it.
     html: str = f'<span class="{cls.CRUM_PAGE}">{column}</span>'
-    if match.start() == 0:
-        return html
-    return randy.CLOSE_PARAGRAPH + randy.OPEN_PARAGRAPH + html
+    return randy.CLOSE_PARAGRAPH + html + randy.OPEN_PARAGRAPH
 
 
 _SUBSTITUTIONS: list[randy.Substitution] = [
