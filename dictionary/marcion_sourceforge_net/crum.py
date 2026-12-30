@@ -1354,7 +1354,7 @@ XOOXLE: xooxle.Xooxle = xooxle.Xooxle(
             retain_attributes={
                 wiki.DATA_KEY,
                 randy.DATA_PAGE,
-                wiki.DATA_FOOTNOTE,
+                randy.DATA_FOOTNOTE,
             },
         ),
         xooxle.Capture(
@@ -1374,11 +1374,12 @@ XOOXLE: xooxle.Xooxle = xooxle.Xooxle(
                 cls.HANGING,
                 cls.ADDENDUM,
                 cls.MARK,
+                cls.FOOTNOTED,
             },
             # Kasser entries are short enough that they can be placed in a
             # single unit.
             block_elements=xooxle.BLOCK_ELEMENTS_DEFAULT | {"p"},
-            retain_attributes={randy.DATA_PAGE},
+            retain_attributes={randy.DATA_PAGE, randy.DATA_FOOTNOTE},
         ),
         xooxle.Capture(
             "MARCION",

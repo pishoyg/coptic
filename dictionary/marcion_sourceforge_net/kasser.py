@@ -30,7 +30,8 @@ RAW_RE: regex.Pattern[str] = regex.compile(
             # TODO: (#786) Mathematical angle brackets are used by the
             # materialization. If Kasser were to get materialized, we might want
             # to change the materializer's notation to avoid confusion.
-            r"[\p{Latin}=^0-9 *⟨⟩!–'(),\-./:;?\[\]_~«»\\°&—+±“”]",
+            # Braces delimit footnotes, and are likewise absent from the output.
+            r"[\p{Latin}=^0-9 *⟨⟩!–'(),\-./:;?\[\]_~«»\\°&—+±“”{}]",
         ),
     ),
 )
@@ -128,8 +129,6 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "\\-",
         "\\[",  # Square brackets mark a lacuna, or, in the Morphologiques,
         "\\]",  # the Crum lemma that an entry falls under.
-        "{",
-        "}",
     ),
 }
 
@@ -455,6 +454,16 @@ _SUBSTITUTIONS: list[randy.Substitution] = [
         replace_siglum,
         ban=["^"],
     ),
+    # Kasser prints braces, which mark a letter to be deleted, in a single word
+    # (Compléments, 32a). We reserve braces for footnotes, so we whitelist the
+    # word, rather than admit braces to the alphabet. They are written as
+    # character references, so that they don't pass for a footnote's.
+    # NOTE: This substitution must precede the language one, which would reject
+    # the braces.
+    randy.Substitution(
+        randy.bracketed("ⲙⲁϣ{ⲧ}ⲁ"),
+        f'<span class="{cls.COPTIC}">ⲙⲁϣ&lbrace;ⲧ&rbrace;ⲁ</span>',
+    ),
     randy.Substitution(
         randy.bracketed(r"(.*?)"),
         replace_bracketed,
@@ -486,6 +495,9 @@ _SUBSTITUTIONS: list[randy.Substitution] = [
     randy.Substitution(r"\\\\n", f'</p><p class="{cls.HANGING}">'),
     randy.Substitution(_CRUM_PAGE_SUB_RE, replace_crum_page),
     randy.PARAGRAPH,
+    # NOTE: The footnote substitution must follow the one that escapes the
+    # braces that Kasser prints.
+    randy.footnote_substitution(),
 ]
 
 

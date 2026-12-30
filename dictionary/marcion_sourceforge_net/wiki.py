@@ -5,7 +5,6 @@ import functools
 import itertools
 import typing
 from collections import abc
-from html import escape
 
 import regex
 
@@ -13,9 +12,8 @@ from dictionary import cls as dict_cls
 from dictionary.marcion_sourceforge_net import cls, constants, randy
 from utils import ensure, file, lang, log, orth, page, paths
 
-# HTML data attribute names emitted in the Wiki HTML, and consumed by both the
+# The HTML data attribute that holds a manual label's key, consumed by both the
 # TypeScript front-end and the Xooxle indexer.
-DATA_FOOTNOTE: str = "data-footnote"
 DATA_KEY: str = "data-key"
 
 COMMA_OR_SPACE: regex.Pattern[str] = regex.compile(r"[ ,]")
@@ -467,14 +465,6 @@ def replace_bullet(match: regex.Match[str]) -> str:
     return f'<span class="{cls.BULLET}">{bullet}</span>'
 
 
-# The footnote marker is fixed. We don't use an enumerated marker, for the
-# following reasons:
-# - The footnotes have no positional meaning.
-# - A simple search query for the character employed yields all occurrences of
-#   footnotes in the text. The character is not employed in Crum's text.
-# - An added or removed footnote Won't shift other footnotes in the text.
-_FOOTNOTE_MARK: str = randy.mark("※")
-
 # Coptic Wiki substitutions:
 #
 # NOTE: This is based on a snapshot of the following file, taken on
@@ -728,13 +718,7 @@ class Entry(randy.Entry[Column]):
 
         yield from _SUBSTITUTIONS
 
-        yield randy.Substitution(
-            # The text and the note may contain manual labels, so both are
-            # matched as balanced braces, by recursing into the text group.
-            r"{(?P<text>(?:[^{}]|{(?&text)})*)}{{(?P<note>(?&text))}}",
-            self.replace_footnote,
-            ban=["{", "}"],
-        )
+        yield randy.footnote_substitution(_MANUAL)
         # The substitution for manual labels must follow the substitution for
         # footnotes.
         yield _MANUAL
@@ -794,33 +778,6 @@ class Entry(randy.Entry[Column]):
         )
 
         return headword
-
-    def replace_footnote(self, match: regex.Match[str]) -> str:
-        # A footnote — `{text}{{note}}` — is an editorial note of OURS on an
-        # error of Crum's; an addendum (`replace_addendum`) is a correction of
-        # his own. Use a footnote to record what he got wrong and what he
-        # meant. See `replace_manual` for the notation it shares with manual
-        # labels.
-        #
-        # The footnote content is embedded in a `data-footnote` attribute on
-        # the `.footnoted` wrapper. The rest is taken care of by JavaScript.
-        # The note's manual labels are rendered before it gets escaped, since
-        # the manual label substitution can't reach inside the attribute.
-        # The text's are left to it, as the text stays outside the attribute.
-        # The inner `.mark` element keeps the footnote symbol visible to
-        # flag the presence of a footnote.
-        # We opt for inserting it in the HTML, instead of in TypeScript, to
-        # fulfill the condition that post-enrichment text must be identical to
-        # initial text. In other words, while TypeScript can enrich the text
-        # through tooltips, styling, etc., it's not allowed to add any text that
-        # wasn't there in the first place.
-        attr: str = escape(_MANUAL.html(match["note"]), quote=True)
-        return (
-            f'<span class="{cls.FOOTNOTED}" {DATA_FOOTNOTE}="{attr}">'
-            + match["text"]
-            + _FOOTNOTE_MARK
-            + "</span>"
-        )
 
     @typing.override
     def __str__(self) -> str:

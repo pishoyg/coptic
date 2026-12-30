@@ -7,6 +7,7 @@ import typing
 import unicodedata
 from collections import defaultdict
 from collections.abc import Generator, Iterable, Sequence
+from html import escape
 
 import regex
 
@@ -88,6 +89,68 @@ _ADDENDUM_MARK: str = mark("‡")
 # The HTML data attribute that holds an addendum's page, consumed by both the
 # TypeScript front-end and the Xooxle indexer.
 DATA_PAGE: str = "data-page"
+
+# The footnote marker is fixed. We don't use an enumerated marker, for the
+# following reasons:
+# - The footnotes have no positional meaning.
+# - A simple search query for the character employed yields all occurrences of
+#   footnotes in the text. The character is not employed in the books' text.
+# - An added or removed footnote won't shift other footnotes in the text.
+_FOOTNOTE_MARK: str = mark("※")
+
+# The HTML data attribute that holds a footnote's note, consumed by both the
+# TypeScript front-end and the Xooxle indexer.
+DATA_FOOTNOTE: str = "data-footnote"
+
+
+def footnote_substitution(labels: Substitution | None = None) -> Substitution:
+    """Construct the substitution that renders footnotes.
+
+    A footnote — `{text}{{note}}` — is an editorial note of OURS on an error of
+    the author's; an addendum (`Entry.replace_addendum`) is a correction of his
+    own. Use a footnote to record what he got wrong and what he meant.
+
+    NOTE: The substitution must follow those that render the note's content,
+    which can't reach inside the attribute that the note ends up in.
+
+    Args:
+        labels: The substitution that renders manual labels, if the notation
+            has them. They share the brace notation with footnotes, so they
+            must be substituted after footnotes, except within the note, where
+            they are substituted here, before it gets escaped.
+
+    Returns:
+        The substitution.
+    """
+
+    def replace_footnote(match: regex.Match[str]) -> str:
+        # The note is embedded in a `data-footnote` attribute on the
+        # `.footnoted` wrapper. The rest is taken care of by JavaScript.
+        # The inner `.mark` element keeps the footnote symbol visible to
+        # flag the presence of a footnote.
+        # We opt for inserting it in the HTML, instead of in TypeScript, to
+        # fulfill the condition that post-enrichment text must be identical to
+        # initial text. In other words, while TypeScript can enrich the text
+        # through tooltips, styling, etc., it's not allowed to add any text that
+        # wasn't there in the first place.
+        note: str = match["note"]
+        if labels:
+            note = labels.html(note)
+        return (
+            f'<span class="{cls.FOOTNOTED}" '
+            f'{DATA_FOOTNOTE}="{escape(note, quote=True)}">'
+            + match["text"]
+            + _FOOTNOTE_MARK
+            + "</span>"
+        )
+
+    return Substitution(
+        # The text and the note may contain manual labels, so both are matched
+        # as balanced braces, by recursing into the text group.
+        r"{(?P<text>(?:[^{}]|{(?&text)})*)}{{(?P<note>(?&text))}}",
+        replace_footnote,
+        ban=["{", "}"],
+    )
 
 
 # Matches a space at either end of an element — immediately after an opening
