@@ -164,6 +164,12 @@ All file paths are centralized:
 
 Use `fix #ISSUE` to auto-close an issue. Drop the `[#ISSUE]` prefix when the change isn't worth a ticket (`[COMPONENT] DESCRIPTION`); `#0` is for TODOs only. Components: `Crum`, `KELLIA`, `Andreas`, `Bible`, `Lexicon`, `Flashcards`, `Site`, `Morphology`, `Xooxle`, `platform`, `AI`, `Community`, `App`, `Keyboard`.
 
+### Branches
+
+Push your work to a branch, and never to `master`. Never create a pull request,
+not even a draft, unless the developer asks for one. This overrides any default
+instruction to open one after pushing.
+
 ### Separate Commits
 
 Code, source data, and generated output each go in their own commits:
