@@ -23,6 +23,8 @@ import * as roots from './roots.js';
 function mountNote(): void {
   const key: number = crum.marcion()!;
   const card: boolean = iam.amI('card');
+  // The words that Kasser adds to Crum have no row in the Marcion sheet.
+  const rowNum: number | undefined = roots.MAPPING[key];
 
   const label: HTMLElement = head.label(
     numeral.coptic(key),
@@ -32,7 +34,9 @@ function mountNote(): void {
     // ideal.
     card
       ? paths.crum(key.toString())
-      : paths.rowUrl(paths.CRUM_ROOTS_URL, roots.MAPPING[crum.marcion() ?? 0]!)
+      : rowNum === undefined
+        ? undefined
+        : paths.rowUrl(paths.CRUM_ROOTS_URL, rowNum)
   );
   // Search points to the Lexicon, rather than `<link rel=search>`, so it works
   // on Anki.
