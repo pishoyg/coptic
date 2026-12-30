@@ -4,7 +4,7 @@ export const DATA = [
   {
     "title": "E. Amélineau, <span class=\"title\">Œuvres de Schenoudi</span>, 1907 ff",
     "description": [
-      "Amélineau, E. (1907–1914). <span class=\"title\">Œuvres de Schenoudi: texte copte et traduction française</span>. Paris: E. Leroux. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up\">Tome 1</a> (1907).</li> <li><span class=\"clue\">2</span>: <a href=\"https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up\">Tome 2</a> (1914).</li> </ul>"
+      "Amélineau, E. (1907–1914). <span class=\"title\">Œuvres de Schenoudi: texte copte et traduction française</span>. Paris: E. Leroux. <ul> <li><a href=\"https://archive.org/details/oeuvresdeschenou01shen/page/n5/mode/2up\">Tome 1</a> (1907).</li> <li><a href=\"https://archive.org/details/oeuvresdeschenou02shen/page/n7/mode/2up\">Tome 2</a> (1914).</li> </ul>"
     ],
     "variants": [
       "A"
@@ -565,7 +565,7 @@ export const DATA = [
   {
     "title": "H. De Vis, <span class=\"title\">Homélies Coptes</span> (= <span class=\"title\">Coptica</span> I, V), 1922, 1929 (<span class=\"clue\">DeV</span> alone = vol. I)",
     "description": [
-      "De Vis, H. (1922–1929). <span class=\"title\">Homélies coptes de la Vaticane</span>. Hauniae [Copenhagen]: Gyldendal. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up\">Vol. I</a> (Coptica, vol. I, 1922).</li> <li><span class=\"clue\">2</span>: <a href=\"https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up\">Vol. II</a> (Coptica, vol. V, 1929).</li> </ul>"
+      "De Vis, H. (1922–1929). <span class=\"title\">Homélies coptes de la Vaticane</span>. Hauniae [Copenhagen]: Gyldendal. <ul> <li><a href=\"https://archive.org/details/homliescoptesd01devi/page/n1/mode/2up\">Vol. I</a> (Coptica, vol. I, 1922).</li> <li><a href=\"https://archive.org/details/homliescoptesdel0000devi_r2q2/page/n7/mode/2up\">Vol. II</a> (Coptica, vol. V, 1929).</li> </ul>"
     ],
     "variants": [
       "De V",
@@ -600,7 +600,7 @@ export const DATA = [
   {
     "title": "R. Dozy, <span class=\"title\">Supplém. aux diet. arabes</span>, 1881",
     "description": [
-      "Dozy, R. (1881). <span class=\"title\">Supplément aux dictionnaires arabes</span>. Leyde: E. J. Brill. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage\">Tome I</a>.</li> <li><span class=\"clue\">2</span>: <a href=\"https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage\">Tome II</a>.</li> </ul>"
+      "Dozy, R. (1881). <span class=\"title\">Supplément aux dictionnaires arabes</span>. Leyde: E. J. Brill. <ul> <li><a href=\"https://gallica.bnf.fr/ark:/12148/bpt6k6254645z.texteImage\">Tome I</a>.</li> <li><a href=\"https://gallica.bnf.fr/ark:/12148/bpt6k6226013q.texteImage\">Tome II</a>.</li> </ul>"
     ],
     "variants": [
       "Dozy"
@@ -1573,7 +1573,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Papyrus grecs d’ époque byzantine</span>, ed. J. Maspero (Catal. Gén. Musée du Caire, 1911 ff.)",
     "description": [
-      "Maspero, J. (1911–1916). <span class=\"title\">Papyrus grecs d’époque byzantine</span>. (Catalogue général des antiquités égyptiennes du Musée du Caire). Le Caire: Impr. de l’Institut français d’archéologie orientale. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up\">Tome I</a> (1911, N. 67001-67124).</li> <li><span class=\"clue\">2</span>: <a href=\"https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up\">Tome II</a> (1913, N. 67125-67278).</li> <li><span class=\"clue\">3</span>: <a href=\"https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up\">Tome III</a> (1916, N. 67279-67359).</li> </ul>",
+      "Maspero, J. (1911–1916). <span class=\"title\">Papyrus grecs d’époque byzantine</span>. (Catalogue général des antiquités égyptiennes du Musée du Caire). Le Caire: Impr. de l’Institut français d’archéologie orientale. <ul> <li><a href=\"https://archive.org/details/papyrusgrecsdp01masp/page/n5/mode/2up\">Tome I</a> (1911, N. 67001-67124).</li> <li><a href=\"https://archive.org/details/papyrusgrecsdp02masp/page/n5/mode/2up\">Tome II</a> (1913, N. 67125-67278).</li> <li><a href=\"https://archive.org/details/papyrusgrecsdp03masp/page/n7/mode/2up\">Tome III</a> (1916, N. 67279-67359).</li> </ul>",
       "The texts are catalogued as the <span class=\"title\">p.cair.masp</span> series on <a href=\"https://papyri.info/search?SERIES=p.cair.masp\">papyri.info</a>, where images are available for nearly all of the texts, and transcriptions for most of them."
     ],
     "variants": [
@@ -1638,7 +1638,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Papyri Graecae Magicae</span>, ed. K. Preisendanz I, II, 1928, 1931",
     "description": [
-      "Preisendanz, K. (1928–1931). <span class=\"title\">Papyri Graecae Magicae: Die griechischen Zauberpapyri</span>. Leipzig: B. G. Teubner. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1\">Band I</a> (1928).</li> <li><span class=\"clue\">2</span>: <a href=\"https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2\">Band II</a> (1931).</li> </ul>"
+      "Preisendanz, K. (1928–1931). <span class=\"title\">Papyri Graecae Magicae: Die griechischen Zauberpapyri</span>. Leipzig: B. G. Teubner. <ul> <li><a href=\"https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd1\">Band I</a> (1928).</li> <li><a href=\"https://digi.ub.uni-heidelberg.de/diglit/heidhs3763IIA-51bd2\">Band II</a> (1931).</li> </ul>"
     ],
     "variants": [
       "PGM",
@@ -1674,7 +1674,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Greek Papyri in British Museum</span>, ed. Kenyon &amp; Bell, acc. to pp",
     "description": [
-      "<span class=\"title\">Greek Papyri in the British Museum: Catalogue with Texts</span>. London: British Museum. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up\">Vol. I</a>, ed. F. G. Kenyon (1893).</li> <li><span class=\"clue\">2</span>: <a href=\"https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up\">Vol. II</a>, ed. F. G. Kenyon (1898).</li> <li><span class=\"clue\">3</span>: <a href=\"https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up\">Vol. III</a>, ed. F. G. Kenyon &amp; H. I. Bell (1907).</li> <li><span class=\"clue\">4</span>: <a href=\"https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up\">Vol. IV</a>: <span class=\"title\">The Aphrodito Papyri</span> (with an appendix of Coptic Papyri edited by W. E. Crum), ed. H. I. Bell (1910).</li> <li><span class=\"clue\">5</span>: <a href=\"https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up\">Vol. V</a>, ed. H. I. Bell (1917).</li> </ul>",
+      "<span class=\"title\">Greek Papyri in the British Museum: Catalogue with Texts</span>. London: British Museum. <ul> <li><a href=\"https://archive.org/details/greekpapyriinbri01brit/page/n5/mode/2up\">Vol. I</a>, ed. F. G. Kenyon (1893).</li> <li><a href=\"https://archive.org/details/greekpapyriinbri02brit/page/n5/mode/2up\">Vol. II</a>, ed. F. G. Kenyon (1898).</li> <li><a href=\"https://archive.org/details/greekpapyriinbri03brit/page/n5/mode/2up\">Vol. III</a>, ed. F. G. Kenyon &amp; H. I. Bell (1907).</li> <li><a href=\"https://archive.org/details/greekpapyriinbri04brit/page/n5/mode/2up\">Vol. IV</a>: <span class=\"title\">The Aphrodito Papyri</span> (with an appendix of Coptic Papyri edited by W. E. Crum), ed. H. I. Bell (1910).</li> <li><a href=\"https://archive.org/details/greekpapyriinbri05brit/page/n5/mode/2up\">Vol. V</a>, ed. H. I. Bell (1917).</li> </ul>",
       "The texts are catalogued as the <span class=\"title\">p.lond</span> series on <a href=\"https://papyri.info/search?SERIES=p.lond\">papyri.info</a>, where transcriptions are available for most of them."
     ],
     "variants": [
@@ -1796,7 +1796,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">I Papiri Copti… di Torino</span>, ed. F. Rossi, acc. to volume, fascicule &amp; page",
     "description": [
-      "Rossi, F. (1887–1892). <span class=\"title\">I Papiri Copti del Museo Egizio di Torino</span>. Torino: Ermanno Loescher. <ul> <li><span class=\"clue\">1</span>: Vol. I (1887). Its five fascicles are available on <a href=\"https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/\">Alin Suciu’s blog</a>.</li> <li><span class=\"clue\">2</span>: <a href=\"https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&amp;gbpv=1&amp;pg=PP9&amp;printsec=frontcover\">Vol. II</a> (1892, four fascicles).</li> </ul>"
+      "Rossi, F. (1887–1892). <span class=\"title\">I Papiri Copti del Museo Egizio di Torino</span>. Torino: Ermanno Loescher. <ul> <li>Vol. I (1887). Its five fascicles are available on <a href=\"https://alinsuciu.com/2012/01/27/rossis-edition-of-the-coptic-papyrus-codices-in-the-egyptian-museum-in-turin-1/\">Alin Suciu’s blog</a>.</li> <li><a href=\"https://www.google.co.uk/books/edition/I_papiri_copti_del_Museo_egizio_di_Torin/lxEZAAAAYAAJ?hl=en&amp;gbpv=1&amp;pg=PP9&amp;printsec=frontcover\">Vol. II</a> (1892, four fascicles).</li> </ul>"
     ],
     "variants": [
       "R"
@@ -2046,7 +2046,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Synaxarium Alexandrinum</span>, ed. J. Forget (CSCO.), 1905, 1912",
     "description": [
-      "Forget, I. (1905–1912). <span class=\"title\">Synaxarium Alexandrinum</span>. (Corpus Scriptorum Christianorum Orientalium. Scriptores Arabici). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq. <ul> <li><span class=\"clue\">1</span>: <a href=\"https://archive.org/details/synaxariumalexan0047copt\">I, 1</a> (CSCO Vol. 47, Tomus 3, 1905).</li> <li><span class=\"clue\">2</span>: <a href=\"https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up\">II</a> (CSCO Vol. 67, Tomus 11, 1912).</li> </ul>"
+      "Forget, I. (1905–1912). <span class=\"title\">Synaxarium Alexandrinum</span>. (Corpus Scriptorum Christianorum Orientalium. Scriptores Arabici). Beryti: E Typographeo Catholico. Republished: 1954, Louvain: Imprimerie Orientaliste L. Durbecq. <ul> <li><a href=\"https://archive.org/details/synaxariumalexan0047copt\">I, 1</a> (CSCO Vol. 47, Tomus 3, 1905).</li> <li><a href=\"https://archive.org/details/synaxariumalexan0000copt/page/n363/mode/2up\">II</a> (CSCO Vol. 67, Tomus 11, 1912).</li> </ul>"
     ],
     "variants": [
       "Synax"
@@ -2503,8 +2503,8 @@ export const DATA = [
   {
     "title": "Amélineau, E. (1888). <span class=\"title\">Contes et romans de l’Égypte chrétienne</span>. 2 vols. Paris: Ernest Leroux.",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/contesetromansd02amgoog\">vol. 1</a>.",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/contesetromansd01amgoog\">vol. 2</a>."
+      "<a href=\"https://archive.org/details/contesetromansd02amgoog\">Vol. 1</a>.",
+      "<a href=\"https://archive.org/details/contesetromansd01amgoog\">Vol. 2</a>."
     ],
     "variants": [
       "Amélineau Contes"
@@ -2611,10 +2611,10 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Aegyptische Urkunden aus den Koeniglichen</span> (later <span class=\"title\">Staatlichen</span>) <span class=\"title\">Museen zu Berlin: Griechische Urkunden</span>, Berlin: Weidmannsche Buchhandlung",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/aegyptischeurkun01koni_0\">vol. 1</a> (1895, nos. 1–361).",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/aegyptischeurkun02koni\">vol. 2</a> (1898, nos. 362–696).",
-      "<span class=\"clue\">3</span>: <a href=\"https://archive.org/details/aegyptischeurkun03koni\">vol. 3</a> (1903, nos. 697–1012).",
-      "<span class=\"clue\">4</span>: <a href=\"https://archive.org/details/aegyptischeurkun04koni_0\">vol. 4</a> (1912, nos. 1013–1209).",
+      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/aegyptischeurkun01koni_0\">Nos. 1–361</a> (1895).",
+      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/aegyptischeurkun02koni\">Nos. 362–696</a> (1898).",
+      "<span class=\"clue\">3</span>: <a href=\"https://archive.org/details/aegyptischeurkun03koni\">Nos. 697–1012</a> (1903).",
+      "<span class=\"clue\">4</span>: <a href=\"https://archive.org/details/aegyptischeurkun04koni_0\">Nos. 1013–1209</a> (1912).",
       "<span class=\"clue\">5</span>: <span class=\"title\">Der Gnomon des Idios Logos</span> (no. 1210), <a href=\"https://archive.org/details/dergnomondesidio00berl\">text</a> (1919) and <a href=\"https://archive.org/details/dergnomondesidio21unse\">commentary</a> (1934).",
       "<span class=\"clue\">6</span>: <span class=\"title\"><a href=\"https://archive.org/details/papyriundostraka00schu\">Papyri und Ostraka der Ptolemäerzeit</a></span> (1922, nos. 1211–1499; the scan is of a later reprint).",
       "<span class=\"clue\">7</span>: <span class=\"title\"><a href=\"https://archive.org/details/bgu7_1926\">Papyri, Ostraka und Wachstafeln aus Philadelphia im Fayûm</a></span> (1926, nos. 1500–1729; the scan is of a later reprint).",
@@ -2887,8 +2887,8 @@ export const DATA = [
   {
     "title": "Budge, E. A. W. (1904). <span class=\"title\">The Book of Paradise, being the Histories and Sayings of the Monks and Ascetics of the Egyptian Desert</span>. London.",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/bookofparadisebe01budguoft\">vol. 1</a>.",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/bookofparadisebe02budguoft\">vol. 2</a>."
+      "<a href=\"https://archive.org/details/bookofparadisebe01budguoft\">Vol. 1</a>.",
+      "<a href=\"https://archive.org/details/bookofparadisebe02budguoft\">Vol. 2</a>."
     ],
     "variants": [
       "Budge Paradise"
@@ -2986,8 +2986,8 @@ export const DATA = [
   {
     "title": "A. Ciasca, <span class=\"title\">Sacrorum Bibliorum fragmenta copto-sahidica Musei Borgiani</span>, Rome, 1885–1889",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/sacrorumbiblior00balegoog\">vol. 1</a> (1885).",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/sacrorumbiblioru02unse\">vol. 2</a> (1889)."
+      "<a href=\"https://archive.org/details/sacrorumbiblior00balegoog\">Vol. 1</a> (1885).",
+      "<a href=\"https://archive.org/details/sacrorumbiblioru02unse\">Vol. 2</a> (1889)."
     ],
     "variants": [
       "Ciasca"
@@ -3128,9 +3128,9 @@ export const DATA = [
     "title": "Dioscorides, <span class=\"title\">De materia medica</span>",
     "description": [
       "Crum doesn’t name an edition. The following is that of M. Wellmann (Berlin: Weidmann):",
-      "<span class=\"clue\">1–2</span>: <a href=\"https://archive.org/details/b21459162_0001\">books 1–2</a> (1907).",
-      "<span class=\"clue\">3–4</span>: <a href=\"https://archive.org/details/b21459162_0002\">books 3–4</a> (1906).",
-      "<span class=\"clue\">5</span>: <a href=\"https://archive.org/details/b21459162_0003\">book 5</a> (1914)."
+      "<a href=\"https://archive.org/details/b21459162_0001\">Books 1–2</a> (1907).",
+      "<a href=\"https://archive.org/details/b21459162_0002\">Books 3–4</a> (1906).",
+      "<a href=\"https://archive.org/details/b21459162_0003\">Book 5</a> (1914)."
     ],
     "variants": [
       "Dioscorides",
@@ -3671,8 +3671,8 @@ export const DATA = [
   {
     "title": "Till, W. (1935–1936). <span class=\"title\">Koptische Heiligen- und Märtyrerlegenden: Texte, Übersetzungen und Indices</span>. (Orientalia Christiana Analecta, 102 &amp; 108). Roma: Pont. Institutum Orientalium Studiorum.",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf\">Teil I</a> (1935).",
-      "<span class=\"clue\">2</span>: <a href=\"https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf\">Teil II</a> (1936). Also available on <a href=\"https://archive.org/details/koptischeheilige0000till\">archive.org</a>."
+      "<a href=\"https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-1.pdf\">Teil I</a> (1935).",
+      "<a href=\"https://alinsuciu.com/wp-content/uploads/2012/01/till-koptische-heiligen-und-martyrerlegenden-2.pdf\">Teil II</a> (1936). Also available on <a href=\"https://archive.org/details/koptischeheilige0000till\">archive.org</a>."
     ],
     "variants": [
       "HM"
@@ -3794,8 +3794,8 @@ export const DATA = [
   {
     "title": "Ibn Duḳmâḳ, <span class=\"title\">Description de l’Égypte</span> (كتاب الانتصار لواسطة عقد الأمصار), Bibliothèque Khédiviale, Le Caire: Imprimerie Nationale, 1893",
     "description": [
-      "<span class=\"clue\">4</span>: <a href=\"https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n0/mode/2up\">vol. 4</a>.",
-      "<span class=\"clue\">5</span>: <a href=\"https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n136/mode/2up\">vol. 5</a> (in the same scan)."
+      "<a href=\"https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n0/mode/2up\">Vol. 4</a>.",
+      "<a href=\"https://archive.org/details/AlIntisarLeWasitatAkdAlAmsar04/page/n136/mode/2up\">Vol. 5</a> (in the same scan)."
     ],
     "variants": [
       "Ibn Duḳmâḳ"
@@ -3897,8 +3897,8 @@ export const DATA = [
   {
     "title": "Kazimirski, A. de B. (1860). <span class=\"title\">Dictionnaire arabe-français</span>. Paris: Maisonneuve.",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/dictionnairearab01bibe\">vol. 1</a>.",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/dictionnairearab02bibe\">vol. 2</a>."
+      "<a href=\"https://archive.org/details/dictionnairearab01bibe\">Vol. 1</a>.",
+      "<a href=\"https://archive.org/details/dictionnairearab02bibe\">Vol. 2</a>."
     ],
     "variants": [
       "Kazimirski"
@@ -4025,8 +4025,8 @@ export const DATA = [
   {
     "title": "E. W. Lane, <span class=\"title\">An Account of the Manners and Customs of the Modern Egyptians</span>, London: Charles Knight and Co.",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/10446540bsb\">vol. 1</a> (1837).",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/anaccountmanner08lanegoog\">vol. 2</a> (1836)."
+      "<a href=\"https://archive.org/details/10446540bsb\">Vol. 1</a> (1837).",
+      "<a href=\"https://archive.org/details/anaccountmanner08lanegoog\">Vol. 2</a> (1836)."
     ],
     "variants": [
       "Lane Mod Eg",
@@ -4502,8 +4502,8 @@ export const DATA = [
   {
     "title": "C. Leemans, <span class=\"title\">Papyri Graeci Musei Antiquarii Publici Lugduni-Batavi</span>, Leiden, 1843–1885",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/ldpd_10972583_001\">vol. 1</a> (1843).",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/ldpd_10972583_002\">vol. 2</a> (1885)."
+      "<a href=\"https://archive.org/details/ldpd_10972583_001\">Vol. 1</a> (1843).",
+      "<a href=\"https://archive.org/details/ldpd_10972583_002\">Vol. 2</a> (1885)."
     ],
     "variants": [
       "P Leyd"
@@ -4782,8 +4782,8 @@ export const DATA = [
   {
     "title": "E. Renaudot, <span class=\"title\">Liturgiarum Orientalium Collectio</span>",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/liturgiarumorie03renagoog\">vol. 1</a> (2nd ed.).",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/liturgiarumorie04renagoog\">vol. 2</a> (2nd ed.)."
+      "<a href=\"https://archive.org/details/liturgiarumorie03renagoog\">Vol. 1</a> (2nd ed.).",
+      "<a href=\"https://archive.org/details/liturgiarumorie04renagoog\">Vol. 2</a> (2nd ed.)."
     ],
     "variants": [
       "Renaudot Lit",
@@ -4982,8 +4982,8 @@ export const DATA = [
   {
     "title": "Spiegelberg, W. <span class=\"title\">Demotica</span>. (Sitzungsberichte der Bayerischen Akademie der Wissenschaften, Philosophisch-philologische und historische Klasse). München.",
     "description": [
-      "<span class=\"clue\">1</span>: <span class=\"title\"><a href=\"https://publikationen.badw.de/en/009325407\">Demotica I</a></span> (1925, 6).",
-      "<span class=\"clue\">2</span>: <span class=\"title\"><a href=\"https://publikationen.badw.de/en/009325408\">Demotica II</a></span> (1928, 2)."
+      "<span class=\"title\"><a href=\"https://publikationen.badw.de/en/009325407\">Demotica I</a></span> (1925, 6).",
+      "<span class=\"title\"><a href=\"https://publikationen.badw.de/en/009325408\">Demotica II</a></span> (1928, 2)."
     ],
     "variants": [
       "Spg Demotica"
@@ -5069,8 +5069,8 @@ export const DATA = [
   {
     "title": "Tattam, H. (1852). <span class=\"title\">Prophetae majores, in dialecto linguae Aegyptiacae Memphitica seu Coptica</span>. Oxford.",
     "description": [
-      "<span class=\"clue\">1</span>: <a href=\"https://archive.org/details/prophetaemajores01tatt\">vol. 1</a>.",
-      "<span class=\"clue\">2</span>: <a href=\"https://archive.org/details/prophetaemajores02tatt\">vol. 2</a>."
+      "<a href=\"https://archive.org/details/prophetaemajores01tatt\">Vol. 1</a>.",
+      "<a href=\"https://archive.org/details/prophetaemajores02tatt\">Vol. 2</a>."
     ],
     "variants": [
       "Tatt Proph Maj"
