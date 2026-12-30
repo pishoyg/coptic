@@ -237,16 +237,18 @@
 #    volume. See `Galen-Kühn` and `Tait`.
 #    If an 'ib' or a bare number moves on to another volume, use 1 instead,
 #    because it would inherit the wrong postfix.
-# In a list of volumes, a reader should find the number that Crum cites at the
-# start of the line. If a line opens with anything else (a title, an author, a
-# range of nos., or a different number), prefix it with the number as a clue
-# (`**41**: …`). See `C` and `Kropp`.
+# The number that opens a line of a volume list is a clue that helps a reader find
+# what Crum cites. If the lines don't open with it (but with a title, an author, a
+# range of nos., or a different number), prefix them with it (`**41**: …`). See
+# `C`.
 # If the lines open with the number anyway, as in 'Tome I' or 'vol. 1', omit the
 # prefix, because it would be redundant. See `Dozy`.
+# If Crum rarely or never cites the work by volume, but by letter, chapter, or
+# text number, omit the prefix, because a reader would mistake it for the number
+# in the citation. Write 'Vol. 1: …' instead. See `Kropp` and `Od Solom`. If he
+# often cites it by volume as well, keep the prefix. See `Ep`.
 # Decide for the list as a whole: if one line needs a prefix, give one to all of
-# them, and don't repeat the number after it. See `BGU`.
-# If Crum's first number is not a volume, don't use a bare number as a prefix,
-# because it would be mistaken for his. Write 'Vol. 1: …'. See `Od Solom`.
+# them, and don't repeat the number after it.
 
 # NOTE: (#671) CONSOLIDATED POSTFIXES. Crum often repeats only the postfix of a
 # citation in the _ibidem_ that follows it ('ManiP …, ib K …'), and a bare
@@ -1242,8 +1244,8 @@
     - |-
       Butler, D. C. (1898–1904). *The Lausiac History of Palladius*. 2 vols. (Texts and Studies: Contributions to Biblical and Patristic Literature, Vol. 6). Cambridge: University Press.
 
-      - **1**: *[A Critical Discussion Together with Notes on Early Egyptian Monachism](https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up)* (No. 1, 1898).
-      - **2**: *[The Greek Text edited with Introduction and Notes](https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up)* (No. 2, 1904).
+      - Vol. 1: *[A Critical Discussion Together with Notes on Early Egyptian Monachism](https://archive.org/details/lausiachistoryof01pall/page/n7/mode/2up)* (No. 1, 1898).
+      - Vol. 2: *[The Greek Text edited with Introduction and Notes](https://archive.org/details/lausiachistoryof02pall/page/n7/mode/2up)* (No. 2, 1904).
   variants:
     - "Hist Laus"
     - "Hist. Laus."
@@ -1462,9 +1464,9 @@
     - |-
       Kropp, A. M. (1930–1931). *Ausgewählte koptische Zaubertexte*. Bruxelles: Fondation Égyptologique Reine Élisabeth.
 
-      - **1**: *[Textpublikation](https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up)* (1931).
-      - **2**: *[Übersetzungen und Anmerkungen](https://archive.org/details/ausgewhltekoptis0012krop/page/n163)* (1931).
-      - **3**: *[Einleitung in koptische Zaubertexte](https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up)* (1930).
+      - Vol. 1: *[Textpublikation](https://archive.org/details/ausgewhltekoptis0012krop/page/n9/mode/2up)* (1931).
+      - Vol. 2: *[Übersetzungen und Anmerkungen](https://archive.org/details/ausgewhltekoptis0012krop/page/n163)* (1931).
+      - Vol. 3: *[Einleitung in koptische Zaubertexte](https://archive.org/details/ausgewhltekoptis0003krop/page/n5/mode/2up)* (1930).
   variants:
     - "Kropp"
   postfixes:
@@ -3134,22 +3136,22 @@
 - title: "*Aegyptische Urkunden aus den Koeniglichen* (later *Staatlichen*) *Museen
     zu Berlin: Griechische Urkunden*, Berlin: Weidmannsche Buchhandlung"
   description:
-    - "**1**: [Nos. 1–361](https://archive.org/details/aegyptischeurkun01koni_0) (1895)."
-    - "**2**: [Nos. 362–696](https://archive.org/details/aegyptischeurkun02koni) (1898)."
-    - "**3**: [Nos. 697–1012](https://archive.org/details/aegyptischeurkun03koni)
-      (1903)."
-    - "**4**: [Nos. 1013–1209](https://archive.org/details/aegyptischeurkun04koni_0)
-      (1912)."
-    - "**5**: *Der Gnomon des Idios Logos* (no. 1210), [text](https://archive.org/details/dergnomondesidio00berl)
+    - "[Vol. 1](https://archive.org/details/aegyptischeurkun01koni_0) (1895, nos.
+      1–361)."
+    - "[Vol. 2](https://archive.org/details/aegyptischeurkun02koni) (1898, nos. 362–696)."
+    - "[Vol. 3](https://archive.org/details/aegyptischeurkun03koni) (1903, nos. 697–1012)."
+    - "[Vol. 4](https://archive.org/details/aegyptischeurkun04koni_0) (1912, nos.
+      1013–1209)."
+    - "Vol. 5: *Der Gnomon des Idios Logos* (no. 1210), [text](https://archive.org/details/dergnomondesidio00berl)
       (1919) and [commentary](https://archive.org/details/dergnomondesidio21unse)
       (1934)."
-    - "**6**: *[Papyri und Ostraka der Ptolemäerzeit](https://archive.org/details/papyriundostraka00schu)*
+    - "Vol. 6: *[Papyri und Ostraka der Ptolemäerzeit](https://archive.org/details/papyriundostraka00schu)*
       (1922, nos. 1211–1499; the scan is of a later reprint)."
-    - "**7**: *[Papyri, Ostraka und Wachstafeln aus Philadelphia im Fayûm](https://archive.org/details/bgu7_1926)*
+    - "Vol. 7: *[Papyri, Ostraka und Wachstafeln aus Philadelphia im Fayûm](https://archive.org/details/bgu7_1926)*
       (1926, nos. 1500–1729; the scan is of a later reprint)."
-    - "**8**: *[Spätptolemäische Papyri aus amtlichen Büros des Herakleopolites](https://archive.org/details/bgu8-1933)*
+    - "Vol. 8: *[Spätptolemäische Papyri aus amtlichen Büros des Herakleopolites](https://archive.org/details/bgu8-1933)*
       (1933, nos. 1730–1890; the scan is of a later reprint)."
-    - "**9**: *[Steuerlisten römischer Zeit aus Theadelphia](https://archive.org/details/bgu-9-1937)*
+    - "Vol. 9: *[Steuerlisten römischer Zeit aus Theadelphia](https://archive.org/details/bgu-9-1937)*
       (1937, nos. 1891–1900; the scan is of a later reprint)."
   variants:
     - "BGU"
@@ -3775,8 +3777,8 @@
 - title: "F. Field, *Origenis Hexaplorum quae supersunt; sive veterum interpretum
     Graecorum in totum Vetus Testamentum fragmenta*, Oxford: Clarendon Press, 1875"
   description:
-    - "**1**: *[Prolegomena, Genesis–Esther](https://archive.org/details/origenishexaplor01origuoft)*."
-    - "**2**: *[Job–Malachi, Auctarium and indices](https://archive.org/details/origenishexaplor02origuoft)*."
+    - "Vol. 1: *[Prolegomena, Genesis–Esther](https://archive.org/details/origenishexaplor01origuoft)*."
+    - "Vol. 2: *[Job–Malachi, Auctarium and indices](https://archive.org/details/origenishexaplor02origuoft)*."
   variants:
     # TODO: (#522) Same as `Hex` / `Hexap`?
     - "Field Hex"
