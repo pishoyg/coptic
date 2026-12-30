@@ -291,6 +291,16 @@ fully integrating its content is out of scope.
 
 # Nag Hammadi
 
-Marcion includes some forms that are absent from Crum, and marks them with a Nag
-Hammadi citation. If fixing a typo reveals that Crum does have such a form, then
-the citation is no longer necessary, so suggest removing it.
+Marcion includes some forms that are absent from Crum, and marks them with a
+citation in square brackets, mostly from Nag Hammadi, but occasionally from
+other texts. Some of them are no longer necessary:
+- If fixing a typo reveals that Crum does list such a form, suggest removing the
+  citation, and keeping the form. An occurrence in one of Crum's quotations
+  doesn't suffice: a form that he quotes but doesn't list still needs a Kasser
+  addition or a citation.
+- If Kasser adds the same form (in Complements or Morphologiques), suggest
+  deleting the form altogether, along with its citation. The Kasser addition
+  suffices. For example, `ϭⲣⲏⲡⲉ` (2612) has
+  `(S) ϭⲣⲏⲏⲡⲉ [(ext Discourse on Abbaton by Timothy; …)]`, but Kasser has
+  `ϭⲣⲏⲏⲡⲉ S^vl (Bal.76)`, so the former should go. (Crum has the form too, but
+  only in a quotation, `BMar 234`, so he isn't the reason.)
