@@ -13,7 +13,6 @@ import * as clip from '../clip.js';
 import * as paths from '../paths.js';
 import * as css from '../css.js';
 import * as cls from './cls.js';
-import * as ccls from '../cls.js';
 import * as log from '../logger.js';
 import * as bib from './bible.js';
 import * as ann from './annotations.js';
@@ -21,7 +20,6 @@ import * as ref from './references.js';
 import * as tool from '../tooltip.js';
 import * as str from '../str.js';
 import * as dev from '../dev.js';
-import * as scan from '../scan.js';
 import * as dial from '../dialect.js';
 import * as book from './book.js';
 import * as sept from './septuagint.js';
@@ -688,10 +686,10 @@ function handleAux(wiki: HTMLElement, full: boolean): void {
   // form from one that is part of the suffix itself.
   //
   // `withAmbient` installs this frame for the duration of the call and restores
-  // the previous one on exit. `handleFootnotes` re-enters `handleAux` on each
-  // footnote's detached content; that nested call stacks its own frame, so it
-  // can't clobber the state this call's own later steps depend on (notably
-  // `handleFormSuperscripts`, which runs after `handleFootnotes`).
+  // the previous one on exit. `randy.handleFootnotes` re-enters `handleAux` on
+  // each footnote's detached content; that nested call stacks its own frame, so
+  // it can't clobber the state this call's own later steps depend on (notably
+  // `handleFormSuperscripts`, which runs after `randy.handleFootnotes`).
   withAmbient(
     {
       formSuperscripts: collectFormSuperscripts(wiki),
@@ -702,9 +700,13 @@ function handleAux(wiki: HTMLElement, full: boolean): void {
 
       enrich(wiki);
 
-      handleAddenda(wiki);
+      randy.handleAddenda(wiki, paths.crumScan);
 
-      handleFootnotes(wiki);
+      // Citations and references inside a footnote pick up the same enrichment
+      // as the main entry.
+      randy.handleFootnotes(wiki, (note: HTMLElement): void => {
+        handleAux(note, false);
+      });
 
       addTextCopyTriggers(wiki);
 
@@ -1981,74 +1983,6 @@ function enrich(root: HTMLElement): void {
       replaceMatch
     );
   }
-}
-
-// On an addendum element, the page number lives in a `data-page` attribute.
-const DATA_PAGE = 'page';
-
-// On a `.footnoted` wrapper, the footnote text lives in a `data-footnote`
-// attribute.
-const DATA_FOOTNOTE = 'footnote';
-
-/**
- * Wire a hover tooltip onto each `.footnoted` wrapper carrying a
- * `data-footnote`. The inner `.mark` keeps the footnote symbol visible to
- * flag the presence of a footnote, and is itself the tooltip's trigger.
- *
- * The footnote text in `data-footnote` is the raw HTML produced by the Python
- * pipeline (Coptic/Greek spans, italics, etc. all rendered before the footnote
- * was extracted). It is injected via `innerHTML` so that formatting is
- * preserved, then run through `handleAux` so that citations and references
- * inside the footnote pick up the same enrichment as the main entry.
- *
- * @param root
- */
-function handleFootnotes(root: HTMLElement): void {
-  root
-    .querySelectorAll<HTMLElement>(`.${cls.FOOTNOTED}[data-${DATA_FOOTNOTE}]`)
-    .forEach((footnoted: HTMLElement): void => {
-      const content: HTMLSpanElement = document.createElement('span');
-      content.innerHTML = footnoted.dataset[DATA_FOOTNOTE]!;
-      handleAux(content, false);
-      // We attach footnotes to the mark rather than the `.footnoted` parent to
-      // avoid having too many tooltips at the same time, which would make the
-      // display overwhelming.
-      // The footnote itself is a tooltip that (usually) contains nested
-      // tooltips! Footnoted text also (usually) has tooltips. If hovering the
-      // footnoted text were to show the footnote, that could trigger too many
-      // overlapping tooltips simultaneously!
-      tool.addTooltip(footnoted.querySelector(css.c(cls.MARK))!, [content]);
-    });
-}
-
-/**
- * Wire each addendum's mark. The mark shows a tooltip linking to the addenda
- * page, and - on a device that can hover - is itself a link to the same page,
- * so that it can be followed directly rather than through the tooltip.
- *
- * On a touchscreen, a tap is the only way to summon the tooltip, so the mark
- * must not be a link there; following it would preempt the tooltip, leaving no
- * way to see it.
- *
- * @param root
- */
-function handleAddenda(root: HTMLElement): void {
-  root
-    .querySelectorAll<HTMLElement>(css.c(cls.ADDENDUM))
-    .forEach((elem: HTMLElement): void => {
-      const key: string = elem.dataset[DATA_PAGE]!;
-      const mark: HTMLElement = elem.querySelector(`:scope > .${cls.MARK}`)!;
-      const url: string = paths.crumScan(key);
-      if (browser.hoverable()) {
-        html.linkify(mark, url, ccls.HOVER_LINK);
-      }
-      tool.addTooltip(mark, [
-        // TODO: (#0) Additions and corrections can now come from the body of
-        // the book, not just the front matter. Use of the word `Addenda` in the
-        // tooltip may be inaccurate in such instances.
-        html.anchor(url, 'Addenda (', ...scan.prettyPage(key), ')'),
-      ]);
-    });
 }
 
 /**

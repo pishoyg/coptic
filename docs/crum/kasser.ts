@@ -1,6 +1,7 @@
 import * as html from '../html.js';
 import * as paths from '../paths.js';
-import * as id from './id.js';
+import * as css from '../css.js';
+import * as cls from './cls.js';
 import * as randy from './randy.js';
 
 const COMPLEMENTS_FOREWORD_PAGE = 'v';
@@ -10,19 +11,26 @@ const MORPHOLOGIQUES_INTRODUCTION_PAGE = '19';
 const MORPHOLOGIQUES_ABBREVIATIONS_PAGE = '23';
 
 /**
- * Handle all Wiki elements.
+ * Handle all Kasser elements.
+ *
+ * NOTE: The books' elements are selected by class, rather than by ID. Search
+ * results retain the classes but not the IDs, and a single result may hold
+ * several elements of the same book.
+ *
  * @param root
  * @param full
  */
 export function handle(root: HTMLElement, full = true): void {
-  handleComplements(
-    root.querySelector<HTMLElement>(`#${id.COMPLEMENTS}`),
-    full
-  );
-  handleMorphologiques(
-    root.querySelector<HTMLElement>(`#${id.MORPHOLOGIQUES}`),
-    full
-  );
+  root
+    .querySelectorAll<HTMLElement>(css.c(cls.COMPLEMENTS))
+    .forEach((complements: HTMLElement): void => {
+      handleComplements(complements, full);
+    });
+  root
+    .querySelectorAll<HTMLElement>(css.c(cls.MORPHOLOGIQUES))
+    .forEach((morphologiques: HTMLElement): void => {
+      handleMorphologiques(morphologiques, full);
+    });
 }
 
 /**
@@ -30,13 +38,10 @@ export function handle(root: HTMLElement, full = true): void {
  * @param complements
  * @param full
  */
-export function handleComplements(
-  complements: HTMLElement | null,
-  full = true
-): void {
-  if (!complements) {
-    return;
-  }
+function handleComplements(complements: HTMLElement, full: boolean): void {
+  // Only the Compléments has addenda.
+  randy.handleAddenda(complements, paths.ifao);
+  randy.handleFootnotes(complements);
   if (!full) {
     return;
   }
@@ -60,13 +65,11 @@ export function handleComplements(
  * @param morphologiques
  * @param full
  */
-export function handleMorphologiques(
-  morphologiques: HTMLElement | null,
-  full = true
+function handleMorphologiques(
+  morphologiques: HTMLElement,
+  full: boolean
 ): void {
-  if (!morphologiques) {
-    return;
-  }
+  randy.handleFootnotes(morphologiques);
   if (!full) {
     return;
   }

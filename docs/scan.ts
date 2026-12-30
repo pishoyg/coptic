@@ -288,7 +288,7 @@ export function chopColumn(page: string): [string, Column] {
  * Render a page identifier (`"${NUM}${COL}"`, e.g. `1a`) as a sequence
  * of inline nodes.
  *
- * The input is expected to carry a column letter.
+ * A page without a column letter is rendered as it is.
  *
  * @param page
  * @returns
@@ -296,7 +296,6 @@ export function chopColumn(page: string): [string, Column] {
 export function prettyPage(page: string): (Node | string)[] {
   const [num, col]: [string, string | undefined] = chopColumn(page);
   if (!col) {
-    log.error('Page has no column:', page);
     return [num];
   }
   const i = document.createElement('i');

@@ -38,6 +38,8 @@ export const CATEGORIES = 'categories';
  * belongs to the surrounding text; it introduces nothing.
  */
 export const CLUE = 'clue';
+/** COMPLEMENTS is the class of an element of Kasser's Compléments. */
+export const COMPLEMENTS = 'complements';
 export const COPTIC = 'coptic';
 export const COPY = 'copy';
 export const ADDENDUM = 'addendum';
@@ -100,6 +102,11 @@ export const GREEK = 'greek';
 export const GREEK_REF = 'greek-ref';
 export const MANUAL = 'manual';
 export const MEANING = 'meaning';
+/**
+ * MORPHOLOGIQUES is the class of an element of Kasser's Compléments
+ * morphologiques.
+ */
+export const MORPHOLOGIQUES = 'morphologiques';
 export const NAG_HAMMADI = 'nag-hammadi';
 export const NAVIGATE = 'navigate';
 /** OLD marks Coptic text that is rendered in the Old Coptic typeface. */
