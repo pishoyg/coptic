@@ -35,7 +35,8 @@ Rows are line numbers in the book's TSV snapshot, which are sheet rows.
 A finding cites the crop of its line, or of the first where it spans a
 line break. `certainty` is certain, suspected, or unverified. `why` is
 plain text, with `code` in backticks. An unverified finding may omit
-`replace`: its `find` is then the snippet in doubt.
+`replace`: its `find` is then the snippet in doubt. `"spacing": true` marks
+a fix that changes only spaces, which the script verifies.
 
 The page shows each finding's lines between the lines above and below
 them, dimmed. Every Find must occur exactly once in its cell. The
@@ -55,6 +56,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 import webbrowser
 from pathlib import Path
 from typing import Any
@@ -143,6 +145,51 @@ def count(hay: str, needle: str) -> int:
     while i != -1:
         n, i = n + 1, hay.find(needle, i + 1)
     return n
+
+
+# What a spacing fix can't touch: a Crum page, whose space is part of it, a
+# script span, brackets of the book that adjoin one, and raised or lowered
+# text, such as the number in `M~8`.
+FIXED = re.compile(
+    r"\\\d+[ab] |(?:\[ )?\[\[.*?\]\](?!\])(?: \])?|\S?[~^]\w+",
+)
+
+
+def spacing_error(old: str, new: str) -> str:
+    """Check that a fix changes only spaces, and breaks no word or number.
+
+    Args:
+        old: The cell before the fix.
+        new: The cell after it.
+
+    Returns:
+        An error, empty if none.
+    """
+    if old.replace(" ", "") != new.replace(" ", ""):
+        return "A spacing fix changes more than spaces."
+    if new != new.strip() or "  " in new:
+        return "A spacing fix leaves a double, leading or trailing space."
+    if FIXED.findall(old) != FIXED.findall(new):
+        return "A spacing fix reaches into a span or the notation."
+
+    def gaps(cell: str) -> list[tuple[str, str, bool]]:
+        # Each character, the next, and whether a space parts them.
+        return [
+            (m[1], m[3], bool(m[2]))
+            for m in re.finditer(r"(?=(\S)( *)(\S))", cell)
+        ]
+
+    for (a, b, was), (_, _, now) in zip(gaps(old), gaps(new), strict=True):
+        if now and not was and (a in "(«" or b in ",;?!)»"):
+            return f"A spacing fix parts {a + b!r}."
+        # Letter, mark, or number.
+        kinds = {unicodedata.category(c)[0] for c in (a, b)}
+        if was != now and kinds <= set("LMN"):
+            # `23b` and `Mina144` lack a space, but no other pair does.
+            if was or a.isdigit() == b.isdigit():
+                verb = "joins" if was else "splits"
+                return f"A spacing fix {verb} {a + b!r}."
+    return ""
 
 
 @functools.cache
@@ -310,7 +357,8 @@ def render_finding(n: int, f: dict[str, Any], out: Path) -> str:
     return (
         f'<li class="f {cert}" id="f{n}">'
         f'<div class="fh"><span class="n">{n}</span>'
-        f'<span class="tag">{cert}</span>'
+        f'<span class="tag">{cert}{" spacing" if f.get("spacing") else ""}'
+        "</span>"
         f'<span class="line">{html.escape(crop)}</span>'
         f"{button}</div>"
         f'<p class="why">{prose(str(f["why"]))}</p>'
@@ -353,9 +401,14 @@ def build(
             elif replace is not None:
                 if replace == find:
                     errors.append(f"{where}: Replace equals Find.")
+                old = snapshot.cell(row)
                 snapshot.fix(row, find, replace)
+                if f.get("spacing"):
+                    error = spacing_error(old, snapshot.cell(row))
+                    if error:
+                        errors.append(f"{where}: {error} {find!r}")
                 fixes[n] = Fix(row, marcion, find, replace)
-            elif f["certainty"] != "unverified":
+            elif f["certainty"] != "unverified" or f.get("spacing"):
                 errors.append(f"{where}: only an unverified one lacks a fix.")
             items.append(render_finding(n, f, out))
         ids = marcion.split()
