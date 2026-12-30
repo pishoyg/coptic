@@ -93,7 +93,11 @@ def client() -> gspread.client.Client:
             scopes=_GSPREAD_SCOPE,
         )
     )
-    return gspread.auth.authorize(creds)
+    # Google limits the requests per minute. Wait and retry when throttled.
+    return gspread.auth.authorize(
+        creds,
+        http_client=gspread.http_client.BackOffHTTPClient,
+    )
 
 
 def spreadsheet(gspread_url: str) -> gspread.spreadsheet.Spreadsheet:
