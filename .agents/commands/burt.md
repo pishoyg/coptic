@@ -212,15 +212,17 @@ lead.
 
 A subparagraph shows only by the short line before it: its own first line is
 indented like any wrapped one. So when the line before happens to fill the
-column, the break is hidden. Look for one wherever a printed line starts in
-mid-entry, the line before ends in `;` or `.` and reaches the right margin, no
-Crum page stands beside it, and the cell has no `\n` there. Then judge whether
-the line continues the one before, or opens a new subparagraph.
+column, the break is hidden. The cell may lack its `\n`, or have one where the
+line merely wrapped. Look wherever a printed line starts in mid-entry, the line
+before ends in `;` or `.` and reaches the right margin, and no Crum page stands
+beside it. Then judge whether the line continues the one before, or opens a new
+subparagraph, whichever the cell has.
 
 Presume that it continues. Kasser starts a fresh line where he moves on to
 another page of Crum, and prints that page beside it: only 3 of the 269 breaks
 that show in the Compléments have none, and the Morphologiques have no breaks
-at all. `;` ends a full line about as often as chance would have it. These speak
+at all. `;` ends a full line about as often as chance would have it. So most of
+the `\n` that the cells have after a full line are probably wraps. These speak
 for a new subparagraph:
 
 - The line opens a new item, as subparagraphs do: another lemma, a derivative
@@ -232,10 +234,16 @@ for a new subparagraph:
   The last line of a paragraph isn't stretched to the margin, and a wrapped
   one is: clearly wider spaces speak for a continuation.
 
-Report a likely one as **suspected**, and say in `why` what speaks for it. Its
-fix puts `\n` in place of the space: `(ManiP); [[ⲣ ⲛⲉⲡ]]` →
-`(ManiP);\n[[ⲣ ⲛⲉⲡ]]`. Don't report the ones you judge continuations, and don't
-suggest removing a `\n` that the cell has after a full line.
+Report the cell where it disagrees with your judgment, as **suspected**, and say
+in `why` what speaks for it:
+
+- A likely subparagraph without a `\n`: put one in place of the space.
+  `(ManiP); [[ⲣ ⲛⲉⲡ]]` → `(ManiP);\n[[ⲣ ⲛⲉⲡ]]`.
+- A `\n` that looks like an ordinary wrap: put a space in its place.
+  `(Bal.75);\n«rameau»` → `(Bal.75); «rameau»`. Never drop it without the space,
+  which would run two words together.
+
+A `\n` after a line that ends short is a break that shows. Never remove it.
 
 ### Spacing
 
@@ -243,6 +251,12 @@ Follow the standard below everywhere. It's Kasser's own, from his list of
 abbreviations (Compléments, pp. 117–130; p. 124 spells out `ManiK:160,6 P`) and
 from the gaps measured across both books. Where a line of his strays from it,
 the standard wins. Where it's silent, follow the scan.
+
+A script, `.agents/scripts/kasser_spacing.py`, applies the clear-cut rules to
+the whole sheet. Your part is what's left: what it can't decide without the
+scan. If the cells still read `HornerS: Mt. 5,36`, it hasn't run on the sheet:
+say so in the chat, once, and don't report what it would fix. To see that, run
+it without `--write`, and never with it.
 
 The page has three gaps, and the cell only two: a space or none. A thin space
 (French _espace fine_) is **none** in the cell. In pixels of the scan:
@@ -268,7 +282,7 @@ others **on its own line**. The end of a line is no evidence either way.
 | Ordinal of a book | a space: `I Jn.3,12`, `II Rois 11,25` |
 | Column, or `P` for ManiP, after a number | a space: `23 b`, `205,32 P` |
 | Comma or hyphen within one reference (chapter, verse, volume, page) | none: `5,36`, `2,21,22`, `II,2`, `Mus.51,77`, `479–489` |
-| Comma between separate numbers, of texts that are cited by number (`Bal.`, `Till Urk.`, `Till Os.`, `Jern.P.`, `Jern.Er.`, `Th.Cop.`, `Mina`) | a space: `Bal.55, 134`, `Till Urk.23, 105` |
+| Comma between the numbers of separate texts | `Bal.`: a space, `Bal.55, 134`. `Till Os.`, `Till Urk.`: none, `Till Urk.23,105`. Others (`Jern.P.`, `Mina`): as on the page |
 | Between two references | a space: `Bal.142 BIFAO 8,76` |
 | Before `,` `;` `.` `!` `?` | none: `(ici?)`, `109 b?`, `[[ⲉ-]]?)`, `allons!»` |
 | After `,` `;` and a sentence's period | a space |
@@ -281,17 +295,16 @@ others **on its own line**. The end of a line is no evidence either way.
 
 **A spacing fix must never break the text.** A wrong space inside a word or a
 number is far worse than a missed fix, so when a rule and the text seem to
-conflict, leave the cell alone or report it as suspected.
+conflict, report it as suspected.
 
 - Never split a word or a number, or join two. A page break of a word at the
   end of a line (`Mani`/`P`) isn't a space. A cell that does split a word, or
-  runs two together, is an ordinary finding, by the scan, not by the standard.
+  runs two together, is a finding by the scan, not by the standard.
 - **Coptic word division** is Kasser's. Follow the scan, never your own idea of
-  where a word ends, and never the standard. Any space inside `[[…]]` is an
-  ordinary finding.
+  where a word ends, and never the standard.
 - Before touching a comma between two numbers, decide whether it's one
   reference or two texts: `Bal.72, 73` is two texts, `Mus.51,77` a volume and
-  its page. If you can't tell, follow the scan, as suspected.
+  its page. If you can't tell, follow the scan.
 - Some spaces are notation, not text. Keep the one after `\110a `, the ones
   that part Kasser's brackets from ours (`[ [[ⲣⲟⲩⲣ]] voir [[ⲧⲣⲟⲩⲣ]] ]`), and
   every one inside a siglum (`[[S~o(vl ?)]]`): the pipeline knows them so.
@@ -402,16 +415,9 @@ combining marks and Greek accents have look-alike code points, and a Find that
 differs by one matches nothing. Write inserted text with the standard's spacing
 (`(HornerS:Mt.5,36)`).
 
-**Keep spacing fixes apart**, since they're accepted in bulk. A finding with
-`"spacing": true` changes ordinary spaces, and nothing else. Report every one,
-however many there are. One finding covers a whole reference, or parenthesis:
-`HornerS: Mt. 5,36` → `HornerS:Mt.5,36`. Where the same words also need another
-fix, give that first, as its own finding, with the cell's spacing left alone,
-and then the spacing. Hidden breaks, split words, spaces inside `[[…]]`, and
-anything decided by the scan alone are never `spacing`.
-
-A spacing fix is `certain` only if the context leaves no doubt about which rule
-applies. The scan needn't agree, but if it does disagree, say so in `why`.
+A spacing fix changes spaces, and nothing else. Give one for a whole reference,
+or parenthesis, and keep it apart from other fixes to the same words, after
+them.
 
 ## Output
 
@@ -437,11 +443,7 @@ button that writes its fix into the sheet. `.agents/scripts/randy.py`, which
        {"row": 225, "findings": [
          {"crop": "32a-1-9", "certainty": "unverified",
           "why": "Couldn't tell `ⲍ` from `ⲝ`.",
-          "find": "[[ⲉⲙⲥⲍⲁ]]"},
-         {"crop": "32a-1-9", "certainty": "certain", "spacing": true,
-          "why": "Reference.",
-          "find": "(Mt. 25,26)",
-          "replace": "(Mt.25,26)"}
+          "find": "[[ⲉⲙⲥⲍⲁ]]"}
        ]}
      ]
    }
@@ -456,9 +458,6 @@ button that writes its fix into the sheet. `.agents/scripts/randy.py`, which
    - `certainty` is `certain`, `suspected`, or `unverified`. `why` says in a few
      words what the page shows, and for the last two, what you couldn't
      resolve. It's plain text, with code in backticks.
-   - `spacing` marks a fix of spaces alone. The script rejects one that changes
-     anything else, splits or joins a word or a number, or reaches into a
-     `[[…]]` span or the notation. It can't tell `Bal.72, 73` from `Mus.51,77`: you must.
    - `find` and `replace` are as above. An unverified finding may have no
      `replace`: its `find` is then the snippet in doubt.
    - `clean` lists the target rows with no findings. Every target row is in
@@ -475,7 +474,7 @@ button that writes its fix into the sheet. `.agents/scripts/randy.py`, which
    exits: fix them and rerun. Otherwise it writes the page, serves it on
    `127.0.0.1`, opens it in the browser, and prints each fix it applies.
 3. In the chat, give only the page's URL, the count of findings by certainty,
-   with the spacing ones apart, and anything the page can't fix (see What to review).
+   and anything the page can't fix (see What to review).
 4. When the user says they're done, stop the server and run
    `make crum test`. Then check the TSV's diff against the findings: every
    applied fix is there, and nothing else changed in the reviewed rows. Report
