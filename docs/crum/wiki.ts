@@ -1306,6 +1306,11 @@ function dangling(context: html.Context): boolean {
     return true;
   }
 
+  const right: string = context.remainder.slice(context.match[0].length);
+  if (/^ sim\b/.test(right)) {
+    return true;
+  }
+
   const marker: string | undefined = DANGLING_SUFFIX_MARKER.exec(context.left)
     ?.groups?.['marker'];
   if (marker === undefined) {
@@ -1322,7 +1327,7 @@ function dangling(context: html.Context): boolean {
   }
   if (
     confidence === Confidence.QUOTE &&
-    !context.remainder.slice(context.match[0].length).trim() &&
+    !right.trim() &&
     context.nextSibling instanceof HTMLElement &&
     context.nextSibling.matches(QUOTE_QUERY)
   ) {
