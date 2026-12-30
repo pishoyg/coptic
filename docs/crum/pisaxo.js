@@ -158,8 +158,8 @@ export const DATA = [
   {
     "title": "papyri from Balaizah, in Bodleian, in so far as not numbered in series “Bodl. Copt. (P)”",
     "description": [
-      "Kahle, P. E. (1954). <span class=\"title\"><a href=\"https://archive.org/details/balaizahcopticte0000unse/page/n5\">Bala’izah: Coptic Texts from Deir el-Bala’izah in Upper Egypt</a></span>. London: Oxford University Press.",
-      "The texts are catalogued as the <span class=\"title\">p.bal</span> series on <a href=\"https://papyri.info/search?SERIES=p.bal\">papyri.info</a>, where transcriptions are available for some of them. Crum’s references predate Kahle’s edition, so they do not use his numbering."
+      "Later published in Kahle, P. E. (1954). <span class=\"title\"><a href=\"https://archive.org/details/balaizahcopticte0000unse/page/n5\">Bala’izah: Coptic Texts from Deir el-Bala’izah in Upper Egypt</a></span>. London: Oxford University Press. [Crum’s references predate this edition, so they do not use its numbering.]",
+      "The texts are catalogued as the <span class=\"title\">p.bal</span> series on <a href=\"https://papyri.info/search?SERIES=p.bal\">papyri.info</a>, where transcriptions are available for some of them."
     ],
     "variants": [
       "Bal"
@@ -224,8 +224,8 @@ export const DATA = [
   {
     "title": "Berlin Gnostic Papyrus 8502 (<i>cf.</i> Preuss. Akad., <span class=\"title\">Sitz.</span> xxxvi, 839), from photographs",
     "description": [
-      "Till, W. C., &amp; Schenke, H.-M. (1972). <span class=\"title\"><a href=\"https://archive.org/details/diegnostischen\">Die gnostischen Schriften des koptischen Papyrus Berolinensis 8502</a></span>. 2nd, expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60). Berlin: Akademie-Verlag.",
-      "Schmidt, C. (1896). <a href=\"https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&amp;tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&amp;tx_bbaw_academicpublicationshow%5Bpage%5D=114&amp;tx_bbaw_academicpublicationshow%5Bvolume%5D=254&amp;cHash=063324063a21b5c77bb1172a38b6b05d\">Ein vorirenäisches gnostisches Originalwerk in koptischer Sprache</a>. <span class=\"title\">Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin</span>, 1896, xxxvi, pp. 839–847."
+      "Later published in Till, W. C., &amp; Schenke, H.-M. (1972). <span class=\"title\"><a href=\"https://archive.org/details/diegnostischen\">Die gnostischen Schriften des koptischen Papyrus Berolinensis 8502</a></span>. 2nd, expanded ed. (Texte und Untersuchungen zur Geschichte der altchristlichen Literatur, 60). Berlin: Akademie-Verlag.",
+      "The manuscript was announced in Schmidt, C. (1896). <a href=\"https://bibliothek.bbaw.de/digitalisierte-sammlungen/akademieschriften/ansicht-akademieschriften?tx_bbaw_academicpublicationshow%5Baction%5D=show&amp;tx_bbaw_academicpublicationshow%5Bcontroller%5D=AcademicPublication%5CVolume&amp;tx_bbaw_academicpublicationshow%5Bpage%5D=114&amp;tx_bbaw_academicpublicationshow%5Bvolume%5D=254&amp;cHash=063324063a21b5c77bb1172a38b6b05d\">Ein vorirenäisches gnostisches Originalwerk in koptischer Sprache</a>. <span class=\"title\">Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin</span>, 1896, xxxvi, pp. 839–847."
     ],
     "variants": [
       "BG"
@@ -279,7 +279,7 @@ export const DATA = [
     "title": "British Museum, <span class=\"title\">Catalogue of Coptic MSS.</span>, 1905, acc. to numbers",
     "description": [
       "Crum, W. E. (1905). <span class=\"title\"><a href=\"https://archive.org/details/catalogueofcopti00brituoft/page/ii/mode/2up\">Catalogue of the Coptic Manuscripts in the British Museum</a></span>. London: British Museum.",
-      "Bentley Layton (1987). <span class=\"title\"><a href=\"https://archive.org/details/catalogueofcopti0000brit/\">Catalogue of Coptic Literary Manuscripts in the British Library Acquired Since the Year 1906</a></span>. London: The British Library.",
+      "Later catalogued in Layton, B. (1987). <span class=\"title\"><a href=\"https://archive.org/details/catalogueofcopti0000brit/\">Catalogue of Coptic Literary Manuscripts in the British Library Acquired Since the Year 1906</a></span>. London: The British Library.",
       "Some of the manuscripts are catalogued as the <span class=\"title\">p.lond.copt</span> series on <a href=\"https://papyri.info/search?SERIES=p.lond.copt\">papyri.info</a>.",
       "Note: The manuscripts have since been moved to the <a href=\"https://bl.libguides.com/reference-services/asian-and-african-studies/introduction/oriental-manuscripts\">British Library</a>."
     ],
@@ -977,8 +977,7 @@ export const DATA = [
     "title": "A. Kircher, the <span class=\"title\">Scalæ</span> in <span class=\"title\">Lingua Aegyptiaca Restituta</span>, variants from Loret in <span class=\"clue\">Ann</span>. I and other MSS",
     "description": [
       "Kircher, A. (1644). <span class=\"title\"><a href=\"https://www.google.co.uk/books/edition/Athanasii_Kircheri_Lingua_Aegyptiaca_res/qEtB1x0frAIC?hl=en&amp;gbpv=1\">Lingua Aegyptiaca Restituta. Opus Tripartium</a></span>. Rome: Hermann Scheus.",
-      "Loret, V. (1900). <a href=\"https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up\">Les livres III et IV (animaux et végétaux) de la Scala Magna de Schams-Ar-Riâsah</a>. <span class=\"title\">Annales du Service des antiquités de l’Égypte</span>, 1, 48-63 (edition), 215-229 (indices).",
-      "Macomber, F. (2020). <span class=\"title\">The Scala Magna of Shams al-Riʾāsah Abū al-Barakāt.</span> <ul> <li><a href=\"https://drive.google.com/file/d/1T3Nmg6asUsj7C156txX4jm2iLHZlKHyx/view\">Volume I: Introduction, Text, Translation, and Notes</a>.</li> <li><a href=\"https://drive.google.com/file/d/1T8F7HFolW1FNyU6bqeza5qzyRrr9OAVr/view\">Volume II: Apparatus of Variant Readings and Indexes</a>.</li> </ul>"
+      "Loret, V. (1900). <a href=\"https://archive.org/details/AnnalesDuServiceDesAntiquitsDeLegyptevolume1/page/n63/mode/2up\">Les livres III et IV (animaux et végétaux) de la Scala Magna de Schams-Ar-Riâsah</a>. <span class=\"title\">Annales du Service des antiquités de l’Égypte</span>, 1, 48-63 (edition), 215-229 (indices)."
     ],
     "variants": [
       "K"
@@ -1242,7 +1241,7 @@ export const DATA = [
       "<span class=\"clue\">1</span>: copies of Chester Beatty’s unpublished Manichaean papyri by H. J. Polotsky &amp; H. Thompson.",
       "<span class=\"clue\">2</span>: copies of sim. papyri at Berlin by Polotsky.",
       "<span class=\"clue\">H</span>: Manichäische Homilien, ed. Polotsky, 1934. <ul> <li>Polotsky, H. J. (1934). <span class=\"title\"><a href=\"https://archive.org/details/manichaischehomi0000polo/page/n5/mode/2up\">Manichäische Homilien</a></span>. (Manichäische Handschriften der Sammlung A. Chester Beatty, Band I). Stuttgart: W. Kohlhammer.</li> </ul>",
-      "<span class=\"clue\">K</span>: Kephalaia, edd. Polotsky &amp; A. Böhlig, 1934 ff. <ul> <li>Polotsky, H. J. (1940). <span class=\"title\"><a href=\"https://archive.org/details/kephalaia0000mani/page/n1/mode/2up\">Kephalaia. 1. Hälfte (Lieferung 1-10)</a></span>. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.</li> <li>Böhlig, A. (1966). <span class=\"title\"><a href=\"https://archive.org/details/kephalaia0001staa/page/n5/mode/2up\">Kephalaia. 2. Hälfte (Lieferung 11-12)</a></span>. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.</li> </ul>",
+      "<span class=\"clue\">K</span>: Kephalaia, edd. Polotsky &amp; A. Böhlig, 1934 ff. <ul> <li>Polotsky, H. J. (1940). <span class=\"title\"><a href=\"https://archive.org/details/kephalaia0000mani/page/n1/mode/2up\">Kephalaia. 1. Hälfte (Lieferung 1-10)</a></span>. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.</li> <li>Later continued in Böhlig, A. (1966). <span class=\"title\"><a href=\"https://archive.org/details/kephalaia0001staa/page/n5/mode/2up\">Kephalaia. 2. Hälfte (Lieferung 11-12)</a></span>. (Manichäische Handschriften der Staatslichen Museen Berlin, Band I). Stuttgart: W. Kohlhammer.</li> </ul>",
       "<span class=\"clue\">P</span>: A Manichaean Psalm-book, Pt. ii, ed. C. R. C. Allberry, 1938. <ul> <li>Allberry, C. R. C. (1938). <span class=\"title\"><a href=\"https://archive.org/details/manichaeanpsalmb0000allb/page/n5/mode/2up\">A Manichean Psalm-Book, Part II</a></span>. (Manichean Manuscripts in the Chester Beatty Collection, Volume II). Stuttgart: W. Kohlhammer.</li> </ul>"
     ],
     "variants": [
@@ -1261,7 +1260,7 @@ export const DATA = [
   {
     "title": "Lightfoot, <span class=\"title\">Ignatius</span>¹, ii 1 865 ff",
     "description": [
-      "Lightfoot, J. B. (1899). <span class=\"title\"><a href=\"https://babel.hathitrust.org/cgi/pt?id=uc1.l0051084895&amp;seq=289\">The Apostolic Fathers, Part II: S. Ignatius, S. Polycarp. Revised Texts with Introductions, Notes, Dissertations, and Translations</a></span>, 2nd ed., Vol. III, pp. 275–298. London: Macmillan and Co. [Crum’s page numbering seems to refer to the 1st edition.]"
+      "Later edition: Lightfoot, J. B. (1889). <span class=\"title\"><a href=\"https://babel.hathitrust.org/cgi/pt?id=uc1.l0051084895&amp;seq=289\">The Apostolic Fathers, Part II: S. Ignatius, S. Polycarp. Revised Texts with Introductions, Notes, Dissertations, and Translations</a></span>, 2nd ed., Vol. III, pp. 275–298. London: Macmillan and Co. [Crum cites the 1st edition, which is paginated differently.]"
     ],
     "variants": [
       "Mart Ign"
@@ -1697,7 +1696,7 @@ export const DATA = [
     "title": "Papyri at Michigan University, with year of acquisition where no. not ascertained",
     "description": [
       "The papyri are catalogued, with images, in the University of Michigan’s <a href=\"https://quod.lib.umich.edu/cgi/i/image/image-idx?rgn1=ic_all&amp;q1=*&amp;type=boolean&amp;c=apis&amp;type=boolean&amp;view=reslist&amp;fn1=apis_lang&amp;fq1=Coptic\">Advanced Papyrological Information System</a> (APIS), where they can be searched by inventory number.",
-      "Worrell, W. H. (1942). <span class=\"title\"><a href=\"https://archive.org/details/coptictextsinuni0000worr\">Coptic Texts in the University of Michigan Collection</a></span>. (University of Michigan Studies, Humanistic Series, 46). Ann Arbor: University of Michigan Press. Some of the texts that Crum cites are published here, and others elsewhere. The preface and an incomplete concordance tell where to find them."
+      "Later published in Worrell, W. H. (1942). <span class=\"title\"><a href=\"https://archive.org/details/coptictextsinuni0000worr\">Coptic Texts in the University of Michigan Collection</a></span>. (University of Michigan Studies, Humanistic Series, 46). Ann Arbor: University of Michigan Press. [This has only some of the texts that Crum cites. Others were published elsewhere. The preface and an incomplete concordance tell where to find them.]"
     ],
     "variants": [
       "P Mich",
