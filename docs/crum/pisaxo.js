@@ -938,7 +938,7 @@ export const DATA = [
   {
     "title": "P. Jernstedt, <span class=\"title\">Kopt. Papyri d. Asiat. Mus.</span> (Soc. Egyptol. Univ. Leningrad, no. 6, 1930), acc. to numbers",
     "description": [
-      "Jernstedt, P. (1930). Koptische Papyri des Asiatischen Museums. <span class=\"title\">Сборник египтологического кружка при Ленинградском Государственном Университете</span>, VI, 21–44. [If you know of a digital copy, please <a href=\"https://www.coptist.com/contact-%e2%b2%a7%e2%b2%81%e2%b2%99%e2%b2%9f%e2%b2%93/\">contact me</a>]"
+      "Jernstedt, P. (1930). Koptische Papyri des Asiatischen Museums. <span class=\"title\">Сборник египтологического кружка при Ленинградском Государственном Университете</span>, VI, 21–44."
     ],
     "variants": [
       "Jern",
@@ -1088,7 +1088,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Die sogen. Gnomen d. Concils v. Nicaea</span> (Dissert.), Beirut, 1912",
     "description": [
-      "Lammeyer, J. (1912). <span class=\"title\">Die sogenannten Gnomen des Konzils von Nicaea. Ein homiletischer Traktat des 4. Jahrhunderts unter Zugrundelegung erstmaliger Edition des koptisch-sahidischen Handschriftenfragments der Bibliothèque Nationale zu Paris Copte-sahidique 129, 14 (75-82) ins Deutsche übersetzt und untersucht</span>. Beirut. [If you know of a digital copy, please <a href=\"https://www.coptist.com/contact-%e2%b2%a7%e2%b2%81%e2%b2%99%e2%b2%9f%e2%b2%93/\">contact me</a>]"
+      "Lammeyer, J. (1912). <span class=\"title\">Die sogenannten Gnomen des Konzils von Nicaea. Ein homiletischer Traktat des 4. Jahrhunderts unter Zugrundelegung erstmaliger Edition des koptisch-sahidischen Handschriftenfragments der Bibliothèque Nationale zu Paris Copte-sahidique 129, 14 (75-82) ins Deutsche übersetzt und untersucht</span>. Beirut."
     ],
     "variants": [
       "Lammayer",
@@ -1442,7 +1442,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Oratio Cypriani</span> in <span class=\"title\">Veröffentl. a. d. badischen Papyrussamml.</span>, Heft 5, 1934, p. 305 ff",
     "description": [
-      "Bilabel, F., &amp; Grohmann, A. (1934). <span class=\"title\">Griechische, koptische und arabische Texte zur Religion und religiösen Literatur in Ägyptens Spätzeit</span>. (Veröffentlichungen aus den badischen Papyrus-Sammlungen, Heft 5). Heidelberg: Verlag der Universitätsbibliothek. [If you know of a digital copy, please <a href=\"https://www.coptist.com/contact-%e2%b2%a7%e2%b2%81%e2%b2%99%e2%b2%9f%e2%b2%93/\">contact me</a>]",
+      "Bilabel, F., &amp; Grohmann, A. (1934). <span class=\"title\">Griechische, koptische und arabische Texte zur Religion und religiösen Literatur in Ägyptens Spätzeit</span>. (Veröffentlichungen aus den badischen Papyrus-Sammlungen, Heft 5). Heidelberg: Verlag der Universitätsbibliothek.",
       "The texts of Heft 5 are catalogued as volume 5 of the <span class=\"title\">p.bad</span> series on <a href=\"https://papyri.info/search?SERIES=p.bad&amp;VOLUME=5\">papyri.info</a>."
     ],
     "variants": [
@@ -1543,7 +1543,7 @@ export const DATA = [
   {
     "title": "<span class=\"title\">Veröffentl. a. d. badischen Papyrussamml.</span>, Heft 5",
     "description": [
-      "Bilabel, F., &amp; Grohmann, A. (1934). <span class=\"title\">Griechische, koptische und arabische Texte zur Religion und religiösen Literatur in Ägyptens Spätzeit</span>. (Veröffentlichungen aus den badischen Papyrus-Sammlungen, Heft <span class=\"clue\">5</span>). Heidelberg: Verlag der Universitätsbibliothek. [If you know of a digital copy, please <a href=\"https://www.coptist.com/contact-%e2%b2%a7%e2%b2%81%e2%b2%99%e2%b2%9f%e2%b2%93/\">contact me</a>]",
+      "Bilabel, F., &amp; Grohmann, A. (1934). <span class=\"title\">Griechische, koptische und arabische Texte zur Religion und religiösen Literatur in Ägyptens Spätzeit</span>. (Veröffentlichungen aus den badischen Papyrus-Sammlungen, Heft <span class=\"clue\">5</span>). Heidelberg: Verlag der Universitätsbibliothek.",
       "The texts of Heft 5 are catalogued as volume 5 of the <span class=\"title\">p.bad</span> series on <a href=\"https://papyri.info/search?SERIES=p.bad&amp;VOLUME=5\">papyri.info</a>."
     ],
     "variants": [
@@ -1784,12 +1784,6 @@ export const DATA = [
     "title": "Papyri in University Library, Strassburg (Crum’s copies, 1912)",
     "variants": [
       "P Stras"
-    ]
-  },
-  {
-    "title": "Papyri in Staatsbibliothek, Vienna (Till’s copies)",
-    "variants": [
-      "P Vi"
     ]
   },
   {
@@ -2102,12 +2096,16 @@ export const DATA = [
     ]
   },
   {
-    "title": "<span class=\"title\">Osterbrief u. Predigt in achm. Dialekt</span>, Vienna, 1931 (at first as Vi 10157)",
+    "title": "<span class=\"title\">Osterbrief u. Predigt in achm. Dialekt</span>, Vienna, 1931",
     "description": [
-      "Till, W. (1931). <span class=\"title\"><a href=\"https://hdl.handle.net/2027/nyp.33433096174176?urlappend=%3Bseq=465%3Bownerid=120012808-493\">Osterbrief und Predigt im achmimischen Dialekt</a></span>. (Studien zur Epigraphik und Papyruskunde, Band II, Schrift 1.) Leipzig: J. C. Hinrichs’sche Buchhandlung. [via US access only]"
+      "Till, W. (1931). <span class=\"title\"><a href=\"https://hdl.handle.net/2027/nyp.33433096174176?urlappend=%3Bseq=465%3Bownerid=120012808-493\">Osterbrief und Predigt im achmimischen Dialekt</a></span>. (Studien zur Epigraphik und Papyruskunde, Band II, Schrift 1.) Leipzig: J. C. Hinrichs’sche Buchhandlung. [via US access only]",
+      "Cited at first as <span class=\"clue\">(P)Vi 10157</span> and later as <span class=\"clue\">Till Oster</span>."
     ],
     "variants": [
-      "Till Oster"
+      "Till Oster",
+      "Vi 10157",
+      "PVi 10157",
+      "PVi"
     ]
   },
   {
