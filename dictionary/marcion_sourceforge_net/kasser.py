@@ -34,9 +34,6 @@ RAW_RE: regex.Pattern[str] = regex.compile(
             r"\[\[.*?\]\]",
             # The backslash is only used in our notation, but should be absent
             # from the output.
-            # TODO: (#786) Mathematical angle brackets are used by the
-            # materialization. If Kasser were to get materialized, we might want
-            # to change the materializer's notation to avoid confusion.
             # Braces delimit footnotes, and are likewise absent from the output.
             r"[\p{Latin}=^0-9 *⟨⟩!–'(),\-./:;?\[\]_~«»\\°&—+±“”{}]",
         ),
@@ -120,9 +117,6 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "(",
         ")",
         # Angle brackets mark letters supplied by the editor: ⲛⲁ⟨ⲧ⟩ϩⲁⲡ.
-        # TODO: (#786) The materialization (`wiki.ts`) uses angle brackets to
-        # delimit a language span. If we were to materialize Kasser, it should
-        # perhaps pick a different symbol.
         # NOTE: Kasser also writes `⟨sim.⟩`, which "indique qu'une partie du
         # mot a été omise (ou redoublée vraisemblablement par haplographie (ou
         # dittographie), suivant ou précédant un groupe de lettres similaires"

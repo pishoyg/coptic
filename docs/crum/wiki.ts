@@ -2135,9 +2135,10 @@ function interpretKey(manual: HTMLElement, key: string): Iterable<Node> | Node {
  *   tooltip text, e.g. `{pl}{plate}`. Expanding an abbreviation is the
  *   commonest use, but not the only one: `{ib}{ibidem}` forces the LITERAL
  *   reading of an anaphor, and is the fix wherever an `ib` points at
- *   something that is not a citation at all — 'ⲥ. ⲕⲟⲩⲓ ‹v› ib ⟨B⟩' (174),
- *   where it means this same entry, or an erratum quoting Crum's own text
- *   (1780). Without it the anaphor binds to whatever citation precedes.
+ *   something that is not a citation at all — 'ⲥ. ⲕⲟⲩⲓ ‹v› ib 【bullet: B】'
+ *   (174), where it means the entry ⲕⲟⲩⲓ, cited just before, or an erratum
+ *   quoting Crum's own text (1780). Without it the anaphor binds to whatever
+ *   citation precedes.
  * - `{text}{98b}` forces a page link. The key is the page — a page number
  *   followed by its column — and the whole text becomes the hyperlink,
  *   e.g. `{98 _b_}{98b}`. Note that this really is the WHOLE text:

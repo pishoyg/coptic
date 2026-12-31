@@ -522,7 +522,7 @@ class Serializer {
       // in the engine, not an outcome worth reporting to a reader.
       const tip: HTMLElement | undefined = this.tip(el);
       log.ensure(tip, 'Mark with no tooltip on page', this.key);
-      return `«${this.nodes(tip.childNodes)}»`;
+      return `⌊${this.nodes(tip.childNodes)}⌋`;
     }
     // The extent of the footnoted text. Its `.mark` nests inside.
     if (el.classList.contains(cls.FOOTNOTED)) {
@@ -535,10 +535,10 @@ class Serializer {
       el.classList.contains(c)
     );
     if (labelled !== undefined) {
-      return `⟨${labelled}: ${kids()}⟩`;
+      return `【${labelled}: ${kids()}】`;
     }
     if (LANGUAGES.some((c: string): boolean => el.classList.contains(c))) {
-      return `⟨${kids()}⟩`;
+      return `【${kids()}】`;
     }
     if (el.classList.contains(cls.TAB)) {
       return '\n¶';

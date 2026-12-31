@@ -137,10 +137,10 @@ key, and anything it does not cover must be read there.
 | `⟦text⟧{…}{antecedent: ⟦PS 8⟧}` | An anaphor, and its antecedent (a Bible or reference span) reproduced as it appears in the dump. When the same text occurs more than once, the antecedent is always the **last** Bible or reference span with that text before the anaphor — the serializer refuses to write a link that would read otherwise. Read off what hovering the anaphor highlights, so it is the link the reader sees. Follow the hops to trace a chain. |
 | `{antecedent: ⟦PS 8⟧, distance: d}` | The walk stepped over `d - 1` nearer Bible or reference spans to reach its antecedent: always check why. `d` counts the same way a `{text}{d}` manual label does, so it is the number to write when forcing a different one. Absent when the antecedent is the immediately preceding span. |
 | `⟦;⟧` | A semicolon separating groups in meaning or usage. It carries no resolution because it always means the same thing. |
-| `⌈text«note»⌉` | Footnoted text, and the footnote — itself enriched. |
-| `--old--` `++new++` `«Addenda (xvii ‹b›)»` | An addendum: what Crum removed, what he added, and the Additions page it came from. |
+| `⌈text⌊note⌋⌉` | Footnoted text, and the footnote — itself enriched. |
+| `--old--` `++new++` `⌊Addenda (xvii ‹b›)⌋` | An addendum: what Crum removed, what he added, and the Additions page it came from. |
 | `‹text›` `^(text)` | Italics and superscript. Italics are what a `Styled` annotation interpretation turns on; a superscript's text is never enriched in running text. A superscript carrying a tooltip prints it as `^(text=gist)`. |
-| `⟨text⟩` `⟨gloss: …⟩` `⟨bullet: …⟩` | An excluded span: a foreign script, unlabelled, or one of the labelled Latin ones. |
+| `【text】` `【gloss: …】` `【bullet: …】` | An excluded span: a foreign script, unlabelled, or one of the labelled Latin ones. |
 | `⟪B⟫` | A dialect code. Also excluded. |
 | `NO-LINK` | A failure marker, inside a `{bible: …}`. A citation that resolved, but to a chapter our Bible index does not have. Always worth a look. |
 | `NO-VERSE` | The other failure marker, inside a `{bible: …}`. A citation that links to its chapter, but names a verse the chapter page does not have, so the link lands at the top of the chapter. Always worth a look. |
@@ -421,7 +421,7 @@ Otherwise, one list, ordered by severity. For each finding:
 The shape, on the `Heb` case above as it would have read before anyone labeled
 it:
 
-> **`1 Kg 24 4 ⟪B⟫, Heb 11 38 ⟪B⟫ (⟪S⟫ ⟨ⲉⲓⲁ⟩) ⟨σπ.⟩`** — ⲃⲏⲃ, page 564,
+> **`1 Kg 24 4 ⟪B⟫, Heb 11 38 ⟪B⟫ (⟪S⟫ 【ⲉⲓⲁ】) 【σπ.】`** — ⲃⲏⲃ, page 564,
 > the *fugitives* group.
 >
 > `Heb 11 38` reads `{annotation: Hebrew}`. Crum means the Epistle to the
