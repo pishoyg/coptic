@@ -45,6 +45,16 @@ export function span(...children: (Node | string)[]): HTMLSpanElement {
 }
 
 /**
+ * @param children
+ * @returns
+ */
+export function div(...children: (Node | string)[]): HTMLDivElement {
+  const d: HTMLDivElement = document.createElement('div');
+  d.append(...children);
+  return d;
+}
+
+/**
  * @param elem
  * @param classes
  * @returns

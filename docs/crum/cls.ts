@@ -109,6 +109,11 @@ export const MEANING = 'meaning';
 export const MORPHOLOGIQUES = 'morphologiques';
 export const NAG_HAMMADI = 'nag-hammadi';
 export const NAVIGATE = 'navigate';
+/**
+ * NOT_IN_CRUM is the class of the notice on the page of a word that only Kasser
+ * has.
+ */
+export const NOT_IN_CRUM = 'not-in-crum';
 /** OLD marks Coptic text that is rendered in the Old Coptic typeface. */
 export const OLD = 'old';
 export const PAGE = 'page';

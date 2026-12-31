@@ -11,6 +11,9 @@ import * as head from '../header.js';
 import * as numeral from '../numeral.js';
 import * as log from '../logger.js';
 import * as roots from './roots.js';
+import * as cls from './cls.js';
+import * as css from '../css.js';
+import * as html from '../html.js';
 
 /**
  * Mount the header and footer of a Crum note.
@@ -24,6 +27,7 @@ function mountNote(): void {
   const key: number = crum.marcion()!;
   const card: boolean = iam.amI('card');
   // The words that Kasser adds to Crum have no row in the Marcion sheet.
+  // TODO: (#786) Consider using placeholder rows for Kasser-only entries.
   const rowNum: number | undefined = roots.MAPPING[key];
 
   const label: HTMLElement = head.label(
@@ -65,11 +69,17 @@ function mountNote(): void {
     head.reset(),
     search
   );
-  if (!rowNum) {
-    // Kasser-only entries are short, and the footer would be obtrusive.
-    // TODO: (#0) Reconsider.
+
+  if (!document.querySelector(css.c(cls.WIKI))) {
+    // On an entry without a Wiki (such as the ones from Marcion or Kasser), a
+    // footer would be too obtrusive!
+    // Instead, we point out that the page's word isn't in Crum.
+    document
+      .querySelector('footer')!
+      .before(html.classify(html.div('Not in Crum!'), cls.NOT_IN_CRUM));
     return;
   }
+
   head.mount('footer', head.help(), head.dev());
 }
 
