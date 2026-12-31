@@ -31,8 +31,10 @@ where a line of his strays from it. See Spacing.
 
 Compare the text against the scan, and nothing else. **Out of scope**:
 
-- **The addenda** of the Compléments (pages 115–116). Ignore them, on the page
-  and in the cell (`//removed//added//`).
+- **The addenda** of the Compléments, which start below the columns of page 115
+  and end on page 116, and the text that they add: the second part of
+  `//removed//added//`, and the rows of their own under pages `115` and `116`.
+  The first part, `removed`, is **in scope**. See Addenda.
 - The `Marcion`, `_v_` and `Notes` columns.
 - Pages 62–66 of the Morphologiques, which aren't in the sheet.
 - **Encoding choices**, listed under Deliberate departures.
@@ -208,6 +210,18 @@ lead.
 - A hyphen at the end of a printed line may break a word, or may belong to a
   Coptic form (`ⲕⲁⲡ-`). Judge which from the form, not the line.
 
+### Addenda
+
+`//removed//added//` marks where the addenda amend an entry. `removed` is what
+the entry's own column prints, so review it like the rest of the cell, against
+that column. It's empty (`////added//`) where the addenda only insert.
+
+Skip `added`, and read the cell as if it weren't there:
+`//«ravin»//«ravin, ouadi»//` is a printed `«ravin»`. An insertion may also
+bring a separator, which stands outside the slashes and isn't in the column:
+`(A), ////added//, (B)` is a printed `(A), (B)`, and `(A); ////added//.` a
+printed `(A).` Don't report it.
+
 ### Hidden breaks
 
 A subparagraph shows only by the short line before it: its own first line is
@@ -247,12 +261,15 @@ A `\n` after a line that ends short is a break that shows. Never remove it.
 
 ### Spacing
 
-Follow the standard below everywhere. It's Kasser's own, from his list of
-abbreviations (Compléments, pp. 117–130; p. 124 spells out `ManiK:160,6 P`) and
-from the gaps measured across both books. Where a line of his strays from it,
-the standard wins. Where it's silent, follow the scan.
+Follow the standard below everywhere: the same construct is always spaced the
+same way, so that it reads well and parses. It's based on Kasser's own, from his
+list of abbreviations (Compléments, pp. 117–130; p. 124 spells out
+`ManiK:160,6 P`) and from the gaps measured across both books. Where the page strays from it, the standard wins.
+Where it's silent, space the construct as most other cells do (grep both TSVs),
+and name it in the chat, so that a rule can be added. The scan decides only what
+the text is: where a word ends, or whether letters are lost.
 
-The clear-cut rules have already been applied to both sheets in bulk, so most
+Most clear-cut rules have already been applied to both sheets in bulk, so most
 cells follow the standard. What's left is mostly what needs the scan to decide,
 and slips in cells that were edited since. Report any departure you find.
 
@@ -271,23 +288,24 @@ others **on its own line**. The end of a line is no evidence either way.
 
 | Context | Cell |
 |---|---|
-| Colon in a reference | none on either side: `HornerS:Mt.5,36`, `ManiK:160,6 P`, `II,2:86,12`, `PM 573:I Jn.3,12` |
-| Colon in prose | a space on either side: `ou : cendre?`, `[[ⲙⲫⲣⲏϯ]] : lire [[ⲉ-]]` |
+| Colon between a source and the place in it | none on either side, whatever the source ends in: `HornerS:Mt.5,36`, `ManiK:160,6 P`, `II,2:86,12`, `PM 573:I Jn.3,12`, `A (2):Gn.28,5` |
+| Any other colon | a space on either side: `ou : cendre?`, `[[ⲙⲫⲣⲏϯ]] : lire [[ⲉ-]]` |
 | Abbreviated title or book, with its period, before a number | none: `Mt.5,36`, `Bal.762`, `Mus.59,479`, `Ch.Ap.56`, `Till Os.1` |
 | Inside an abbreviation | none: `Ch.Ap.`, `J.C.Eg.`, `St.Crum`, `C.Ham.H` |
 | Title or siglum without a period, before a number | a space: `C 107`, `PM 573`, `BSAC 12,43`, `Mina 34`, `St.Crum 330`, `Jn 21,4` |
 | Lowercase abbreviation, before anything | a space: `p. 145`, `l. 31`, `cf. Bal.58`, `etc. Mina 9`, `n. [[A^2~o]]` |
 | Ordinal of a book | a space: `I Jn.3,12`, `II Rois 11,25` |
 | Column, or `P` for ManiP, after a number | a space: `23 b`, `205,32 P` |
-| Comma or hyphen within one reference (chapter, verse, volume, page) | none: `5,36`, `2,21,22`, `II,2`, `Mus.51,77`, `479–489` |
-| Comma between the numbers of separate texts | `Bal.`: a space, `Bal.55, 134`. `Till Os.`, `Till Urk.`: none, `Till Urk.23,105`. Others (`Jern.P.`, `Mina`): as on the page |
+| Comma between numbers, after `Bal.`, `BG`, `Chass.`, `Cramer`, `Jern.Er.`, `Jern.P.`, `Mina`, `St.Crum`, `Th.Cop.`, `Va.II.`, or `Till` and its abbreviation (`Till Os.`) | a space: `Bal.55, 134`, `Till Urk.23, 105`, `Mina 25, 27`, `Cramer 26, 28` |
+| Comma between numbers, anywhere else | none: `Mt.5,36`, `Js 2,21,22`, `II,2`, `Mus.51,77`, `ZAS 77,102,107` |
+| Hyphen in a range | none: `479–489` |
 | Between two references | a space: `Bal.142 BIFAO 8,76` |
 | Before `,` `;` `.` `!` `?` | none: `(ici?)`, `109 b?`, `[[ⲉ-]]?)`, `allons!»` |
 | After `,` `;` and a sentence's period | a space |
 | Inside `« »`, `( )`, `⟨ ⟩` | none |
 | Outside them | a space, but none before a closing mark, after an opening one or an apostrophe (`l'«esprit»`), or inside a word (`[[ⲁⲓⲏ(ⲏ)ⲓⲧⲉ]]`) |
 | `...` between words | a space on either side, but none next to a bracket or inside `« »` |
-| `...` or dots next to Coptic | as on the page: attached, they're lost letters of that word |
+| `...` or dots next to Coptic | a space where they stand for omitted words, none where they stand for lost letters of the word they touch |
 | Consecutive sigla | a space: `[[S]] [[A^2]] [[B]]`, however tight they're printed |
 | Lone subscript, or a manuscript number | none: `[[ⲁⳋ]][[~(h)]]`, `M~8`, `G~4` |
 
@@ -300,9 +318,15 @@ conflict, report it as suspected.
   runs two together, is a finding by the scan, not by the standard.
 - **Coptic word division** is Kasser's. Follow the scan, never your own idea of
   where a word ends, and never the standard.
-- Before touching a comma between two numbers, decide whether it's one
-  reference or two texts: `Bal.72, 73` is two texts, `Mus.51,77` a volume and
-  its page. If you can't tell, follow the scan.
+- For a comma between two numbers, go by the title right before the numbers, and
+  nothing else. Don't work out what they stand for, or whether they ascend. The
+  titles in the table are single volumes, so their numbers are always a
+  list. A book of the Bible after the title takes over: `Th.Cop.Jn.2,9`. If a
+  cell has a space where the table has none (`Js 1,4,9, 11,8`), leave it: it
+  parts two references.
+- Before touching dots next to Coptic, decide what they stand for. Dots inside
+  a lacuna's brackets, or beside a broken word, are lost letters. If you can't
+  tell, report the doubt as unverified, and leave the space as it is.
 - Some spaces are notation, not text. Keep the one after `\110a `, the ones
   that part Kasser's brackets from ours (`[ [[ⲣⲟⲩⲣ]] voir [[ⲧⲣⲟⲩⲣ]] ]`), and
   every one inside a siglum (`[[S~o(vl ?)]]`): the pipeline knows them so.
@@ -459,7 +483,8 @@ button that writes its fix into the sheet. `.agents/scripts/randy.py`, which
    - `find` and `replace` are as above. An unverified finding may have no
      `replace`: its `find` is then the snippet in doubt.
    - `clean` lists the target rows with no findings. Every target row is in
-     either `clean` or `rows`.
+     either `clean` or `rows`, except the rows that the addenda add: map those
+     to the reason in `skipped`, `{"177": "addendum, page 115"}`.
 2. From the repo root, run in the background:
 
    ```sh
