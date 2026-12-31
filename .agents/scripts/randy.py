@@ -20,7 +20,6 @@ The findings file:
     {
       "title": "Crum 2a–2b",
       "clean": [23, 27],
-      "skipped": {"21": "addendum, page xva"},
       "rows": [
         {"row": 10, "findings": [
           {"crop": "2a-1-7", "certainty": "certain",
@@ -35,7 +34,9 @@ Rows are line numbers in the book's TSV snapshot, which are sheet rows.
 A finding cites the crop of its line, or of the first where it spans a
 line break. `certainty` is certain, suspected, or unverified. `why` is
 plain text, with `code` in backticks. An unverified finding may omit
-`replace`: its `find` is then the snippet in doubt.
+`replace`: its `find` is then the snippet in doubt. An optional `skipped`
+maps the rows left out of the review to the reason, such as the ones that
+Kasser's addenda add: `{"177": "addendum, page 115"}`.
 
 The page shows each finding's lines between the lines above and below
 them, dimmed. Every Find must occur exactly once in its cell. The
@@ -616,12 +617,14 @@ def merge(files: list[Path], title: str | None) -> dict[str, Any]:
         (r for s in specs for r in s["rows"]),
         key=lambda r: int(r["row"]),
     )
-    seen = [int(r["row"]) for r in rows]
-    if len(set(seen)) != len(seen):
-        sys.exit("Several findings files review the same row.")
+    clean = sorted(int(r) for s in specs for r in s.get("clean", []))
+    seen = [int(r["row"]) for r in rows] + clean
+    repeated = sorted({r for r in seen if seen.count(r) > 1})
+    if repeated:
+        sys.exit(f"Rows reviewed more than once: {repeated}")
     return {
         "title": title or specs[0]["title"],
-        "clean": sorted(r for s in specs for r in s.get("clean", [])),
+        "clean": clean,
         "skipped": {
             k: v for s in specs for k, v in s.get("skipped", {}).items()
         },

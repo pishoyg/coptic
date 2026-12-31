@@ -1,6 +1,6 @@
 ---
 description: Review Crum Wiki transcription against the book scans, the way Randy would
-argument-hint: "Marcion IDs (990 91) and/or printed columns (143b 360a)"
+argument-hint: "Marcion IDs (990 91) and/or printed columns (143b 360a xvia)"
 allowed-tools: Read, Write, Glob, Grep, Bash(python3:*), Bash(awk:*), Bash(grep:*), Bash(mkdir:*), Bash(make crum test), Bash(git diff:*), Agent
 ---
 
@@ -18,8 +18,8 @@ the scan, and its fix makes the cell match the scan. Nothing else. Never
 correct Crum: where he made a typo, the cell must reproduce it. Don't
 recommend a footnote, a `(sic)`, or a note on what Crum meant, and don't
 question his text. If the cell matches the page, there is no finding, however
-wrong the page looks to you. The one exception is a tab the book doesn't
-widen (see Spacing).
+wrong the page looks to you. The two exceptions are a tab the book doesn't
+widen (see Spacing), and a separator beside an addendum (see Addenda).
 
 ## Scope
 
@@ -27,10 +27,6 @@ Compare the text against the scan, and nothing else. **Out of scope**, each
 handled elsewhere:
 
 - The `Marcion` and `_v_` columns.
-- Addenda (`//removed//added//`), which a later phase reviews. The added half
-  is not on the page, and the placement is a matter of editorial judgment.
-  Leave both halves alone, and the separators we added around them (see
-  Around an addendum).
 - Which Coptic combining mark encodes a visible one (#768): a macron versus an
   overline, or a nomen sacrum stroke versus either. A Coptic mark that is
   missing, extra, or clearly of the wrong kind (an accent where the page shows
@@ -40,13 +36,19 @@ handled elsewhere:
   The braces are ours, not Crum's: read through them, and compare only the text
   inside against the scan.
 
+Crum's own Additions and Corrections (pp. xv–xxiv) are fully **in scope**: the
+addenda within the entries (`//removed//added//`), and the entries that they
+add. See Addenda.
+
 ## The two sources
 
 **The text** is the `Entry` column of
 `dictionary/marcion_sourceforge_net/data/input/wiki.tsv`, a snapshot of the
 Wiki Google Sheet. The `Crum` column gives the printed page and column where
-the headword starts (e.g. `143b`). Rows are in book order. `\t` and `\n` are
-literal two-character tokens in the file, not whitespace.
+the headword starts (e.g. `143b`), or a Roman one (`xvia`) for an entry that the
+addenda add. Rows are in book order, with the added entries where Crum adds
+them. `\t` and `\n` are literal two-character tokens in the file, not
+whitespace.
 
 ```sh
 # By Marcion ID:
@@ -61,10 +63,12 @@ Each row comes out prefixed with its line number in the file (`1410` for
 990), which the checks below and the Sheet links use.
 
 **The scan** of printed page N is `docs/crum/crum/{N+22}.png` (`OFFSET` in
-`docs/crum/book.ts`). The scans are 1-bit, about 3768 × 5584, two columns per
-page. Whole pages are too small to read, so cut each column into strips of ten
-printed lines, and each line into a crop of its own. Pass the printed page
-number and an output directory:
+`docs/crum/book.ts`), and pages xv–xxiv are `13.png`–`22.png`. The scans are
+1-bit, about 3768 × 5584, two columns per page. Whole pages are too small to
+read, so cut each column into strips of ten printed lines, and each line into a
+crop of its own. Pass the printed page number (`143`, `xvi`) and an output
+directory. Cut the pages of the addenda that amend your targets too (see
+Addenda):
 
 ```sh
 python3 - 143 "${TMPDIR:-/tmp}/randy" <<'EOF'
@@ -74,9 +78,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-page, out = int(sys.argv[1]), Path(sys.argv[2])
+page, out = sys.argv[1], Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-scan = Image.open(f"docs/crum/crum/{page + 22}.png").convert("L")
+roman = "xv xvi xvii xviii xix xx xxi xxii xxiii xxiv".split()
+num = roman.index(page) + 13 if page in roman else int(page) + 22
+scan = Image.open(f"docs/crum/crum/{num}.png").convert("L")
 ink = np.asarray(scan) < 128
 h, w = ink.shape
 # The gutter is the emptiest 80px band in the middle third of the page.
@@ -94,13 +100,15 @@ for col, (x0, x1) in zip("ab", [(0, gutter), (gutter, w)]):
             lines[-1][1] = y1
         else:
             lines.append([y0, y1])
-    # A blot or a descender can bridge two lines: split a run that is too
-    # tall at its faintest row.
+    # A blot or a descender can bridge two lines, and a leaning column rule
+    # many: split a run that is too tall at the faintest row near the foot of
+    # its first line, until none is.
     m = int(np.median([y1 - y0 for y0, y1 in lines]))
     split = []
     for y0, y1 in lines:
         while y1 - y0 > 1.5 * m:
-            y = y0 + m // 2 + int(weight[y0 + m // 2 : y1 - m // 2].argmin())
+            lo, hi = y0 + m // 2, min(y0 + 3 * m // 2, y1 - m // 2)
+            y = lo + int(weight[lo:hi].argmin())
             split.append([y0, y])
             y0 = y
         split.append([y0, y1])
@@ -140,10 +148,14 @@ Dispatch on `$ARGUMENTS`. Without arguments, ask for targets and stop.
   that starts there, up to the foot of the column. Reviewing column after
   column thus covers the book once.
 
-Rows on a Roman page (`xvia`) are addenda, and out of scope. They sit next to
-the entries they amend, so they break the book order: the entry whose tail
-runs into `143b` is the last row before the first `143b` row that isn't on a
-Roman page.
+  It includes the addenda to that column: the blocks in its entries, and the
+  entries added to it. Those rows are on a Roman page, so they break the book
+  order: the entry whose tail runs into `143b` is the last row before the first
+  `143b` row that isn't on a Roman page.
+- **A Roman column** (`xvia`): every addendum printed in it, and nothing else.
+  Find each one's block, or its row, and review it as under Addenda. Leave the
+  rest of an amended row alone. The target rows are those that the column amends
+  or adds.
 
 ### Large reviews
 
@@ -151,18 +163,24 @@ When the targets span more than one printed page, review each page in a
 subagent, so that each starts with a clean context. Run two or three at a time,
 on your own model.
 
-1. Cut the crops of every target page into one shared `$OUT`, and of the page
-   after the last, where the last rows end.
+1. Cut the crops of every target page into one shared `$OUT`, of the page
+   after the last, where the last rows end, and of the pages of the addenda
+   that amend them.
 2. Give each subagent its page's columns (`143a 143b`) and `$OUT`, and have it
    follow this command (`.agents/commands/randy.md`) with these changes:
-   - It reviews every row that starts on its page, in full, reading on into
-     later scans until the row ends. It skips the tail that runs in from the
+   - It reviews every row that starts on its page, and every row that the
+     addenda add among them, in full, reading on into later scans until the row
+     ends. For a Roman page, it instead reviews what the page's columns amend or
+     add (see What to review). It skips the tail that runs in from the
      page before, which the previous subagent reviews. Only the first page's
      subagent reviews the tail that runs into the batch.
    - It writes its findings to `$OUT/findings-143.json`, skips the rest of
      Output, and replies with that path only.
 3. Once all have replied, carry on with Output from step 2, passing
-   `--title "Crum 143a–150b"`: the script merges the files in book order.
+   `--title "Crum 143a–150b"`: the script merges the files in book order. It
+   refuses a row that is in several files, which can happen when the targets are
+   Roman pages: move that row's findings into one file, in cell order. List it
+   in `clean` only if no file has findings for it, and then in one file.
 
 Split a long list of Marcion IDs into groups of about ten rows the same way.
 
@@ -227,7 +245,7 @@ lacunae (#795) came late in the transcription, so many are missing.
 
   The cell's own `\t` stays at any wider gap. At a word space or a line break,
   it's a **certain** finding, unless a part that needs a tab follows it, or
-  it sits beside an addendum (see Around an addendum).
+  it sits beside an addendum (see Addenda).
 - **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a lacuna, or another
   wide space within quoted text. A blank gap is `\t`; printed dots are dots,
   with the count matching the page (`[...]`). The pipeline only accepts `\t`
@@ -239,21 +257,101 @@ lacunae (#795) came late in the transcription, so many are missing.
   a bracket, a question mark, or a reference, a space is fine: `[[S]] (?)`
   stays, even where the page prints `S(?)`.
 
-### Around an addendum
+### Addenda
 
-Fitting an addendum into the text sometimes takes a separator that Crum didn't
-print: a comma, a semicolon, a period, a `\t`. For looks, we write it outside
-the `//…//` block, so it reads as if it were his (rule 3 of `replace_addendum`
-in `dictionary/marcion_sourceforge_net/randy.py`). Under ⲕⲗϫⲉ (405), the page
-has `error), _angle_`, and the cell has
+`//removed//added//` applies one of Crum's Additions and Corrections to the
+text. Either half may be empty: `////added//` only inserts, and `//removed////`
+only deletes. An entry that Crum adds has a row of its own instead, on the
+Roman page. The rules for writing a block are in the docstring of
+`replace_addendum` in `dictionary/marcion_sourceforge_net/randy.py`. Read them
+first.
+
+**Reading the printed addenda.** Each one opens with the column and line that it
+amends. A dash repeats the column above. Lines count from the top of the column,
+the running head excluded, or from its foot: `13`, `15 up`, `ult` (the last
+line), `penult`. The crops do count the running head, so line 13 is usually the
+14th crop. The rest is mostly an instruction, which the block carries out
+instead of quoting:
+
+| Printed | Cell |
+|---|---|
+| `22a 6 up, for 237 read 236` | `//{237}//{236}//`: both halves |
+| `33a 15, read [[ⲭⲱ]]`, with the error left for the reader to find | `//[[ⲕⲱ ⲉⲃ.]]//[[ⲭⲱ ⲉⲃ.]]//`: both halves |
+| `add X`, `after S add X` | `////X//`, at that place |
+| `delete X` | `//X////` |
+| `after 17 up, add`, and a new entry | a row of its own, `xvia`, between the entries where Crum puts it |
+| a remark: `more prob pl of [[αὐλαία]]`, `_Cf_ also AZ 55 89` | `////…//`, with the remark as printed, beside what it's about |
+
+So the words `add`, `read`, `for … read`, `delete` and `after` aren't in the
+cell, but everything else is, a credit such as `(Griffith)` included.
+
+**Which column holds it.** The addenda run in the order of the columns that they
+amend. `_ADDENDA` in `dictionary/marcion_sourceforge_net/wiki.py` maps each
+Roman column to the last one it amends. The pipeline infers a block's Roman
+column from the column where its **entry starts**, which is right most of the
+time. A block may name its column instead, right after the closing slashes:
+`//…//…//xvb`. That's optional: never report a missing one, even where the
+inference is wrong, or a needless one. Only one that names the wrong column is a
+finding.
+A few blocks name a column of the body (`//…//…//717a`), where Crum amends
+another entry in passing (`_V_ also [[ⲕⲟⲩⲓ]] *II* (adding ManiK 98 [[A^2]] …`).
+Check them against that column.
+
+**What to check**, both ways:
+
+- **Every printed addendum is applied.** For each target row, go through the
+  addenda to all the columns that it covers, and find each one's block. A
+  missing one is a finding, whose fix inserts the block. A missing row can't be
+  fixed by the review page: list it in the chat. The only addenda that we leave
+  out are those to the running heads (`31a upper margin`, `607b in upper
+  margin`).
+- **Every block, and every Roman row, is printed.** One with no addendum behind
+  it is a finding.
+- **`removed`** is what the entry's own column prints. Compare it with that
+  column, like the rest of the cell. It must be the text that the addendum
+  means, no more and no less, save what the rules ask for: a citation is never
+  split, so both halves repeat it whole, unless its followups are labelled by
+  hand, as in `//{237}//{236}//` (rules 4 and 5).
+- **`added`** is what the Roman column prints. Compare it token by token, and
+  hold it to every rule here: letters, marks, numbers, sigla, italics. The part
+  of a citation that the addendum doesn't touch comes from the entry's column.
+- **Placement.** The block sits at the line, and beside the word, that the
+  addendum names. A remark on a whole subparagraph goes at the end of it (rule
+  3). Where Crum gives only the line, any sensible place in it is fine. A block
+  at another line, or beside a word that it isn't about, is a finding:
+  **certain** if Crum names the place, and **suspected** if you infer it from
+  the sense.
+- **An addendum may touch several places.** `675b 12, FR 96 should stand under
+  [[ⲛⲧⲉ-]]` deletes a citation in one place and inserts it in another. Check
+  all of them, in other rows too.
+
+**Separators.** Fitting an addendum into the text sometimes takes a separator
+that Crum didn't print: a comma, a semicolon, a period, a `\t`. For looks, we
+write it outside the block, so it reads as if it were his (rule 3). Under ⲕⲗϫⲉ
+(405), the page has `error), _angle_`, and the cell has
 `error), ////Pcod [[F]] 29 [[ⲕⲉⲗϫⲓ]]//, __angle__`: one of the two commas is
 ours.
 
-So read the cell as if the block weren't there, and allow for an extra
-separator on either side of it. An extra one is no finding, not even a
-suspected one, and no fix may remove or move it. Crum's own text and
-punctuation around the block are still in scope: report a separator that the
-page prints and the cell has on neither side.
+So read the cell twice. Without the block, it must read as the column does,
+allowing for one extra separator beside the block. With `added` in place of
+`removed`, it must read as Crum's corrected text would. These are findings:
+
+- A separator that the page prints and the cell has on neither side.
+- Two that collide, or none where the corrected text needs one:
+  **suspected**.
+- A separator inside the block that belongs outside it.
+
+An extra separator that reads well is not.
+
+**Reporting.** Cite the crop of the page that decides: the Roman one
+(`xvia-1-4`) for `added`, for a missing block, and for a placement, and the
+entry's own for `removed`. Name the other place in `why`: `Addendum to 42a 19`.
+To move a block, use one fix that spans both places. If they're far apart, use
+two, one that inserts it and one that deletes it, and say in each `why` that
+they go together.
+
+A slip of Crum's in the addenda stays, like any other. If he cites a wrong line,
+and the text he means is plain, the block goes where the text is.
 
 ### Words, numbers, and punctuation
 
@@ -421,8 +519,7 @@ and serves it.
    ```json
    {
      "title": "Crum 143a–143b",
-     "clean": [1408],
-     "skipped": {"1409": "addendum, page xvia"},
+     "clean": [1408, 1409],
      "rows": [
        {"row": 1410, "findings": [
          {"crop": "143b-1-9", "certainty": "certain",
@@ -448,8 +545,8 @@ and serves it.
      resolve. It's plain text, with code in backticks.
    - `find` and `replace` are as above. An unverified finding may have no
      `replace`: its `find` is then the snippet in doubt.
-   - `clean` lists the target rows with no findings, and `skipped` the
-     addenda.
+   - `clean` lists the target rows with no findings. Every target row is in
+     either `clean` or `rows`, the ones on a Roman page included.
 2. From the repo root, run in the background:
 
    ```sh
@@ -460,8 +557,8 @@ and serves it.
    there are several, and checks every finding against `wiki.tsv`. If any fails, it lists them all
    and exits: fix them and rerun. Otherwise it writes the page, serves it on
    `127.0.0.1`, opens it in the browser, and prints each fix it applies.
-3. In the chat, give only the page's URL and the count of findings by
-   certainty.
+3. In the chat, give only the page's URL, the count of findings by
+   certainty, and any row that the addenda call for and the sheet lacks.
 4. When the user says they're done, stop the server and run
    `make crum test`. Then check the `wiki.tsv` diff against the findings:
    every applied fix is there, and nothing else changed in the reviewed rows.

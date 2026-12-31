@@ -110,20 +110,22 @@ for col, x0, x1, t0, t1 in [
     # off the line. They're in the crops all the same.
     weight = ink[top:foot, t0:t1].sum(1)
     # A printed line is a run of inked rows. Strokes and superscripts make
-    # short runs of their own, which join the next run down.
+    # short runs of their own, which join the next run down, if it's near.
     lines = []
     for y0, y1 in runs(weight > 0):
-        if lines and lines[-1][1] - lines[-1][0] < 18:
-            lines[-1][1] = y1
+        last = lines[-1] if lines else [0, 99]
+        if last[1] - last[0] < 18 and y0 - last[1] < 30:
+            last[1] = y1
         else:
             lines.append([y0, y1])
-    # A blot or a descender can bridge two lines: split a run that is too
-    # tall at its faintest row.
+    # A blot or a descender can bridge lines: split a run that is too tall at
+    # the faintest row near the foot of its first line, until none is.
     m = int(np.median([y1 - y0 for y0, y1 in lines]))
     split = []
     for y0, y1 in lines:
         while y1 - y0 > 1.5 * m:
-            y = y0 + m // 2 + int(weight[y0 + m // 2 : y1 - m // 2].argmin())
+            lo, hi = y0 + m // 2, min(y0 + 3 * m // 2, y1 - m // 2)
+            y = lo + int(weight[lo:hi].argmin())
             split.append([y0, y])
             y0 = y
         split.append([y0, y1])
