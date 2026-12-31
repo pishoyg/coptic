@@ -2293,6 +2293,7 @@
 
 - title: "Papyri in the Rainer Collection (Staatsbibl.), Vienna (Till’s copies), more
     often as **Vi**"
+  # TODO: (#522) Include information from `Vi`, or merge this into it.
   variants:
     - "P Rain"
 
@@ -2328,10 +2329,6 @@
 - title: "Papyri in University Library, Strassburg (Crum’s copies, 1912)"
   variants:
     - "P Stras"
-
-- title: "Papyri in Staatsbibliothek, Vienna (Till’s copies)"
-  variants:
-    - "P Vi"
 
 - title: "*I Papiri Copti… di Torino*, ed. F. Rossi, acc. to volume, fascicule & page"
   description:
@@ -2651,13 +2648,22 @@
   variants:
     - "Till Bau"
 
-- title: "*Osterbrief u. Predigt in achm. Dialekt*, Vienna, 1931 (at first as Vi 10157)"
+# NOTE: `PVi`, for *Papyri in Staatsbibliothek, Vienna (Till’s copies)*, is only
+# ever cited as `PVi 10157`, so it's covered by this entry.
+
+- title: "*Osterbrief u. Predigt in achm. Dialekt*, Vienna, 1931"
   description:
     - "Till, W. (1931). *[Osterbrief und Predigt im achmimischen Dialekt](https://hdl.handle.net/2027/nyp.33433096174176?urlappend=%3Bseq=465%3Bownerid=120012808-493)*.
       (Studien zur Epigraphik und Papyruskunde, Band II, Schrift 1.) Leipzig: J. C.
       Hinrichs’sche Buchhandlung. [via US access only]"
+    - "Cited at first as **(P)Vi 10157** and later as **Till Oster**."
   variants:
     - "Till Oster"
+    - "Vi 10157"
+    - "PVi 10157"
+    # Two instances of a bare `PVi` occur – one is an anaphor, and the other is
+    # an apparent typo.
+    - "PVi"
 
 - title: "*Coptic Ostraca*, ed. H. Thompson in *Theban Ostraca… Toronto* (University
     of Toronto Studies), 1913, acc. to numbers"
