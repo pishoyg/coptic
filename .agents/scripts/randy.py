@@ -42,6 +42,10 @@ The page shows each finding's lines between the lines above and below
 them, dimmed. Every Find must occur exactly once in its cell. The
 findings of a row are checked in order, each against the cell as the
 ones before it left it.
+
+A finding that fails a check doesn't stop the script. It's printed, and the
+page shows what's wrong with it, such as a fix that seems already applied.
+Its Accept button is grayed out if the fix can't apply to the cell.
 """
 
 # TODO: (#503, #808) Delete this file when the reviews are complete.
@@ -56,6 +60,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 import webbrowser
 from pathlib import Path
 from typing import Any
@@ -68,6 +73,9 @@ from utils import gcp, paths
 FONT = Path("docs/fonts/AntinoouFont-1.0.6/Antinoou.woff2")
 LEXICON = f"{paths.URL}/crum/{{id}}.html"
 CERTAINTIES = ("certain", "suspected", "unverified")
+# A line's crop, such as `143b-1-9`: line 9 of strip 1. The crops' directory
+# also holds whole strips, such as `143b-1`.
+LINE_CROP = re.compile(r".+-\d+-\d+")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -146,6 +154,81 @@ def count(hay: str, needle: str) -> int:
     return n
 
 
+def applied(cell: str, find: str, replace: str) -> bool:
+    """Tell whether a cell seems to have a fix already.
+
+    Args:
+        cell: The cell.
+        find: The fix's Find.
+        replace: The fix's Replace.
+
+    Returns:
+        Whether the cell has the Replace, and no Find outside it.
+    """
+    return count(cell, replace) == 1 and count(cell, find) == count(
+        replace,
+        find,
+    )
+
+
+def letters(text: str) -> tuple[str, list[int]]:
+    """Reduce a text to its letters and digits.
+
+    Args:
+        text: The text.
+
+    Returns:
+        The letters and digits, and the index of each in the text.
+    """
+    text = text.replace("\\t", "  ").replace("\\n", "  ")
+    at = [i for i, c in enumerate(text) if c.isalnum()]
+    return "".join(text[i] for i in at), at
+
+
+def diagnose(cell: str, find: str) -> str:
+    """Explain why a Find doesn't pick out one spot in a cell.
+
+    Args:
+        cell: The cell.
+        find: The snippet, which doesn't occur exactly once.
+
+    Returns:
+        The explanation, with `code` in backticks.
+    """
+    if not find:
+        return "The finding has no Find."
+    n = count(cell, find)
+    if n:
+        return f"Find is ambiguous: it occurs {n} times in the cell."
+    if unicodedata.normalize("NFC", find) in unicodedata.normalize(
+        "NFC",
+        cell,
+    ):
+        return "Find is in the cell, but with look-alike code points."
+    (hay, at), (needle, _) = letters(cell), letters(find)
+    if needle and count(hay, needle) == 1:
+        i = hay.index(needle)
+        # Reach to the letters around, to show what differs at the ends.
+        start = at[i - 1] + 1 if i else 0
+        while unicodedata.combining(cell[start]):
+            start += 1
+        end = [*at, len(cell)][i + len(needle)]
+        now = cell[start:end].strip()
+        return (
+            "Find differs from the cell in spacing, punctuation, marks, or "
+            f"markup. The cell has `{now}`."
+        )
+    words = re.findall(r"\w+", find.replace("\\t", " ").replace("\\n", " "))
+    missing = [w for w in words if w not in cell]
+    if missing:
+        listed = ", ".join(f"`{w}`" for w in missing)
+        return f"Find isn't in the cell, which lacks {listed}."
+    return (
+        "Find isn't in the cell, though all its words are: they may have been "
+        "reordered or split up."
+    )
+
+
 @functools.cache
 def worksheet(book: Book) -> gspread.worksheet.Worksheet:
     return gcp.spreadsheet(book.url).get_worksheet_by_id(book.gid)
@@ -170,11 +253,10 @@ def accept(book: Book, fix: Fix) -> str:
     if values[cols[book.marcion] - 1] != fix.marcion:
         raise ValueError(f"Row {row} isn't Marcion {fix.marcion or "(none)"}.")
     cell = values[cols[book.entry] - 1]
-    n = count(cell, fix.find)
-    if count(cell, fix.replace) == 1 and n == count(fix.replace, fix.find):
+    if applied(cell, fix.find, fix.replace):
         return f"Already applied to row {row}."
-    if n != 1:
-        raise ValueError(f"Find occurs {n} times in row {row}.")
+    if count(cell, fix.find) != 1:
+        raise ValueError(f"Row {row}: {diagnose(cell, fix.find)}")
     new = cell.replace(fix.find, fix.replace, 1)
     gcp.write_cell(ws, row, cols[book.entry], new)
     return f"Applied to row {row}."
@@ -197,25 +279,6 @@ class Snapshot:
     def headword(self, row: int) -> str:
         match = re.search(self.book.headword, self.cell(row))
         return match.group(1) if match else ""
-
-    def check(self, row: int, find: str, after: int) -> tuple[str, int]:
-        """Check that a Find picks out one spot in the row's cell.
-
-        Args:
-            row: The sheet row.
-            find: The snippet.
-            after: The previous finding's index in the cell.
-
-        Returns:
-            An error, empty if none, and the Find's index in the cell.
-        """
-        cell = self.cell(row)
-        if count(cell, find) != 1:
-            return f"Find occurs {count(cell, find)} times in the cell.", -1
-        i = cell.index(find)
-        if i < after:
-            return "Find comes before the previous finding's.", -1
-        return "", i
 
     def fix(self, row: int, find: str, replace: str) -> None:
         entry = self.book.cols.index(self.book.entry)
@@ -290,32 +353,90 @@ def neighbors(out: Path, crop: str) -> tuple[str, str]:
     return first(above if int(line) > 1 else above[1:]), first(below)
 
 
-def render_finding(n: int, f: dict[str, Any], out: Path) -> str:
-    crop = str(f["crop"])
-    cert = str(f["certainty"])
-    find, replace = str(f["find"]), f.get("replace")
+def check(
+    f: dict[str, Any],
+    cell: str,
+    after: int,
+    out: Path,
+) -> tuple[list[str], bool]:
+    """Check a finding.
+
+    Args:
+        f: The finding.
+        cell: Its cell, as the findings before it left it.
+        after: The previous finding's index in the cell.
+        out: The crops' directory.
+
+    Returns:
+        What's wrong with it, with `code` in backticks, and whether its fix
+        can apply to the cell.
+    """
+    problems = []
+    cert, crop = f.get("certainty"), f.get("crop")
+    find, replace = str(f.get("find", "")), f.get("replace")
+    if cert not in CERTAINTIES:
+        problems.append(f"Unknown certainty `{cert}`.")
+    if not LINE_CROP.fullmatch(str(crop)):
+        problems.append(f"The crop `{crop}` isn't a line's.")
+    elif not (out / f"{crop}.png").is_file():
+        problems.append(f"The crop `{crop}.png` is missing.")
+    if replace is None and cert != "unverified":
+        problems.append("There is no Replace, so this needs a manual fix.")
+    if replace == find:
+        problems.append("Replace equals Find, so there is nothing to apply.")
+    elif replace and find and applied(cell, find, replace):
+        problems.append("The fix seems already applied.")
+        return problems, False
+    if not find or count(cell, find) != 1:
+        problems.append(diagnose(cell, find))
+        return problems, False
+    if cell.index(find) < after:
+        problems.append("Out of order: this comes before the finding above.")
+    return problems, replace not in (None, find)
+
+
+def render_finding(
+    n: int,
+    f: dict[str, Any],
+    out: Path,
+    problems: list[str],
+    applies: bool,
+) -> str:
+    crop = str(f.get("crop"))
+    cert = str(f.get("certainty"))
+    find, replace = str(f.get("find", "")), f.get("replace")
     if replace is None:
         fix, button = snippet("In doubt", html.escape(find)), ""
     else:
         shown_find, shown_replace = diff(find, str(replace))
         fix = snippet("Find", shown_find) + snippet("Replace", shown_replace)
-        button = f'<button type="button" class="accept" data-n="{n}">Accept'
-        button += "</button>"
-    above, below = neighbors(out, crop)
-    imgs = "".join(
-        f'<img src="{html.escape(c)}.png" alt="Scan of line {html.escape(c)}"'
-        f'{"" if c == crop else " class=ctx"} loading="lazy">'
-        for c in [above, crop, below]
-        if c
-    )
+        button = (
+            f'<button type="button" class="accept" data-n="{n}"'
+            f'{"" if applies else " disabled"}>Accept</button>'
+        )
+    imgs = ""
+    if (out / f"{crop}.png").is_file():
+        above, below = (
+            neighbors(out, crop) if LINE_CROP.fullmatch(crop) else ("", "")
+        )
+        imgs = "".join(
+            f'<img src="{html.escape(c)}.png"'
+            f' alt="Scan of line {html.escape(c)}"'
+            f'{"" if c == crop else " class=ctx"} loading="lazy">'
+            for c in [above, crop, below]
+            if c
+        )
+        imgs = f'<figure class="scan">{imgs}</figure>'
+    warnings = "".join(f'<p class="warn">⚠ {prose(p)}</p>' for p in problems)
     return (
-        f'<li class="f {cert}" id="f{n}">'
+        f'<li class="f {html.escape(cert)}{" problem" if problems else ""}"'
+        f' id="f{n}">'
         f'<div class="fh"><span class="n">{n}</span>'
-        f'<span class="tag">{cert}</span>'
+        f'<span class="tag">{html.escape(cert)}</span>'
         f'<span class="line">{html.escape(crop)}</span>'
-        f"{button}</div>"
-        f'<p class="why">{prose(str(f["why"]))}</p>'
-        f'<figure class="scan">{imgs}</figure>{fix}'
+        f"{button}</div>{warnings}"
+        f'<p class="why">{prose(str(f.get("why", "")))}</p>'
+        f"{imgs}{fix}"
         '<p class="msg" role="status"></p></li>'
     )
 
@@ -325,7 +446,7 @@ def build(
     out: Path,
     snapshot: Snapshot,
 ) -> tuple[str, dict[int, Fix]]:
-    errors: list[str] = []
+    flagged: list[int] = []
     sections, nav, fixes = [], [], {}
     totals = dict.fromkeys(CERTAINTIES, 0)
     n = 0
@@ -337,28 +458,21 @@ def build(
         after, items = 0, []
         for f in row_spec["findings"]:
             n += 1
-            where = f"Row {row}, finding {n}"
-            if f.get("certainty") not in CERTAINTIES:
-                cert = f.get("certainty")
-                errors.append(f"{where}: bad certainty {cert}")
-                continue
-            totals[f["certainty"]] += 1
-            crop = str(f["crop"])
-            if not (out / f"{crop}.png").is_file():
-                errors.append(f"{where}: no crop {crop}.png")
-                continue
-            find, replace = str(f["find"]), f.get("replace")
-            error, after = snapshot.check(row, find, after)
-            if error:
-                errors.append(f"{where}: {error} {find!r}")
-            elif replace is not None:
-                if replace == find:
-                    errors.append(f"{where}: Replace equals Find.")
+            cert = str(f.get("certainty"))
+            totals[cert] = totals.get(cert, 0) + 1
+            cell = snapshot.cell(row)
+            problems, applies = check(f, cell, after, out)
+            find = str(f.get("find", ""))
+            if find and count(cell, find) == 1:
+                after = cell.index(find)
+            if applies:
+                replace = str(f["replace"])
                 snapshot.fix(row, find, replace)
                 fixes[n] = Fix(row, marcion, find, replace)
-            elif f["certainty"] != "unverified":
-                errors.append(f"{where}: only an unverified one lacks a fix.")
-            items.append(render_finding(n, f, out))
+            if problems:
+                flagged.append(n)
+                print(f"Row {row}, finding {n}: {" ".join(problems)}")
+            items.append(render_finding(n, f, out, problems, applies))
         ids = marcion.split()
         links = [
             f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
@@ -377,8 +491,6 @@ def build(
             f'<p class="links">{" · ".join(links)}</p>'
             f'<ol>{"".join(items)}</ol></section>',
         )
-    if errors:
-        sys.exit("\n".join(errors))
 
     def names(rows: list[int]) -> str:
         return ", ".join(
@@ -388,6 +500,13 @@ def build(
         )
 
     notes = []
+    if flagged:
+        links = [f'<a href="#f{i}">{i}</a>' for i in flagged]
+        notes.append(f"<b>⚠ Check by hand</b> {", ".join(links)}.")
+    if spec.get("repeated"):
+        notes.append(
+            f"<b>⚠ Reviewed more than once</b> {names(spec["repeated"])}.",
+        )
     if spec.get("clean"):
         clean = names(spec["clean"])
         notes.append(f"<b>Clean</b> {clean}.")
@@ -486,6 +605,7 @@ header{background:var(--head);color:#fff;padding-block:clamp(24px,4vw,44px)}
 h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;
 font-weight:700}
 header p{margin:6px 0;max-width:75ch;color:#dfe6ec}
+header a{color:#9fd0f2}
 header code{background:rgb(255 255 255/.12);color:#fff}
 .bars{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0 10px}
 .bar{padding:8px 12px;white-space:nowrap;font-size:15px;color:#fff}
@@ -509,6 +629,9 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .f{background:var(--card);border:1px solid var(--line);border-radius:10px;
 padding:14px 16px;border-left:5px solid #3498db}
 .f.suspected{border-left-color:#b9770e}.f.unverified{border-left-color:#c0392b}
+.f.problem{border-left-color:var(--unv);
+background:light-dark(#fff6f5,#2d2223)}
+.warn{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--unv)}
 .f.done>:not(.fh,.msg){opacity:.45}
 .fh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .n{font-size:20px;font-weight:700;color:var(--strong)}
@@ -519,6 +642,8 @@ background:var(--tint);color:var(--accent)}
 .line{color:var(--muted);font-size:14px}
 .accept{margin-left:auto;min-height:44px;background:#3498db;color:#fff}
 .accept:disabled{background:var(--tint);color:var(--accent);cursor:default}
+.problem:not(.done) .accept:disabled{background:var(--line);
+color:var(--muted);cursor:not-allowed}
 .msg{margin:8px 0 0;font-size:15px;color:var(--muted)}
 .msg:empty{display:none}.msg.err{color:var(--unv)}
 .why{margin:4px 0 10px;max-width:75ch}
@@ -547,7 +672,7 @@ footer{color:var(--muted);font-size:14px;padding-block:40px}
 """
 
 JS = """{
-const buttons=[...document.querySelectorAll('.accept')];
+const buttons=[...document.querySelectorAll('.accept:enabled')];
 const prog=document.getElementById('progress');
 const done=b=>b.closest('.f').classList.contains('done');
 function sync(){
@@ -621,10 +746,11 @@ def merge(files: list[Path], title: str | None) -> dict[str, Any]:
     seen = [int(r["row"]) for r in rows] + clean
     repeated = sorted({r for r in seen if seen.count(r) > 1})
     if repeated:
-        sys.exit(f"Rows reviewed more than once: {repeated}")
+        print(f"Rows reviewed more than once: {repeated}")
     return {
         "title": title or specs[0]["title"],
         "clean": clean,
+        "repeated": repeated,
         "skipped": {
             k: v for s in specs for k, v in s.get("skipped", {}).items()
         },

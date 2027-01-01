@@ -495,9 +495,10 @@ button that writes its fix into the sheet. `.agents/scripts/randy.py`, which
 
    Always pass `--book`: the default is the Crum Wiki. The script merges every
    `findings*.json` in `$OUT`, which needs `--title` when there are several, and
-   checks every finding against the TSV. If any fails, it lists them all and
-   exits: fix them and rerun. Otherwise it writes the page, serves it on
-   `127.0.0.1`, opens it in the browser, and prints each fix it applies.
+   checks every finding against the TSV. It writes the page, serves it on
+   `127.0.0.1`, opens it in the browser, and prints each fix it applies. A
+   finding that fails a check is printed, and flagged on the page. So run it
+   with `--no-serve` first, and fix your findings until it prints no problem.
 3. In the chat, give only the page's URL, the count of findings by certainty,
    and anything the page can't fix (see What to review).
 4. When the user says they're done, stop the server and run
