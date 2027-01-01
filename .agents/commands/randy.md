@@ -203,54 +203,32 @@ column holds half of it.
 
 ### Spacing
 
-Spacing is the most common finding, by far: the notations for tabs and for
-lacunae (#795) came late in the transcription, so many are missing.
-
 - **`\n`** is a paragraph: a new line, indented. Check that every `\n` is
   one, and that every one is a `\n`.
-- **`\t`** is a subparagraph: a gap inside a paragraph, wider than the spaces
-  around it. Our tab is wider on the site than many of Crum's, and that's
-  fine.
-
-  Measure each gap on the full-resolution scan, counting blank pixel columns,
-  and compare it with its peers in the line: word spaces for a gap between
-  words, and other spaces after punctuation for a gap after `;`, `:` or `.`,
-  which Crum sets wider. On page 2, word spaces ran 22–46 px, spaces after
-  `;` and `:` 45–52 px, and clear tabs mostly 70–110 px. Then:
-
-  - **A clear tab**, one that stands out from its peers at full width, is a
-    tab, whatever the text around it: **certain**. The book is right, even
-    where the two parts read as if they belong together.
-  - **An unclear gap**, about half a tab wide, or one of several gaps that a
-    loose line widens alike, may be justification. Report it as
-    **suspected** if the text after it opens a part (below). If it carries
-    on the same statement, such as the source of a gloss, a verdict on it, or
-    the next item of a list, it's justification: no finding. Under ⲁⲃⲱ (625),
-    a loose line reads `nn f قلعة. So AZ 24 88 (Bsciai). Cannot be traced.
-    Cf KKS 54. But MS seems to read ⲃⲱ`, with every gap after a period
-    widened alike. The gaps before `Cf` and `But` open parts, so they're
-    suspected tabs. Those before `So` and `Cannot` would split one statement,
-    so they're nothing.
-  - **No wider gap**, a word space or a line break, before a part that needs
-    a tab: report it as **suspected** all the same, and say that the book
-    shows no gap.
-
-  Parts that need a tab open with a derived form (`[[ⲙⲛⲧⲣⲉϥ…]]`,
-  `[[ⲣⲉϥ…]]`), a construction (`c [[ⲉ-]]`), `Qual`, `As nn`, `As pl`,
-  `In name`, `In place-names`, `With following preposition`, or a closing
-  `_Cf_` or `_V_`. Other parts open with a new meaning, a cross-reference
-  (`_v_`), or a turn to another question or authority (`But`, `Elsewhere`).
-  Read a part on its own: if it makes sense only as a continuation of the
-  sentence before, it isn't one.
-
-  The cell's own `\t` stays at any wider gap. At a word space or a line break,
-  it's a **certain** finding, unless a part that needs a tab follows it, or
-  it sits beside an addendum (see Addenda).
-- **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a lacuna, or another
-  wide space within quoted text. A blank gap is `\t`; printed dots are dots,
-  with the count matching the page (`[...]`). The pipeline only accepts `\t`
-  inside Coptic spans so far. Report one in Greek or another script anyway,
-  and say that the pipeline will need to accept it.
+- **`\t`** is a subparagraph: a gap inside a paragraph, clearly wider than its
+  peers in the line. Most are in place by now, so expect few findings. Where a
+  gap looks wrong for the cell, measure it on the full-resolution scan, and
+  compare it with the line's other gaps of its kind: word spaces, or spaces
+  after `;`, `:` or `.`, which are wider. Typically, these run 20–45 px and
+  40–55 px, and clear tabs 70–110 px, but a loose line widens them all: its
+  word spaces can reach 68 px.
+  - A clear tab that the cell lacks, one that stands out from its peers at
+    full width, is **certain**, whatever the text around it.
+  - A smaller gap, or none, before a part that needs a tab is **suspected**:
+    say which. Such a part opens with a derived form (`[[ⲙⲛⲧⲣⲉϥ…]]`), a
+    construction (`c [[ⲉ-]]`), `Qual`, `As nn`, `As pl`, `In name`, `In place-names`,
+    `With following preposition`, or a closing `_Cf_` or `_V_`. If the gap is
+    wider than an ordinary space, but short of a clear tab, a new meaning, a
+    cross-reference (`_v_`), or a turn to another question or authority (`But`,
+    `Elsewhere`) counts too. Text that only continues the statement before it
+    doesn't.
+  - A `\t` in the cell at a word space or a line break is **certain**, unless
+    a part that needs a tab follows, or it's beside an addendum (see Addenda).
+    At any wider gap, it stays.
+- **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a blank lacuna, or another
+  wide space within quoted text. Printed dots are dots, with the count matching
+  the page (`[...]`). The pipeline only accepts `\t` in Coptic spans so far:
+  report one in another script anyway, and say so.
 - **Ordinary spaces**: report only a space that is plainly wrong: one that
   splits a word, a number, or an abbreviation, or a missing one that runs two
   words together. Where Crum's setting runs tokens together, around a siglum,
@@ -518,17 +496,19 @@ and serves it.
 
    ```json
    {
-     "title": "Crum 143a–143b",
-     "clean": [1408, 1409],
+     "title": "Crum 143b–144b",
+     "clean": [1412, 1414],
      "rows": [
-       {"row": 1410, "findings": [
-         {"crop": "143b-1-9", "certainty": "certain",
-          "why": "Wide gap before `As pl`.",
-          "find": "[[ὑγρόπισσα]]. As pl:",
-          "replace": "[[ὑγρόπισσα]].\\tAs pl:"},
-         {"crop": "143b-1-10", "certainty": "unverified",
-          "why": "Couldn't tell ⲛ from ⲡ in the first letter.",
-          "find": "[[ⲗ. ⲛⲝⲩⲣⲟⲛ]]"}
+       {"row": 1413, "findings": [
+         {"crop": "143b-4-6", "certainty": "unverified",
+          "why": "Couldn't tell whether the last word has a hamza.",
+          "find": "[[القرط في الاذن]]"}
+       ]},
+       {"row": 1426, "findings": [
+         {"crop": "144b-3-9", "certainty": "certain",
+          "why": "`of` is italic too.",
+          "find": "wedge of __gold__",
+          "replace": "wedge __of gold__"}
        ]}
      ]
    }
@@ -543,8 +523,9 @@ and serves it.
    - `certainty` is `certain`, `suspected`, or `unverified`. `why` says in a few
      words what the page shows, and for the last two, what you couldn't
      resolve. It's plain text, with code in backticks.
-   - `find` and `replace` are as above. An unverified finding may have no
-     `replace`: its `find` is then the snippet in doubt.
+   - `find` and `replace` are as above, with the backslash of `\t` and `\n`
+     doubled: `\\t`, `\\n`. An unverified finding may have no `replace`: its
+     `find` is then the snippet in doubt.
    - `clean` lists the target rows with no findings. Every target row is in
      either `clean` or `rows`, the ones on a Roman page included.
 2. From the repo root, run in the background:
