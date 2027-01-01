@@ -301,6 +301,16 @@ class Entry[Col: Column](abc.ABC):
 
         ensure.ensure(self.entry, page, "has an empty entry")
         ensure.ensure(
+            self.entry == self.entry.strip(),
+            self,
+            "has a leading or trailing space",
+        )
+        ensure.ensure(
+            "  " not in self.entry,
+            self,
+            "has a double space",
+        )
+        ensure.ensure(
             regex.fullmatch(r"\d+( \d+)*", marcion),
             self,
             "has an invalid Marcion entry:",

@@ -195,7 +195,6 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         ",",
         ".",
         "?",
-        # TODO: (#761) Reconsider the use of the Solidus.
         "/",
         "(",
         ")",
@@ -631,9 +630,6 @@ class Entry(randy.Entry[Column]):
             record[Col.VIDE],
             RAW_RE,
         )
-        # TODO: (#503) Ban all superfluous space in the entry, then get rid of
-        # the line below.
-        self.entry = self.entry.replace("  ", " ").removesuffix(" ")
         if len(self.keys) > 1:
             ensure.ensure(
                 self.vide,

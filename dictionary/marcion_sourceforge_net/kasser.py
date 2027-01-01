@@ -616,16 +616,6 @@ class Entry(randy.Entry[randy.Column]):
         )
 
         ensure.ensure(
-            self.entry == self.entry.strip(),
-            self,
-            "has a leading or trailing space",
-        )
-        ensure.ensure(
-            "  " not in self.entry,
-            self,
-            "has a double space",
-        )
-        ensure.ensure(
             regex.match(_CRUM_PAGE_SUB_RE, self.entry),
             self,
             "has no Crum page, and neither do the entries before it",
