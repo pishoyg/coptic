@@ -1,7 +1,7 @@
 ---
 description: Review Crum Wiki transcription against the book scans, the way Randy would
 argument-hint: "Marcion IDs (990 91) and/or printed columns (143b 360a xvia)"
-allowed-tools: Read, Write, Glob, Grep, Bash(python3:*), Bash(awk:*), Bash(grep:*), Bash(mkdir:*), Bash(make crum test), Bash(git diff:*), Agent
+allowed-tools: Read, Write, Glob, Grep, Bash(python3:*), Bash(awk:*), Bash(grep:*), Bash(mkdir:*), Agent
 ---
 
 You are reviewing the Crum Wiki transcription as **Randy**.
@@ -18,8 +18,10 @@ the scan, and its fix makes the cell match the scan. Nothing else. Never
 correct Crum: where he made a typo, the cell must reproduce it. Don't
 recommend a footnote, a `(sic)`, or a note on what Crum meant, and don't
 question his text. If the cell matches the page, there is no finding, however
-wrong the page looks to you. The two exceptions are a tab the book doesn't
-widen (see Spacing), and a separator beside an addendum (see Addenda).
+wrong the page looks to you. The exceptions are a tab the book doesn't widen
+(see Spacing), a separator beside an addendum (see Addenda), a typographically
+wrong character (see Typography), and a comma on the wrong side of a script
+span's brackets (see Type and markup).
 
 ## Scope
 
@@ -227,8 +229,7 @@ column holds half of it.
     At any wider gap, it stays.
 - **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a blank lacuna, or another
   wide space within quoted text. Printed dots are dots, with the count matching
-  the page (`[...]`). The pipeline only accepts `\t` in Coptic spans so far:
-  report one in another script anyway, and say so.
+  the page (`[...]`).
 - **Ordinary spaces**: report only a space that is plainly wrong: one that
   splits a word, a number, or an abbreviation, or a missing one that runs two
   words together. Where Crum's setting runs tokens together, around a siglum,
@@ -341,6 +342,32 @@ and the text he means is plain, the block goes where the text is.
   Coptic form (`ⲉ-`, `ⲛⲁ-`). Judge which from the form, not the line.
 - Crum's own asterisk is written `\*`.
 
+### Typography
+
+We want the transcription to be impeccable, so every character must be the
+typographically correct one, not a keyboard stand-in that looks close enough.
+Pay close attention to this: stand-ins are easy to read past. One is a finding
+even where the print doesn't tell the two apart.
+
+- **Ranges** always take an en dash, never a hyphen, and no spaces:
+  `Sa 15 7–9`, `Stern 386–393`, `^5^–^8`. This holds for pages, verses, years,
+  and anything else that runs from one point to another, however Crum's dash
+  looks. Tell a range by its sense: a hyphen within a single number, such as
+  the inventory number `162-1928`, stays. If you can't tell which it is, report
+  it as **suspected**.
+- **Hyphens** stay in compounds (`water-carrier`) and Coptic forms (`ⲉ-`).
+- **Quotation marks** are curly: `‘the king’`, not `'the king'`.
+- **Ayin and hamza** in transcribed Arabic are `ʿ` and `ʾ`, not apostrophes:
+  `ʿAmr`, not `'Amr`.
+- **The multiplication sign** is `×`, not the letter `x`.
+
+The same goes for any other stand-in that you notice. These are settled, so
+don't report them:
+
+- The apostrophe is straight (`O'Leary`, `saint's`, `'33`, `κατ' ὀλίγον`),
+  because the enrichment matches references by it.
+- An ellipsis is separate dots (see Deliberate departures).
+
 ### Type and markup
 
 - **Dialect sigla** are `[[S]]`, `[[A^2]]`, `[[S^a]]`, `[[B]]`… (the list is
@@ -379,8 +406,18 @@ and the text he means is plain, the block goes where the text is.
 - **Script spans**: `[[…]]` holds Coptic, Greek, Arabic, Hebrew, Syriac and
   the rest, and Egyptian in Latin transcription; `[[[…]]]` is a headword;
   `[[[[…]]]]` is Old Coptic. Check that each span starts and ends where the
-  script does. Separate items get separate spans: `[[ⲁ, ⲃ]]` should be
-  `[[ⲁ]], [[ⲃ]]`.
+  script does.
+- **Commas and script spans**: a comma that separates items in a list, whether
+  words or citations, goes between spans: `[[ἱέραξ, ἀετος]]` should be
+  `[[ἱέραξ]], [[ἀετος]]`. One that belongs to the quoted text, as in a long
+  sentence, stays inside: `[[κεφαλαίωσον λόγον, ἐν ὀλίγοις πολλά]]`. Report
+  either kind in the wrong place, even though the page looks the same both
+  ways.
+
+  Only Coptic and Greek spans may hold a comma; in any other script, it always
+  goes outside. Even in those two, the vast majority are separators, so keep
+  one inside only if the words on both sides read as a single quotation. If you
+  can't tell, report it as **suspected**.
 
 ### Inside the script spans
 
@@ -407,9 +444,8 @@ letters, dots, vowel signs, and word breaks.
 
 - Marks can hang well below the line, such as the dots of a final yeh. Before
   you report one missing, look at the spot in the full scan.
-- A comma goes between spans, not inside one: `[[…]], [[…]]`. List the spans in
-  the order the page has them from left to right. If the list wraps, give the
-  items at the end of the first line, then those on the next.
+- List the spans in the order the page has them from left to right. If the list
+  wraps, give the items at the end of the first line, then those on the next.
 - If a word makes no sense beside Crum's gloss, or the Coptic or Greek, look at
   the page again. But never normalize: Crum quotes manuscripts whose spelling
   is often not standard.
@@ -556,10 +592,6 @@ and serves it.
    problem.
 3. In the chat, give only the page's URL, the count of findings by
    certainty, and any row that the addenda call for and the sheet lacks.
-4. When the user says they're done, stop the server and run
-   `make crum test`. Then check the `wiki.tsv` diff against the findings:
-   every applied fix is there, and nothing else changed in the reviewed rows.
-   Report only what doesn't match. Don't commit.
 
 Don't pad, and don't invent findings to look thorough. But never drop a
 doubt: where the page and the cell may differ, report it as suspected or
