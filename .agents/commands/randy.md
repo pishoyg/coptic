@@ -306,7 +306,7 @@ Check them against that column.
 **Separators.** Fitting an addendum into the text sometimes takes a separator
 that Crum didn't print: a comma, a semicolon, a period, a `\t`. For looks, we
 write it outside the block, so it reads as if it were his (rule 3). Under ⲕⲗϫⲉ
-(405), the page has `error), _angle_`, and the cell has
+(405), the page has `error), __angle__`, and the cell has
 `error), ////Pcod [[F]] 29 [[ⲕⲉⲗϫⲓ]]//, __angle__`: one of the two commas is
 ours.
 
@@ -354,19 +354,33 @@ and the text he means is plain, the block goes where the text is.
   (`BMOr 6201 A 176`) is not a siglum. And a superscript letter *after* a
   siglum is a manuscript, not part of the siglum: `[[A]]^b` is Akhmimic
   manuscript _b_, while `[[S^a]]` is the dialect Sᵃ.
-- **Italics**: `__…__` is a gloss, an English meaning (`__tar__`). `_…_` is any
-  other italic run: Latin abbreviations (`_cf_`, `_ib_`, `_q v_`, `_l_`),
-  titles, letters (`_a_`). Both print in italics, so tell them apart by
-  sense. Italic versus roman matters even for a single letter: the enrichment
-  reads `_l_` as *legendum* and `_v_` as *vide*, but not their roman twins.
+- **Glosses**: `__…__` is a gloss, and nothing else: it gives the meaning of a
+  word, in any language, whether English (`__tar__`), Latin
+  (`__conturbare__`), or German (`__Brandstempel__`). The site shows glosses
+  in a color of their own, to draw the reader's eye.
+- **Italics**: `_…_` is any other italic run:
+  - remarks (`_cf_`, `_ib_`, `_q v_`, `_l_`, `_alibi_`) and headings
+    (`_As adj_`),
+  - titles of cited works (`_Wörterb_`),
+  - phonetic transcriptions of foreign words (`_gubē_`, `_bašāšā_`), except
+    Egyptian, Demotic or older, which goes in a script span (`[[bašouš]]`,
+    `[[mrḫt]]`),
+  - single letters that label something, such as a column or a section
+    (`p 427 _a_`).
+
+  Glosses print in italics too, so tell the two apart by sense: does it say
+  what a word means? Italic versus roman matters even for a single letter: the
+  enrichment reads `_l_` as *legendum* and `_v_` as *vide*, but not their roman
+  twins.
 - **Bold**: `*…*`, for Crum's bold section numerals (`*I*`, `*II*`) and
   letters (`*a.*`).
 - **Superscripts**: `^` (`P 131^3 77`, `var^2`). `^^` stacks one letter over
   another.
 - **Script spans**: `[[…]]` holds Coptic, Greek, Arabic, Hebrew, Syriac and
-  the rest; `[[[…]]]` is a headword; `[[[[…]]]]` is Old Coptic. Check that
-  each span starts and ends where the script does. Separate items get
-  separate spans: `[[ⲁ, ⲃ]]` should be `[[ⲁ]], [[ⲃ]]`.
+  the rest, and Egyptian in Latin transcription; `[[[…]]]` is a headword;
+  `[[[[…]]]]` is Old Coptic. Check that each span starts and ends where the
+  script does. Separate items get separate spans: `[[ⲁ, ⲃ]]` should be
+  `[[ⲁ]], [[ⲃ]]`.
 
 ### Inside the script spans
 
