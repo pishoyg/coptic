@@ -202,67 +202,51 @@ _BASES: list[str] = [
     "O",  # Old Coptic
 ]
 
-# NOTE: Kasser's X only occurs as a superscript.
-# TODO: (#786) Replace this whitelist with a rule. A superscript is a lowercase
-# siglum (one of the bases, `a2` for A², or Kasser's `x`), or two of them,
-# optionally prefixed with `·`, `:` or `*`. A rule would accept new
-# combinations without an edit here for each, while still rejecting typos.
-_SUPERSCRIPTS: list[str] = [
-    "a",
-    "·a",
-    "a2",
-    "ap",
-    "b",
-    "bh",
-    "f",
-    ":f",
-    "fg",
-    "fh",
-    "g",
-    "gh",
-    "gp",
-    "h",
-    "hf",
-    "*hf",
-    "hg",
-    "hm",
-    "m",
-    "mp",
-    "o",
-    "p",
-    "*p",
-    "pg",
-    "ph",
-    "s",
-    ":s",
-    "sf",
-    "sx",
-    ":sx",
-    "x",
-    "xf",
-    "xg",
-    "xm",
-    "xs",
+# A superscript names the dialects that influence the base: S^a is Sahidic with
+# Akhmimic traces.
+_INFLUENCES: list[str] = [base.replace("^", "").lower() for base in _BASES] + [
+    "x",  # An undetermined dialect. It only occurs as a superscript.
+]
+
+# What may precede the influences in a superscript.
+_INFLUENCE_MARKS: list[str] = [
+    "",
+    # The mixture is artificial: S^:a is the work of an Akhmimic scribe who
+    # knows Sahidic poorly, rather than of an intermediate dialect.
+    ":",
+    # Kasser explains the asterisk before a siglum, but not within one.
+    "*",
+]
+
+# One influence, or two distinct ones: S^a, S^:f, H^xm.
+_SUPERSCRIPTS: set[str] = {
+    mark + "".join(influences)
+    for mark in _INFLUENCE_MARKS
+    for count in (1, 2)
+    for influences in itertools.permutations(_INFLUENCES, count)
+}
+
+# Reservations about a form, which Kasser parenthesizes.
+_RESERVATIONS: list[str] = [
+    "(h)",  # Hapax: attested only once, so possibly a slip.
+    "(h ?)",
+    "(qq)",  # Quelques cas: a minority form, in up to a third of the cases.
+    # Vulgar, in a manuscript that suggests otherwise: S~o(vl) is a strikingly
+    # aberrant form in an old manuscript, whose forms are presumed old.
+    "(vl)",
+    "(vl ?)",
 ]
 
 _SUBSCRIPTS: list[str] = [
-    "o",
-    "vl",
-    # "vg" occurs once, as a typo for "vl" (vulgaire).
-    "vg",
-    "(?)vl",
-    "o·vl",
-    "(h)",
-    "(hl)",
-    "(qq)",
-    "(vl ?)",
-    "o(h)",
-    "o(h ?)",
-    "o(qq)",
-    "o(vl)",
-    "o(vl ?)",
-    "(vl)",
+    "o",  # Old: only attested in manuscripts that predate the 6th century.
+    "vl",  # Vulgaire: vulgar language, or a slip of the scribe's.
+    "o·vl",  # Attested in both old manuscripts and late vulgar ones.
     "vl·o",
+    *_RESERVATIONS,
+    *(f"o{reservation}" for reservation in _RESERVATIONS),
+    # The rest are irregular spellings of the above.
+    "(?)vl",  # Occurs twice. Presumably the same as "(vl ?)".
+    "vg",  # Occurs once, as a typo for "vl".
 ]
 
 # Kasser also prints a subscript without a siglum, after a form or a
@@ -274,7 +258,7 @@ _ORPHAN_SUBSCRIPTS: list[str] = [
     "(h)",
     "(qq)",
     "(vl ?)",
-    "vl?",
+    "vl?",  # Occurs once. Presumably the same as "(vl ?)".
 ]
 _CANONICAL: dict[str, str] = {"A^2": "L"}
 
