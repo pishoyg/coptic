@@ -4159,7 +4159,7 @@ export const DATA = [
   {
     "title": "James, M. R. (1920). <span class=\"title\"><a href=\"https://archive.org/details/lostapocryphaofo00jame\">The Lost Apocrypha of the Old Testament: Their Titles and Fragments</a></span>. London: Society for Promoting Christian Knowledge.",
     "variants": [
-      "M R James Lost Aproc"
+      "M R James Lost Apocr"
     ]
   },
   {
