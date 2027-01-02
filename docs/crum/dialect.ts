@@ -1,5 +1,6 @@
 /** Package dialect defines Crum dialects. */
 import * as css from '../css.js';
+import * as log from '../logger.js';
 import * as dial from '../dialect.js';
 
 type SingleCharDialect =
@@ -167,6 +168,160 @@ export const NON_STANDARD: Record<string, Dialect> = {
   // non-standard siglum.
   A2: new Dialect('A2' as DIALECT, 'Subakhmimic (Lycopolitan)', []),
 };
+
+/**
+ * KASSER maps the dialects in Kasser's sigla to their names. A dialect is
+ * lowercased when it occurs in a superscript.
+ * NOTE: Keep the sigla below in sync with
+ * `dictionary/marcion_sourceforge_net/kasser.py`, which validates them.
+ */
+const KASSER: Readonly<Partial<Record<string, string>>> = {
+  S: DIALECTS.S.name,
+  A: DIALECTS.A.name,
+  A2: DIALECTS.L.name,
+  B: DIALECTS.B.name,
+  F: DIALECTS.F.name,
+  M: DIALECTS.M.name,
+  P: DIALECTS.P.name,
+  O: DIALECTS.O.name,
+  // Kasser introduces H as ‘achmouninique’, and G as ‘bachmourique?’.
+  H: 'Hermopolitan',
+  G: 'Bashmuric',
+  // X is an undetermined dialect. It only occurs in superscripts, usually next
+  // to another dialect. See `interpretSuperscript` for when it stands alone.
+  X: 'other',
+};
+
+const INFLUENCE_RE = /a2|[a-z]/g;
+const SUPERSCRIPT_RE = /^([:*]?)((?:a2|[sabfmphgox]){1,2})$/;
+
+// NOTE: Only the names of dialects are capitalized. Remarks are lowercase, like
+// the marks that they interpret.
+const ARCHAIC = 'archaic';
+const VULGAR = 'vulgar or lapsus';
+const PERHAPS_VULGAR = 'perhaps vulgar or lapsus';
+
+/**
+ * RESERVATIONS maps the subscripts that may follow `o` to their
+ * interpretations.
+ */
+const RESERVATIONS: Readonly<Record<string, string>> = {
+  '(h)': 'hapax legomenon',
+  '(h ?)': 'perhaps hapax legomenon',
+  '(qq)': 'quelques cas',
+  '(vl)': VULGAR,
+  '(vl ?)': PERHAPS_VULGAR,
+};
+
+const ARCHAIC_AND_VULGAR = 'archaic and vulgar';
+
+const SUBSCRIPTS: ReadonlyMap<string, string[]> = new Map<string, string[]>([
+  ['o', [ARCHAIC]],
+  ['vl', [VULGAR]],
+  ['o·vl', [ARCHAIC_AND_VULGAR]],
+  ['vl·o', [ARCHAIC_AND_VULGAR]],
+  ...Object.entries(RESERVATIONS).flatMap(
+    ([mark, meaning]: [string, string]): [string, string[]][] => [
+      [mark, [meaning]],
+      [`o${mark}`, [ARCHAIC, meaning]],
+    ]
+  ),
+  // Irregular spellings of the above.
+  ['(?)vl', [PERHAPS_VULGAR]],
+  ['vl?', [PERHAPS_VULGAR]],
+  ['vg', [VULGAR]],
+]);
+
+/**
+ * @param mark - A superscript in one of Kasser's sigla.
+ * @returns The interpretation of the superscript, if it's valid.
+ */
+function interpretSuperscript(mark: string): string[] | undefined {
+  const match: RegExpExecArray | null = SUPERSCRIPT_RE.exec(mark);
+  if (!match) {
+    return undefined;
+  }
+  const names: string = match[2]!
+    .match(INFLUENCE_RE)!
+    .map((influence: string): string => KASSER[influence.toUpperCase()]!)
+    .join(' / ');
+  const tendency: string =
+    match[2] === 'x'
+      ? 'with a tendency towards an undetermined dialect'
+      : `with ${names} tendency`;
+  // A colon marks an artificial mixture: the work of a scribe who writes a
+  // dialect that they know poorly, rather than an intermediate dialect.
+  // Kasser doesn't explain an asterisk inside a superscript, so neither do we.
+  return [match[1] === ':' ? `${tendency} introduced by the scribe` : tendency];
+}
+
+/**
+ * Interpret a siglum from Kasser's supplements to Crum. It consists of an
+ * optional asterisk, a dialect, and any number of superscripts and subscripts.
+ * It may also be an orphan subscript, bearing no dialect.
+ *
+ * NOTE: We interpret each mark independently of the dialect. Some sigla may
+ * require special handling, because the Compléments Morphologiques defines them
+ * as a whole:
+ * - Hˣ, Hˣᵐ, etc. are a particular variety of H.
+ * - Bₒ is archaic Bohairic.
+ *
+ * @param el - The element bearing the siglum.
+ * @param morphologiques - Whether the siglum is from the Compléments
+ * Morphologiques, rather than the Compléments.
+ * @returns The interpretation of each part of the siglum, starting with the
+ * dialect. Unknown parts are reported and omitted.
+ */
+export function interpretKasser(
+  el: HTMLElement,
+  morphologiques: boolean
+): string[] {
+  // NOTE: The dialect may span several nodes: A² is `A<sup>2</sup>`.
+  let base = '';
+  const marks: string[] = [];
+  const add = (meanings: string[] | undefined, mark: string): void => {
+    if (!meanings) {
+      log.error('Unknown mark', mark, 'in Kasser siglum', el.textContent);
+      return;
+    }
+    marks.push(...meanings);
+  };
+  el.childNodes.forEach((node: ChildNode): void => {
+    const text: string = node.textContent ?? '';
+    if (node.nodeName === 'SUP') {
+      if (text === '2') {
+        // This is part of the dialect (A²), rather than an influence.
+        base += text;
+        return;
+      }
+      add(interpretSuperscript(text), text);
+    } else if (node.nodeName === 'SUB') {
+      add(SUBSCRIPTS.get(text), text);
+    } else {
+      base += text;
+    }
+  });
+
+  base = base.trim();
+  if (base.startsWith('*')) {
+    base = base.slice(1);
+    // The asterisk changed meaning between the two books.
+    marks.push(
+      morphologiques
+        ? 'classified differently by Crum'
+        : 'later corrected by the scribe'
+    );
+  }
+  if (!base) {
+    return marks; // This is an orphan subscript.
+  }
+  const name: string | undefined = KASSER[base];
+  if (name === undefined) {
+    log.error('Unknown dialect', base, 'in Kasser siglum', el.textContent);
+    return marks;
+  }
+  return [name, ...marks];
+}
 
 export const ANY_DIALECT_QUERY: string = css.disjunction(
   ...Object.keys(DIALECTS)

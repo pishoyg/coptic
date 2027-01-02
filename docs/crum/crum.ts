@@ -248,6 +248,23 @@ export function handleDialect(
   highlighter: high.Highlighter
 ): void {
   root.querySelectorAll<HTMLElement>(`.${cls.DIALECT}`).forEach((el) => {
+    const quire: DOMTokenList | undefined = el.closest(
+      css.c(cls.QUIRE)
+    )?.classList;
+    const morphologiques: boolean =
+      quire?.contains(cls.MORPHOLOGIQUES) ?? false;
+    if (morphologiques || quire?.contains(cls.COMPLEMENTS)) {
+      // Kasser's sigla have a richer notation, and are already pretty.
+      tool.addTooltip(
+        el,
+        dial
+          .interpretKasser(el, morphologiques)
+          .map((line: string): HTMLElement => html.div(line)),
+        [cls.DIALECT]
+      );
+      return;
+    }
+
     const code: string = el.textContent.trim();
 
     const standard: boolean = code in dial.DIALECTS;
@@ -256,9 +273,7 @@ export function handleDialect(
       : dial.NON_STANDARD[code];
 
     if (!dialect) {
-      // TODO: (#786) Raise the severity to `error` once Kasser's dialects are
-      // handled.
-      log.warn(
+      log.error(
         'Unknown dialect',
         code,
         'should be added to non-standard dialect list'
@@ -272,8 +287,8 @@ export function handleDialect(
     dialect.prettify(el);
     tool.addTooltip(el, [dialect.name], [cls.DIALECT]);
 
-    if (el.closest(css.c(cls.QUIRE)) || !standard) {
-      // There is no highlighting in Wiki or Kasser. And definitely not for
+    if (quire || !standard) {
+      // There is no highlighting in Wiki. And definitely not for
       // nonstandard dialects.
       return;
     }
