@@ -21,3 +21,9 @@
 - [Crum's preface](crum-preface.md) — full text
 - [Crum's List of Abbreviations](crum-list-of-abbreviations.md) — full text; `grep -F '**BMis**'` to look up a siglum
 - [Crum's Additions and Corrections](crum-additions-and-corrections.md) — full text; grep `^132 a:` for the notes on a page and column
+- [Kasser's front and back matter](kasser-front-matter.md) — digest: what his sigla, asterisks, and source abbreviations mean in 1964 and 1966
+- [Kasser 1964 introduction](kasser-complements-introduction.md) — full text, with the avant-propos
+- [Kasser 1964 addenda](kasser-complements-addenda.md) — full text; grep `^- p. 26,` for the notes on a page
+- [Kasser 1964 sigla and authors](kasser-complements-sigles.md) — full text; `grep -F '**Wor.Mi.**'` to look up a siglum
+- [Kasser 1966 introduction and sigla](kasser-morphologiques-introduction.md) — full text; dialects P, M, H, G
+- [Kasser 1966 paradigms](kasser-morphologiques-paradigmes.md) — full text; pronouns, numerals, verbal prefixes
