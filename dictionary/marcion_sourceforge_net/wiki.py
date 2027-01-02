@@ -169,6 +169,8 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "Ⲁ-ⲱ",  # The Coptic letters, either case,
         "Ϣ-ϯ",  # and those of them borrowed from Demotic.
         "𐅵",  # Greek one half sign.
+        "⫽",  # Double solidus, an accounting sign in papyri, which
+        # probably means "makes": https://remnqymi.com/crum/1516.html
         "\U0001018e",  # 𐆎, the nomisma sign. See `replace_stack`.
         "\u0374",  # Greek numeral sign, the keraia, which is what the
         "\u02b9",  # source holds; NFD folds it to modifier letter prime,
