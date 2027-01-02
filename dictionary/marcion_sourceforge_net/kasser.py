@@ -404,6 +404,13 @@ def replace_unopened(match: regex.Match[str]) -> str:
 _CRUM_PAGE_SUB_RE: str = r"\\(\d+[ab]) "
 
 
+# A reference to a line of Crum's, with which Kasser opens an entry in place of
+# a headword: `\145b l. 31, corriger «Jos 9 11» en «Jos 9 5».`.
+_LINE_REFERENCE_RE: regex.Pattern[str] = regex.compile(
+    rf"(?:{_CRUM_PAGE_SUB_RE})?l\. \d",
+)
+
+
 def replace_crum_page(match: regex.Match[str]) -> str:
     """Render the Crum page that Kasser prints in the margin.
 
@@ -573,6 +580,14 @@ COLUMN: dict[Book, type[randy.Column]] = {
 }
 ensure.equal_sets(Book, COLUMN.keys(), "Kasser columns")
 
+# The number of pages that each book's alphabetical entries span. The
+# Morphologiques closes with paradigms, which have no headwords.
+NUM_PAGES: dict[Book, int] = {
+    Book.COMPLEMENTS: 115,  # Pages 1 to 115.
+    Book.MORPHOLOGIQUES: 37,  # Pages 25 to 61.
+}
+ensure.equal_sets(Book, NUM_PAGES.keys(), "Kasser page counts")
+
 
 @typing.final
 class Entry(randy.Entry[randy.Column]):
@@ -691,16 +706,26 @@ class Entry(randy.Entry[randy.Column]):
         return "116"
 
     @property
+    @typing.override
     def headword(self) -> str:
         """The entry's raw headword.
 
         Returns:
             The first bracketed text in the entry, as transcribed.
         """
+        ensure.ensure(not self.line_reference(), self, "has no headword")
         match: regex.Match[str] | None = _BRACKETED_RE.search(self.entry)
         ensure.ensure(match, self, "has no headword")
         assert match
         return match[0].removeprefix("[[").removesuffix("]]")
+
+    def line_reference(self) -> bool:
+        """Check whether the entry opens with a reference to a line of Crum's.
+
+        Returns:
+            Whether the entry has a line reference in place of a headword.
+        """
+        return bool(_LINE_REFERENCE_RE.match(self.entry))
 
     @typing.override
     def __str__(self) -> str:

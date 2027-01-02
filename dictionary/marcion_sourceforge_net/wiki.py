@@ -10,13 +10,11 @@ import regex
 
 from dictionary import cls as dict_cls
 from dictionary.marcion_sourceforge_net import cls, constants, randy
-from utils import ensure, file, lang, log, orth, page, paths
+from utils import ensure, file, log, page, paths
 
 # The HTML data attribute that holds a manual label's key, consumed by both the
 # TypeScript front-end and the Xooxle indexer.
 DATA_KEY: str = "data-key"
-
-COMMA_OR_SPACE: regex.Pattern[str] = regex.compile(r"[ ,]")
 
 # RAW_RE should match a Wiki raw string.
 # All non-Latin text is expected to be surrounded by double square brackets.
@@ -648,6 +646,11 @@ class Entry(randy.Entry[Column]):
         ensure.ensure(self._headwords, "Headwords for", self, "not populated!")
         return self._headwords
 
+    @property
+    @typing.override
+    def headword(self) -> str:
+        return self.headwords()[0]
+
     def headword_variants(self) -> abc.Generator[str]:
         # TODO: (#0) Deduplicate this code. The logic below has a large overlap
         # with `lexicographic_key`, as well as
@@ -747,33 +750,6 @@ class Entry(randy.Entry[Column]):
             True if this entry is an addendum, false otherwise.
         """
         return self.page.roman()
-
-    @functools.cached_property
-    def lexicographic_key(self) -> str:
-        """Get the key used to sort the word lexicographically.
-
-        Returns:
-            A stripped representation of the headword, used to determine the
-            word's alphabetical position in the dictionary.
-        """
-        # Remove all parentheses.
-        headword: str = self.headwords()[0]
-        # If the headword consists of multiple words, select the first one.
-        headword = COMMA_OR_SPACE.split(headword, 1)[0]
-        # Clean up the headword.
-        headword = headword.replace("(", "").replace(")", "")
-        headword = headword.removesuffix("^1")
-        headword = headword.removeprefix("-")
-        headword = headword.rstrip("-⸗†")
-        headword = orth.clean_diacritics(headword)
-
-        ensure.ensure(
-            lang.is_lang("COPTIC", headword),
-            "can not determine the lexicographic key of",
-            self,
-        )
-
-        return headword
 
     @typing.override
     def __str__(self) -> str:

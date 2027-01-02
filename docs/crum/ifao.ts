@@ -97,7 +97,7 @@ const MORPHOLOGIQUES: Book = {
  * Coptic represents a word in Kasser's Coptic index, which Kasser sorts like
  * Crum.
  *
- * The index spells some words with Kasser's annotations, such as the hyphen of
+ * A query may be spelled with Kasser's annotations, such as the hyphen of
  * ⲁ-, the parentheses of ⲧⲁ(ⲟ)ⲩⲟ, the superlinear stroke of ⲙ︥ⲛ︤-, the
  * oblique double hyphen of ϫⲱ⸗, the dagger of ⲕⲙⲕⲁⲙⲧ†, or the lacuna of
  * ϣⲗⲓ[.... They play no role in sorting, so they are dropped.

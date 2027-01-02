@@ -41,6 +41,12 @@ class Substitution:
         return self.pattern.sub(self.repl, raw)
 
 
+_COMMA_OR_SPACE: regex.Pattern[str] = regex.compile(r"[ ,]")
+
+# The characters that annotate a headword, which play no role in sorting.
+_ANNOTATION_RE: regex.Pattern[str] = regex.compile(r"[-()\[\].⸗†*]")
+
+
 def bracketed(exp: str, repeat: int = 2) -> str:
     """Construct a regex to match text surrounded by square brackets.
 
@@ -341,6 +347,30 @@ class Entry[Col: Column](abc.ABC):
         # the columns restart, so that it steps back from column `b` to `a`.
         # Crum opens each letter so.
         return False
+
+    @property
+    @abc.abstractmethod
+    def headword(self) -> str:
+        # The entry's raw headword, or the first if it has many.
+        raise NotImplementedError
+
+    @functools.cached_property
+    def lexicographic_key(self) -> str:
+        """Get the key used to sort the entry lexicographically.
+
+        Returns:
+            A stripped representation of the headword, used to determine the
+            entry's alphabetical position in the dictionary.
+        """
+        # If the headword consists of multiple words, select the first one.
+        key: str = _COMMA_OR_SPACE.split(self.headword, 1)[0]
+        key = _ANNOTATION_RE.sub("", orth.clean_diacritics(key))
+        ensure.ensure(
+            key and lang.is_lang("COPTIC", key),
+            "can not determine the lexicographic key of",
+            self,
+        )
+        return key
 
     @abc.abstractmethod
     def subs(self) -> Iterable[Substitution]:

@@ -6,6 +6,7 @@ import functools
 import itertools
 import operator
 import pathlib
+import typing
 from collections import abc
 
 import gspread
@@ -15,6 +16,7 @@ from dictionary.marcion_sourceforge_net import (
     constants,
     crum,
     kasser,
+    randy,
     sheet,
     wiki,
 )
@@ -205,7 +207,7 @@ def _write_row_nums(
 
 
 class Page:
-    """Page represents the range of a page in Crum's dictionary."""
+    """Page represents the range of a page in a dictionary."""
 
     def __init__(self, num: int, start: str, end: str) -> None:
         self.num: int = num
@@ -216,29 +218,34 @@ class Page:
         return {"page": self.num, "start": self.start, "end": self.end}
 
 
-def _scan_index() -> abc.Generator[Page]:
+def _scan_index(
+    entries: abc.Iterable[randy.Entry[typing.Any]],
+) -> abc.Generator[Page]:
     """
-    Generate the Crum scan index, filling in gaps.
+    Generate the scan index of a dictionary, filling in gaps.
+
+    Args:
+        entries: The entries of the dictionary, in order. They must exclude the
+            ones that fall outside the alphabetical order.
 
     Yields:
-        Page objects representing pages in Crum's dictionary and their range.
+        Page objects representing pages in the dictionary and their range.
     """
     last: Page | None = None
     for page_num, group_iter in itertools.groupby(
-        (e for e in wiki.entries() if not e.addendum()),
+        entries,
         key=lambda e: e.page.num(),
     ):
-        assert 1 <= page_num <= constants.CRUM_LAST_PAGE
         if last:
-            assert page_num >= last.num
-        group = list(group_iter)
+            assert page_num > last.num
+        group: list[randy.Entry[typing.Any]] = list(group_iter)
         cur: Page = Page(
             page_num,
             group[0].lexicographic_key,
             group[-1].lexicographic_key,
         )
         # Some pages don't have headwords and aren't represented in the list of
-        # Wiki objects. Fill in such gaps.
+        # entries. Fill in such gaps.
         if last:
             for num in range(last.num + 1, cur.num):
                 yield Page(num, last.end, last.end)
@@ -262,10 +269,34 @@ def _write_html() -> None:
     log.wrote(paths.LEXICON_DIR)
 
 
-def _write_page_index() -> None:
-    df: pd.DataFrame = pd.DataFrame(p.entry() for p in _scan_index())
-    assert len(df) == constants.CRUM_LAST_PAGE
-    file.to_tsv(df, paths.file(paths.CRUM_SCAN_DIR, "coptic.tsv"))
+def _write_page_index(
+    entries: abc.Iterable[randy.Entry[typing.Any]],
+    num_pages: int,
+    dst: pathlib.Path,
+) -> None:
+    pages: list[Page] = list(_scan_index(entries))
+    assert len(pages) == num_pages
+    file.to_tsv(pd.DataFrame(p.entry() for p in pages), dst)
+
+
+def _write_page_indexes() -> None:
+    _write_page_index(
+        (e for e in wiki.entries() if not e.addendum()),
+        constants.CRUM_LAST_PAGE,
+        paths.CRUM_SCAN_DIR / "coptic.tsv",
+    )
+    for book in kasser.Book:
+        _write_page_index(
+            (
+                e
+                for e in kasser.entries(book)
+                # The addenda fall outside the order of the book, and the
+                # line references have no headword.
+                if e.page.ordered() and not e.line_reference()
+            ),
+            kasser.NUM_PAGES[book],
+            paths.KASSER_SCAN_DIR / f"{book}.tsv",
+        )
 
 
 def _write_sheet_index() -> None:
@@ -340,7 +371,7 @@ def main():
 
     _write_html()
     crum.XOOXLE.build()
-    _write_page_index()
+    _write_page_indexes()
     _write_sheet_index()
     _write_headword_index()
 
