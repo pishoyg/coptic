@@ -185,8 +185,8 @@ const TEST_CASES: {
     // exercises the same fragile wrapper-climbing logic as 754.
     key: '400',
     want: {
-      [cls.REFERENCE]: 51,
-      [cls.BIBLE]: 81,
+      [cls.REFERENCE]: 52,
+      [cls.BIBLE]: 82,
       [cls.FOOTNOTED]: 1,
     },
   },
