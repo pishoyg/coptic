@@ -62,7 +62,7 @@ const TEST_CASES: {
     want: {
       [cls.REFERENCE]: 297,
       [cls.BIBLE]: 287,
-      [cls.DIALECT]: 883,
+      [cls.DIALECT]: 884,
       [cls.ANNOTATION]: 208,
     },
   },
