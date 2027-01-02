@@ -566,7 +566,7 @@ const DATA: Abbreviation[] = [
   { interpretation: 'photo', variants: ['phot'], noCaseVariant: true },
   { interpretation: 'pluperfect', variants: ['pluperf', 'plupf'] },
   // Encountered once (as of the time of writing).
-  { interpretation: 'postpositive', variants: ['post-posit'] },
+  { interpretation: 'postpositive', variants: ['postposit'] },
   { interpretation: 'possessive', variants: ['possess'] },
   { interpretation: 'pages', variants: ['pp'], suffix: true },
   { interpretation: 'predicate', variants: ['predic'] },
