@@ -197,7 +197,8 @@ const SUPERSCRIPT_RE = /^([:*]?)((?:a2|[sabfmphgox]){1,2})$/;
 
 // NOTE: Only the names of dialects are capitalized. Remarks are lowercase, like
 // the marks that they interpret.
-const ARCHAIC = 'archaic';
+
+const OLD = 'old';
 const VULGAR = 'vulgar or lapsus';
 const PERHAPS_VULGAR = 'perhaps vulgar or lapsus';
 
@@ -213,17 +214,17 @@ const RESERVATIONS: Readonly<Record<string, string>> = {
   '(vl ?)': PERHAPS_VULGAR,
 };
 
-const ARCHAIC_AND_VULGAR = 'archaic and vulgar';
+const OLD_AND_VULGAR = 'old and vulgar';
 
 const SUBSCRIPTS: ReadonlyMap<string, string[]> = new Map<string, string[]>([
-  ['o', [ARCHAIC]],
+  ['o', [OLD]],
   ['vl', [VULGAR]],
-  ['o·vl', [ARCHAIC_AND_VULGAR]],
-  ['vl·o', [ARCHAIC_AND_VULGAR]],
+  ['o·vl', [OLD_AND_VULGAR]],
+  ['vl·o', [OLD_AND_VULGAR]],
   ...Object.entries(RESERVATIONS).flatMap(
     ([mark, meaning]: [string, string]): [string, string[]][] => [
       [mark, [meaning]],
-      [`o${mark}`, [ARCHAIC, meaning]],
+      [`o${mark}`, [OLD, meaning]],
     ]
   ),
   // Irregular spellings of the above.
