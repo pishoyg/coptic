@@ -20,8 +20,8 @@ recommend a footnote, a `(sic)`, or a note on what Crum meant, and don't
 question his text. If the cell matches the page, there is no finding, however
 wrong the page looks to you. The exceptions are a tab the book doesn't widen
 (see Spacing), a separator beside an addendum (see Addenda), a typographically
-wrong character (see Typography), and a comma or question mark on the wrong
-side of a script span's brackets (see Type and markup).
+wrong character (see Typography), and punctuation on the wrong side of a script
+span's brackets (see Type and markup).
 
 ## Scope
 
@@ -411,22 +411,29 @@ don't report them:
   the rest, and Egyptian in Latin transcription; `[[[…]]]` is a headword;
   `[[[[…]]]]` is Old Coptic. Check that each span starts and ends where the
   script does.
-- **Commas and script spans**: a comma that separates items in a list, whether
-  words or citations, goes between spans: `[[ἱέραξ, ἀετος]]` should be
-  `[[ἱέραξ]], [[ἀετος]]`. One that belongs to the quoted text, as in a long
-  sentence, stays inside: `[[κεφαλαίωσον λόγον, ἐν ὀλίγοις πολλά]]`. Report
-  either kind in the wrong place, even though the page looks the same both
-  ways.
-
-  Only Coptic and Greek spans may hold a comma; in any other script, it always
-  goes outside. Even in those two, the vast majority are separators, so keep
-  one inside only if the words on both sides read as a single quotation. If you
-  can't tell, report it as **suspected**.
-- **Question marks and script spans**: a question mark that ends a Coptic
-  question stays inside the span: `who [[ⲉⲓⲙ. ⲁⲛⲉⲧⲉⲡⲛ︤ⲉ︥ ⲛⲁⲧⲟⲩⲙⲡϣⲁ?]]`. One
-  that marks Crum's own doubt goes outside: `[[ⲃ.]] ? leafed twig`. Report
-  either kind in the wrong place, as with commas, and if you can't tell which
-  it is, report it as **suspected**.
+- **Punctuation and script spans**: a mark that belongs to the quoted text stays
+  inside the span, and one that is Crum's own goes outside. Report either kind
+  in the wrong place, even though the page looks the same both ways. If you
+  can't tell which it is, report it as **suspected**. For example:
+  - **Commas**: one within a quoted sentence stays inside:
+    `[[κεφαλαίωσον λόγον, ἐν ὀλίγοις πολλά]]`. One that separates items in a
+    list, whether words or citations, goes between spans: `[[ἱέραξ, ἀετός]]`
+    should be `[[ἱέραξ]], [[ἀετός]]`. The vast majority are separators, so keep
+    one inside only if the words on both sides read as a single quotation. Only
+    Coptic and Greek spans may hold a comma; in any other script, it always
+    goes outside.
+  - **Question marks**: one that ends a quoted question stays inside:
+    `who [[ⲉⲓⲙ. ⲁⲛⲉⲧⲉⲡⲛ︤ⲉ︥ ⲛⲁⲧⲟⲩⲙⲡϣⲁ?]]`. One that marks Crum's doubt goes
+    outside: `[[ⲃ.]] ? leafed twig`. One within a lacuna's brackets stays
+    inside, whatever it marks: `[[[ⲥϩⲓ?]ⲙⲉ ⲛϣ.]]`.
+  - **Dots**: one that abbreviates a word is part of it, and stays inside:
+    `[[ⲗ.]]`. A period that ends Crum's sentence goes outside.
+  - **Middle dots**: one that joins a word to its equivalent, as in a glossary
+    (`P 44`, `Glos`), goes outside, even if the manuscript has it, and whatever
+    the scripts on either side: `[[ⲥⲏⲥ · ⲧϩⲟⲟⲗⲉ]]` should be
+    `[[ⲥⲏⲥ]] · [[ⲧϩⲟⲟⲗⲉ]]`, and `[[ταῦρος]] [[· ⲃⲁⲓⲧ]]` should be
+    `[[ταῦρος]] · [[ⲃⲁⲓⲧ]]`. One within a running quotation stays inside:
+    `[[ⲉⲣⲣⲓⲥⲁⲉ · ϩⲛⲛⲉϩⲣⲟⲉⲓ]]`. So does one within an Egyptian word: `[[ṯb·t]]`.
 
 ### Inside the script spans
 
