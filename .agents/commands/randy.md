@@ -225,8 +225,12 @@ column holds half of it.
     `Elsewhere`) counts too. Text that only continues the statement before it
     doesn't.
   - A `\t` in the cell at a word space or a line break is **certain**, unless
-    a part that needs a tab follows, or it's beside an addendum (see Addenda).
+    a part that needs a tab or a bullet follows, or it's beside an addendum (see
+    Addenda).
     At any wider gap, it stays.
+  - A `\t` before a bullet (`\t*a.*`, `\t*II.*`) always stays, whatever the gap
+    on the page: we inserted those mechanically. Never report one, not even as
+    **suspected**, unless the page starts a paragraph there (`\n`).
 - **`\t` inside a script span** (`[[ⲉⲛ[\t] ⲁⲃ.]]`) is a blank lacuna, or another
   wide space within quoted text. Printed dots are dots, with the count matching
   the page (`[...]`).
