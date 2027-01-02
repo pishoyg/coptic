@@ -20,8 +20,8 @@ recommend a footnote, a `(sic)`, or a note on what Crum meant, and don't
 question his text. If the cell matches the page, there is no finding, however
 wrong the page looks to you. The exceptions are a tab the book doesn't widen
 (see Spacing), a separator beside an addendum (see Addenda), a typographically
-wrong character (see Typography), and a comma on the wrong side of a script
-span's brackets (see Type and markup).
+wrong character (see Typography), and a comma or question mark on the wrong
+side of a script span's brackets (see Type and markup).
 
 ## Scope
 
@@ -418,6 +418,11 @@ don't report them:
   goes outside. Even in those two, the vast majority are separators, so keep
   one inside only if the words on both sides read as a single quotation. If you
   can't tell, report it as **suspected**.
+- **Question marks and script spans**: a question mark that ends a Coptic
+  question stays inside the span: `who [[ⲉⲓⲙ. ⲁⲛⲉⲧⲉⲡⲛ︤ⲉ︥ ⲛⲁⲧⲟⲩⲙⲡϣⲁ?]]`. One
+  that marks Crum's own doubt goes outside: `[[ⲃ.]] ? leafed twig`. Report
+  either kind in the wrong place, as with commas, and if you can't tell which
+  it is, report it as **suspected**.
 
 ### Inside the script spans
 
