@@ -280,6 +280,7 @@ _ALPHABETS: dict[Language, tuple[str, ...]] = {
         "ꜣ",  # Egyptological alef and
         "ꜥ",  # ain, which are Latin-scripted.
         "ʾ",  # Modifier letter right half ring and
+        "\u0357",  # Combining right half ring above
         "ʿ",  # left half ring, which are not.
         "·",
         "'",
