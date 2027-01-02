@@ -17,3 +17,7 @@
 - [Kasser's implicit merges](kasser-implicit-merges.md) — meaning resolutions and prose ("souhaitable de grouper") request merges; grepping merge verbs misses them
 - [Crum headword count vs his 3,308](crum-headword-count.md) — Marcion follows Crum's headwords 1:1; the excess over 3,308 is in Crum himself
 - [Kasser 1966 square brackets](kasser-morphologiques-brackets.md) — lead [X] = Crum headword not in P/M/H/G; mid-entry [X] = unattested H ⲉ/ⲏ twin
+- [Crum's front matter](crum-front-matter.md) — digest: how to read sigla, dialect labels, verse numbers, and addenda notes
+- [Crum's preface](crum-preface.md) — full text
+- [Crum's List of Abbreviations](crum-list-of-abbreviations.md) — full text; `grep -F '**BMis**'` to look up a siglum
+- [Crum's Additions and Corrections](crum-additions-and-corrections.md) — full text; grep `^132 a:` for the notes on a page and column

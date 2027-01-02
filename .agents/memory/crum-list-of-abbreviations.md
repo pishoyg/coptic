@@ -1,0 +1,384 @@
+---
+name: crum-list-of-abbreviations
+description: "Full text of Crum's List of Abbreviations: every siglum for sources, Bible books, dialects, grammatical terms, and signs"
+metadata:
+  type: reference
+---
+
+The list, printed pages xi–xiv (`docs/crum/crum/9.png`–`12.png`).
+The scan wins if this text disagrees with it.
+Links to the sources are left out. `^` marks a superscript. To look up a siglum,
+grep for it in bold, as a fixed string (`grep -F '**BMis**'`). If that finds
+nothing, grep for the bare siglum: some are defined inside another entry
+(`RylSuppl` under `Ryl`). `—` repeats the siglum above it, so `Till Bau` is
+`**— Bau**`. Digest: [[crum-front-matter]].
+
+Each column of the scans starts with this siglum:
+
+| Page | Scan | Column 1 | Column 2 |
+|---|---|---|---|
+| xi | `9.png` | A | C |
+| xii | `10.png` | Ex | JSch |
+| xiii | `11.png` | Mich 550 | PcodMor |
+| xiv | `12.png` | Sa | TRit |
+
+- **A** (with **Sh** prefixed) = E. Amélineau, _Œuvres de Schenoudi_, 1907 ff.
+- _A_ = Achmîmic dialect; _A^2_ = Subachmîmic dialect.
+- **Absal** = _Kitâb al-Abṣâlmudîyah al-Muḳaddasah al-Sanawîyah (Theotokia)_, Alexandria, 1908.
+- **Abst** = _Kitâb al-Abṣâliyât wal-Ṭaruḥât_, Old Cairo, 1913.
+- **Ac** = Acts of the Apostles.
+- **acc** = accusative.
+- **adj** = adjective.
+- **Aeg** = Lagarde, _Aegyptiaca_, 1883.
+- **Aegyptus** = (periodical), Milan, acc. to vols.
+- **AIssa** = Ahmed Issa, _Dict. des Noms des Plantes_, Cairo, 1930.
+- **AJSL** = _American Journ. of Semit. Languages_.
+- **Alex** = MSS. &c. in Graeco-Roman Museum, Alexandria.
+- **Almk 1** = H. Almkvist, _Kleine Beitr. z. Lexikographie d. vulg. Arabischen_, 8th Or. Congr., 1891.
+- **Almk 2** = continuation of above, ed. K. V. Zetterstéen, in _Le Monde Oriental_, 1925.
+- **ALR** = Accademia dei Lincei, _Rendiconti_.
+- **Am** = Amos.
+- **AM** = H. Hyvernat, _Actes des Martyrs_, 1886.
+- **Ann** = _Annales du Service des Antiquités_, Cairo.
+- **Ap** = Apocalypse.
+- **AP** = _Acta Pauli_, ed. C. Schmidt, 1904, acc. to _asterisked_ pp. of book.
+- **Ar**, **ar** = Arabic.
+- **art** = article.
+- **Asmus** = H. Asmus, _Über Fragmente im mitteläg. Dialekt_ (Dissert.), 1904, acc. to pp.
+- **AZ** = _Zeitschr. f. Aegyptische Sprache_, acc. to vols.
+- _B_ = Bohairic dialect.
+- **Bal** = papyri from Balaizah, in Bodleian, in so far as not numbered in series “Bodl. Copt. (P)”.
+- **Balestri** = _Sacr. Bibl. Fragm._ III, ed. I. Balestri, 1904.
+- **Baouit** = _Le Monastère de B._, ed. J. Clédat, I & II (= MIF. xii), 1904 ff.
+- **BAp** = Budge, _Coptic Apocrypha_, 1913.
+- **Bar** = Baruch.
+- **Berl. Or** = MSS. in the Staats (_olim_ Kgl.) bibliothek, Berlin (Crum's copies).
+- **Berl. _Wörterb_** = Erman & Grapow, _Wörterbuch d. Aeg. Sprache_, 1926–31.
+- **Besa** _v_ **Sh** (Shenoute).
+- **Bess** = _Bessarione_ (periodical), acc. to vols.
+- **BG** = Berlin Gnostic Papyrus 8502 (_cf._ Preuss. Akad., _Sitz._ xxxvi, 839), from photographs.
+- **BHom** = Budge, _Coptic Homilies_, 1910.
+- **BIF** = _Bulletin de l'Instit. français…au Caire_.
+- **BKU** = Berliner _Kopt. Urkunden_, acc. to vol., no. and, in long texts, lines.
+- **Blake** = Epiphanius, _De XII Gemmis_, ed. R. P. Blake, Coptic fragts. by H. De Vis, 1934 (in Lake's _Studies & Documents_).
+- **BM** = British Museum, _Catalogue of Coptic MSS._, 1905, acc. to numbers.
+- **BMar** = Budge, _Coptic Martyrdoms_, 1914.
+- **BMEA** = British Museum, Dept. of Egyptian & Assyr. Antiquities (papyri, ostraca, inscriptions).
+- **BMis** = Budge, _Miscellaneous Coptic Texts_, 1915.
+- **Bodl** = Coptic MSS. in Bodleian, as (P) a 1 _e_, where italic = folio.
+- **Bor** = Codex Borgianus (where not printed by Zoega).
+- **BP** = Papyri & ostraca in Staatsmuseum, Berlin.
+- **Br** = _Gnostische Schr. in Kopt. Sprache_ (Pap. Bruce), ed. C. Schmidt, 1892.
+- **BSG** = Budge, _Martyrdom & Miracles of St. George_, 1888.
+- **BSM** = Budge, _St. Michael the Archangel_, 1894.
+- **C** = _Corpus Scriptorum Christian. Oriental._, acc. to the “numéros d'ordre”:
+- — T. 41 _Sinuthii Vita_, ed. J. Leipoldt, 1906.
+- — 42, 73 _Sinuthii Opera_, do., 1908, 1913.
+- — 43, 86 _Acta Martyrum_, edd. I. Balestri & H. Hyvernat, 1907, 1924.
+- — 89, 99, 100 _S. Pachomii Vitae_, ed. L. Th. Lefort, 1925, 1933.
+- **c** = constructed with (of verbs).
+- **CA** = _Canons of Athanasius_ ed. Riedel & Crum (Text & Transl. Soc.), 1904.
+- **Cai** = MSS. &c. in the Egyptian Museum, Cairo.
+- **(Cai)CoptMus** = MSS. &c. in Coptic Museum, Cairo.
+- **CaiEuch** = _Kitâb al-Khulâgy al-Muḳaddas (Euchologion)_, Cairo, 1902.
+- **CaiThe** = (Theotokia) _v_ Absal.
+- **Cant** = Song of Songs.
+- **Cat** = _Catenae in Evangelia, ed._ Lagarde, 1886.
+- **caus** = causative verb.
+- **CCVaI** = _Codices Coptici Vaticani_ &c., T.I, edd. Hebbelynck & Lantschoot, Rome, 1937.
+- **CDan** = L. Clugnet, _Vie de l'Abbé Daniel_, wherein Guidi's Coptic text, acc. to pp. of this work.
+- **Chaîne** = M. Chaîne, _Eléments de gram. dialectale copte_, 1933.
+- **Chr.** = Chronicles.
+- **cit** = cited, quoted in following place.
+- **Cl** = C. Schmidt, _Der I. Clemensbrief._ 1908, acc. to chh. of Greek text.
+- **—** = F. Rösch, _Bruchstücke des I. Clem._ 1910, acc. to chh. of Greek text.
+- **ClPr** = Woide's MSS. belonging to the Clarendon Press (Crum's copies & photographs).
+- **CMSS** = Crum, _Coptic MSS. from Fayyûm_, 1893, acc. to pp.
+- **CO** = Crum, _Coptic Ostraca_, 1902.
+- **Col** = Epistle to Colossians.
+- **Cor** = Epistles to Corinthians.
+- **CR** = _Comptes Rendus de l'Acad. des Inscr._, Paris, acc. to year & page.
+- **Dan** = Daniel.
+- **dem** = demotic.
+- **Deu** = Deuteronomy.
+- **DeV** = H. De Vis, _Homélies Coptes_ (= _Coptica_ I, V), 1922, 1929 (DeV alone = vol. 1).
+- **Dif** = _The Difnar_, ed. O'Leary, I, II, III, 1926–30.
+- **diff** = different reading, not useful for comparison.
+- **DM** = _Demotic Magical Papyrus_, ed. Griffith & Thompson, 1904 ff.
+- **do** = ditto, same as last word cited in this dialect.
+- **Dozy** = R. Dozy, _Supplém. aux dict. arabes_, 1881.
+- **Eccl** = Ecclesiastes.
+- **EES** = Egypt Exploration Soc. (_olim_ Fund), MSS. &c. in their possession (Crum's copies).
+- **El** = _Die Apokalypse d. Elias_, ed. G. Steindorff, 1899.
+- **EnPeterson** = phot. of vellum leaves lent by Enoch P. (Univ. of Michigan). Originals not now traceable.
+- **Ep** = _Monastery of Epiphanius_, ed. Winlock, Crum & Evelyn White, 1926, acc. to numbers.
+- **Eph** = Epistle to Ephesians.
+- **EpJer** = Epistle of Jeremiah.
+- **esp** = especially.
+- **Est** = Esther.
+- **EtLeem** = _Études…dédiées à C. Leemans_, 1885.
+- **EW** = _New Texts from the Monastery of St. Macarius_, ed. H. G. Evelyn White, 1926.
+- **—** = do., his copies of MSS from Nitria (in Coptic Museum, Cairo).
+- **Ex** = Exodus.
+- **Ez** = Ezekiel.
+- **f** = feminine.
+- _F_ = Fayyûmic & related dialects; _F^b_ do. with Bohairic tendency.
+- **Faras** = Griffith, _Oxford Excavations in Nubia_, in Liverpool _Annals of Archaeol. & Anthropol._ (1) xiii 17, (2) _ib._ 49, (3) xiv 57.
+- **FR** = Forbes Robinson, _Coptic Apocr. Gospels_ (= _Texts & Studies_ iv), 1896.
+- **Gal** = Epistle to Galatians.
+- **Ge** = Genesis.
+- **gen** = genitive.
+- **GFr** = Georgi, _Fragm. Evang. S. Iohannis_, 1789.
+- **Gk** = Greek.
+- **Glos** = Greek-Coptic Glossary, ed. Bell & Crum, in _Aegyptus_ vi 179, acc. to lines.
+- **GMir** = Georgi, _Miracula S. Coluthi_, 1793.
+- **GöttA** = Göttinger _Abhandlungen_; GöttN = do. _Nachrichten_.
+- **GPar** = S. Gaselee, _Parerga Coptica_, 1912, 1914.
+- **GriffStu** = _Studies Presented to F. Ll. Griffith_, 1932.
+- **Gu** = I. Guidi, _Frammenti Copti_ I–VII (from ALR 1887 ff.), acc. to continuous pagination.
+- **GuDorm** = I. Guidi, _Teste…sopra i Sette Dormienti_ (Mem. Acad. Linc., 1884).
+- **H** = G. Horner's text of N.T., 1898–1924.
+- **Hab** = Habakkuk.
+- **Hag** = Haggai.
+- **Hall** = H. R. Hall, _Coptic & Greek Texts…Brit. Museum_, 1905, acc. to pp.
+- **HCons** = G. Horner, _Consecration of Church & Altar_, 1902.
+- **He** = Epistle to Hebrews.
+- **HengB** = W. Hengstenberg in _Beiträge z. Forschung…_ Heft III, J. Rosenthal, München, 1914.
+- **HL** = E. Amélineau, _De Historia Lausiaca_, 1887; but _Hist Laus_ = E. C. Butler's edition of Greek text (= _Texts & Studies_ vi).
+- **Hor** = Griffith, _The Old Coptic Horoscope_, in AZ 38 76 ff., acc. to pp. of publication.
+- **Hos** = Hosea.
+- **HSt** = G. Horner, _Statutes of the Apostles_, 1904; _v_ also Stat.
+- **HT** = Sir Herbert Thompson's Saʿîdic MSS. (now in Cambridge Univ. Library), acc. to letters (_B–Z_) which distinguish them; or other references to him.
+- **IF** = Institut français, Cairo, MS. of Shenoute's Epistles (H. Munier's copy).
+- **IgR** = Ignazio Rossi, _Etymologiae Aegyptiacae_, 1808.
+- **ImpRussArS** = Imperial Russian Archaeolog. Soc. xviii, 1907 (Turaief).
+- **inf** = _infra_.
+- **interj** = interjection.
+- **interrog** = interrogative.
+- **intr** = intransitive (_i.e._ verb without immediate object, or one constructed with prep. ⲉ-).
+- **Is** = Isaiah.
+- **J** = Crum & Steindorff, _Kopt. Rechtsurkunden…aus Djême_, acc. to no. & line; JLeip = two such papyri in Leipzig University, Aegyptologisches Institut (_cf_ below).
+- **Ja** = Epistle of James.
+- **JA** = _Journal Asiatique_, acc. to year, vol. & page.
+- **J&C** = H. I. Bell, _Jews & Christians_, 1924, acc. to pp.
+- **JAOS** = _Journ. of American Orient. Soc._
+- **Jer** = Jeremiah.
+- **Jern** = P. Jernstedt, _Kopt. Papyri d. Asiat. Mus._ (Soc. Egyptol. Univ. Leningrad, no. 6, 1930), acc. to numbers.
+- **JKP** = H. Junker, _Koptische Poesie_, 1908, 1911 (from _Oriens Christianus_.)
+- **Jo** = John.
+- **Jon** = Jonah.
+- **Jos** = Joshua.
+- **JSch** = A. A. Schiller, _Ten Coptic Legal Texts_, New York, 1932 (includes JLeip, _v_ above), acc. to numbers & lines.
+- **Jth** = Judith.
+- **JTS** = _Journal of Theological Studies_.
+- **Jud** = Judges.
+- **K** = A. Kircher, the _Scalæ_ in _Lingua Aegyptiaca Restituta_, variants from Loret in _Ann._ I and other MSS.
+- **Kam** = _Kambysesroman_ in BKU I, no. 31, acc. to pp. in lower margins & line.
+- **Kandil** = ⲡϫⲱⲙ ⲛⲧⲉ ⲡⲓⲑⲱϩⲥ ⲉⲑ︤ⲩ︥ (_Kitâb al-Masḥah, ay al-Ḳandîl_), ed. C. Labîb, Cairo, AM. 1625, _v_ TRit 144 ff.
+- **Kg** = 1, 2 Samuel, & 1, 2 Kings.
+- **KKS** = O. von Lemm, _Kleine Kopt. Studien_, acc. to continuous pagination.
+- **Kr** = J. Krall, _Kopt. Texte_ (Rainer _Corpus_ II), acc. to numbers.
+- **Kropp** = A. Kropp, _Ausgewählte Kopt. Zaubertexte_, 1930–31, numbered by letters A, B &c.
+- **l** = _legendum_.
+- **Lab** = C. Labîb, Coptic-Arabic Dictionary (ⲡⲓⲗⲉⲝⲓⲕⲟⲛ ⲛϯⲁⲥⲡⲓ ⲛⲧⲉ ⲛⲓⲣⲉⲙⲛⲭⲏⲙⲓ _Ḳâmûs al-Luġah al-Ḳibṭîyah al-Maṣrîyah_), Cairo, AM. 1611 ff.
+- **Lacau** = fragments of Jo & Ap _F_, copied by P. Lacau (_v_ _Bull. Corr. Hellén._ xxv 400).
+- **Lacr** = M. V. La Croze, _Lexicon Aegyptiaco-Latinum_, 1775.
+- **Lag** = P. de Lagarde, his editions of Coptic texts.
+- **Lakân** = _Kitâb al-Lakân_, Cairo, 1921.
+- **LAl** = Lemm, _Der Alexanderroman_.
+- **Lam** = Lamentations.
+- **Lammayer** = _Die sogen. Gnomen d. Concils v. Nicaea_ (Dissert.), Beirut, 1912.
+- **Lant.** = A. van Lantschoot, _Recueil de Colophons…sahidiques_, 1929, acc. to numbers; also copies by.
+- **LAp** = Lemm, _Apokryphe Apostelacten_.
+- **LBib** = Lemm, _Sahidische Bibelfragmente_ I, II, III.
+- **LCypr** = Lemm, _Cyprian v. Antiochien_.
+- **LDi** = Lemm, _Eine dem Dionysios Areopag. zugeschr. Schrift_.
+- **Lect** = Lectionary.
+- **Leip** = Leipzig University, Tischendorf's Bohairic MSS. (Crum's copies).
+- **LeipBer** = _Berichte_ d. phil.-histor. Klasse d. kgl. säch. Gesellsch. d. Wissensch.
+- **Lev** = Leviticus.
+- **Leyd** = _Manuscrits coptes du Musée…à Leide_, 1897, acc. to pages.
+- **LeydAC** = _Antiquités Coptes_ (Catal. du Musée), 1900, acc. to pp.
+- **LIb** = Lemm, _Iberica_.
+- **lit** = literally.
+- **LMär** = Lemm, _Bruchstücke Kopt. Märtyrerakten_.
+- **LMis** = Lemm, _Koptische Miscellen_, acc. to continuous pagination.
+- **Löw** = Im. Löw, _Aramäische Pflanzennamen_, 1881, acc. to pp.
+- **LöwF** = _Flora der Juden_, 1926 ff.
+- **Lu** = Luke.
+- **m** = masculine.
+- **Mac** = Maccabees.
+- **Mal** = Malachi.
+- **Mallon** = A. Mallon, _Grammaire copte_^2, 1907.
+- **Mani 1** = copies of Chester Beatty's unpublished Manichaean papyri by H. J. Polotsky & H. Thompson.
+- **Mani 2** = copies of sim. papyri at Berlin by Polotsky.
+- **ManiH** = _Manichäische Homelien_, ed. Polotsky, 1934.
+- **ManiK** = _Kephalaia_, edd. Polotsky & A. Böhlig, 1934 ff.
+- **ManiP** = _A Manichaean Psalm-book_, Pt. ii, ed. C. R. C. Allberry, 1938.
+- **MartIgn** = Lightfoot, _Ignatius_^1, ii 1 865 ff.
+- **MélOr** = _Mélanges de la Faculté Orientale_, Université de Beyrouth.
+- **MG** = _Annales du Musée Guimet_, Paris.
+- **Mic** = Micah.
+- **Mich 550**, a series of vellum leaves at Michigan University, independently numbered thus (but _cf_ note in Preface).
+- **MIE** = _Mémoires de l'Instit. Égyptien_, Cairo.
+- **MIF** = _Mémoires…de l'Instit. franç. d'Archéol. orient. au Caire_.
+- **Ming** = J. A. Mingarelli, _Aegyptiorum Codd. Reliquiae_, 1785.
+- **Miss** = _Mémoires…de la Mission archéol. franç. au Caire_.
+- **Mk** = Mark.
+- **MMA** = MSS. & ostraca in the Metropolitan Museum of Art, New York.
+- **Montp** = Bohairic _Scala_ in library of Faculté de Médecine, Montpellier (H. Munier's copy).
+- **Mor** = MSS. belonging to Mr. J. Pierpont Morgan, New York, as reproduced & numbered in 56 vols. of photographs, acc. to nos. & pp. of these volumes (not identical with those of _Check List_, 1919).
+- **MR** = _Mittheilungen a. d. Papyrussamml. Erzh. Rainer_.
+- **Mt** = Matthew.
+- **Mun** = _Manuscrits coptes_, par H. Munier (Catal. Gén. Musée du Caire, 1916), acc. to pages.
+- **Mus** = _Le Muséon_ (periodical), acc. to vols.
+- **My** = _Le Mystère des Lettres grecques_, ed. A. Hebbelynck (from _Muséon_, 1900, 1901).
+- **N&E** = _Notices et Extraits des MSS. de la Bibliothèque Nationale_, Paris.
+- **Nah** = Nahum.
+- ⲛ︤ⲉ︥ = ⲛⲟⲩⲧⲉ.
+- **nn** = noun.
+- **Nu** = Numbers.
+- _O_ = Old Coptic idiom (AZ 21 93 ff., 38 76 ff.)
+- **Ob** = Obadiah.
+- **obj** = object.
+- **O'LearyH** = De Lacy O'Leary: _Fragmentary Coptic Hymns_, 1924.
+- **—The** = De Lacy O'Leary: _The Coptic Theotokia_, 1923.
+- **OLZ** = _Orientalistische Litteraturzeitung_.
+- **om** = omits, omitted.
+- **opp** = as opposed to, contrasted with.
+- **Ora** = _Orientalia_ (periodical), Rome.
+- **OratCyp** = _Oratio Cypriani_ in _Veröffentl. a. d. badischen Papyrussamml._, Heft 5, 1934, p. 305 ff.
+- **OrChr** = _Oriens Christianus_ (periodical).
+- **Osir** = M. A. Murray, _The Osireion_, 1904.
+- **Ostr** = ostracon.
+- **Ostr.Chicago** = Till's copies of ostraca from Chicago Expedition, 1931.
+- **P** = MSS. in the Bibliothèque Nationale, Paris (Crum's copies).
+- **PAl** = Papyri in Museum at Alexandria, ed. de Ricci & Winstedt in _Sphinx_ x, also Crum's copies.
+- **PAmh** = _The Amherst Papyri_, ed. Grenfell & Hunt, 1901.
+- **paral** = parallel word or phrase.
+- **PasH** = Paschal Hymns: _Kitâb Ṭaruḥât al-Baskhah al-Muḳaddasah_, Old Cairo, 1914.
+- **PasLect** = ⲡⲓϫⲱⲙ ⲛⲧⲉ ⲡⲓⲡⲁⲥⲭⲁ ⲉⲑ︤ⲃ︥, Cairo, 1921 (_cf_ PO xxiv).
+- **pass** = _passim_.
+- **PBad** = _Veröffentl. a. d. badischen Papyrussamml._, Heft 5.
+- **P. Beatty** = Papyri in collection of Mr. Chester Beatty, London (Crum's copies).
+- **PBu** = Coptic legal papyrus _olim penes_ Sir E. A. W. Budge (Crum's copy), now at Columbia University.
+- **p c** = conjunctive participle.
+- **PCai** = _Papyrus grecs d'époque byzantine_, ed. J. Maspero (Catal. Gén. Musée du Caire, 1911 ff.).
+- **PChass** = Two medical papyri _penes_ E. Chassinat.
+- **Pcod** = _Papyruscodex saec. vi–vii…Cheltenham_, ed. Crum, 1915, acc to pp. of printed book.
+- **PcodF** = fayyûmic text of same, ed. W. Erichsen (Danish Acad., 1932).
+- **PcodMor** = Mr. Pierpont Morgan's papyrus volume of Psalms &c. (H. Thompson's copy).
+- **PCol** = Papyri at Columbia University, New York (A. Schiller's copies).
+- **Pet** = Epistles of Peter.
+- **Pey** = A. Peyron, _Lexicon Linguae Copticae_, 1835.
+- **PG** = Migne's _Patrologia_, Series Graeca.
+- **PGen** = magical papyrus in University Library, Geneva (photograph).
+- **PGM** = _Papyri Graecae Magicae_, ed. K. Preisendanz I, II, 1928, 1931.
+- **PGol** = Papyri formerly in W. Golenischeff's collection, from photographs sent by O. von Lemm.
+- **Phil** = Epistle to Philippians.
+- **PJkôw** = Papyri (6th c.) thence, Cairo Mus. (Lacau's copies).
+- **pl** = plural.
+- **PLich** = Papyri belonging to N. P. Lichatschev (P. Jernstedt's copies).
+- **PLond** = _Greek Papyri in British Museum_, ed. Kenyon & Bell, acc. to pp.
+- **PMéd** = _Un Papyrus Médical Copte_, ed. E. Chassinat (= MIF. 32), 1921, acc. to pp.
+- **PMich** = Papyri at Michigan University, with year of acquisition where no. not ascertained.
+- **PMon** = _Byzantinische Papyri…zu München_, ed. Heisenberg & Wenger, 1914, acc. to pp.
+- **PNolot** = rest of papyrus ed. V. Loret, _Rec_ 16 103 (Kuentz's copy).
+- **PO** = _Patrologia Orientalis_.
+- **poss** = possessive pronoun.
+- **POxy** = _Oxyrhynchus Papyri_, ed. Grenfell & Hunt.
+- **PRain** = Papyri in the Rainer Collection (Staatsbibl.), Vienna (Till's copies), more often as Vi.
+- **pref** = prefix.
+- **Preisigke** = F. Preisigke, _Namenbuch_, 1922.
+- **prep** = preposition.
+- **pres** = present tense, thus: 1 pres, 2 pres.
+- **Pro** = Proverbs.
+- **prob** = probably.
+- **pron** = pronoun.
+- **PS** = _Pistis Sophia_, ed. C. Schmidt (= _Coptica_ II), 1925.
+- **Ps** = Psalms, acc. to the LXX numeration.
+- **PSBA** = _Proceedings of Soc. of Biblical Archaeology_.
+- **PStras** = Papyri in University Library, Strassburg (Crum's copies, 1912).
+- **PVi** = Papyri in Staatsbibliothek, Vienna (Till's copies).
+- **qual** = qualitative of verb; also indicated by **†**.
+- **R** = _I Papiri Copti…di Torino_, ed. F. Rossi, acc. to volume, fascicule & page.
+- **RAC** = E. Revillout, _Actes et Contrats…de Boulaq et du Louvre_, 1876.
+- **RAl** = F. Rossi, _Alcuni MSS. Copti…di Torino_ (= Memorie…Torino, ser. ii, tom. xliii), acc. to pp. of separate publication.
+- **RChamp** = _Recueil d'Études…J. F. Champollion_, 1922.
+- **RE** = _Revue Égyptologique_.
+- **Rec** = _Recueil de Travaux &c._
+- **refl** = reflexive use.
+- **rel** = relative.
+- **Rendiconti**, _v_ ALR.
+- **Ricci** = MSS. & copies belonging to Seymour de Ricci (Crum's copies).
+- **RNC** = F. Rossi, _Un Nuovo Cod. Copto_ (Memorie Accad. Lincei, 1893), acc. to pp. of separate publication.
+- **Ro** = Epistle to Romans.
+- **ROC** = _Revue de l'Orient Chrétien_, acc. to vol.
+- **Rösch** = F. Rösch, _Vorbemerkungen zu e. Gramm. d. achmîmischen Mundart_, 1909, acc. to pp.
+- **Ru** = Ruth.
+- **Ryl** = _Catal. of Coptic MSS. in John Rylands Library_, 1909, acc. to numbers; RylSuppl = MSS. acquired since publication of catalogue (_cf_ Ryl _Bull._ 5).
+- _S_ = Saʿîdic dialect; _S^a_ Saʿîdic with Achmîmic tendency (mostly Theban), _S^f_ with Fayyûmic tendency.
+- **Sa** = Wisdom of Solomon.
+- **Salîb** = _Kitâb aṣ-Ṣalîb_, Cairo, 1921.
+- **Saq** = Coptic texts ed. by H. Thompson in Quibell's _Excavations at Saqqara_, 1909, 1912.
+- **Sdff** = G. Steindorff, _Koptische Grammatik_^2, acc. to §§, or information from him.
+- **s f** = _sub fine_.
+- **sg** = singular.
+- **Sh** = works of Shenoute (& of his disciple Besa). Prefixed to all quotations from their writings (doubtfully to Mor 54).
+- **SHel** = G. P. G. Sobhy, _Le Martyre de St. Hélias_, Cairo, 1919.
+- **Si** = Ecclesiasticus, acc. to Lagarde's numeration.
+- **sim** = similar in use or in meaning to the last quoted instance.
+- **Sitz** = _Sitzungsberichte_.
+- **Sobhy** = information supplied by Dr. G. P. G. Sobhy, Cairo.
+- **Spg** = W. Spiegelberg, _Koptisches Handwörterbuch_, 1921.
+- **Sph** = _Sphinx_ (periodical).
+- **ST** = Crum, _Short Texts from Coptic Ostraca & Papyri_, 1921.
+- **Stat** = G. Horner, _Statutes of the Apostles_; also HSt.
+- **Stegemann** = _Kopt. Zaubertexte_, ed. V. Stegemann (Sitz. d. Heidelb. Akad., 1934).
+- **Stern** = L. Stern, _Koptische Grammatik_, acc. to §§.
+- **Su** = Susanna.
+- **suff** = suffix.
+- **Synax** = _Synaxarium Alexandrinum_, ed. J. Forget (_CSCO._), 1905, 1912.
+- **Tatt** = H. Tattam, _Lexicon Aegyptiaco-Latinum_, 1835.
+- **TDi** = Tuki, _Diurnum Alexandrinum_, 1750.
+- **TEuch** = do., _Pontificale et Euchologium_, 1761.
+- **Thes** = Epistles to Thessalonians.
+- **Ti** = Epistle to Titus.
+- **Till** = W. Till, _Achmîmisch-Kopt. Grammatik_, 1928, acc. to §§.
+- **— Bau** = _Eine Kopt. Bauernpraktik_ (Mitt. d. deut. Inst. Kairo, vi, 1936).
+- **— Oster** = _Osterbrief u. Predigt in achm. Dialekt_, Vienna, 1931 (at first as Vi 10157).
+- **Tim** = Epistles to Timothy.
+- **Tob** = Tobit.
+- **Tor** = _Coptic Ostraca_, ed. H. Thompson in _Theban Ostraca…Toronto_ (University of Toronto Studies), 1913, acc. to numbers.
+- **tr** = transitive.
+- **Tri** = Lemm, _Das Triadon_, 1903, acc. to stanzas.
+- **TRit** = Tuki, _Rituale_, 1763.
+- **TSBA** = Transactions of the Soc. of Bibl. Archaeology.
+- **TstAb** = I. Guidi, _Testo copto del Testam. di Abramo &c._ (= ALR, 1900).
+- **TT** = Crum, _Theolog. Texts from Coptic Papyri_, 1913.
+- **TThe** = Tuki, _Theotokia_, 1764.
+- **TU** = Gebhardt, Harnack & C. Schmidt, _Texte u. Untersuchungen_ (Bd. 43 _Gespräche Jesu_).
+- **Tuki** = Tuki, _Rudimenta Linguae Coptae_, 1778.
+- **TurM** = B. Turaief, _Materiali &c._ (_v_ AZ 40 150, _Orient. Bibliographie_ xv, no. 111 _a_), acc. to numbers.
+- **TurO** = do., _Koptskia Ostraka…Golenishtshef_ (= Bull. Acad. Imp. x, no. 5, 1899), acc. to numbers.
+- **Turin ostr** = ostraca in Museo Archeol., Turin (Crum's copies).
+- **V** = _vide_.
+- **Va** = MSS. in Vatican Library, acc. to photographs or to copies by H. De Vis.
+- **var** = variant, in same dialect.
+- **vb** = verb.
+- **Vi** = Vienna, MSS. & ostraca in the Staats (_olim_ Hof) bibliothek.
+- **Wess** = C. Wessely, _Studien z. Paläographie &c._, acc. to vol. & page.
+- **WHatch** = a _B_ MS _penes_ the Rev. W. Hatch, Cambridge, Mass.
+- **Win** = ostraca from Winlock's excavations 1927–8, in Cairo Museum.
+- **Wor** = W. H. Worrell, _Coptic MSS. in Freer Collection_ (University of Michigan Studies), 1923.
+- **WS** = Crum & Bell, _Coptic Texts from Wadi Sarga_ (= Coptica III), 1922, acc. to pp.
+- **WTh** = E. O. Winstedt, _Coptic Texts on St. Theodore_ (Text & Transl. Soc.), 1910.
+- **WZKM** = _Wiener Zeitsch. f. d. Kunde d. Morgenlandes_.
+- **Z** = G. Zoega, _Catalogus Codd. Copticorum &c._ 1810, acc. to pp.
+- **Zech** = Zechariah.
+- **Zeph** = Zephaniah.
+- **ZNTW** = _Zeitsch. f. d. Neutestamentl. Wissenschaft._
+- **†** = (after verbal forms) qualitative.
+- **( )** = Coptic letter inserted by editor, except in headings, where they indicate variants or hypothetical forms.
+- **?** = perhaps, possibly.
+- **Kopt Kunst** Strzygowski, _Koptische Kunst_ [not in Crum's list; added by Randy]
